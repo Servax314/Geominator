@@ -1,0 +1,234 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const STORAGE_KEY='geominator-countries-v1',RESUME_KEY='geominator-previous-quiz',WORLD_WIDTH=1000;
+let stored={},pending=null,storageAvailable=true;
+try{stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');pending=JSON.parse(localStorage.getItem(RESUME_KEY)||'null');}catch{storageAvailable=false;}
+const visit=CountrySession.forVisit(stored,pending),session=visit.session;
+let pastSession=visit.offer,resumeInterval=null;
+// Save the blank quiz and the offer together before the map loads. Reloading never extends the countdown.
+try{if(pastSession)localStorage.setItem(RESUME_KEY,JSON.stringify(pastSession));else localStorage.removeItem(RESUME_KEY);localStorage.setItem(STORAGE_KEY,JSON.stringify(session.serialize()));}catch{storageAvailable=false;}
+const solved=session.solved,wrong=session.wrong,revealed=session.revealed;
+let countries=[],byId=new Map(),selected=null,randomContinent=null,projection,path,zoom,mapGroup,markers,svg;
+let answerAnimation=null,answerAnimationTimer=null;
+const continents=['Africa','Asia','Europe','North America','South America','Oceania'];
+const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(session.serialize()));}catch{storageAvailable=false;$('saved-note').textContent='Progress is available for this session';}}
+function dismissPastSession(){
+ pastSession=null;$('resume-notice').hidden=true;clearInterval(resumeInterval);resumeInterval=null;
+ try{localStorage.removeItem(RESUME_KEY);}catch{storageAvailable=false;}
+}
+function showResumeOffer(){
+ if(!pastSession)return;
+ const previous=new CountrySession(pastSession.snapshot);
+ $('resume-summary').textContent=`${previous.solved.size} / 200 completed · ${previous.wrong.size} wrong`;
+ const tick=()=>{const seconds=Math.ceil((pastSession.until-Date.now())/1000);if(seconds<=0){dismissPastSession();return;}$('resume-countdown').textContent=seconds;};
+ tick();if(!pastSession)return;$('resume-notice').hidden=false;resumeInterval=setInterval(tick,250);
+}
+$('resume-quiz').onclick=()=>{
+ if(!pastSession)return;if(Date.now()>=pastSession.until){dismissPastSession();focusAnswer();return;}
+ session.restore(pastSession.snapshot);dismissPastSession();persist();clearSelection();
+ $('feedback').className='feedback success';$('feedback').textContent='Previous quiz restored. Pick a country to continue.';
+};
+$('dismiss-resume').onclick=()=>{dismissPastSession();focusAnswer();};
+function formatTime(ms){const s=Math.floor(ms/1000);const h=Math.floor(s/3600);return (h?String(h).padStart(2,'0')+':':'')+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function updateTimer(){ $('elapsed-time').textContent=formatTime(session.elapsed());$('timer-status').textContent=solved.size===countries.length&&countries.length?'Completed':session.startedAt!==null?'Running · no time limit':session.elapsedMs?'Ready to continue':'Starts on your first guess';}
+setInterval(updateTimer,1000);
+function updateProgress(){
+ const n=solved.size,total=countries.length;
+ if(total&&n===total&&session.startedAt!==null){session.stop();persist();}
+ $('solved-count').textContent=n;$('wrong-count').textContent=wrong.size;$('percent').textContent=total?Math.round(n/total*100)+'%':'0%';$('progress-fill').style.width=(total?n/total*100:0)+'%';
+ document.querySelector('.progress-track').setAttribute('aria-valuenow',n);
+ $('progress-message').textContent=n===total&&total?'The whole world, completed. Beautifully done.':n===0?'Every country starts with a little curiosity.':`${total-n} more discoveries waiting for you.`;
+ d3.selectAll('.country,.marker').classed('solved',d=>solved.has(d.properties.id)).classed('revealed',d=>revealed.has(d.properties.id)).classed('active',d=>d.properties.id===selected?.properties.id);
+ d3.selectAll('.country,.marker-hit').attr('aria-pressed',d=>String(d.properties.id===selected?.properties.id)).attr('aria-label',d=>solved.has(d.properties.id)?d.properties.name+(revealed.has(d.properties.id)?' — uncovered':' — guessed'):'Unsolved country in '+d.properties.region);
+ for(const continent of continents){const entries=countries.filter(c=>c.properties.region===continent);const count=entries.filter(c=>solved.has(c.properties.id)).length;const row=document.querySelector(`[data-continent="${continent}"]`);if(row){row.querySelector('.continent-count').textContent=`${count} / ${entries.length}`;row.querySelector('.continent-fill').style.width=(entries.length?count/entries.length*100:0)+'%';}}
+ updateRandomControls();
+ if(n===total&&total)$('map-hint').textContent='The whole world, completed';
+ updateTimer();
+}
+function focusAnswer(){if(!$('info-dialog').open)(!$('country-name').disabled?$('country-name'):$('answer-card')).focus({preventScroll:true});}
+function stopAnswerAnimation(){
+ answerAnimation?.cancel();answerAnimation=null;clearTimeout(answerAnimationTimer);answerAnimationTimer=null;
+ $('answer-card').removeAttribute('data-success');
+}
+function animateAnswer(correct){
+ stopAnswerAnimation();
+ // CSS choreographs the celebration and supplies a still version for reduced motion.
+ if(correct){const card=$('answer-card');card.setAttribute('data-success','true');answerAnimationTimer=setTimeout(()=>{card.removeAttribute('data-success');answerAnimationTimer=null;},1300);return;}
+ const target=$('country-name');
+ if(!target.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const frames=[
+  {transform:'translateX(0)'},{transform:'translateX(-11px)'},{transform:'translateX(10px)'},
+  {transform:'translateX(-8px)'},{transform:'translateX(6px)'},{transform:'translateX(-4px)'},
+  {transform:'translateX(2px)'},{transform:'translateX(0)'}
+ ];
+ answerAnimation=target.animate(frames,{duration:500,easing:'linear'});
+}
+function updateAnswerInput(){
+ const available=!!selected&&!solved.has(selected.properties.id);
+ $('guess-form').hidden=!available;
+ $('country-name').disabled=!available;
+ $('country-name').placeholder='Enter a country name';
+ $('check-button').disabled=!available;
+ $('answer-shortcut').textContent=available?'Tab: random country · Enter: check answer':'Tab: random country';
+}
+function clearSelection(){stopAnswerAnimation();selected=null;$('selected-state').hidden=true;$('empty-state').hidden=false;$('answer-eyebrow').textContent='YOUR NEXT DISCOVERY';$('map-hint').textContent=solved.size===countries.length&&countries.length?'The whole world, completed':'Click any country to begin';$('country-name').value='';$('country-name').removeAttribute('aria-invalid');$('feedback').textContent='';for(const id of ['uncover-country','unguess-country'])$(id).hidden=true;updateProgress();updateAnswerInput();focusAnswer();}
+function focusCountry(country,{preserveZoom=false}={}){
+ if(!svg||!zoom)return;
+ const point=projection(country.properties.point);const current=d3.zoomTransform(svg.node());
+ // Choose the closest repeated copy so focus never travels the long way around.
+ const center=(500-current.x)/current.k;const x=point[0]+Math.round((center-point[0])/WORLD_WIDTH)*WORLD_WIDTH;
+ const bounds=path.bounds(country);const geographicBounds=d3.geoBounds(country);
+ const crossesSeam=geographicBounds[1][0]<geographicBounds[0][0];
+ const width=crossesSeam?(360+geographicBounds[1][0]-geographicBounds[0][0])*WORLD_WIDTH/360:bounds[1][0]-bounds[0][0];
+ const span=Math.max(width,(bounds[1][1]-bounds[0][1])*1.6);
+ const scale=preserveZoom?current.k:country.properties.small?12:Math.max(2.2,Math.min(10,650/Math.max(span,50)));
+ svg.interrupt().call(zoom.transform,d3.zoomIdentity.translate(500-x*scale,300-point[1]*scale).scale(scale));
+}
+function chooseCountry(country,{focus=true,bringIntoView=false,preserveZoom=false}={}){
+ if(!country||!byId.has(country.properties.id))return;
+ stopAnswerAnimation();
+ selected=country;
+ $('empty-state').hidden=true;$('selected-state').hidden=false;$('answer-eyebrow').textContent=solved.has(country.properties.id)?(revealed.has(country.properties.id)?'AN UNCOVERED COUNTRY':'A PLACE YOU KNOW'):'YOUR NEXT DISCOVERY';
+ $('region-label').textContent=country.properties.region;$('map-hint').textContent='Selected · '+country.properties.region;
+ $('feedback').textContent='';$('feedback').className='feedback';$('country-name').value='';$('country-name').removeAttribute('aria-invalid');
+ const done=solved.has(country.properties.id);
+ $('uncover-country').hidden=done;$('unguess-country').hidden=!done;$('question').textContent=done?country.properties.name:'What’s this country?';updateAnswerInput();
+ const preview=d3.select('#country-preview').classed('solved',done).classed('revealed',revealed.has(country.properties.id));preview.selectAll('*').remove();
+ if(country.geometry){const p=d3.geoMercator().fitExtent([[14,8],[246,122]],country);preview.append('path').attr('d',d3.geoPath(p)(country));}
+ else preview.append('circle').attr('cx',130).attr('cy',65).attr('r',8).attr('fill','#e8c78a');
+ updateProgress();if(bringIntoView)focusCountry(country,{preserveZoom});
+ if(focus){focusAnswer();if(window.innerWidth<481&&!done)$('guess-form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});}
+}
+function completeSelected({reveal=false}={}){
+ if(!selected||solved.has(selected.properties.id))return;
+ dismissPastSession();
+ const completed=selected;
+ session.complete(completed.properties.id,{reveal});persist();chooseCountry(completed,{focus:false});
+ $('feedback').className='feedback success';$('feedback').textContent=solved.size===countries.length?'All 200 completed!':'';
+ focusAnswer();
+}
+function submitGuess(value){
+ if(!selected)return {correct:false,error:'Select a country first.'};
+ if(solved.has(selected.properties.id))return {correct:true,alreadyCompleted:true,name:selected.properties.name};
+ if(typeof value!=='string'||!normalize(value))return {correct:false,error:'Enter a country name.'};
+ dismissPastSession();
+ session.start();
+ const correct=selected.properties.aliases.some(a=>normalize(a)===normalize(value));
+ if(correct){const name=selected.properties.name;completeSelected();animateAnswer(true);return {correct:true,name,...readProgress()};}
+ session.miss(selected.properties.id);persist();updateProgress();$('feedback').className='feedback error';$('feedback').textContent='Not quite. This country counts as wrong; keep trying.';
+ $('country-name').setAttribute('aria-invalid','true');$('country-name').select();animateAnswer(false);
+ return {correct:false,message:'Try again. You have unlimited attempts.',wrong:wrong.size};
+}
+function uncoverCountry(){if(!selected)throw new Error('Select a country first');if(solved.has(selected.properties.id))return {alreadyCompleted:true,name:selected.properties.name};const name=selected.properties.name;completeSelected({reveal:true});return {name,...readProgress()};}
+function unguessCountry(){if(!selected||!session.unguess(selected.properties.id))return {changed:false};persist();chooseCountry(selected);return {changed:true,...readProgress()};}
+function randomIndex(length){
+ // Rejection sampling gives every remaining country equal odds without a fixed sequence.
+ const range=2**32,limit=range-range%length,value=new Uint32Array(1);
+ do{crypto.getRandomValues(value);}while(value[0]>=limit);
+ return value[0]%length;
+}
+function randomPool(){return countries.filter(c=>!solved.has(c.properties.id)&&(!randomContinent||c.properties.region===randomContinent));}
+function updateRandomControls(){
+ const remaining=randomPool().length;
+ $('random-country').disabled=remaining===0;
+ $('random-country').setAttribute('aria-label',randomContinent?`Random unexplored country in ${randomContinent}`:'Random unexplored country from all continents');
+ $('all-continents').setAttribute('aria-pressed',String(randomContinent===null));
+ $('continent-scope').textContent=remaining===0&&randomContinent?`${randomContinent} completed. Choose another continent or unguess a country.`:randomContinent?`Random picks: ${randomContinent}`:'Click a continent to limit random picks.';
+ for(const continent of continents)document.querySelector(`[data-continent="${continent}"]`)?.setAttribute('aria-pressed',String(continent===randomContinent));
+}
+function setRandomContinent(continent){
+ if(continent!==null&&!continents.includes(continent))throw new Error('Unknown continent');
+ randomContinent=continent;updateRandomControls();
+ if(!randomPool().length)clearSelection();
+ return randomCountry();
+}
+function randomCountry(){
+ let pool=randomPool();if(pool.length>1)pool=pool.filter(c=>c.properties.id!==selected?.properties.id);
+ if(!pool.length)return {selected:false,message:randomContinent?`${randomContinent} is completed. Choose another continent or unguess a country.`:'Every country is completed. Unguess one to play again.'};
+ const country=pool[randomIndex(pool.length)];chooseCountry(country,{bringIntoView:true,preserveZoom:true});return {selected:true,region:country.properties.region,countryId:country.properties.id};
+}
+$('guess-form').addEventListener('submit',e=>{e.preventDefault();submitGuess($('country-name').value);});
+$('country-name').addEventListener('input',()=>{
+ const value=$('country-name').value;
+ if(!selected&&value){randomCountry();$('country-name').value=value;}
+ $('country-name').removeAttribute('aria-invalid');
+});
+$('clear-selection').onclick=clearSelection;$('uncover-country').onclick=uncoverCountry;$('unguess-country').onclick=unguessCountry;$('random-country').onclick=randomCountry;
+$('all-continents').onclick=()=>setRandomContinent(null);
+document.addEventListener('keydown',event=>{
+ // Keep dialog navigation and browser shortcuts intact. Shift+Tab navigates controls.
+ if($('info-dialog').open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return;
+ if(event.key==='Tab'&&!event.shiftKey){event.preventDefault();if(!event.repeat)randomCountry();focusAnswer();return;}
+ // Typing works immediately even after keyboard navigation moves focus off the answer.
+ if(event.key.length===1&&!(event.key===' '&&event.target.closest('button,a'))&&event.target!==$('country-name')&&!event.target.closest('input,textarea,[contenteditable="true"]')){
+  if(!selected&&!randomCountry().selected)return;
+  if(solved.has(selected.properties.id))return;
+  event.preventDefault();focusAnswer();const input=$('country-name');input.setRangeText(event.key,input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+},true);
+document.addEventListener('pointerup',event=>{if(event.pointerType==='mouse')setTimeout(focusAnswer,0);});
+window.addEventListener('focus',focusAnswer);
+function showDialog(title,html){$('dialog-title').textContent=title;$('dialog-content').innerHTML=html;$('info-dialog').showModal();}
+$('close-dialog').onclick=()=>$('info-dialog').close();
+$('info-dialog').addEventListener('close',focusAnswer);
+$('info-dialog').addEventListener('click',e=>{if(e.target===$('info-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+$('about').onclick=()=>showDialog('Name the world, at your pace.',`<ol><li>Click a country, use Random country, or press Tab anywhere during play for a fresh random unexplored country. The zoom level stays the same. Select a row in By continent to limit random picks to that continent; click it again or choose All continents to play worldwide.</li><li>Just start typing, then press Enter. The answer box appears for unexplored countries and is ready for typing. A correct guess turns the country green and keeps it selected. Press Tab when you’re ready for another country. Incorrect guesses stay on the same country for another attempt.</li><li>Uncover country reveals the answer, completes it, and keeps it selected. Each country with an incorrect guess or an uncovered answer counts once as wrong.</li><li>Use View completed countries to select a completed country and unguess it. Its previous wrong count stays recorded.</li></ol><p>Shift+Tab navigates the page controls. Dialogs use standard Tab navigation.</p><p>The elapsed timer starts with your first guess or uncover, keeps running across reloads, and stops when all 200 are completed. Unguessing after completion resumes it. There’s no time limit or limit on guesses.</p><p>Scroll to zoom and drag to explore. The map repeats east and west, so you can pan straight across the Pacific. Clicking a blank map area clears the selection.</p><p>English and French names and common alternatives are accepted. Progress, wrong countries, and the timer are saved on this device. Returning after 12 hours starts a blank quiz; a small notice offers 15 seconds to continue the previous one. Continuing gives it another 12 hours. An open quiz is never interrupted.</p>`);
+$('coverage').onclick=()=>showDialog('What’s included?',`<p>The challenge contains <strong>200 countries and states</strong>: the 193 UN member states, Palestine and Vatican City, plus Kosovo, Taiwan, Cook Islands, Niue, and Western Sahara.</p><p>Recognition and borders vary between countries. The additional entries are included for geographical completeness; their inclusion does not imply a position on sovereignty.</p><p>Dependent territories appear as muted land for context and are not part of the challenge. The continent tracker uses the same 200-entry dataset, with Central America and the Caribbean grouped into North America, and Russia grouped into Europe.</p><p>Map boundaries: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Names and alternatives: <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">countries dataset</a>.</p>`);
+$('view-named').onclick=()=>{
+ showDialog('Your completed countries',solved.size?`<p>${solved.size} of ${countries.length} completed. Select one to view it or unguess it.</p><div class="named-list"></div>`:'<p>Your discoveries will appear here. Choose a country on the map to begin.</p>');
+ if(solved.size){const list=document.querySelector('.named-list');countries.filter(c=>solved.has(c.properties.id)).sort((a,b)=>a.properties.name.localeCompare(b.properties.name)).forEach(c=>{const b=document.createElement('button');b.textContent=c.properties.name+(revealed.has(c.properties.id)?' · uncovered':'');b.onclick=()=>{$('info-dialog').close();chooseCountry(c,{bringIntoView:true});};list.append(b);});}
+};
+$('restart').onclick=()=>{
+ showDialog('Start a new journey?',`<p>This clears your ${solved.size} completed countries, wrong count, and elapsed timer on this device.</p><div class="reset-actions"><button class="text-button" id="cancel-reset">Keep exploring</button><button class="primary-button" id="confirm-reset">Reset session</button></div>`);
+ $('cancel-reset').onclick=()=>$('info-dialog').close();$('confirm-reset').onclick=()=>{dismissPastSession();session.reset();persist();clearSelection();$('info-dialog').close();};
+};
+function orientGeometry(f){if(f.geometry){const g=f.geometry;const polygons=g.type==='Polygon'?[g.coordinates]:g.coordinates;for(const polygon of polygons){if(d3.geoArea({type:'Polygon',coordinates:polygon})>2*Math.PI)polygon.forEach(r=>r.reverse());}}return f;}
+function renderWorld(group,copy,background,small){
+ group.append('path').datum(d3.geoGraticule().step([20,20])()).attr('d',path).attr('class','graticule');
+ group.append('g').selectAll('path').data(background).join('path').attr('class','territory').attr('d',path);
+ const activate=(event,d)=>{event.stopPropagation();chooseCountry(d);};
+ const key=(event,d)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseCountry(d);}};
+ // Tab draws a random unexplored country; map shapes are activated only by an explicit click or Enter.
+ group.append('g').selectAll('path').data(countries.filter(c=>c.geometry)).join('path').attr('d',path).attr('class','country').attr('tabindex',-1).attr('role','button').attr('data-id',d=>d.properties.id).on('click',activate).on('keydown',key);
+ const labels=[['NORTH ATLANTIC',-35,35],['PACIFIC OCEAN',-132,0],['INDIAN OCEAN',75,-28],['SOUTH ATLANTIC',-20,-38]];
+ group.append('g').selectAll('text').data(labels).join('text').attr('class','ocean-label').attr('text-anchor','middle').attr('x',d=>projection([d[1],d[2]])[0]).attr('y',d=>projection([d[1],d[2]])[1]).text(d=>d[0]);
+ const dots=group.append('g').selectAll('g').data(small).join('g').attr('transform',d=>`translate(${projection(d.properties.point)})`);
+ dots.append('circle').attr('class','marker-hit').attr('r',9).attr('tabindex',-1).attr('role','button').attr('data-id',d=>d.properties.id).on('click',activate).on('keydown',key);
+ dots.append('circle').attr('class','marker').attr('r',4).attr('pointer-events','none');
+}
+function constrainMap(transform){
+ const center=((500-transform.x)/transform.k%WORLD_WIDTH+WORLD_WIDTH)%WORLD_WIDTH;
+ const x=500-center*transform.k;
+ const y=Math.max(600-550*transform.k,Math.min(50*transform.k,transform.y));
+ return d3.zoomIdentity.translate(x,y).scale(transform.k);
+}
+async function initialize(){
+ try{
+  const response=await fetch('countries.json?v=16');if(!response.ok)throw new Error('Map unavailable');
+  const data=await response.json();countries=data.countries.map(orientGeometry);data.background.forEach(orientGeometry);byId=new Map(countries.map(c=>[c.properties.id,c]));
+  for(const set of [solved,wrong,revealed])for(const id of set)if(!byId.has(id))set.delete(id);
+  projection=d3.geoEquirectangular().scale(WORLD_WIDTH/(2*Math.PI)).translate([500,300]);path=d3.geoPath(projection);
+  svg=d3.select('#world-map').attr('tabindex','-1');svg.selectAll('*').remove();mapGroup=svg.append('g').attr('class','map-worlds');
+  const small=countries.filter(c=>c.properties.small||!c.geometry||path.area(c)<9);
+  for(const copy of [-1,0,1]){const g=mapGroup.append('g').attr('class','world-copy').attr('data-copy',copy).attr('transform',`translate(${copy*WORLD_WIDTH},0)`);renderWorld(g,copy,data.background,small);}
+  markers=mapGroup.selectAll('.marker');
+  zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([1,20]).constrain(constrainMap).clickDistance(4).on('zoom',event=>{
+   const t=constrainMap(event.transform);svg.property('__zoom',t);mapGroup.attr('transform',t);markers.attr('r',4/t.k);mapGroup.selectAll('.marker-hit').attr('r',9/t.k);
+  });
+  svg.call(zoom).on('dblclick.zoom',null);svg.call(zoom.transform,d3.zoomIdentity);
+  d3.select('#map-stage').on('click.clear-selection',clearSelection);
+  $('zoom-in').onclick=()=>svg.transition().duration(220).call(zoom.scaleBy,1.7);$('zoom-out').onclick=()=>svg.transition().duration(220).call(zoom.scaleBy,1/1.7);$('zoom-reset').onclick=()=>svg.transition().duration(220).call(zoom.transform,d3.zoomIdentity);
+  const tracker=$('continent-progress');for(const continent of continents){const row=document.createElement('button');row.type='button';row.className='continent-row';row.dataset.continent=continent;row.setAttribute('aria-pressed','false');row.innerHTML=`<div><span>${continent}</span><span class="continent-count"></span></div><div class="continent-track"><div class="continent-fill"></div></div>`;row.onclick=()=>setRandomContinent(randomContinent===continent?null:continent);tracker.append(row);}
+  updateProgress();updateAnswerInput();focusAnswer();showResumeOffer();persist();if(!storageAvailable)$('saved-note').textContent='Progress is available for this session';registerTools();
+ }catch(error){console.error(error);$('world-map').innerHTML='<text x="500" y="285" text-anchor="middle" fill="#f2b1a0">The map couldn’t load.</text><text x="500" y="318" text-anchor="middle" fill="#a5b5bd">Please refresh to try again.</text>';$('map-hint').textContent='Map unavailable';$('random-country').disabled=true;}
+}
+function readProgress(){return {completed:solved.size,guessed:solved.size-revealed.size,uncovered:revealed.size,wrong:wrong.size,total:countries.length,elapsedMs:session.elapsed(),timerRunning:session.startedAt!==null,selectedId:selected?.properties.id??null,selectedRegion:selected?.properties.region??null,randomContinent,continents:continents.map(region=>({region,completed:countries.filter(c=>c.properties.region===region&&solved.has(c.properties.id)).length,total:countries.filter(c=>c.properties.region===region).length}))};}
+function registerTools(){
+ if(!document.modelContext?.registerTool)return;
+ const lifecycle=new AbortController();window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
+ const empty={type:'object',properties:{},additionalProperties:false};
+ const tools=[{name:'read_country_challenge_progress',title:'Read challenge progress',description:'Read completion, unique wrong countries, elapsed time, continent totals, and current selection without revealing unsolved names.',inputSchema:empty,annotations:{readOnlyHint:true,untrustedContentHint:false},execute:readProgress},{name:'select_country_on_map',title:'Select a country',description:'Select a map feature by its three-letter ID and bring it into view. Does not guess it.',inputSchema:{type:'object',properties:{countryId:{type:'string'}},required:['countryId'],additionalProperties:false},execute(input){if(!input||typeof input.countryId!=='string'||!byId.has(input.countryId))throw new Error('Unknown country ID');chooseCountry(byId.get(input.countryId),{bringIntoView:true});return {selected:true,region:selected.properties.region};}},{name:'submit_country_guess',title:'Submit a country guess',description:'Check the selected country name, start the timer, and record completion or a unique wrong country. Correct and incorrect guesses keep the current country selected. Guesses are unlimited.',inputSchema:{type:'object',properties:{name:{type:'string'}},required:['name'],additionalProperties:false},execute(input){if(!input||typeof input.name!=='string'||!normalize(input.name))throw new Error('A nonempty country name is required');if(!selected)throw new Error('Select a map country first');return submitGuess(input.name);}},{name:'uncover_selected_country',title:'Uncover the country',description:'Reveal and complete the selected country, recording it as wrong and starting the timer if needed, keeping the current country selected.',inputSchema:empty,execute:uncoverCountry},{name:'unguess_selected_country',title:'Unguess the country',description:'Remove the selected completed country from completion so it can be retried in the same session. Retains wrong history and resumes a finished timer.',inputSchema:empty,execute:unguessCountry},{name:'select_random_country',title:'Select a random country',description:'Choose an unfinished country from the selected continent, or all continents when no filter is set, highlight it, and bring it into view without submitting a guess.',inputSchema:empty,execute:randomCountry}];
+ for(const tool of tools){tool.annotations??={readOnlyHint:false,untrustedContentHint:false};try{Promise.resolve(document.modelContext.registerTool(tool,{signal:lifecycle.signal})).catch(()=>{});}catch{}}
+}
+initialize();
