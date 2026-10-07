@@ -2,26 +2,30 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const CountrySession=require('../dist/session.js');
+const CountryCategories=require('../dist/categories.js');
+const GeominatorUpdates=require('../dist/updates.js');
 
 // Exercise game transitions without a browser, with only presentation APIs stubbed.
-const elements=new Map(),listeners=new Map(),intervals=[];
+const elements=new Map(),listeners=new Map(),intervals=[],storage=new Map();
 const document={activeElement:null,querySelector(selector){return selector.startsWith('[data-continent')?null:element(selector);},getElementById:element,addEventListener(type,callback){listeners.set(type,callback);}};
 function element(id){
  if(!elements.has(id))elements.set(id,{id,value:'',hidden:false,disabled:false,open:false,style:{},textContent:'',attrs:{},
   addEventListener(type,callback){listeners.set(`${id}:${type}`,callback);},setAttribute(key,value){this.attrs[key]=value;},removeAttribute(key){delete this.attrs[key];},
-  focus(){document.activeElement=this;},select(){this.focus();},scrollIntoView(){},closest(){return null;}
+  focus(){document.activeElement=this;},select(){this.focus();},scrollIntoView(){},closest(){return null;},
+  querySelector(selector){return element(id+' '+selector);},showModal(){this.open=true;},close(){this.open=false;}
  });
  return elements.get(id);
 }
 const drawing={classed(){return this;},selectAll(){return this;},remove(){return this;},append(){return this;},attr(){return this;}};
 let values=[],next=0;
-const context=vm.createContext({document,CountrySession,console,Uint32Array,
- localStorage:{getItem(){return null;},setItem(){},removeItem(){}},setInterval(callback){intervals.push(callback);return intervals.length;},clearInterval(){},setTimeout(){},clearTimeout(){},
+const context=vm.createContext({document,CountrySession,CountryCategories,GeominatorUpdates,console,Uint32Array,
+ localStorage:{getItem(key){return storage.get(key)??null;},setItem(key,value){storage.set(key,value);},removeItem(key){storage.delete(key);}},setInterval(callback){intervals.push(callback);return intervals.length;},clearInterval(){},setTimeout(){},clearTimeout(){},
  window:{innerWidth:1280,addEventListener(){}},d3:{select(){return drawing;},selectAll(){return drawing;}},
  crypto:{getRandomValues(array){array[0]=values.length?values.shift():next++;return array;}},
  fetch(){return new Promise(()=>{});}
 });
-vm.runInContext(fs.readFileSync(require.resolve('../dist/app.js'),'utf8'),context);
+const appSource=fs.readFileSync(require.resolve('../dist/app.js'),'utf8');
+vm.runInContext(appSource,context);
 const run=source=>vm.runInContext(source,context);
 const catalog=JSON.parse(fs.readFileSync(require.resolve('../dist/countries.json'),'utf8')).countries;
 context.catalog=catalog.map(country=>({...country,geometry:null}));
@@ -89,6 +93,58 @@ assert.equal(run('randomContinent'),'Africa','Manual map selections do not chang
 assert.equal(run('randomCountry().region'),'Africa');
 run('setRandomContinent(null)');assert.equal(run('randomContinent'),null);assert.equal(run('randomPool().length'),200);
 
+// Membership, intersections, empty scopes, and complete-category exhaustion.
+const knownIds=new Set(catalog.map(c=>c.properties.id));
+for(const category of CountryCategories){
+ assert.equal(new Set(category.countryIds).size,category.countryIds.length);
+ assert.equal(category.countryIds.every(id=>knownIds.has(id)),true,'Every category member must exist in the challenge');
+}
+const islands=CountryCategories.find(c=>c.id==='islands').countryIds;
+assert.equal(islands.length,40);assert.equal(CountryCategories.find(c=>c.id==='landlocked').countryIds.length,45);
+for(const id of ['FJI','STP','AUS','SGP','COK','NIU'])assert.equal(islands.includes(id),true);
+for(const id of ['GBR','IRL','HTI','DOM','IDN','PNG','TLS','CYP'])assert.equal(islands.includes(id),false,'Shared land borders exclude '+id);
+assert.throws(()=>run('setRandomCategory("unknown")'),/Unknown category/);
+for(const category of CountryCategories){
+ run(`session.reset();setRandomContinent(null);setRandomCategory(${JSON.stringify(category.id)});`);
+ const seenCategory=new Set();
+ for(let i=0;i<category.countryIds.length;i++){
+  const id=run('selected.properties.id');assert.equal(category.countryIds.includes(id),true);assert.equal(seenCategory.has(id),false);seenCategory.add(id);
+  run('submitGuess(selected.properties.name)');
+  if(i<category.countryIds.length-1)listeners.get('keydown')({key:'Tab',target:element('answer-card'),preventDefault(){}});
+ }
+ assert.equal(run('randomCountry().selected'),false,'Completed category must not pick outside the category');
+ assert.equal(element('random-country').disabled,true);
+ assert.equal(element(`[data-category="${category.id}"] .continent-count`).textContent,`${category.countryIds.length} / ${category.countryIds.length}`);
+ assert.equal(run('unguessCountry().changed'),true);assert.equal(element('random-country').disabled,false);
+ assert.equal(run('randomPool().length'),1,'Unguessing restores exactly one pick');
+ assert.equal(run('randomCountry().selected'),true);
+}
+run('session.reset();setRandomContinent("Oceania");setRandomCategory("islands");');
+const oceanicIslands=catalog.filter(c=>c.properties.region==='Oceania'&&islands.includes(c.properties.id));
+assert.equal(run('randomPool().length'),oceanicIslands.length);
+for(let i=0;i<30;i++){run('randomCountry()');assert.equal(run('selected.properties.region'),'Oceania');assert.equal(islands.includes(run('selected.properties.id')),true);}
+run('chooseCountry(byId.get("FRA"));');assert.equal(run('randomCategory'),'islands');assert.equal(run('randomContinent'),'Oceania');
+run('setRandomContinent("South America")');assert.equal(run('randomCountry().selected'),false);assert.equal(run('selected'),null);assert.equal(element('random-country').disabled,true);
+assert.match(element('category-scope').textContent,/No countries match/);
+run('setRandomContinent(null)');assert.equal(run('randomCategory'),'islands');assert.equal(run('randomPool().length'),40);
+run('chooseCountry(byId.get("FJI"));submitGuess("Fiji");chooseCountry(byId.get("STP"));uncoverCountry();');
+assert.equal(element('[data-category="islands"] .continent-count').textContent,'2 / 40','Counts include uncovered countries like the continent tracker');
+assert.equal(run('readProgress().categories.find(c=>c.id==="islands").completed'),2);
+assert.equal(run('readProgress().randomCategory'),'islands');
+run('unguessCountry()');assert.equal(element('[data-category="islands"] .continent-count').textContent,'1 / 40');
+run('setRandomContinent("Africa");');element('all-categories').onclick();assert.equal(run('randomCategory'),null);assert.equal(run('randomContinent'),'Africa','Clearing category preserves the continent');
+run('setRandomCategory("landlocked")');element('all-continents').onclick();assert.equal(run('randomContinent'),null);assert.equal(run('randomCategory'),'landlocked','Clearing continent preserves the category');
+run('setRandomCategory(null);setRandomContinent(null);session.reset();');
+
+// Reading releases acknowledges only update history, and persists across reloads.
+assert.equal(element('updates-badge').hidden,false);
+assert.equal(GeominatorUpdates.unreadSince(2).length,1);
+const quizBeforeUpdates=storage.get('geominator-countries-v1');
+element('show-updates').onclick();assert.equal(element('updates-badge').hidden,true);assert.equal(storage.get('geominator-updates-read'),String(GeominatorUpdates.latest));
+assert.match(element('dialog-content').innerHTML,/Find your next island/);assert.match(element('dialog-content').innerHTML,/class="updates-badge">New/);
+assert.equal(storage.get('geominator-countries-v1'),quizBeforeUpdates,'Reading updates must not change saved quiz progress');
+element('info-dialog').close();
+
 run('session.reset();selected=null;randomCountry();');
 const seen=new Set();
 for(let i=0;i<catalog.length;i++){
@@ -110,3 +166,6 @@ run('pastSession={snapshot:{solved:["FRA"]},until:Date.now()+15000};showResumeOf
 assert.equal(element('resume-notice').hidden,true);assert.equal(run('pastSession'),null,'Starting fresh ends the old quiz offer');
 console.log('Play checks passed: conditional answer form, continent scopes and exhaustion, random pool, rejection sampling, retained selection, repeated Enter, retry, global Tab, full completion, and unguess.');
 console.log('Resume notice checks passed: countdown, restore, automatic dismissal, and starting fresh.');
+const reloadContext=vm.createContext({...context});vm.runInContext(appSource,reloadContext);
+assert.equal(element('updates-badge').hidden,true,'Read releases stay read on a new visit');
+console.log('Category and update checks passed: membership, intersections, empty scopes, exhaustion, counts, unguess, filter clearing, and persistent read history.');

@@ -11,6 +11,9 @@ Serve `dist/` with any static HTTP server. D3 is vendored locally. Browser progr
 - `dist/app.js`: repeating map, answer checking, progress, keyboard focus, and optional browser WebMCP tools
 - `dist/session.js`: session persistence, unique wrong-country history, and elapsed-time lifecycle
 - `dist/countries.json`: geometry and the country answer catalog
+- `dist/categories.js`: reviewed category membership, definitions, and source references
+- `dist/updates.js`: website release history and unread-release helper
+- `CHANGELOG.md`: generated release history with developer notes for collaborators
 
 The country metadata is separate from the game logic so future challenge modes can reuse it. Capitals are intentionally not implemented yet.
 
@@ -41,3 +44,17 @@ The By continent tracker doubles as a random-selection filter: click a continent
 On page load, a quiz started more than 12 hours ago opens as a blank session with zero completion, wrong count, and elapsed time. A bottom-left notice offers to restore the previous quiz for 15 seconds. Its deadline survives refreshes; dismissal, expiry, or a submitted guess/uncover in the new quiz ends the offer. Continuing restores completion, wrong history, uncovered status, and the elapsed timer, and renews the session for 12 hours. Open quizzes are never interrupted by this age check. Legacy running quizzes use their existing start timestamp; older completed records without a timestamp get one 12-hour migration window.
 
 Map shapes and dots do not select countries just by receiving focus and are outside the page’s sequential focus order. Tab chooses an unexplored country; Shift+Tab navigates page controls. Completed countries remain accessible by clicking the map or using View completed countries to inspect or unguess them.
+
+## Categories
+
+By category matches the continent tracker's appearance and completion counts, including uncovered countries. Islands contains 40 challenge entries with no international land border. It includes Australia, Fiji, São Tomé and Príncipe, Cook Islands, and Niue. Bridges and causeways do not constitute land borders. Countries sharing an island with another country are excluded; Cyprus is excluded because it borders the UK's sovereign base areas. Landlocked contains 45 challenge entries without an open-sea coastline, including countries bordering the Caspian Sea.
+
+Membership derives from the existing [mledoze country metadata](https://github.com/mledoze/countries), retrieved on 2026-10-07, with the [Cyprus sovereign-base correction](https://commonslibrary.parliament.uk/research-briefings/cbp-10540/). The source digest and membership snapshot are recorded in `dist/categories.js`. This derived metadata is distributed under ODbL, like the country catalog.
+
+Category and continent filters intersect. Islands plus Oceania picks only unfinished island entries in Oceania. Clicking an active row or its All button clears only that filter. Counts show full-category progress independently of the active continent. Neither empty intersections nor completed filters fall back to other countries. Manual map selection still works anywhere. Clearing filters, reset, unguess, and switching categories preserve the existing session rules.
+
+## Update history for collaborators
+
+The footer's What's new button shows release history with dates, versions, and New labels. `geominator-updates-read` in browser local storage records the latest release each device has checked; opening the dialog acknowledges the current releases. It is independent of quiz progress and survives quiz reset. Fresh devices show the available workspace history as unread. History starts with the workspace publication; it does not reconstruct undocumented personal-site releases.
+
+For each user-visible release, prepend an entry to `dist/updates.js` with the next integer version, date, user-facing changes, and collaborator notes. Run `node scripts/write-changelog.cjs` to regenerate `CHANGELOG.md` and refresh cache versions in `dist/index.html` for edited browser assets. The same release entries drive the website and the project changelog. Run the existing play and session checks before publishing.
