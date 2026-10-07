@@ -47,7 +47,8 @@
 
 .feedback:empty { display: none; }
 
-.unguess-button { background: #243c47; border: 1px solid #688797; border-radius: 7px; padding: 13px 16px; min-height: 48px; margin-top: 16px; color: var(--text); font-size: 15px; font-weight: 600; }
+/* Keep newly revealed buttons free of the browser's native accent-color highlight. */
+.unguess-button { -webkit-appearance: none; appearance: none; background: #243c47; border: 1px solid #688797; border-radius: 7px; padding: 13px 16px; min-height: 48px; margin-top: 16px; color: var(--text); font-size: 15px; font-weight: 600; }
 .unguess-button:hover { background: #314c58; border-color: var(--green); }
 .unguess-button:active { background: #1c323d; }
 
