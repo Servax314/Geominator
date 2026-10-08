@@ -15,7 +15,7 @@ Serve `dist/` with any static HTTP server. D3 is vendored locally. Browser progr
 - `dist/updates.js`: website release history and unread-release helper
 - `CHANGELOG.md`: generated release history with developer notes for collaborators
 
-The country metadata is separate from the game logic so future challenge modes can reuse it. Capitals are intentionally not implemented yet.
+The country metadata is separate from the game logic so future challenge modes can reuse it. Countries and Capitals modes now reuse the 200-entry catalog. The original country quiz keeps its session ID and progress.
 
 ## Data and licenses
 
@@ -58,3 +58,30 @@ Category and continent filters intersect. Islands plus Oceania picks only unfini
 The footer's What's new button shows release history with dates, versions, and New labels. `geominator-updates-read` in browser local storage records the latest release each device has checked; opening the dialog acknowledges the current releases. It is independent of quiz progress and survives quiz reset. Fresh devices show the available workspace history as unread. History starts with the workspace publication; it does not reconstruct undocumented personal-site releases.
 
 For each user-visible release, prepend an entry to `dist/updates.js` with the next integer version, date, user-facing changes, and collaborator notes. Run `node scripts/write-changelog.cjs` to regenerate `CHANGELOG.md` and refresh cache versions in `dist/index.html` for edited browser assets. The same release entries drive the website and the project changelog. Run the existing play and session checks before publishing.
+
+
+## Modes and games (2.0)
+
+Countries offers Name countries (the original map quiz) and Bordering countries (text recall). Capitals offers Name capitals. The shared toolbar applies a continent/category intersection to every game in its mode. Countries and Capitals remember separate filters. The old map trackers and shared toolbar stay synchronized. Border-game filters determine the question country, never the required neighbouring answers; filter changes apply to the next round. Manual capital map selections may choose countries outside the current random filter.
+
+New progress lives under `geominator-games-v1`; `geominator-countries-v1` is unchanged. Easy and Hard border games have independent persisted rounds and score totals. Switching modes, games or difficulties resumes each game. The border maximum is the sum of all neighbours in submitted rounds. While a round is open the maximum is shown as an ellipsis, including in accessible text, to avoid revealing the answer count. Easy shows immediate correctness and live points; Hard keeps proposals neutral until submission. Duplicate aliases count only once. The user must explicitly submit, including an empty list for an island. Submission is idempotent and next-round navigation is unavailable until submission. An island round contributes zero to the denominator.
+
+Capital mode accepts one listed capital per country, supports Latin-script English spellings without accents or punctuation, and places each capital pin at its city coordinates. Correct completion earns one point; uncover completes without a point. Repeated guesses cannot award more points. Unfinished countries are drawn without replacement within the active filters; completed countries can be reopened. For multi-capital entries any listed capital is accepted. Special administrative-seat and disputed-capital notes appear with the correction.
+
+### New data and conventions
+
+`dist/mode-data.json` is derived from [mledoze/countries](https://github.com/mledoze/countries) (ODbL) and [Natural Earth populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/) (public domain), retrieved 2026-10-08. Source SHA-256 digests are recorded in the JSON. Country metadata licensing remains ODbL. Capital points missing in the populated-places match were manually supplied for Yaren, Ngerulmud, Ciudad de la Paz, East Jerusalem and Laayoune. Reviewed names and multi-capital cases include Sri Lanka, Bolivia, Eswatini, South Africa, Palestine, Mongolia, San Marino and Western Sahara.
+
+Borders include international land boundaries of sovereign overseas territories, mapped to the existing 200 answers. French Guiana maps to France, Gibraltar and Cyprus sovereign base areas to the UK, Saint Martin to France, Sint Maarten to the Netherlands, and Greenland to Denmark. Boundaries are made symmetric. Maritime boundaries, bridges, causeways and leased military bases are excluded. This preserves the existing Islands category definition. Disputed boundaries follow the country catalog. The correction map provides separate area views for distant territories; very small borders such as Hans Island may not resolve in the existing map geometry.
+
+Reviewed corrections and references:
+
+- [Canada–Denmark land boundary on Hans Island, 2022 treaty](https://www.canada.ca/en/global-affairs/news/2022/06/boundary-dispute.html).
+- [Cyprus sovereign base boundaries](https://commonslibrary.parliament.uk/research-briefings/cbp-10540/), consistent with the existing Islands correction.
+- [Ciudad de la Paz capital decree, 2 January 2026](https://www.guineaecuatorialpress.com/noticias/decreto_ley_por_el_que_se_declara_la_ciudad_de_la_paz_djibloho_capital_de_la_republica_de_guinea_ecuatorial). Malabo is no longer accepted as the current capital.
+- [Indonesia capital transition: Jakarta remains the capital pending transfer](https://jakartaglobe.id/news/constitutional-court-confirms-jakarta-still-indonesias-capital-not-nusantara).
+- Sri Jayawardenepura Kotte and Colombo are accepted for Sri Lanka; Sucre and La Paz for Bolivia; Mbabane and Lobamba for Eswatini. Nauru uses Yaren as its government seat; Switzerland uses Bern as its federal city. Palestine accepts East Jerusalem and Ramallah with a status note. Western Sahara accepts Laayoune/El Aaiún with a status note.
+
+New source files: `dist/game-core.js`, `dist/modes.js`, `dist/modes.css`, `dist/mode-data.json`. Run `node scripts/check-modes.cjs` and `node scripts/check-maps.cjs` alongside the original session/play checks. No runtime external geography API is required.
+
+Optional DOM integration: make `linkedom` 0.18.x available through `NODE_PATH`, then run `node scripts/check-mode-ui.cjs`. It uses real D3 and DOM nodes with browser-only focus/zoom hooks supplied, checking mode switching, hard-mode concealment, correction rendering, map pins and session isolation. This does not replace browser visual QA.

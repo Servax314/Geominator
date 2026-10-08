@@ -53,7 +53,7 @@ function updateProgress(){
  if(n===total&&total)$('map-hint').textContent='The whole world, completed';
  updateTimer();
 }
-function focusAnswer(){if(!$('info-dialog').open)(!$('country-name').disabled?$('country-name'):$('answer-card')).focus({preventScroll:true});}
+function focusAnswer(){if(window.GeominatorModes?.activeGame&&window.GeominatorModes.activeGame!=='map')return;if(document.activeElement?.closest?.('.game-navigation,.mode-switch'))return;if(!$('info-dialog').open)(!$('country-name').disabled?$('country-name'):$('answer-card')).focus({preventScroll:true});}
 function stopAnswerAnimation(){
  answerAnimation?.cancel();answerAnimation=null;clearTimeout(answerAnimationTimer);answerAnimationTimer=null;
  $('answer-card').removeAttribute('data-success');
@@ -140,6 +140,7 @@ function scopeCountries(){return countries.filter(c=>(!randomContinent||c.proper
 function randomPool(){return scopeCountries().filter(c=>!solved.has(c.properties.id));}
 function emptyScopeMessage(){const name=scopeName();return !name?'Every country is completed. Unguess one to play again.':scopeCountries().length?`${name} completed. Change a filter or unguess a country.`:`No countries match ${name}. Change a filter.`;}
 function updateRandomControls(){
+ window.GeominatorModes?.syncFilters();
  const remaining=randomPool().length;
  $('random-country').disabled=remaining===0;
  $('random-country').setAttribute('aria-label',scopeName()?`Random unexplored country: ${scopeName()}`:'Random unexplored country from all continents');
@@ -178,6 +179,8 @@ $('clear-selection').onclick=clearSelection;$('uncover-country').onclick=uncover
 $('all-continents').onclick=()=>setRandomContinent(null);
 $('all-categories').onclick=()=>setRandomCategory(null);
 document.addEventListener('keydown',event=>{
+ if(window.GeominatorModes?.activeGame&&window.GeominatorModes.activeGame!=='map')return;
+ if(event.target.closest?.('.game-navigation,.mode-switch,select'))return;
  // Keep dialog navigation and browser shortcuts intact. Shift+Tab navigates controls.
  if($('info-dialog').open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return;
  if(event.key==='Tab'&&!event.shiftKey){event.preventDefault();if(!event.repeat)randomCountry();focusAnswer();return;}

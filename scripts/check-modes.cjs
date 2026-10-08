@@ -1,0 +1,44 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {normalize,makeCatalog,BorderGame,CapitalGame}=require('../dist/game-core.js');
+const world=require('../dist/countries.json'),data=require('../dist/mode-data.json'),categories=require('../dist/categories.js');
+const catalog=makeCatalog(world.countries,data),byId=new Map(catalog.map(c=>[c.id,c]));
+assert.equal(catalog.length,200);
+for(const c of catalog){
+ assert.ok(Array.isArray(c.borders));assert.equal(new Set(c.borders).size,c.borders.length);
+ for(const id of c.borders){assert.ok(byId.has(id),id);assert.notEqual(id,c.id);assert.ok(byId.get(id).borders.includes(c.id),`${c.id}/${id} must be symmetric`);}
+ assert.ok(c.capitals.length,`${c.id} must have a capital`);
+ for(const capital of c.capitals){assert.ok(capital.point.every(Number.isFinite));assert.ok(Math.abs(capital.point[0])<=180&&Math.abs(capital.point[1])<=90);assert.ok(capital.aliases.includes(capital.name));}
+}
+assert.deepEqual(catalog.filter(c=>!c.borders.length).map(c=>c.id).sort(),categories.find(c=>c.id==='islands').countryIds.slice().sort(),'Border policy must agree with the existing Islands category');
+for(const [a,b] of [['CAN','DNK'],['GBR','CYP'],['GBR','ESP'],['FRA','BRA'],['FRA','SUR'],['FRA','NLD']])assert.ok(byId.get(a).borders.includes(b));
+const borders=new BorderGame(catalog);
+borders.start('DEU');assert.throws(()=>borders.start('FRA'),/Finish/);
+for(const name of ['France','Germany','Narnia','France','French Republic','Poland'])borders.add(name);
+assert.equal(borders.current.entries.length,5,'Identical entries are rejected');
+assert.equal(borders.results().filter(r=>r.correct).length,2,'Aliases never add duplicate points');
+assert.equal(borders.results().filter(r=>r.duplicate).length,1);
+assert.deepEqual(borders.score(),{points:0,maximum:0,rounds:0},'Open rounds do not enter completed totals');
+borders.finish();assert.equal(borders.score().points,2);assert.equal(borders.score().maximum,9);
+assert.equal(borders.finish(),false);assert.equal(borders.add('Austria'),false);assert.equal(borders.score().maximum,9,'Double submission cannot inflate the score');
+borders.start('JPN');borders.finish();assert.deepEqual(borders.score(),{points:2,maximum:9,rounds:2},'Island rounds count without artificial points');
+borders.start('PRT');borders.add('Spain');borders.finish();assert.deepEqual(borders.score(),{points:3,maximum:10,rounds:3});
+borders.start('ITA');borders.add('Austria');borders.add('Brazil');borders.remove(1);assert.equal(borders.current.entries.length,1);
+const restored=new BorderGame(catalog,JSON.parse(JSON.stringify(borders.serialize())));assert.deepEqual(restored.serialize(),borders.serialize());assert.deepEqual(restored.score(),borders.score());
+restored.add('San Marino');restored.add('Vatican');restored.finish();assert.equal(restored.score().points,6,'Microstate aliases must count');
+const every=new BorderGame(catalog);
+for(const c of catalog){every.start(c.id);for(const id of c.borders)every.add(byId.get(id).name);every.finish();}
+assert.equal(every.score().points,every.score().maximum,'All canonical neighbour names accepted');
+assert.equal(every.score().rounds,200);
+const capitals=new CapitalGame(catalog);
+capitals.select('FRA');assert.equal(capitals.check('Lyon'),false);assert.equal(capitals.check('Paris'),true);assert.equal(capitals.check('Paris'),null,'No duplicate capital points');
+capitals.select('BRA');assert.equal(capitals.check('Brasilia'),true,'English alphabet input accepts accents omitted');
+capitals.select('USA');assert.equal(capitals.check('Washington'),true);
+capitals.select('ZAF');assert.equal(capitals.check('Cape Town'),true);
+capitals.select('LKA');assert.equal(capitals.check('Sri Jayewardenepura Kotte'),true);
+capitals.select('GNQ');assert.equal(capitals.check('Malabo'),false);assert.equal(capitals.check('Ciudad de la Paz'),true);
+capitals.select('GBR');capitals.reveal();assert.equal(capitals.check('London'),null);assert.equal(capitals.answers.GBR,'revealed');
+assert.deepEqual(new CapitalGame(catalog,JSON.parse(JSON.stringify(capitals.serialize()))).serialize(),capitals.serialize());
+for(const c of catalog)for(const cap of c.capitals)for(const alias of cap.aliases){const game=new CapitalGame(catalog);game.select(c.id);assert.equal(game.check(normalize(alias)),true,`${c.id}: ${alias}`);}
+const html=fs.readFileSync(require.resolve('../dist/index.html'),'utf8');assert.match(html,/id="border-map-card"[^>]*hidden/);assert.match(html,/id="border-correction"[^>]*hidden/);
+console.log('Modes checks passed: all 200 catalogs, symmetric borders, category consistency, duplicate-safe scoring, dynamic totals, islands, idempotent submission, save/restore, all capital aliases and separate completion.');

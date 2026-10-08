@@ -138,7 +138,7 @@ run('setRandomCategory(null);setRandomContinent(null);session.reset();');
 
 // Reading releases acknowledges only update history, and persists across reloads.
 assert.equal(element('updates-badge').hidden,false);
-assert.equal(GeominatorUpdates.unreadSince(2).length,1);
+assert.equal(GeominatorUpdates.unreadSince(2).length,GeominatorUpdates.releases.filter(r=>r.version>2).length);
 const quizBeforeUpdates=storage.get('geominator-countries-v1');
 element('show-updates').onclick();assert.equal(element('updates-badge').hidden,true);assert.equal(storage.get('geominator-updates-read'),String(GeominatorUpdates.latest));
 assert.match(element('dialog-content').innerHTML,/Find your next island/);assert.match(element('dialog-content').innerHTML,/class="updates-badge">New/);
