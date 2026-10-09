@@ -29,7 +29,7 @@ restored.add('San Marino');restored.add('Vatican');restored.finish();assert.equa
 const every=new BorderGame(catalog);
 for(const c of catalog.filter(c=>c.borders.length)){every.start(c.id);for(const id of c.borders)every.add(byId.get(id).name);every.finish();}
 assert.equal(every.score().points,every.score().maximum,'All canonical neighbour names accepted');
-assert.equal(every.score().rounds,160);
+assert.equal(every.score().rounds,159);
 const capitals=new CapitalGame(catalog);
 capitals.select('FRA');assert.equal(capitals.check('Lyon'),false);assert.equal(capitals.check('Paris'),true);assert.equal(capitals.check('Paris'),null,'No duplicate capital points');
 capitals.select('BRA');assert.equal(capitals.check('Brasilia'),true,'English alphabet input accepts accents omitted');
@@ -42,3 +42,12 @@ assert.deepEqual(new CapitalGame(catalog,JSON.parse(JSON.stringify(capitals.seri
 for(const c of catalog)for(const cap of c.capitals)for(const alias of cap.aliases){const game=new CapitalGame(catalog);game.select(c.id);assert.equal(game.check(normalize(alias)),true,`${c.id}: ${alias}`);}
 const html=fs.readFileSync(require.resolve('../dist/index.html'),'utf8');assert.match(html,/id="border-map-card"[^>]*hidden/);assert.match(html,/id="border-correction"[^>]*hidden/);
 console.log('Modes checks passed: all 200 catalogs, symmetric borders, category consistency, duplicate-safe scoring, dynamic totals, islands, idempotent submission, save/restore, all capital aliases and separate completion.');
+
+assert.deepEqual(byId.get('LKA').borders,[],'Sri Lanka has no land neighbours');
+assert.equal(byId.get('IND').borders.includes('LKA'),false,'India–Sri Lanka is a maritime boundary');
+assert.ok(categories.find(c=>c.id==='islands').countryIds.includes('LKA'));
+assert.throws(()=>new BorderGame(catalog).start('LKA'),/land neighbours/);
+const migratedSriLanka=new BorderGame(catalog,{current:{id:'LKA',entries:['India'],done:false}});
+assert.equal(migratedSriLanka.current,null,'An old Sri Lankan question is cleared on restore');
+const indianRound=new BorderGame(catalog);indianRound.start('IND');indianRound.add('Sri Lanka');assert.equal(indianRound.results()[0].correct,false);indianRound.finish();assert.equal(indianRound.score().maximum,6);
+console.log('Sri Lanka regression passed: maritime-only boundary, reciprocal removal, island classification, border-game exclusion and saved-question migration.');

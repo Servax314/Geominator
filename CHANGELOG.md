@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 2.1.1 — 2026-10-09: Sri Lanka’s maritime boundary corrected
+
+- India and Sri Lanka no longer count as land neighbours. Their shared boundary is at sea.
+- Sri Lanka is now included in Islands and excluded from Bordering countries questions. Islands now contains 41 countries and states.
+
+Developer notes:
+
+- Removed the erroneous IND–LKA adjacency in both directions in mode-data.json and added LKA to categories.js Islands membership.
+- Source: the 1974 India–Sri Lanka maritime boundary agreement published by the UN Division for Ocean Affairs and the Law of the Sea. See README.md for the treaty link.
+- Regression checks assert zero Sri Lankan land neighbours, reciprocal removal from India, Islands membership, exclusion from border questions and migration of a saved Sri Lankan question.
+
 ## 2.1 — 2026-10-09: One set of controls, every game
 
 - The continent and category cards now follow you between games and modes. The duplicate filters above the game have been removed.

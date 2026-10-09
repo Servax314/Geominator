@@ -1,3 +1,5 @@
+// 2026-10-09: Sri Lanka added to Islands; its India boundary is maritime.
+// https://www.un.org/Depts/los/LEGISLATIONANDTREATIES/PDFFILES/TREATIES/LKA-IND1974BW.PDF
 // Category membership is a reviewed snapshot of the existing country metadata source.
 // Source: https://github.com/mledoze/countries (ODbL), retrieved 2026-10-07.
 // Source SHA-256: 913e5d716f9dc6b59881ee23488d47f5fda52070d1a34cac5fa327c9e61d8f7c
@@ -30,6 +32,7 @@
       "KIR",
       "KNA",
       "LCA",
+      "LKA",
       "MDG",
       "MDV",
       "MHL",

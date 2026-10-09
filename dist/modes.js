@@ -252,7 +252,7 @@
  async function initialize(){
   setGame(game);
   try{
-   const responses=await Promise.all([fetch('countries.json?v=16'),fetch('mode-data.json?v=21')]);if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
+   const responses=await Promise.all([fetch('countries.json?v=16'),fetch('mode-data.json?v=23')]);if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
    const [world,modeData]=await Promise.all(responses.map(r=>r.json()));metadata=modeData;features=world.countries.map(orientGeometry);background=world.background.map(orientGeometry);catalog=core.makeCatalog(features,metadata);
    borderGames={easy:new core.BorderGame(catalog,saved.borders?.easy),hard:new core.BorderGame(catalog,saved.borders?.hard)};capitalGame=new core.CapitalGame(catalog,saved.capitals);ready=true;setGame(game);
   }catch(error){console.error(error);el('mode-load-status').hidden=false;el('mode-load-status').textContent='The new games couldn’t load. Refresh to try again. The original country map is still available.';}

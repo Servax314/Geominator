@@ -100,7 +100,7 @@ for(const category of CountryCategories){
  assert.equal(category.countryIds.every(id=>knownIds.has(id)),true,'Every category member must exist in the challenge');
 }
 const islands=CountryCategories.find(c=>c.id==='islands').countryIds;
-assert.equal(islands.length,40);assert.equal(CountryCategories.find(c=>c.id==='landlocked').countryIds.length,45);
+assert.equal(islands.length,41);assert.equal(CountryCategories.find(c=>c.id==='landlocked').countryIds.length,45);
 for(const id of ['FJI','STP','AUS','SGP','COK','NIU'])assert.equal(islands.includes(id),true);
 for(const id of ['GBR','IRL','HTI','DOM','IDN','PNG','TLS','CYP'])assert.equal(islands.includes(id),false,'Shared land borders exclude '+id);
 assert.throws(()=>run('setRandomCategory("unknown")'),/Unknown category/);
@@ -126,12 +126,12 @@ for(let i=0;i<30;i++){run('randomCountry()');assert.equal(run('selected.properti
 run('chooseCountry(byId.get("FRA"));');assert.equal(run('randomCategory'),'islands');assert.equal(run('randomContinent'),'Oceania');
 run('setRandomContinent("South America")');assert.equal(run('randomCountry().selected'),false);assert.equal(run('selected'),null);assert.equal(element('random-country').disabled,true);
 assert.match(element('category-scope').textContent,/No countries match/);
-run('setRandomContinent(null)');assert.equal(run('randomCategory'),'islands');assert.equal(run('randomPool().length'),40);
+run('setRandomContinent(null)');assert.equal(run('randomCategory'),'islands');assert.equal(run('randomPool().length'),41);
 run('chooseCountry(byId.get("FJI"));submitGuess("Fiji");chooseCountry(byId.get("STP"));uncoverCountry();');
-assert.equal(element('[data-category="islands"] .continent-count').textContent,'2 / 40','Counts include uncovered countries like the continent tracker');
+assert.equal(element('[data-category="islands"] .continent-count').textContent,'2 / 41','Counts include uncovered countries like the continent tracker');
 assert.equal(run('readProgress().categories.find(c=>c.id==="islands").completed'),2);
 assert.equal(run('readProgress().randomCategory'),'islands');
-run('unguessCountry()');assert.equal(element('[data-category="islands"] .continent-count').textContent,'1 / 40');
+run('unguessCountry()');assert.equal(element('[data-category="islands"] .continent-count').textContent,'1 / 41');
 run('setRandomContinent("Africa");');element('all-categories').onclick();assert.equal(run('randomCategory'),null);assert.equal(run('randomContinent'),'Africa','Clearing category preserves the continent');
 run('setRandomCategory("landlocked")');element('all-continents').onclick();assert.equal(run('randomContinent'),null);assert.equal(run('randomCategory'),'landlocked','Clearing continent preserves the category');
 run('setRandomCategory(null);setRandomContinent(null);session.reset();');
