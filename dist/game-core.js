@@ -21,10 +21,10 @@
     if(this.country(round.id)&&Array.isArray(round.entries))this.rounds.push({id:round.id,entries:round.entries.filter(x=>typeof x==='string'),done:true});
    }
    const current=snapshot.current;
-   if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current={id:current.id,entries:current.entries.filter(x=>typeof x==='string'),done:!!current.done};
+   if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current=this.country(current.id).borders.length?{id:current.id,entries:current.entries.filter(x=>typeof x==='string'),done:!!current.done}:null;
   }
   country(id){return this.catalog.find(c=>c.id===id);}
-  start(id){if(!this.country(id))throw new Error('Unknown country');if(this.current&&!this.current.done)throw new Error('Finish the current round first');this.current={id,entries:[],done:false};return this.current;}
+  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.country(id).borders.length)throw new Error('Choose a country with land neighbours');this.current={id,entries:[],done:false};return this.current;}
   add(text){
    text=String(text).trim();
    if(!this.current||this.current.done||!normalize(text))return false;

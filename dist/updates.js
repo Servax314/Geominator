@@ -2,6 +2,18 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:5,label:'2.1',date:'2026-10-09',title:'One set of controls, every game',changes:[
+   'The continent and category cards now follow you between games and modes. The duplicate filters above the game have been removed.',
+   'Bordering countries now has a Random country button and Tab shortcut, including during an unfinished list. Starting another country discards unsubmitted answers and preserves submitted scores.',
+   'Border questions only use countries with land neighbours. During a round, the score maximum remains the total from previous submitted rounds and updates on submission.',
+   'After submission, the border correction map appears beside the answer card when space allows, and below it on smaller screens. It disappears for the next country.',
+   'Tab selects a random country throughout the games; Shift+Tab navigates controls. All maps share zoom limits, zoom steps, reset controls and repeating east/west panning. Random selections preserve your zoom.'
+  ],developerNotes:[
+   'The existing continent/category DOM cards are moved into the active sidebar, with mode-aware counts and filter handlers. No duplicate filter controls are created.',
+   'dist/map-settings.js centralizes the original country-map projection dimensions, scale extent, zoom step, pan constraint and focus calculation for all maps.',
+   'BorderGame.start now replaces a draft and rejects countries without neighbours. Historical scores remain readable; legacy zero-neighbour current rounds are cleared.',
+   'Mode and DOM checks cover random replacement, previous-round maximum, zero-neighbour exclusion, sidebar reuse, Tab exceptions, zoom bounds and preservation. Browser visual QA is unavailable in this environment.'
+  ]},
   {version:4,label:'2.0',date:'2026-10-08',title:'Countries, capitals and connections',changes:[
    'Choose Countries or Capitals, then pick a game. Continent and category filters are shared by all games in a mode; each mode remembers its own filters.',
    'New Bordering countries game: name every land neighbour of a randomly selected country. Easy checks each entry immediately; Hard checks the complete list on submission.',

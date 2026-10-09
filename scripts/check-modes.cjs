@@ -13,7 +13,7 @@ for(const c of catalog){
 assert.deepEqual(catalog.filter(c=>!c.borders.length).map(c=>c.id).sort(),categories.find(c=>c.id==='islands').countryIds.slice().sort(),'Border policy must agree with the existing Islands category');
 for(const [a,b] of [['CAN','DNK'],['GBR','CYP'],['GBR','ESP'],['FRA','BRA'],['FRA','SUR'],['FRA','NLD']])assert.ok(byId.get(a).borders.includes(b));
 const borders=new BorderGame(catalog);
-borders.start('DEU');assert.throws(()=>borders.start('FRA'),/Finish/);
+borders.start('FRA');borders.add('Spain');borders.start('DEU');assert.equal(borders.current.entries.length,0,'Random replacement clears drafts');assert.equal(borders.score().rounds,0,'Replacement does not score drafts');
 for(const name of ['France','Germany','Narnia','France','French Republic','Poland'])borders.add(name);
 assert.equal(borders.current.entries.length,5,'Identical entries are rejected');
 assert.equal(borders.results().filter(r=>r.correct).length,2,'Aliases never add duplicate points');
@@ -21,15 +21,15 @@ assert.equal(borders.results().filter(r=>r.duplicate).length,1);
 assert.deepEqual(borders.score(),{points:0,maximum:0,rounds:0},'Open rounds do not enter completed totals');
 borders.finish();assert.equal(borders.score().points,2);assert.equal(borders.score().maximum,9);
 assert.equal(borders.finish(),false);assert.equal(borders.add('Austria'),false);assert.equal(borders.score().maximum,9,'Double submission cannot inflate the score');
-borders.start('JPN');borders.finish();assert.deepEqual(borders.score(),{points:2,maximum:9,rounds:2},'Island rounds count without artificial points');
-borders.start('PRT');borders.add('Spain');borders.finish();assert.deepEqual(borders.score(),{points:3,maximum:10,rounds:3});
+assert.throws(()=>borders.start('JPN'),/land neighbours/,'Islands cannot become border questions');
+borders.start('PRT');borders.add('Spain');borders.finish();assert.deepEqual(borders.score(),{points:3,maximum:10,rounds:2});
 borders.start('ITA');borders.add('Austria');borders.add('Brazil');borders.remove(1);assert.equal(borders.current.entries.length,1);
 const restored=new BorderGame(catalog,JSON.parse(JSON.stringify(borders.serialize())));assert.deepEqual(restored.serialize(),borders.serialize());assert.deepEqual(restored.score(),borders.score());
 restored.add('San Marino');restored.add('Vatican');restored.finish();assert.equal(restored.score().points,6,'Microstate aliases must count');
 const every=new BorderGame(catalog);
-for(const c of catalog){every.start(c.id);for(const id of c.borders)every.add(byId.get(id).name);every.finish();}
+for(const c of catalog.filter(c=>c.borders.length)){every.start(c.id);for(const id of c.borders)every.add(byId.get(id).name);every.finish();}
 assert.equal(every.score().points,every.score().maximum,'All canonical neighbour names accepted');
-assert.equal(every.score().rounds,200);
+assert.equal(every.score().rounds,160);
 const capitals=new CapitalGame(catalog);
 capitals.select('FRA');assert.equal(capitals.check('Lyon'),false);assert.equal(capitals.check('Paris'),true);assert.equal(capitals.check('Paris'),null,'No duplicate capital points');
 capitals.select('BRA');assert.equal(capitals.check('Brasilia'),true,'English alphabet input accepts accents omitted');

@@ -13,3 +13,15 @@ for(const [id,c] of Object.entries(data.countries))for(const capital of c.capita
 // Catch accidental joins to same-named cities in a different country.
 for(const [id,point] of Object.entries({FRA:[2.35,48.86],AUS:[149.13,-35.28],USA:[-77.04,38.9],GNQ:[10.82,1.58],PLW:[134.62,7.5],MNG:[106.91,47.92],CRI:[-84.08,9.93],ATG:[-61.85,17.12],VAT:[12.45,41.9]}))assert.ok(d3.geoDistance(data.countries[id].capitals[0].point,point)<.04,id+' capital pin');
 console.log('Map checks passed: every country/background path renders finite geometry and every capital has valid map coordinates.');
+
+const settings=require('../dist/map-settings.js');
+assert.equal(settings.minZoom,1);assert.equal(settings.maxZoom,20);assert.equal(settings.zoomStep,1.7);
+for(const f of world.countries){
+ const current=d3.zoomIdentity.translate(-1500,-700).scale(4.2);
+ const focused=settings.focus(d3,f,projection,path,current,{preserveZoom:true});
+ assert.equal(focused.k,4.2);assert.ok(Number.isFinite(focused.x)&&Number.isFinite(focused.y));
+ const automatic=settings.focus(d3,f,projection,path,current);
+ assert.ok(automatic.k>=1&&automatic.k<=20);
+}
+for(const x of [-100000,0,100000]){const constrained=settings.constrain(d3,d3.zoomIdentity.translate(x,99999).scale(3));const center=(500-constrained.x)/constrained.k;assert.ok(center>=0&&center<1000);assert.equal(constrained.y,150);}
+console.log('Shared map settings passed: all 200 focus transforms, preserved random scale, common zoom bounds and continuous horizontal panning.');

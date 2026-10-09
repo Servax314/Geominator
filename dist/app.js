@@ -82,15 +82,7 @@ function updateAnswerInput(){
 function clearSelection(){stopAnswerAnimation();selected=null;$('selected-state').hidden=true;$('empty-state').hidden=false;$('answer-eyebrow').textContent='YOUR NEXT DISCOVERY';$('map-hint').textContent=solved.size===countries.length&&countries.length?'The whole world, completed':'Click any country to begin';$('country-name').value='';$('country-name').removeAttribute('aria-invalid');$('feedback').textContent='';for(const id of ['uncover-country','unguess-country'])$(id).hidden=true;updateProgress();updateAnswerInput();focusAnswer();}
 function focusCountry(country,{preserveZoom=false}={}){
  if(!svg||!zoom)return;
- const point=projection(country.properties.point);const current=d3.zoomTransform(svg.node());
- // Choose the closest repeated copy so focus never travels the long way around.
- const center=(500-current.x)/current.k;const x=point[0]+Math.round((center-point[0])/WORLD_WIDTH)*WORLD_WIDTH;
- const bounds=path.bounds(country);const geographicBounds=d3.geoBounds(country);
- const crossesSeam=geographicBounds[1][0]<geographicBounds[0][0];
- const width=crossesSeam?(360+geographicBounds[1][0]-geographicBounds[0][0])*WORLD_WIDTH/360:bounds[1][0]-bounds[0][0];
- const span=Math.max(width,(bounds[1][1]-bounds[0][1])*1.6);
- const scale=preserveZoom?current.k:country.properties.small?12:Math.max(2.2,Math.min(10,650/Math.max(span,50)));
- svg.interrupt().call(zoom.transform,d3.zoomIdentity.translate(500-x*scale,300-point[1]*scale).scale(scale));
+ svg.interrupt().call(zoom.transform,GeominatorMap.focus(d3,country,projection,path,d3.zoomTransform(svg.node()),{preserveZoom}));
 }
 function chooseCountry(country,{focus=true,bringIntoView=false,preserveZoom=false}={}){
  if(!country||!byId.has(country.properties.id))return;
@@ -141,6 +133,7 @@ function randomPool(){return scopeCountries().filter(c=>!solved.has(c.properties
 function emptyScopeMessage(){const name=scopeName();return !name?'Every country is completed. Unguess one to play again.':scopeCountries().length?`${name} completed. Change a filter or unguess a country.`:`No countries match ${name}. Change a filter.`;}
 function updateRandomControls(){
  window.GeominatorModes?.syncFilters();
+ if(window.GeominatorModes?.activeGame&&window.GeominatorModes.activeGame!=='map')return;
  const remaining=randomPool().length;
  $('random-country').disabled=remaining===0;
  $('random-country').setAttribute('aria-label',scopeName()?`Random unexplored country: ${scopeName()}`:'Random unexplored country from all continents');
@@ -153,12 +146,14 @@ function updateRandomControls(){
  for(const category of categories)document.querySelector(`[data-category="${category.id}"]`)?.setAttribute('aria-pressed',String(category.id===randomCategory));
 }
 function setRandomContinent(continent){
+ if(window.GeominatorModes?.activeGame&&window.GeominatorModes.activeGame!=='map')return window.GeominatorModes.setFilter('continent',continent);
  if(continent!==null&&!continents.includes(continent))throw new Error('Unknown continent');
  randomContinent=continent;updateRandomControls();
  if(!randomPool().length)clearSelection();
  return randomCountry();
 }
 function setRandomCategory(category){
+ if(window.GeominatorModes?.activeGame&&window.GeominatorModes.activeGame!=='map')return window.GeominatorModes.setFilter('category',category);
  if(category!==null&&!categoryIds.has(category))throw new Error('Unknown category');
  randomCategory=category;updateRandomControls();
  if(!randomPool().length)clearSelection();
@@ -179,7 +174,7 @@ $('clear-selection').onclick=clearSelection;$('uncover-country').onclick=uncover
 $('all-continents').onclick=()=>setRandomContinent(null);
 $('all-categories').onclick=()=>setRandomCategory(null);
 document.addEventListener('keydown',event=>{
- if(window.GeominatorModes?.activeGame&&window.GeominatorModes.activeGame!=='map')return;
+ if(window.GeominatorModes?.handleKeydown(event))return;
  if(event.target.closest?.('.game-navigation,.mode-switch,select'))return;
  // Keep dialog navigation and browser shortcuts intact. Shift+Tab navigates controls.
  if($('info-dialog').open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return;
@@ -231,12 +226,8 @@ function renderWorld(group,copy,background,small){
  dots.append('circle').attr('class','marker-hit').attr('r',9).attr('tabindex',-1).attr('role','button').attr('data-id',d=>d.properties.id).on('click',activate).on('keydown',key);
  dots.append('circle').attr('class','marker').attr('r',4).attr('pointer-events','none');
 }
-function constrainMap(transform){
- const center=((500-transform.x)/transform.k%WORLD_WIDTH+WORLD_WIDTH)%WORLD_WIDTH;
- const x=500-center*transform.k;
- const y=Math.max(600-550*transform.k,Math.min(50*transform.k,transform.y));
- return d3.zoomIdentity.translate(x,y).scale(transform.k);
-}
+function constrainMap(transform){return GeominatorMap.constrain(d3,transform);}
+
 async function initialize(){
  try{
   const response=await fetch('countries.json?v=16');if(!response.ok)throw new Error('Map unavailable');
@@ -245,16 +236,16 @@ async function initialize(){
   projection=d3.geoEquirectangular().scale(WORLD_WIDTH/(2*Math.PI)).translate([500,300]);path=d3.geoPath(projection);
   svg=d3.select('#world-map').attr('tabindex','-1');svg.selectAll('*').remove();mapGroup=svg.append('g').attr('class','map-worlds');
   const small=countries.filter(c=>c.properties.small||!c.geometry||path.area(c)<9);
-  for(const copy of [-1,0,1]){const g=mapGroup.append('g').attr('class','world-copy').attr('data-copy',copy).attr('transform',`translate(${copy*WORLD_WIDTH},0)`);renderWorld(g,copy,data.background,small);}
+  for(const copy of GeominatorMap.copies){const g=mapGroup.append('g').attr('class','world-copy').attr('data-copy',copy).attr('transform',`translate(${copy*WORLD_WIDTH},0)`);renderWorld(g,copy,data.background,small);}
   markers=mapGroup.selectAll('.marker');
-  zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([1,20]).constrain(constrainMap).clickDistance(4).on('zoom',event=>{
+  zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([GeominatorMap.minZoom,GeominatorMap.maxZoom]).constrain(constrainMap).clickDistance(4).on('zoom',event=>{
    const t=constrainMap(event.transform);svg.property('__zoom',t);mapGroup.attr('transform',t);markers.attr('r',4/t.k);mapGroup.selectAll('.marker-hit').attr('r',9/t.k);
   });
   svg.call(zoom).on('dblclick.zoom',null);svg.call(zoom.transform,d3.zoomIdentity);
   d3.select('#map-stage').on('click.clear-selection',clearSelection);
-  $('zoom-in').onclick=()=>svg.transition().duration(220).call(zoom.scaleBy,1.7);$('zoom-out').onclick=()=>svg.transition().duration(220).call(zoom.scaleBy,1/1.7);$('zoom-reset').onclick=()=>svg.transition().duration(220).call(zoom.transform,d3.zoomIdentity);
-  const tracker=$('continent-progress');for(const continent of continents){const row=document.createElement('button');row.type='button';row.className='continent-row';row.dataset.continent=continent;row.setAttribute('aria-pressed','false');row.innerHTML=`<div><span>${continent}</span><span class="continent-count"></span></div><div class="continent-track"><div class="continent-fill"></div></div>`;row.onclick=()=>setRandomContinent(randomContinent===continent?null:continent);tracker.append(row);}
-  const categoryTracker=$('category-progress');for(const category of categories){const row=document.createElement('button');row.type='button';row.className='continent-row';row.dataset.category=category.id;row.title=category.description;row.setAttribute('aria-pressed','false');row.innerHTML=`<div><span>${category.name}</span><span class="continent-count"></span></div><div class="continent-track"><div class="continent-fill"></div></div>`;row.onclick=()=>setRandomCategory(randomCategory===category.id?null:category.id);categoryTracker.append(row);}
+  $('zoom-in').onclick=()=>svg.transition().duration(220).call(zoom.scaleBy,GeominatorMap.zoomStep);$('zoom-out').onclick=()=>svg.transition().duration(220).call(zoom.scaleBy,1/GeominatorMap.zoomStep);$('zoom-reset').onclick=()=>svg.transition().duration(220).call(zoom.transform,d3.zoomIdentity);
+  const tracker=$('continent-progress');for(const continent of continents){const row=document.createElement('button');row.type='button';row.className='continent-row';row.dataset.continent=continent;row.setAttribute('aria-pressed','false');row.innerHTML=`<div><span>${continent}</span><span class="continent-count"></span></div><div class="continent-track"><div class="continent-fill"></div></div>`;row.onclick=()=>window.GeominatorModes?window.GeominatorModes.toggleFilter('continent',continent):setRandomContinent(randomContinent===continent?null:continent);tracker.append(row);}
+  const categoryTracker=$('category-progress');for(const category of categories){const row=document.createElement('button');row.type='button';row.className='continent-row';row.dataset.category=category.id;row.title=category.description;row.setAttribute('aria-pressed','false');row.innerHTML=`<div><span>${category.name}</span><span class="continent-count"></span></div><div class="continent-track"><div class="continent-fill"></div></div>`;row.onclick=()=>window.GeominatorModes?window.GeominatorModes.toggleFilter('category',category.id):setRandomCategory(randomCategory===category.id?null:category.id);categoryTracker.append(row);}
   updateProgress();updateAnswerInput();focusAnswer();showResumeOffer();persist();if(!storageAvailable)$('saved-note').textContent='Progress is available for this session';registerTools();
  }catch(error){console.error(error);$('world-map').innerHTML='<text x="500" y="285" text-anchor="middle" fill="#f2b1a0">The map couldn’t load.</text><text x="500" y="318" text-anchor="middle" fill="#a5b5bd">Please refresh to try again.</text>';$('map-hint').textContent='Map unavailable';$('random-country').disabled=true;}
 }
