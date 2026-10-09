@@ -2,6 +2,18 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 2.2 — 2026-10-09: Fresh questions and clearer border stats
+
+- Bordering countries no longer selects countries already submitted in the current difficulty’s session, including after changing filters or reloading. Completed selections offer a filter change or reset.
+- The border scoreboard now shows rounds, bordering countries asked with correct and missed counts, and incorrect guesses.
+- Totals update after submission. Skipped drafts do not affect the scoreboard, and duplicate aliases do not inflate the counts.
+
+Developer notes:
+
+- BorderGame.remaining excludes submitted country IDs; start also enforces the no-repeat rule. Saved unfinished repeats from older versions are discarded, while submitted history is retained.
+- BorderGame.statistics derives submitted rounds, asked, correct, missed and incorrect counts from saved entries. Incorrect counts exclude duplicate aliases; asked equals correct plus missed.
+- Regression checks cover full 159-country exhaustion, filtered completion, reload/migration, UI random controls and scoreboard arithmetic.
+
 ## 2.1.1 — 2026-10-09: Sri Lanka’s maritime boundary corrected
 
 - India and Sri Lanka no longer count as land neighbours. Their shared boundary is at sea.

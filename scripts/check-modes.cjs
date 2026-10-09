@@ -51,3 +51,17 @@ const migratedSriLanka=new BorderGame(catalog,{current:{id:'LKA',entries:['India
 assert.equal(migratedSriLanka.current,null,'An old Sri Lankan question is cleared on restore');
 const indianRound=new BorderGame(catalog);indianRound.start('IND');indianRound.add('Sri Lanka');assert.equal(indianRound.results()[0].correct,false);indianRound.finish();assert.equal(indianRound.score().maximum,6);
 console.log('Sri Lanka regression passed: maritime-only boundary, reciprocal removal, island classification, border-game exclusion and saved-question migration.');
+
+const ledger=new BorderGame(catalog);
+ledger.start('DEU');for(const name of ['France','French Republic','Poland','Brazil','Atlantis'])ledger.add(name);
+assert.deepEqual(ledger.statistics(),{rounds:0,asked:0,correct:0,missed:0,incorrect:0},'Draft totals remain hidden');
+ledger.finish();assert.deepEqual(ledger.statistics(),{rounds:1,asked:9,correct:2,missed:7,incorrect:2});
+assert.throws(()=>ledger.start('DEU'),/already completed/);
+assert.equal(ledger.remaining().some(c=>c.id==='DEU'),false);
+assert.deepEqual(ledger.remaining([byId.get('DEU')]),[],'Completed filtered scope stays empty');
+const restoredLedger=new BorderGame(catalog,JSON.parse(JSON.stringify(ledger.serialize())));
+assert.deepEqual(restoredLedger.statistics(),ledger.statistics());assert.equal(restoredLedger.remaining().some(c=>c.id==='DEU'),false,'Completion survives reload');
+ledger.start('PRT');ledger.add('Spain');ledger.finish();assert.deepEqual(ledger.statistics(),{rounds:2,asked:10,correct:3,missed:7,incorrect:2});
+const loop=new BorderGame(catalog),seen=new Set();while(loop.remaining().length){const c=loop.remaining()[0];assert.equal(seen.has(c.id),false);seen.add(c.id);loop.start(c.id);loop.finish();}assert.equal(seen.size,159);assert.deepEqual(loop.remaining(),[]);
+const legacyDraft=new BorderGame(catalog,{rounds:[{id:'DEU',entries:['France']}],current:{id:'DEU',entries:[],done:false}});assert.equal(legacyDraft.current,null,'A legacy repeated draft cannot replay a completed country');
+console.log('Border completion and statistics passed: no repeats through all 159 questions, filter exhaustion, reload, migration, and distinct correct/missed/incorrect totals.');

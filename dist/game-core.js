@@ -22,9 +22,11 @@
    }
    const current=snapshot.current;
    if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current=this.country(current.id).borders.length?{id:current.id,entries:current.entries.filter(x=>typeof x==='string'),done:!!current.done}:null;
+   if(this.current&&!this.current.done&&this.rounds.some(r=>r.id===this.current.id))this.current=null;
   }
   country(id){return this.catalog.find(c=>c.id===id);}
-  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.country(id).borders.length)throw new Error('Choose a country with land neighbours');this.current={id,entries:[],done:false};return this.current;}
+  remaining(candidates=this.catalog){const completed=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>c.borders.length&&!completed.has(c.id));}
+  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.country(id).borders.length)throw new Error('Choose a country with land neighbours');if(this.rounds.some(r=>r.id===id))throw new Error('Country already completed');this.current={id,entries:[],done:false};return this.current;}
   add(text){
    text=String(text).trim();
    if(!this.current||this.current.done||!normalize(text))return false;
@@ -42,6 +44,7 @@
    for(const round of this.rounds){points+=this.results(round).filter(r=>r.correct).length;maximum+=this.country(round.id).borders.length;}
    return {points,maximum,rounds:this.rounds.length};
   }
+  statistics(){const {points:correct,maximum:asked,rounds}=this.score();const incorrect=this.rounds.reduce((sum,round)=>sum+this.results(round).filter(r=>!r.correct&&!r.duplicate).length,0);return {rounds,asked,correct,missed:asked-correct,incorrect};}
   serialize(){return {rounds:this.rounds,current:this.current};}
  }
  class CapitalGame{
