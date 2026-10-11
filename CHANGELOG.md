@@ -2,6 +2,19 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.0 — 2026-10-11: Follow the water
+
+- New Water mode: select a sea, river course or strait on the map, then type its name. Explore 71 seas, 48 rivers and 42 straits.
+- Toggle Seas, Rivers and Straits independently in the Water sidebar to review any combination. Your selection controls the map and random picks.
+- Water remembers its own progress and categories. Correct answers earn one point per feature; wrong answers can be retried, and Uncover reveals a name without a point. Tab picks another unfinished feature and keeps your zoom.
+
+Developer notes:
+
+- dist/water-data.json contains 161 features derived from Natural Earth 10m marine areas and river centerlines, with source URLs and SHA-256 digests. Main rivers reaching seas or coastal estuaries are reviewed; tributaries are omitted. The Caspian-draining Volga and Ural are included.
+- Five straits use independently referenced Point geometry. Luzon replaces a degenerate Natural Earth source polygon on Taiwan. Marine centroid locators landing on the country mask are moved inside the water region; river locators sit on the longest represented course. See the reproducible generation scripts and README.
+- WaterGame uses duplicate-safe completion and aliases. geominator-water-v1 saves categories, selection and answers independently. Modes retains Countries and Capitals navigation/filters; water map attributes avoid country-category selectors. Water geometry is drawn lazily when its mode is opened.
+- Model, source/geometry and real-D3 DOM checks cover category combinations including empty selections, point/area/course selection, retries, aliases, uncover, reset, Tab/zoom, saved progress and existing game regressions. Browser visual QA is unavailable in this environment.
+
 ## 2.3 — 2026-10-11: Recognise shapes, review your neighbours
 
 - Border correction maps now show correct neighbours in green, missed neighbours in orange, and incorrect guesses in red when they identify a real country.

@@ -63,6 +63,20 @@
   score(){return {correct:this.rounds.filter(r=>r.correct).length,rounds:this.rounds.length};}
   serialize(){return {rounds:this.rounds,current:this.current};}
  }
+ class WaterGame{
+  constructor(catalog,snapshot={}){
+   this.catalog=catalog;this.answers={};
+   for(const [id,value] of Object.entries(snapshot.answers||{}))if(this.country(id)&&['correct','revealed'].includes(value))this.answers[id]=value;
+   this.selected=this.country(snapshot.selected)?snapshot.selected:null;
+  }
+  country(id){return this.catalog.find(c=>c.id===id);}
+  select(id){if(!this.country(id))throw new Error('Unknown water feature');this.selected=id;}
+  check(text){const c=this.country(this.selected),value=normalize(text);if(!c||this.answers[c.id]||!value)return null;const correct=[c.name,...c.aliases].some(a=>normalize(a)===value);if(correct)this.answers[c.id]='correct';return correct;}
+  reveal(){if(this.selected&&!this.answers[this.selected])this.answers[this.selected]='revealed';}
+  remaining(candidates=this.catalog){return candidates.filter(c=>!this.answers[c.id]);}
+  score(candidates=this.catalog){return {correct:candidates.filter(c=>this.answers[c.id]==='correct').length,completed:candidates.filter(c=>this.answers[c.id]).length,total:candidates.length};}
+  serialize(){return {answers:this.answers,selected:this.selected};}
+ }
  class CapitalGame{
   constructor(catalog,snapshot={}){
    this.catalog=catalog;this.answers={};
@@ -79,6 +93,6 @@
   reveal(){if(this.selected&&!this.answers[this.selected])this.answers[this.selected]='revealed';}
   serialize(){return {answers:this.answers,selected:this.selected};}
  }
- const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame};
+ const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorGames=api;
 })(typeof globalThis==='object'?globalThis:this);

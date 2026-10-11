@@ -2,6 +2,16 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:9,label:'3.0',date:'2026-10-11',title:'Follow the water',changes:[
+   'New Water mode: select a sea, river course or strait on the map, then type its name. Explore 71 seas, 48 rivers and 42 straits.',
+   'Toggle Seas, Rivers and Straits independently in the Water sidebar to review any combination. Your selection controls the map and random picks.',
+   'Water remembers its own progress and categories. Correct answers earn one point per feature; wrong answers can be retried, and Uncover reveals a name without a point. Tab picks another unfinished feature and keeps your zoom.'
+  ],developerNotes:[
+   'dist/water-data.json contains 161 features derived from Natural Earth 10m marine areas and river centerlines, with source URLs and SHA-256 digests. Main rivers reaching seas or coastal estuaries are reviewed; tributaries are omitted. The Caspian-draining Volga and Ural are included.',
+   'Five straits use independently referenced Point geometry. Luzon replaces a degenerate Natural Earth source polygon on Taiwan. Marine centroid locators landing on the country mask are moved inside the water region; river locators sit on the longest represented course. See the reproducible generation scripts and README.',
+   'WaterGame uses duplicate-safe completion and aliases. geominator-water-v1 saves categories, selection and answers independently. Modes retains Countries and Capitals navigation/filters; water map attributes avoid country-category selectors. Water geometry is drawn lazily when its mode is opened.',
+   'Model, source/geometry and real-D3 DOM checks cover category combinations including empty selections, point/area/course selection, retries, aliases, uncover, reset, Tab/zoom, saved progress and existing game regressions. Browser visual QA is unavailable in this environment.'
+  ]},
   {version:8,label:'2.3',date:'2026-10-11',title:'Recognise shapes, review your neighbours',changes:[
    'Border correction maps now show correct neighbours in green, missed neighbours in orange, and incorrect guesses in red when they identify a real country.',
    'New Country shapes game in Countries: identify an isolated outline, then reveal the answer and its neighbours after submission.',

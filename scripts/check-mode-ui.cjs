@@ -11,7 +11,7 @@ window.HTMLElement.prototype.showModal=function(){this.open=true;};window.HTMLEl
 window.HTMLElement.prototype.scrollIntoView=function(){};
 const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/dist/'+url.split('?')[0],'utf8'))})});
 window.getComputedStyle=el=>({getPropertyValue:key=>el.style[key]||''});
-for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','app.js','game-core.js','modes.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','app.js','game-core.js','water.js','modes.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
 const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}}),run=code=>vm.runInContext(code,context);
 (async()=>{
  await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[],'Initialization errors');
@@ -87,6 +87,33 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  for(let i=0;i<12;i++)click('capital-zoom-in');assert.equal(el('capital-map').__zoom.k,20);click('capital-map-reset');assert.equal(el('capital-map').__zoom.k,1);
  click('mode-countries');assert.equal(document.querySelector('[data-category="islands"]').getAttribute('aria-pressed'),'false');click('mode-capitals');assert.equal(document.querySelector('[data-category="islands"]').getAttribute('aria-pressed'),'true');
  assert.equal(document.querySelectorAll('#shared-continent-card').length,1);assert.equal(document.querySelectorAll('#shared-category-card').length,1);
+ // Water reuses mode navigation but owns its multi-category selection and saved answers.
+ const countriesBeforeWater=storage.get('geominator-countries-v1'),gamesBeforeWater=state();
+ click('mode-water');assert.equal(el('water-workspace').hidden,false);assert.equal(el('capital-workspace').hidden,true);assert.equal(el('game-water').hidden,false);assert.equal(el('game-map').hidden,true);
+ assert.equal(el('mode-water').getAttribute('aria-pressed'),'true');assert.equal(el('mode-countries').getAttribute('aria-pressed'),'false');
+ assert.equal(el('water-map').querySelectorAll('.water-marker').length,483);assert.equal(el('water-score').textContent,'0 / 161');
+ assert.equal(document.querySelectorAll('#shared-continent-card').length,1);assert.notEqual(sidebarCards[0].parentNode,el('water-sidebar'),'Country filters are not reused as water categories');
+ const waterState=()=>JSON.parse(storage.get('geominator-water-v1'));
+ const waterToggle=type=>document.querySelector('[data-water-category="'+type+'"]').onclick();
+ const waterClick=id=>{const node=Array.from(el('water-map').querySelectorAll('.water-marker')).find(p=>p.__data__.properties.id===id);assert.ok(node,id);node.dispatchEvent(new window.Event('click',{bubbles:true}));};
+ waterToggle('seas');waterToggle('straits');assert.deepEqual(waterState().categories,['rivers']);
+ assert.ok(Array.from(el('water-map').querySelectorAll('.water-area')).every(p=>p.style.display==='none'));
+ assert.equal(tab('water-input'),true);assert.ok(waterState().selected.startsWith('rivers-'));
+ const randomWater=waterState().selected;assert.equal(tab('water-input',{shiftKey:true}),false);assert.equal(tab('water-input',{repeat:true}),true);assert.equal(waterState().selected,randomWater);
+ waterClick('rivers-seine');assert.match(el('water-question').textContent,/river/);assert.equal(el('water-revealed').hidden,true);assert.equal(Array.from(el('water-map').querySelectorAll('.water-label')).some(p=>p.textContent==='Seine'),false);
+ el('water-input').value='Nile';submit('water-form');assert.equal(el('water-input').getAttribute('aria-invalid'),'true');assert.equal(el('water-score').textContent,'0 / 161');
+ el('water-input').value='Seine River';submit('water-form');assert.equal(el('water-form').hidden,true);assert.equal(el('water-answer').textContent,'Seine');assert.equal(el('water-score').textContent,'1 / 161');submit('water-form');assert.equal(el('water-score').textContent,'1 / 161');
+ assert.ok(Array.from(el('water-map').querySelectorAll('.water-marker')).filter(p=>p.__data__.properties.id==='rivers-seine').every(p=>p.classList.contains('completed')));
+ click('water-next');assert.notEqual(waterState().selected,'rivers-seine');assert.equal(el('water-map').querySelectorAll('.selected.water-marker').length,3);
+ waterToggle('seas');waterToggle('straits');waterClick('seas-black-sea');assert.match(el('water-question').textContent,/sea/);click('water-uncover');assert.equal(el('water-answer').textContent,'Black Sea');assert.equal(el('water-score').textContent,'1 / 161');assert.match(el('water-progress-note').textContent,/1 uncovered/);
+ click('water-unguess');assert.equal(el('water-form').hidden,false);assert.equal(el('water-revealed').hidden,true);
+ waterClick('straits-strait-of-dover');el('water-input').value='Pas de Calais';submit('water-form');assert.equal(el('water-answer').textContent,'Strait of Dover');assert.equal(el('water-score').textContent,'2 / 161');
+ const priorWaterScale=el('water-map').__zoom.k;click('water-zoom-in');assert.ok(el('water-map').__zoom.k>priorWaterScale);const waterZoom=el('water-map').__zoom.k;click('water-random');assert.equal(el('water-map').__zoom.k,waterZoom);click('water-map-reset');assert.equal(el('water-map').__zoom.k,1);
+ waterToggle('seas');waterToggle('rivers');waterToggle('straits');assert.equal(waterState().categories.length,0);assert.equal(waterState().selected,null);assert.equal(el('water-random').disabled,true);assert.equal(el('water-form').hidden,true);assert.match(el('water-scope').textContent,/No categories/);assert.ok(Array.from(el('water-map').querySelectorAll('.water-feature')).every(p=>p.style.display==='none'));
+ click('water-all');assert.equal(waterState().categories.length,3);assert.equal(el('water-random').disabled,false);assert.equal(waterState().answers['rivers-seine'],'correct');
+ click('mode-capitals');assert.equal(el('water-workspace').hidden,true);assert.equal(el('water-map').querySelectorAll('.water-marker').length,483);click('mode-water');assert.equal(el('water-score').textContent,'2 / 161');assert.equal(storage.get('geominator-countries-v1'),countriesBeforeWater);
+ const afterWater=state();assert.deepEqual(afterWater.borders,gamesBeforeWater.borders);assert.deepEqual(afterWater.capitals,gamesBeforeWater.capitals);assert.deepEqual(afterWater.shapes,gamesBeforeWater.shapes);assert.deepEqual(afterWater.countryFilters,gamesBeforeWater.countryFilters);
+ click('water-reset');click('water-cancel-reset');assert.equal(el('water-score').textContent,'2 / 161');click('water-reset');click('water-confirm-reset');assert.equal(el('water-score').textContent,'0 / 161');assert.equal(waterState().categories.length,3);
  assert.ok(JSON.parse(storage.get('geominator-games-v1')).borders.hard.rounds.length);
- assert.deepEqual(errors,[]);console.log('DOM integration passed: both game UIs, hidden hard-mode feedback/map, submitted-round statistics, no-repeat pools and exhaustion, skips, neighbour-only pool, correction map paths, reused sidebar filters, uniform Tab and zoom, capital map pins, wrong/retry/correct/uncover/unguess, and session isolation.');
+ assert.deepEqual(errors,[]);console.log('DOM integration passed: country, capital, shape and water UIs, multi-category water filtering, click/type answers, alias checking, uncover, reset and isolated progress, hidden hard-mode feedback/map, submitted-round statistics, no-repeat pools and exhaustion, skips, neighbour-only pool, correction map paths, reused sidebar filters, uniform Tab and zoom, capital map pins, wrong/retry/correct/uncover/unguess, and session isolation.');
 })();

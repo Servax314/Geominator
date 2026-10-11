@@ -1,0 +1,107 @@
+(function(){
+ 'use strict';
+ const el=id=>document.getElementById(id),KEY='geominator-water-v1',types=['seas','rivers','straits'],labels={seas:'Seas',rivers:'Rivers',straits:'Straits'},singular={seas:'sea',rivers:'river',straits:'strait'};
+ let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
+ let enabled=new Set(Array.isArray(saved.categories)?saved.categories.filter(c=>types.includes(c)):types),game=null,features=[],catalog=[],map=null,active=false,ready=false,worldContext=null;
+ const pool=()=>catalog.filter(c=>enabled.has(c.category));
+ const feature=id=>features.find(f=>f.properties.id===id);
+ function persist(){if(!ready)return;try{localStorage.setItem(KEY,JSON.stringify({...game.serialize(),categories:[...enabled]}));}catch{el('water-saved').textContent='Progress is available for this visit';}}
+ function select(id,{focusMap=false,preserveZoom=false}={}){
+  if(!ready||!enabled.has(game.country(id)?.category))return;
+  game.select(id);el('water-input').value='';el('water-input').removeAttribute('aria-invalid');el('water-feedback').textContent='';render();persist();
+  if(focusMap)map.focus(feature(id),preserveZoom);if(!game.answers[id])el('water-input').focus({preventScroll:true});
+ }
+ function random(){
+  if(!ready)return;let candidates=game.remaining(pool());if(candidates.length>1)candidates=candidates.filter(c=>c.id!==game.selected);
+  if(candidates.length)select(candidates[randomIndex(candidates.length)].id,{focusMap:true,preserveZoom:true});else render();
+ }
+ function changeCategories(){
+  if(!ready)return;
+  if(game.selected&&!enabled.has(game.country(game.selected).category)){game.selected=null;el('water-input').value='';el('water-feedback').textContent='';}
+  render();persist();
+ }
+ for(const button of document.querySelectorAll('[data-water-category]'))button.onclick=()=>{const type=button.dataset.waterCategory;if(enabled.has(type))enabled.delete(type);else enabled.add(type);changeCategories();};
+ el('water-all').onclick=()=>{enabled=new Set(types);changeCategories();};
+ function render(){
+  if(!ready)return;
+  const selected=game.country(game.selected),answer=game.answers[game.selected],currentPool=pool(),remaining=game.remaining(currentPool).length,score=game.score();
+  el('water-eyebrow').textContent=selected?'WATER / '+labels[selected.category].toUpperCase():'WATER / NAME THE FEATURE';
+  el('water-question').textContent=selected?'What’s this '+singular[selected.category]+'?':'A world of water.';
+  el('water-prompt').textContent=selected?'Name the highlighted '+singular[selected.category]+'.':enabled.size?'Select a water feature or ask for a random one.':'Enable a category below to start reviewing.';
+  el('water-form').hidden=!selected||!!answer;el('water-input').disabled=!selected||!!answer;
+  el('water-uncover').hidden=!selected||!!answer;el('water-unguess').hidden=!answer;el('water-revealed').hidden=!answer;
+  if(answer)el('water-answer').textContent=selected.name;
+  el('water-score').replaceChildren(document.createTextNode(score.correct+' '));const total=document.createElement('span');total.textContent='/ '+score.total;el('water-score').append(total);
+  el('water-progress-note').textContent=`${score.completed} features completed · ${score.completed-score.correct} uncovered`;
+  el('water-random').disabled=el('water-next').disabled=!remaining;
+  for(const button of document.querySelectorAll('[data-water-category]')){
+   const type=button.dataset.waterCategory,stats=game.score(catalog.filter(c=>c.category===type));button.setAttribute('aria-pressed',String(enabled.has(type)));button.querySelector('.continent-count').textContent=stats.completed+' / '+stats.total;button.querySelector('.continent-fill').style.width=(stats.total?stats.completed/stats.total*100:0)+'%';
+  }
+  el('water-all').setAttribute('aria-pressed',String(enabled.size===types.length));
+  el('water-scope').textContent=!enabled.size?'No categories selected. Enable Seas, Rivers or Straits.':remaining?`${[...enabled].map(t=>labels[t]).join(' + ')} · ${remaining} left to discover.`:'This selection is complete. Enable another category or reset to play again.';
+  map?.paint();
+ }
+ el('water-form').onsubmit=event=>{
+  event.preventDefault();if(!ready)return;const result=game.check(el('water-input').value);if(result===null)return;
+  el('water-feedback').className='feedback '+(result?'success':'error');el('water-feedback').textContent=result?'Correct! +1 point.':'Not quite. Try again, or uncover the name.';el('water-input').setAttribute('aria-invalid',String(!result));render();persist();if(result)el('water-next').focus({preventScroll:true});else el('water-input').select();
+ };
+ el('water-input').oninput=()=>{el('water-input').removeAttribute('aria-invalid');el('water-feedback').textContent='';};
+ el('water-random').onclick=el('water-next').onclick=random;
+ el('water-uncover').onclick=()=>{if(!ready)return;game.reveal();el('water-feedback').className='feedback';el('water-feedback').textContent='Name uncovered. No point awarded.';render();persist();};
+ el('water-unguess').onclick=()=>{if(!ready)return;delete game.answers[game.selected];el('water-feedback').textContent='';render();persist();el('water-input').focus({preventScroll:true});};
+ el('water-reset').onclick=()=>{
+  showDialog('Reset the water game?','<p>This clears only your Water progress on this device. Your category selection is kept.</p><div class="round-actions"><button class="primary-button" id="water-confirm-reset">Reset Water</button><button class="text-button" id="water-cancel-reset">Keep playing</button></div>');el('water-cancel-reset').onclick=()=>el('info-dialog').close();el('water-confirm-reset').onclick=()=>{game=new GeominatorGames.WaterGame(catalog);el('water-feedback').textContent='';render();persist();el('info-dialog').close();random();};
+ };
+ function showInfo(){
+  showDialog('Seas, rivers and straits',`<p>Select an area, river course or locator marker on the map, type its name and press Enter. Correct answers earn one point per feature; wrong guesses can be retried. Uncover completes a feature without a point. Tab picks another unfinished feature and keeps your zoom level.</p><p>Toggle <strong>Seas</strong>, <strong>Rivers</strong> and <strong>Straits</strong> independently to review any combination. Disabled categories disappear from the map and random picks. You can turn all three off, then enable whichever you want. Progress is retained when categories change.</p><p>The collection contains <strong>71 seas, 48 rivers and 42 straits</strong>. Rivers are a reviewed selection of major rivers reaching seas or coastal estuaries (including the Caspian) (<em>fleuves</em>), rather than tributaries such as the Missouri or Ohio. The collection is not an exhaustive list of every water feature.</p><p>English names, available French names and common alternatives are accepted; accents and punctuation are optional. Names appear only after guessing or uncovering. Water progress is saved separately from Countries and Capitals.</p><p>Areas and river courses come from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Sea regions are generalized geographic guides, not maritime boundaries. River centerlines may omit small headwaters or delta branches. Circular markers make small features selectable; they indicate a location, not an extent. Bering, Hormuz, Dover, Sunda and Luzon use referenced locator points from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, <a href="https://www.geonames.org/287878/strait-of-hormuz.html" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and <a href="https://marineregions.org/gazetteer.php?id=4323&p=details" target="_blank" rel="noopener">VLIZ Marine Regions</a>. Countries remain as context.</p>`);
+ }
+ el('water-info').onclick=showInfo;
+ function createMap(world){
+  const settings=GeominatorMap,{width,height}=settings,s=d3.select('#water-map');s.selectAll('*').remove();
+  const projection=d3.geoEquirectangular().scale(width/(2*Math.PI)).translate([width/2,height/2]),path=d3.geoPath(projection),group=s.append('g');
+  const activate=(event,f)=>{event.stopPropagation();select(f.properties.id);};
+  const key=(event,f)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate(event,f);}};
+  const areas=features.filter(f=>f.properties.category!=='rivers'&&f.geometry.type!=='Point').slice().sort((a,b)=>d3.geoArea(b)-d3.geoArea(a));
+  for(const copy of settings.copies){
+   const layer=group.append('g').attr('transform',`translate(${copy*width},0)`);
+   layer.append('path').datum(d3.geoGraticule().step([20,20])()).attr('class','graticule').attr('d',path);
+   layer.append('g').selectAll('path').data(areas).join('path').attr('class','water-feature water-area').attr('data-water-type',f=>f.properties.category).attr('data-water-id',f=>f.properties.id).attr('d',path).on('click',activate);
+   layer.append('g').selectAll('path').data([...world.background,...world.countries]).join('path').attr('class','water-land').attr('d',path);
+   const rivers=features.filter(f=>f.properties.category==='rivers');
+   layer.append('g').selectAll('path').data(rivers).join('path').attr('class','water-feature water-course').attr('data-water-id',f=>f.properties.id).attr('d',path);
+   layer.append('g').selectAll('path').data(rivers).join('path').attr('class','water-feature water-hit').attr('d',path).on('click',activate);
+   const markers=layer.append('g').selectAll('g').data(features).join('g').attr('class','water-feature water-marker').attr('data-water-id',f=>f.properties.id).attr('tabindex',-1).attr('role','button').attr('aria-label',f=>'Select a '+singular[f.properties.category]).on('click',activate).on('keydown',key);
+   markers.append('circle').attr('class','water-ring').attr('r',11);markers.append('circle').attr('class','water-dot').attr('r',4.5);markers.append('text').attr('class','water-label').attr('dy','-1em').attr('text-anchor','middle');
+  }
+  const shapes=group.selectAll('.water-feature'),markers=group.selectAll('.water-marker');
+  const zoom=d3.zoom().extent([[0,0],[width,height]]).scaleExtent([settings.minZoom,settings.maxZoom]).constrain(t=>settings.constrain(d3,t)).clickDistance(4).on('zoom',event=>{
+   const t=settings.constrain(d3,event.transform);s.property('__zoom',t);group.attr('transform',t);markers.attr('transform',f=>`translate(${projection(f.properties.point)}) scale(${1/t.k})`);
+  });s.call(zoom).on('dblclick.zoom',null);s.call(zoom.transform,d3.zoomIdentity);
+  function paint(){
+   shapes.style('display',f=>enabled.has(f.properties.category)?null:'none').classed('selected',f=>f.properties.id===game.selected).classed('completed',f=>game.answers[f.properties.id]==='correct').classed('uncovered',f=>game.answers[f.properties.id]==='revealed');
+   markers.attr('aria-label',f=>game.answers[f.properties.id]?f.properties.name:'Select a '+singular[f.properties.category]);markers.select('text').text(f=>game.answers[f.properties.id]?f.properties.name:'');markers.filter(f=>f.properties.id===game.selected).raise();
+  }
+  return {paint,focus(f,preserveZoom){s.call(zoom.transform,settings.focus(d3,f,projection,path,d3.zoomTransform(s.node()),{preserveZoom}));},zoomBy(factor){s.call(zoom.scaleBy,factor);},reset(){s.call(zoom.transform,d3.zoomIdentity);}};
+ }
+ el('water-zoom-in').onclick=()=>map?.zoomBy(GeominatorMap.zoomStep);el('water-zoom-out').onclick=()=>map?.zoomBy(1/GeominatorMap.zoomStep);el('water-map-reset').onclick=()=>map?.reset();
+ function orient(f){if(['Polygon','MultiPolygon'].includes(f.geometry?.type))return orientGeometry(f);return f;}
+ function locator(f){
+  if(f.properties.point)return f.properties.point;
+  if(f.properties.category!=='rivers')return d3.geoCentroid(f);
+  // A point on the longest course, not a centroid that could fall away from the river.
+  const lines=f.geometry.type==='MultiLineString'?f.geometry.coordinates:[f.geometry.coordinates];const line=lines.slice().sort((a,b)=>d3.geoLength({type:'LineString',coordinates:b})-d3.geoLength({type:'LineString',coordinates:a}))[0];
+  const halfway=d3.geoLength({type:'LineString',coordinates:line})/2;let distance=0;
+  for(let i=1;i<line.length;i++){const length=d3.geoDistance(line[i-1],line[i]);if(distance+length>=halfway)return d3.geoInterpolate(line[i-1],line[i])((halfway-distance)/length);distance+=length;}return line[0];
+ }
+ async function initialize(world){
+  try{const response=await fetch('water-data.json?v=26');if(!response.ok)throw new Error('Water data unavailable');const data=await response.json();features=data.features.map(orient);for(const f of features)f.properties.point=locator(f);catalog=features.map(f=>f.properties);game=new GeominatorGames.WaterGame(catalog,saved);if(game.selected&&!enabled.has(game.country(game.selected).category))game.selected=null;worldContext=world;ready=true;el('water-load-status').textContent='';render();persist();}
+  catch(error){console.error(error);el('water-load-status').textContent='Water couldn’t load. Refresh to try again.';}
+ }
+ function handleKeydown(event){
+  if(!active)return false;
+  if(!ready||el('info-dialog').open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.target.closest?.('.game-navigation,.mode-switch,select'))return true;
+  if(event.key==='Tab'&&!event.shiftKey){event.preventDefault();if(!event.repeat)random();return true;}
+  const input=el('water-input');if(event.key.length===1&&!(event.key===' '&&event.target.closest('button,a'))&&event.target!==input&&!event.target.closest('input,textarea,[contenteditable="true"]')){if(!game.selected)random();if(!game.selected||game.answers[game.selected])return true;event.preventDefault();input.focus({preventScroll:true});input.setRangeText(event.key,input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input',{bubbles:true}));}return true;
+ }
+ window.GeominatorWater={initialize,showInfo,handleKeydown,setActive(value){active=value;if(active&&ready){if(!map)map=createMap(worldContext);render();}}};
+})();

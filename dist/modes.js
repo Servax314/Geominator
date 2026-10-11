@@ -2,7 +2,7 @@
  'use strict';
  const el=id=>document.getElementById(id),core=GeominatorGames,KEY='geominator-games-v1';
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
- let game=['map','borders','shapes','capitals'].includes(saved.game)?saved.game:'map',countryGame=['borders','shapes'].includes(saved.countryGame)?saved.countryGame:'map';
+ let game=['map','borders','shapes','capitals','water'].includes(saved.game)?saved.game:'map',countryGame=['borders','shapes'].includes(saved.countryGame)?saved.countryGame:'map';
  let difficulty=saved.difficulty==='hard'?'hard':'easy',catalog=[],features=[],background=[],metadata=null,ready=false;
  let borderGames,capitalGame,capitalMap,borderMap,shapeGame,shapeMap,outlineMap;
  const capitalFilters={continent:['Africa','Asia','Europe','North America','South America','Oceania'].includes(saved.capitalFilters?.continent)?saved.capitalFilters.continent:null,category:CountryCategories.some(c=>c.id===saved.capitalFilters?.category)?saved.capitalFilters.category:null};
@@ -20,6 +20,7 @@
   catch{el('shape-saved').textContent=el('border-saved').textContent=el('capital-saved').textContent='Progress is available for this visit';}
  }
  function syncFilters(){
+  if(game==='water'){persist();return;}
   const sidebar=el(game==='map'?'country-sidebar':game==='borders'?'border-sidebar':game==='shapes'?'shape-sidebar':'capital-sidebar');
   for(const id of ['shared-continent-card','shared-category-card'])if(el(id).parentNode!==sidebar)sidebar.append(el(id));
   const filters=scope();
@@ -38,6 +39,7 @@
   persist();
  }
  function setFilter(type,value){
+  if(game==='water')return;
   if(game==='map')return type==='continent'?setRandomContinent(value):setRandomCategory(value);
   if(game==='capitals')capitalFilters[type]=value;
   else if(type==='continent')randomContinent=value;else randomCategory=value;
@@ -46,6 +48,7 @@
  }
  function toggleFilter(type,value){setFilter(type,scope()[type]===value?null:value);}
  function handleKeydown(event){
+  if(game==='water')return window.GeominatorWater.handleKeydown(event);
   if(game==='map')return false;
   if(!ready||el('info-dialog').open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.target.closest?.('.game-navigation,.mode-switch,select'))return true;
   if(event.key==='Tab'&&!event.shiftKey){event.preventDefault();if(!event.repeat){if(game==='borders')newBorderRound();else if(game==='shapes')newShapeRound();else randomCapital();}return true;}
@@ -60,13 +63,16 @@
  }
  window.GeominatorModes={get activeGame(){return game;},syncFilters,setFilter,toggleFilter,handleKeydown};
  function setGame(next){
-  game=next;if(next!=='capitals')countryGame=next;
+  game=next;if(!['capitals','water'].includes(next))countryGame=next;
+  el('coverage').querySelector('span').textContent=next==='water'?'161 water features':'200 countries & states';
+  el('water-workspace').hidden=next!=='water'||!ready;window.GeominatorWater.setActive(next==='water'&&ready);
   el('shape-workspace').hidden=next!=='shapes'||!ready;
   el('country-workspace').hidden=next!=='map';el('border-workspace').hidden=next!=='borders'||!ready;el('capital-workspace').hidden=next!=='capitals'||!ready;
-  for(const id of ['map','borders','shapes','capitals'])el('game-'+id).setAttribute('aria-pressed',String(next===id));
-  el('mode-countries').setAttribute('aria-pressed',String(next!=='capitals'));el('mode-capitals').setAttribute('aria-pressed',String(next==='capitals'));
-  el('game-shapes').hidden=el('game-map').hidden=el('game-borders').hidden=next==='capitals';el('game-capitals').hidden=next!=='capitals';
-  document.querySelector('.subtitle').textContent=next==='borders'?'One country. Every neighbour. How many can you recall?':next==='shapes'?'One outline. One answer. Recognise the country.':next==='capitals'?'Find the country. Name its capital. Make the connection.':'Pick a country. Give it a name. Keep exploring.';
+  for(const id of ['map','borders','shapes','capitals','water'])el('game-'+id).setAttribute('aria-pressed',String(next===id));
+  el('mode-countries').setAttribute('aria-pressed',String(!['capitals','water'].includes(next)));el('mode-capitals').setAttribute('aria-pressed',String(next==='capitals'));
+  el('mode-water').setAttribute('aria-pressed',String(next==='water'));
+  el('game-shapes').hidden=el('game-map').hidden=el('game-borders').hidden=['capitals','water'].includes(next);el('game-water').hidden=next!=='water';el('game-capitals').hidden=next!=='capitals';
+  document.querySelector('.subtitle').textContent=next==='borders'?'One country. Every neighbour. How many can you recall?':next==='water'?'Follow the water. Select a feature. Give it a name.':next==='shapes'?'One outline. One answer. Recognise the country.':next==='capitals'?'Find the country. Name its capital. Make the connection.':'Pick a country. Give it a name. Keep exploring.';
   el('mode-load-status').hidden=ready||next==='map';
   if(!ready)el('mode-load-status').textContent='Loading the new games…';
   syncFilters();
@@ -76,13 +82,15 @@
   if(next==='map')updateRandomControls();
   persist();
  }
+ el('mode-water').onclick=()=>setGame('water');el('game-water').onclick=()=>setGame('water');
  el('mode-countries').onclick=()=>setGame(countryGame);el('mode-capitals').onclick=()=>setGame('capitals');
  el('game-shapes').onclick=()=>setGame('shapes');el('game-map').onclick=()=>setGame('map');el('game-borders').onclick=()=>setGame('borders');el('game-capitals').onclick=()=>setGame('capitals');
  el('category-info').onclick=()=>showDialog('Categories across your games',`<p>The sidebar’s continent and category cards work in every game. Countries shares its selections between Name countries, Bordering countries and Country shapes. Capitals remembers its own selections.</p><p><strong>Islands</strong> means no international land border, including borders with another country’s sovereign overseas territory. <strong>Landlocked</strong> means no open-sea coastline. Continent and category filters combine.</p><p>Bordering countries excludes countries with no land neighbours, so Islands has no playable questions in this game. Counts show eligible countries submitted in the current difficulty. A filter change picks another country and clears unsubmitted answers.</p><p>For the map games, counts include guessed and uncovered countries. Empty filters never select a country outside the chosen scope. Manual map selection can still choose any country.</p>`);
  const borderPolicy=`<p>Name the countries and states that share an <strong>international land border</strong> with the selected country. There are 200 possible country/state answers, matching the original game. Sea borders, bridges, causeways and leased military bases do not count.</p><p>Overseas land boundaries count under their sovereign country: France borders Brazil and Suriname in French Guiana, and the Netherlands on Saint Martin; the UK borders Spain in Gibraltar and Cyprus at the sovereign base areas; Denmark borders Canada on Hans Island. Each neighbour counts once, wherever the border is.</p><p>Disputed borders follow the game’s country catalog. The map is geographic context; very small borders may be too small to see. Use the Area selector to inspect overseas regions.</p><p>Easy checks every added country immediately. Hard keeps entries neutral until Submit my list. Repeated names or aliases earn no extra points. The scoreboard shows submitted rounds, the total neighbours asked (correct guesses and missed neighbours), and incorrect guesses. Totals update on submission, so the current question’s answer count stays hidden. Duplicate aliases are ignored in the totals. Completed countries are excluded from random picks, even after changing filters or reloading. Reset starts a fresh session for this difficulty. Countries with no land neighbours are excluded. All maps share the same zoom limits, zoom buttons and repeating east/west panning. Random country or Tab starts another question; unfinished answers are discarded without changing submitted scores.</p>`;
  el('border-rules').onclick=()=>showDialog('Which borders count?',borderPolicy);
+ const originalCoverage=el('coverage').onclick;el('coverage').onclick=()=>game==='water'?window.GeominatorWater.showInfo():originalCoverage();
  const originalAbout=el('about').onclick;
- el('about').onclick=()=>game==='map'?originalAbout():game==='borders'?showDialog('Bordering countries',borderPolicy):game==='shapes'?showDialog('Country shapes','<p>Identify the isolated country outline. North is up; each outline is scaled to fit. Country aliases and unaccented names are accepted. Submission ends the round and reveals the answer and its land neighbours.</p><p>Your score is correct answers / submitted rounds. Skipped drafts do not count. Submitted countries do not repeat until reset. The continent and category cards share your Countries selection. Tab selects another random country.</p>'):showDialog('Name the capitals',`<p>Choose a country on the map, click a capital pin, use the country picker, or ask for a random country. Type a capital using English letters and check your answer.</p><p>Accents, spaces, hyphens and punctuation are optional. Common English spellings are accepted. For countries with more than one capital, any listed capital is accepted; all capital pins are shown. Special cases are explained after an answer is revealed.</p><p>Correct answers earn one point per country. Wrong answers can be retried. Uncover shows the capital and marks it completed without a point. Try this country again removes that completion. Random picks use your capital filters and skip completed countries. Progress is separate from the country games and saved on this device.</p><p>Tab selects another random country in every game. Shift+Tab navigates controls. Dialogs and selection menus retain normal keyboard navigation. All maps use the same zoom limits, zoom buttons and repeating east/west navigation; random selections keep your zoom level.</p>`);
+ el('about').onclick=()=>game==='water'?window.GeominatorWater.showInfo():game==='map'?originalAbout():game==='borders'?showDialog('Bordering countries',borderPolicy):game==='shapes'?showDialog('Country shapes','<p>Identify the isolated country outline. North is up; each outline is scaled to fit. Country aliases and unaccented names are accepted. Submission ends the round and reveals the answer and its land neighbours.</p><p>Your score is correct answers / submitted rounds. Skipped drafts do not count. Submitted countries do not repeat until reset. The continent and category cards share your Countries selection. Tab selects another random country.</p>'):showDialog('Name the capitals',`<p>Choose a country on the map, click a capital pin, use the country picker, or ask for a random country. Type a capital using English letters and check your answer.</p><p>Accents, spaces, hyphens and punctuation are optional. Common English spellings are accepted. For countries with more than one capital, any listed capital is accepted; all capital pins are shown. Special cases are explained after an answer is revealed.</p><p>Correct answers earn one point per country. Wrong answers can be retried. Uncover shows the capital and marks it completed without a point. Try this country again removes that completion. Random picks use your capital filters and skip completed countries. Progress is separate from the country games and saved on this device.</p><p>Tab selects another random country in every game. Shift+Tab navigates controls. Dialogs and selection menus retain normal keyboard navigation. All maps use the same zoom limits, zoom buttons and repeating east/west navigation; random selections keep your zoom level.</p>`);
  function newBorderRound(){
   const next=pick(border().remaining(pool()),border().current?.id);
   if(!next){if(!border().current?.done||!pool().some(c=>c.id===border().current.id))border().current=null;el('border-input').value='';el('border-feedback').textContent=pool().length?'All countries in this selection are complete. Change filters or reset to play again.':'No countries with land neighbours match these filters.';renderBorder();persist();syncFilters();return;}
@@ -294,7 +302,7 @@
   try{
    const responses=await Promise.all([fetch('countries.json?v=16'),fetch('mode-data.json?v=23')]);if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
    const [world,modeData]=await Promise.all(responses.map(r=>r.json()));metadata=modeData;features=world.countries.map(orientGeometry);background=world.background.map(orientGeometry);catalog=core.makeCatalog(features,metadata);
-   borderGames={easy:new core.BorderGame(catalog,saved.borders?.easy),hard:new core.BorderGame(catalog,saved.borders?.hard)};capitalGame=new core.CapitalGame(catalog,saved.capitals);shapeGame=new core.ShapeGame(catalog,saved.shapes);ready=true;setGame(game);
+   borderGames={easy:new core.BorderGame(catalog,saved.borders?.easy),hard:new core.BorderGame(catalog,saved.borders?.hard)};capitalGame=new core.CapitalGame(catalog,saved.capitals);shapeGame=new core.ShapeGame(catalog,saved.shapes);await window.GeominatorWater.initialize(world);ready=true;setGame(game);
   }catch(error){console.error(error);el('mode-load-status').hidden=false;el('mode-load-status').textContent='The new games couldn’t load. Refresh to try again. The original country map is still available.';}
  }
  initialize();
