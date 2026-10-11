@@ -65,3 +65,15 @@ ledger.start('PRT');ledger.add('Spain');ledger.finish();assert.deepEqual(ledger.
 const loop=new BorderGame(catalog),seen=new Set();while(loop.remaining().length){const c=loop.remaining()[0];assert.equal(seen.has(c.id),false);seen.add(c.id);loop.start(c.id);loop.finish();}assert.equal(seen.size,159);assert.deepEqual(loop.remaining(),[]);
 const legacyDraft=new BorderGame(catalog,{rounds:[{id:'DEU',entries:['France']}],current:{id:'DEU',entries:[],done:false}});assert.equal(legacyDraft.current,null,'A legacy repeated draft cannot replay a completed country');
 console.log('Border completion and statistics passed: no repeats through all 159 questions, filter exhaustion, reload, migration, and distinct correct/missed/incorrect totals.');
+
+// Country shapes count one submitted answer per round, preserve aliases and exhaust the pool.
+{
+ const {ShapeGame}=require('../dist/game-core.js');
+ const shapes=new ShapeGame(catalog);shapes.start('FRA');shapes.start('DEU');assert.deepEqual(shapes.score(),{correct:0,rounds:0});
+ assert.equal(shapes.submit('Germany'),true);assert.equal(shapes.submit('Germany'),null);assert.deepEqual(shapes.score(),{correct:1,rounds:1});
+ shapes.start('FRA');assert.equal(shapes.submit('Brazil'),false);assert.deepEqual(shapes.score(),{correct:1,rounds:2});
+ const restored=new ShapeGame(catalog,JSON.parse(JSON.stringify(shapes.serialize())));assert.deepEqual(restored.score(),shapes.score());assert.throws(()=>restored.start('FRA'));
+ for(const c of restored.remaining()){restored.start(c.id);assert.equal(restored.submit(c.aliases.find(a=>normalize(a))||c.name),true);}
+ assert.equal(restored.remaining().length,0);assert.equal(restored.score().rounds,200);assert.equal(restored.score().correct,199);
+ console.log('Shape lifecycle passed: draft skips, aliases, single submission, correct/rounds, restoration and full 200-country no-repeat pool.');
+}

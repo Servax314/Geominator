@@ -25,3 +25,11 @@ for(const f of world.countries){
 }
 for(const x of [-100000,0,100000]){const constrained=settings.constrain(d3,d3.zoomIdentity.translate(x,99999).scale(3));const center=(500-constrained.x)/constrained.k;assert.ok(center>=0&&center<1000);assert.equal(constrained.y,150);}
 console.log('Shared map settings passed: all 200 focus transforms, preserved random scale, common zoom bounds and continuous horizontal panning.');
+
+for(const f of world.countries){
+ const projection=d3.geoMercator().rotate([-f.properties.point[0],0]).fitExtent([[85,55],[915,545]],f);
+ const outline=d3.geoPath(projection)(f);assert.ok(outline&&!/NaN|Infinity/.test(outline),f.properties.name+' silhouette');
+ const bounds=d3.geoPath(projection).bounds(f);assert.ok(bounds.flat().every(Number.isFinite));
+ assert.ok(Math.max(bounds[1][0]-bounds[0][0],bounds[1][1]-bounds[0][1])>480,'Useful visible outline '+f.properties.name);
+}
+console.log('All 200 isolated country outlines fit with finite, visible geometry.');

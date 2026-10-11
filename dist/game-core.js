@@ -47,6 +47,22 @@
   statistics(){const {points:correct,maximum:asked,rounds}=this.score();const incorrect=this.rounds.reduce((sum,round)=>sum+this.results(round).filter(r=>!r.correct&&!r.duplicate).length,0);return {rounds,asked,correct,missed:asked-correct,incorrect};}
   serialize(){return {rounds:this.rounds,current:this.current};}
  }
+ class ShapeGame{
+  constructor(catalog,snapshot={}){
+   this.catalog=catalog;this.rounds=[];this.current=null;
+   const used=new Set();
+   for(const r of Array.isArray(snapshot.rounds)?snapshot.rounds:[])if(this.country(r.id)&&typeof r.answer==='string'&&!used.has(r.id)){used.add(r.id);this.rounds.push({...this.judge(r.id,r.answer),done:true});}
+   const r=snapshot.current;
+   if(r&&this.country(r.id)&&(!used.has(r.id)||r.done))this.current=r.done?{...this.judge(r.id,String(r.answer||'')),done:true}:{id:r.id,done:false};
+  }
+  country(id){return this.catalog.find(c=>c.id===id);}
+  judge(id,answer){const c=this.country(id);return {id,answer,correct:[c.name,...c.aliases].some(a=>normalize(a)===normalize(answer))};}
+  remaining(candidates=this.catalog){const used=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>!used.has(c.id));}
+  start(id){if(!this.country(id)||!this.remaining().some(c=>c.id===id))throw new Error('Country unavailable');this.current={id,done:false};}
+  submit(answer){if(!this.current||this.current.done||!normalize(answer))return null;this.current={...this.judge(this.current.id,String(answer).trim()),done:true};this.rounds.push({...this.current});return this.current.correct;}
+  score(){return {correct:this.rounds.filter(r=>r.correct).length,rounds:this.rounds.length};}
+  serialize(){return {rounds:this.rounds,current:this.current};}
+ }
  class CapitalGame{
   constructor(catalog,snapshot={}){
    this.catalog=catalog;this.answers={};
@@ -63,6 +79,6 @@
   reveal(){if(this.selected&&!this.answers[this.selected])this.answers[this.selected]='revealed';}
   serialize(){return {answers:this.answers,selected:this.selected};}
  }
- const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame};
+ const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorGames=api;
 })(typeof globalThis==='object'?globalThis:this);

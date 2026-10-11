@@ -2,6 +2,15 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:8,label:'2.3',date:'2026-10-11',title:'Recognise shapes, review your neighbours',changes:[
+   'Border correction maps now show correct neighbours in green, missed neighbours in orange, and incorrect guesses in red when they identify a real country.',
+   'New Country shapes game in Countries: identify an isolated outline, then reveal the answer and its neighbours after submission.',
+   'Shape scores show correct answers / submitted rounds. Random country and Tab skip unfinished questions without scoring; completed countries do not repeat. The shared continent and category cards work here too.'
+  ],developerNotes:[
+   'ShapeGame persists independently within geominator-games-v1, checks existing country aliases, and counts exactly one submission per round. Existing country, capital and border progress is retained.',
+   'Submitted border outcomes color both catalog geometry and sovereign-owned background territories. Duplicate aliases never turn a correctly guessed neighbour red; unknown names have no map highlight.',
+   'All 200 isolated outlines fit with north up. Shape maps reuse shared zoom limits and controls; neighbour context and names appear only after submission. Model, geometry and real-D3 DOM checks cover scoring, reveal timing, no-repeat selection and outcome colors. Browser visual QA is unavailable in this environment.'
+  ]},
   {version:7,label:'2.2',date:'2026-10-09',title:'Fresh questions and clearer border stats',changes:[
    'Bordering countries no longer selects countries already submitted in the current difficulty’s session, including after changing filters or reloading. Completed selections offer a filter change or reset.',
    'The border scoreboard now shows rounds, bordering countries asked with correct and missed counts, and incorrect guesses.',

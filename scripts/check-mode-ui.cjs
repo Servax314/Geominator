@@ -41,6 +41,38 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  el('border-input').value='France';submit('border-form');const previousIncorrect=Number(el('border-incorrect-count').textContent);click('border-submit');assert.equal(Number(el('border-incorrect-count').textContent),previousIncorrect+1);
  assert.equal(el('border-random').disabled,true);assert.equal(el('border-next').disabled,true);const completedRounds=state().borders.hard.rounds.length;tab();assert.equal(state().borders.hard.rounds.length,completedRounds);assert.equal(state().borders.hard.current.id,'PNG');assert.equal(el('border-map-card').hidden,false);assert.match(el('border-feedback').textContent,/complete/);
  setFilter('continent',null);for(let i=0;i<20;i++){click('border-random');assert.equal(state().borders.hard.rounds.some(r=>r.id===state().borders.hard.current.id),false,'Submitted countries never reappear');}
+ // Submitted map results: correct, missed, resolvable incorrect, unknown and duplicate alias.
+ const world=require('../dist/countries.json'),data=require('../dist/mode-data.json');
+ click('border-random');let selected=state().borders.hard.current.id;
+ while(data.countries[selected].borders.length<2){click('border-random');selected=state().borders.hard.current.id;}
+ const neighbours=data.countries[selected].borders,correctId=neighbours[0],missedId=neighbours[1],wrongId=world.countries.find(f=>f.properties.id!==selected&&!neighbours.includes(f.properties.id)).properties.id;
+ const names=id=>world.countries.find(f=>f.properties.id===id).properties;
+ for(const name of [names(correctId).name,names(wrongId).name,'unknown planet',...names(correctId).aliases.slice(0,1)]){el('border-input').value=name;submit('border-form');}
+ click('border-submit');
+ const pathsFor=(map,id)=>Array.from(el(map).querySelectorAll('.mode-country')).filter(p=>p.__data__.properties.id===id);
+ assert.ok(pathsFor('border-map',correctId).every(p=>p.classList.contains('guess-correct')&&!p.classList.contains('guess-incorrect')));
+ assert.ok(pathsFor('border-map',missedId).every(p=>p.classList.contains('guess-missed')));
+ assert.ok(pathsFor('border-map',wrongId).every(p=>p.classList.contains('guess-incorrect')));
+ assert.equal(el('border-map').querySelectorAll('.guess-incorrect').length,3,'Only resolvable wrong country is painted red');
+ click('game-shapes');setFilter('continent',null);setFilter('category',null);
+ assert.equal(el('shape-workspace').hidden,false);assert.equal(sidebarCards[0].parentNode,el('shape-sidebar'));
+ assert.equal(el('shape-map-card').hidden,true);assert.equal(el('shape-revealed').hidden,true);assert.equal(el('shape-score').textContent,'0 / 0');
+ assert.equal(el('shape-outline').querySelectorAll('path').length,1);assert.equal(el('shape-outline').querySelector('title'),null);
+ const firstShape=state().shapes.current.id;click('shape-random');assert.notEqual(state().shapes.current.id,firstShape);assert.equal(state().shapes.rounds.length,0);
+ assert.equal(tab('shape-input'),true);const shapeId=state().shapes.current.id;
+ const outlineScale=el('shape-outline').__zoom.k;click('shape-outline-zoom-in');assert.ok(el('shape-outline').__zoom.k>outlineScale);click('shape-outline-reset');assert.equal(el('shape-outline').__zoom.k,1);
+ el('shape-input').value=names(shapeId).aliases.find(a=>/[a-z]/i.test(a))||names(shapeId).name;submit('shape-form');
+ assert.equal(el('shape-score').textContent,'1 / 1');assert.equal(el('shape-map-card').hidden,false);assert.equal(el('shape-outline-card').hidden,true);assert.equal(el('shape-answer').textContent,names(shapeId).name);
+ assert.equal(el('shape-neighbours').children.length,data.countries[shapeId].borders.length||1);
+ assert.ok(pathsFor('shape-map',shapeId).every(p=>p.classList.contains('selected')));
+ for(const id of data.countries[shapeId].borders)assert.ok(pathsFor('shape-map',id).every(p=>p.classList.contains('neighbour')));
+ submit('shape-form');assert.equal(el('shape-score').textContent,'1 / 1','One scored submission per question');
+ click('shape-next');assert.notEqual(state().shapes.current.id,shapeId);assert.equal(el('shape-map-card').hidden,true);assert.equal(el('shape-revealed').hidden,true);
+ el('shape-input').value='not a country';submit('shape-form');assert.equal(el('shape-score').textContent,'1 / 2');assert.match(el('shape-feedback').textContent,/The country is/);
+ const shapeZoom=el('shape-map').__zoom.k;click('shape-zoom-in');assert.ok(el('shape-map').__zoom.k>=shapeZoom);click('shape-map-reset');assert.equal(el('shape-map').__zoom.k,1);
+ setFilter('category','islands');assert.ok(!data.countries[state().shapes.current.id].borders.length,'Islands are playable in shapes');el('shape-input').value=names(state().shapes.current.id).name;submit('shape-form');assert.match(el('shape-neighbours').textContent,/No international land neighbours/);
+ for(let i=0;i<8;i++){click('shape-random');assert.ok(!state().shapes.rounds.some(r=>r.id===state().shapes.current.id));}
+ setFilter('category',null);click('game-borders');
  const countrySnapshot=storage.get('geominator-countries-v1');click('mode-capitals');assert.equal(document.querySelector('[data-category="islands"]').getAttribute('aria-pressed'),'false','Capital filters are independent');assert.equal(sidebarCards[0].parentNode,el('capital-sidebar'));assert.equal(el('capital-workspace').hidden,false);assert.equal(el('border-workspace').hidden,true);assert.equal(el('capital-map').querySelectorAll('.mode-capital-pin').length,618);
  el('capital-picker').value='FRA';el('capital-picker').onchange();assert.equal(el('capital-country').textContent,'France');assert.equal(el('capital-form').hidden,false);assert.equal(el('capital-revealed').hidden,true);
  el('capital-input').value='Lyon';submit('capital-form');assert.equal(el('capital-input').getAttribute('aria-invalid'),'true');assert.equal(el('capital-form').hidden,false);
