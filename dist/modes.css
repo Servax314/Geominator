@@ -25,3 +25,5 @@
 @media(max-width:780px){.water-workspace .water-side{display:flex}.water-workspace #water-map{min-height:260px}.water-workspace .map-heading{gap:12px;flex-wrap:wrap}}
 
 .water-categories .continent-row{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px}.water-categories .continent-track,.water-categories .continent-fill{display:block}.water-workspace>.mode-map-card{position:sticky;top:20px}@media(max-width:780px){.water-workspace>.mode-map-card{position:relative;top:auto}}
+
+.game-timer-stats{grid-template-columns:1fr}.water-side #water-wrong-count{color:#e5ac98}.water-side .uncover-water{color:var(--gold);border-color:#796c4f;margin-block:4px}.water-side .capital-actions{gap:12px}

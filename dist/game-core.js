@@ -1,6 +1,13 @@
 (function(root){
  'use strict';
  const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+ class GameTimer{
+  constructor(snapshot={},now=()=>Date.now()){this.now=now;this.elapsedMs=Number.isFinite(snapshot?.elapsedMs)?Math.max(0,snapshot.elapsedMs):0;this.startedAt=Number.isFinite(snapshot?.startedAt)&&snapshot.startedAt>=0?snapshot.startedAt:null;}
+  start(){if(this.startedAt===null)this.startedAt=this.now();}
+  elapsed(){return this.elapsedMs+(this.startedAt===null?0:Math.max(0,this.now()-this.startedAt));}
+  stop(){this.elapsedMs=this.elapsed();this.startedAt=null;}
+  serialize(){return {elapsedMs:this.elapsedMs,startedAt:this.startedAt};}
+ }
  function makeCatalog(features,metadata){
   return features.map(feature=>({...feature.properties,...metadata.countries[feature.properties.id]}));
  }
@@ -15,7 +22,8 @@
   });
  }
  class BorderGame{
-  constructor(catalog,snapshot={}){
+  constructor(catalog,snapshot={},now=()=>Date.now()){
+   this.timer=new GameTimer(snapshot,now);
    this.catalog=catalog;this.rounds=[];this.current=null;
    for(const round of Array.isArray(snapshot.rounds)?snapshot.rounds:[]){
     if(this.country(round.id)&&Array.isArray(round.entries))this.rounds.push({id:round.id,entries:round.entries.filter(x=>typeof x==='string'),done:true});
@@ -31,13 +39,13 @@
    text=String(text).trim();
    if(!this.current||this.current.done||!normalize(text))return false;
    if(this.current.entries.some(entry=>normalize(entry)===normalize(text)))return false;
-   this.current.entries.push(text);return true;
+   this.timer.start();this.current.entries.push(text);return true;
   }
   remove(index){if(this.current&&!this.current.done)this.current.entries.splice(index,1);}
   results(round=this.current){return round?judgeBorders(this.country(round.id),round.entries,this.catalog):[];}
   finish(){
    if(!this.current||this.current.done)return false;
-   this.current.done=true;this.rounds.push({...this.current,entries:[...this.current.entries]});return true;
+   this.timer.start();this.current.done=true;this.rounds.push({...this.current,entries:[...this.current.entries]});if(!this.remaining().length)this.timer.stop();return true;
   }
   score(){
    let points=0,maximum=0;
@@ -45,10 +53,11 @@
    return {points,maximum,rounds:this.rounds.length};
   }
   statistics(){const {points:correct,maximum:asked,rounds}=this.score();const incorrect=this.rounds.reduce((sum,round)=>sum+this.results(round).filter(r=>!r.correct&&!r.duplicate).length,0);return {rounds,asked,correct,missed:asked-correct,incorrect};}
-  serialize(){return {rounds:this.rounds,current:this.current};}
+  serialize(){return {rounds:this.rounds,current:this.current,...this.timer.serialize()};}
  }
  class ShapeGame{
-  constructor(catalog,snapshot={}){
+  constructor(catalog,snapshot={},now=()=>Date.now()){
+   this.timer=new GameTimer(snapshot,now);
    this.catalog=catalog;this.rounds=[];this.current=null;
    const used=new Set();
    for(const r of Array.isArray(snapshot.rounds)?snapshot.rounds:[])if(this.country(r.id)&&typeof r.answer==='string'&&!used.has(r.id)){used.add(r.id);this.rounds.push({...this.judge(r.id,r.answer),done:true});}
@@ -59,26 +68,30 @@
   judge(id,answer){const c=this.country(id);return {id,answer,correct:[c.name,...c.aliases].some(a=>normalize(a)===normalize(answer))};}
   remaining(candidates=this.catalog){const used=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>!used.has(c.id));}
   start(id){if(!this.country(id)||!this.remaining().some(c=>c.id===id))throw new Error('Country unavailable');this.current={id,done:false};}
-  submit(answer){if(!this.current||this.current.done||!normalize(answer))return null;this.current={...this.judge(this.current.id,String(answer).trim()),done:true};this.rounds.push({...this.current});return this.current.correct;}
+  submit(answer){if(!this.current||this.current.done||!normalize(answer))return null;this.timer.start();this.current={...this.judge(this.current.id,String(answer).trim()),done:true};this.rounds.push({...this.current});if(!this.remaining().length)this.timer.stop();return this.current.correct;}
   score(){return {correct:this.rounds.filter(r=>r.correct).length,rounds:this.rounds.length};}
-  serialize(){return {rounds:this.rounds,current:this.current};}
+  serialize(){return {rounds:this.rounds,current:this.current,...this.timer.serialize()};}
  }
  class WaterGame{
-  constructor(catalog,snapshot={}){
+  constructor(catalog,snapshot={},now=()=>Date.now()){
+   this.timer=new GameTimer(snapshot,now);
    this.catalog=catalog;this.answers={};
    for(const [id,value] of Object.entries(snapshot.answers||{}))if(this.country(id)&&['correct','revealed'].includes(value))this.answers[id]=value;
    this.selected=this.country(snapshot.selected)?snapshot.selected:null;
+   this.wrong=new Set((Array.isArray(snapshot.wrong)?snapshot.wrong:[]).filter(id=>this.country(id)));for(const [id,value] of Object.entries(this.answers))if(value==='revealed')this.wrong.add(id);
   }
   country(id){return this.catalog.find(c=>c.id===id);}
   select(id){if(!this.country(id))throw new Error('Unknown water feature');this.selected=id;}
-  check(text){const c=this.country(this.selected),value=normalize(text);if(!c||this.answers[c.id]||!value)return null;const correct=[c.name,...c.aliases].some(a=>normalize(a)===value);if(correct)this.answers[c.id]='correct';return correct;}
-  reveal(){if(this.selected&&!this.answers[this.selected])this.answers[this.selected]='revealed';}
+  check(text){const c=this.country(this.selected),value=normalize(text);if(!c||this.answers[c.id]||!value)return null;this.timer.start();const correct=[c.name,...c.aliases].some(a=>normalize(a)===value);if(correct)this.answers[c.id]='correct';else this.wrong.add(c.id);if(!this.remaining().length)this.timer.stop();return correct;}
+  reveal(){if(this.selected&&!this.answers[this.selected]){this.timer.start();this.answers[this.selected]='revealed';this.wrong.add(this.selected);if(!this.remaining().length)this.timer.stop();}}
+  unguess(){if(!this.answers[this.selected])return false;delete this.answers[this.selected];this.timer.start();return true;}
   remaining(candidates=this.catalog){return candidates.filter(c=>!this.answers[c.id]);}
   score(candidates=this.catalog){return {correct:candidates.filter(c=>this.answers[c.id]==='correct').length,completed:candidates.filter(c=>this.answers[c.id]).length,total:candidates.length};}
-  serialize(){return {answers:this.answers,selected:this.selected};}
+  serialize(){return {answers:this.answers,selected:this.selected,wrong:[...this.wrong],...this.timer.serialize()};}
  }
  class CapitalGame{
-  constructor(catalog,snapshot={}){
+  constructor(catalog,snapshot={},now=()=>Date.now()){
+   this.timer=new GameTimer(snapshot,now);
    this.catalog=catalog;this.answers={};
    for(const [id,answer] of Object.entries(snapshot.answers||{}))if(catalog.some(c=>c.id===id)&&['correct','revealed'].includes(answer))this.answers[id]=answer;
    this.selected=catalog.some(c=>c.id===snapshot.selected)?snapshot.selected:null;
@@ -87,12 +100,13 @@
   check(text){
    const country=this.catalog.find(c=>c.id===this.selected);
    if(!country||this.answers[country.id]||!normalize(text))return null;
-   const correct=country.capitals.some(capital=>capital.aliases.some(a=>normalize(a)===normalize(text)));
-   if(correct)this.answers[country.id]='correct';return correct;
+   this.timer.start();const correct=country.capitals.some(capital=>capital.aliases.some(a=>normalize(a)===normalize(text)));
+   if(correct)this.answers[country.id]='correct';if(Object.keys(this.answers).length===this.catalog.length)this.timer.stop();return correct;
   }
-  reveal(){if(this.selected&&!this.answers[this.selected])this.answers[this.selected]='revealed';}
-  serialize(){return {answers:this.answers,selected:this.selected};}
+  reveal(){if(this.selected&&!this.answers[this.selected]){this.timer.start();this.answers[this.selected]='revealed';if(Object.keys(this.answers).length===this.catalog.length)this.timer.stop();}}
+  unguess(){if(!this.answers[this.selected])return false;delete this.answers[this.selected];this.timer.start();return true;}
+  serialize(){return {answers:this.answers,selected:this.selected,...this.timer.serialize()};}
  }
- const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame};
+ const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame,GameTimer};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorGames=api;
 })(typeof globalThis==='object'?globalThis:this);

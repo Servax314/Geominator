@@ -2,6 +2,15 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:10,label:'3.1',date:'2026-10-12',title:'Time elapsed in every game',changes:[
+   'Time elapsed now appears in every game, including capitals, shapes, Water, and both Easy and Hard border sessions.',
+   'Each game saves its own timer. It starts on your first answer, entry or uncover, continues across reloads, stops when the full game is complete, and clears on reset.',
+   'Water now shows a wrong count. Each feature missed or uncovered counts once, even if you later answer correctly. The Uncover button is easier to find beside the answer actions.'
+  ],developerNotes:[
+   'GameTimer adds elapsedMs/startedAt fields to existing mode snapshots without changing session keys or scores. New game timers follow the original country timer’s wall-clock behavior across reloads and mode changes. Capital and water unguess methods resume stopped completion timers.',
+   'WaterGame persists a validated set of wrong feature IDs. Revealed features from older saves migrate into this set; previously incorrect attempts were not stored and cannot be reconstructed. Older non-country snapshots start with zero elapsed time because no timing was recorded.',
+   'Timer lifecycle tests use an injected clock to cover first interaction, no start on selection/blank answers, independent games, reload, stop on full completion, retry resume and reset. DOM checks cover elapsed displays and Water wrong/uncover behavior. Browser visual QA is unavailable in this environment.'
+  ]},
   {version:9,label:'3.0',date:'2026-10-11',title:'Follow the water',changes:[
    'New Water mode: select a sea, river course or strait on the map, then type its name. Explore 71 seas, 48 rivers and 42 straits.',
    'Toggle Seas, Rivers and Straits independently in the Water sidebar to review any combination. Your selection controls the map and random picks.',

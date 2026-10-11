@@ -2,6 +2,18 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.1 — 2026-10-12: Time elapsed in every game
+
+- Time elapsed now appears in every game, including capitals, shapes, Water, and both Easy and Hard border sessions.
+- Each game saves its own timer. It starts on your first answer, entry or uncover, continues across reloads, stops when the full game is complete, and clears on reset.
+- Water now shows a wrong count. Each feature missed or uncovered counts once, even if you later answer correctly. The Uncover button is easier to find beside the answer actions.
+
+Developer notes:
+
+- GameTimer adds elapsedMs/startedAt fields to existing mode snapshots without changing session keys or scores. New game timers follow the original country timer’s wall-clock behavior across reloads and mode changes. Capital and water unguess methods resume stopped completion timers.
+- WaterGame persists a validated set of wrong feature IDs. Revealed features from older saves migrate into this set; previously incorrect attempts were not stored and cannot be reconstructed. Older non-country snapshots start with zero elapsed time because no timing was recorded.
+- Timer lifecycle tests use an injected clock to cover first interaction, no start on selection/blank answers, independent games, reload, stop on full completion, retry resume and reset. DOM checks cover elapsed displays and Water wrong/uncover behavior. Browser visual QA is unavailable in this environment.
+
 ## 3.0 — 2026-10-11: Follow the water
 
 - New Water mode: select a sea, river course or strait on the map, then type its name. Explore 71 seas, 48 rivers and 42 straits.
