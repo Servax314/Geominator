@@ -21,7 +21,7 @@ assert.equal(borders.results().filter(r=>r.duplicate).length,1);
 assert.deepEqual(borders.score(),{points:0,maximum:0,rounds:0},'Open rounds do not enter completed totals');
 borders.finish();assert.equal(borders.score().points,2);assert.equal(borders.score().maximum,9);
 assert.equal(borders.finish(),false);assert.equal(borders.add('Austria'),false);assert.equal(borders.score().maximum,9,'Double submission cannot inflate the score');
-assert.throws(()=>borders.start('JPN'),/land neighbours/,'Islands cannot become border questions');
+assert.throws(()=>borders.start('JPN'),/neighbours/,'Islands cannot become border questions');
 borders.start('PRT');borders.add('Spain');borders.finish();assert.deepEqual(borders.score(),{points:3,maximum:10,rounds:2});
 borders.start('ITA');borders.add('Austria');borders.add('Brazil');borders.remove(1);assert.equal(borders.current.entries.length,1);
 const restored=new BorderGame(catalog,JSON.parse(JSON.stringify(borders.serialize())));assert.deepEqual(restored.serialize(),borders.serialize());assert.deepEqual(restored.score(),borders.score());
@@ -46,7 +46,7 @@ console.log('Modes checks passed: all 200 catalogs, symmetric borders, category 
 assert.deepEqual(byId.get('LKA').borders,[],'Sri Lanka has no land neighbours');
 assert.equal(byId.get('IND').borders.includes('LKA'),false,'India–Sri Lanka is a maritime boundary');
 assert.ok(categories.find(c=>c.id==='islands').countryIds.includes('LKA'));
-assert.throws(()=>new BorderGame(catalog).start('LKA'),/land neighbours/);
+assert.throws(()=>new BorderGame(catalog).start('LKA'),/neighbours/);
 const migratedSriLanka=new BorderGame(catalog,{current:{id:'LKA',entries:['India'],done:false}});
 assert.equal(migratedSriLanka.current,null,'An old Sri Lankan question is cleared on restore');
 const indianRound=new BorderGame(catalog);indianRound.start('IND');indianRound.add('Sri Lanka');assert.equal(indianRound.results()[0].correct,false);indianRound.finish();assert.equal(indianRound.score().maximum,6);

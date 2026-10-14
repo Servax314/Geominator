@@ -14,10 +14,10 @@ for(const f of data.features){
   for(let i=1;i<line.length;i++){const length=d3.geoDistance(line[i-1],line[i]);if(distance+length>=half){point=d3.geoInterpolate(line[i-1],line[i])((half-distance)/length);break;}distance+=length;}
  }else{
   point=d3.geoCentroid(f);
-  if(isLand(point)){
+  if(p.category==='lakes'?!d3.geoContains(f,point):isLand(point)){
    const center=point;let found=false;
    for(const radius of [.01,.02,.04,.08,.16,.32,.64,1.28,2.56,5.12,10.24]){
-    for(let angle=0;angle<360;angle+=15){const a=angle*Math.PI/180,candidate=[((center[0]+radius*Math.cos(a)/Math.max(.15,Math.cos(center[1]*Math.PI/180))+540)%360)-180,center[1]+radius*Math.sin(a)];if(candidate[1]>=-90&&candidate[1]<=90&&d3.geoContains(f,candidate)&&!isLand(candidate)){point=candidate;found=true;break;}}
+    for(let angle=0;angle<360;angle+=15){const a=angle*Math.PI/180,candidate=[((center[0]+radius*Math.cos(a)/Math.max(.15,Math.cos(center[1]*Math.PI/180))+540)%360)-180,center[1]+radius*Math.sin(a)];if(candidate[1]>=-90&&candidate[1]<=90&&d3.geoContains(f,candidate)&&(p.category==='lakes'||!isLand(candidate))){point=candidate;found=true;break;}}
     if(found)break;
    }
    if(!found)throw Error('No water locator for '+p.name);adjusted.push(p.name);

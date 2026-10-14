@@ -2,6 +2,16 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:11,label:'3.2',date:'2026-10-14',title:'Coastal neighbours, lakes and gulfs',changes:[
+   'Bordering countries & waters now asks for land neighbours plus coastal seas and ocean basins. Italy includes the Mediterranean Sea; regional names such as Adriatic or Tyrrhenian count under the same sea without duplicate points.',
+   'Islands are now playable through their water neighbours. Submitted-round scoring and correction maps include water answers, with green correct, orange missed and red incorrect results. Older submitted rounds keep their original question lists and totals; reset to revisit completed countries with waters.',
+   'Water gains independently selectable Major lakes and Major gulfs categories: 42 lakes and 22 gulfs. The Caspian appears in both Seas and Major lakes with one shared answer and one point. The collection now contains 224 distinct features.'
+  ],developerNotes:[
+   'dist/coastal-data.json defines reviewed principal-country/archipelago coastal groups, regional aliases and five ocean geometries. Distant overseas dependencies do not add coastal answers; sovereign overseas land-border rules are retained. Natural Earth geometry and geographic source references are recorded.',
+   'BorderGame receives a separate water catalog and freezes targets/coastal policy on each round. Legacy submitted rounds remain land-only, retaining scores and incorrect counts; unfinished drafts adopt the expanded question. All 200 country IDs are now eligible and submitted countries still never repeat.',
+   'Water category membership supports multiple types for the existing Caspian ID. Existing answers, wrong history and timers are preserved. Lake polygons render above land; gulfs render as marine areas. Previously all-enabled category selections include the additions; customized selections are retained.',
+   'extend-water-data.py and build-coastal-data.py record selected features and source hashes. Forty-two lake questions include the Caspian and one grouped Aral Sea question; 22 reviewed gulfs use Natural Earth marine polygons. Model, geometry and real-D3 DOM checks cover alias deduplication, historical totals, islands, water correction colors, lake/gulf filters, shared Caspian scoring and existing game/timer regressions. Browser visual QA is unavailable in this environment.'
+  ]},
   {version:10,label:'3.1',date:'2026-10-12',title:'Time elapsed in every game',changes:[
    'Time elapsed now appears in every game, including capitals, shapes, Water, and both Easy and Hard border sessions.',
    'Each game saves its own timer. It starts on your first answer, entry or uncover, continues across reloads, stops when the full game is complete, and clears on reset.',

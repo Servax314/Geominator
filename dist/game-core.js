@@ -11,30 +11,35 @@
  function makeCatalog(features,metadata){
   return features.map(feature=>({...feature.properties,...metadata.countries[feature.properties.id]}));
  }
- function judgeBorders(country,entries,catalog){
-  const used=new Set();
+ function judgeBorders(country,entries,catalog,waters=[],targets=country.borders){
+  const used=new Set(),answers=[...catalog,...waters];
   return entries.map(text=>{
-   const value=normalize(text),match=catalog.find(c=>[c.name,...c.aliases].some(a=>normalize(a)===value));
-   const id=match?.id||null,duplicate=id?used.has(id):false;
-   const correct=!!id&&country.borders.includes(id)&&!duplicate;
+   const value=normalize(text),match=answers.find(c=>[c.name,...c.aliases].some(a=>normalize(a)===value));
+   const textAlias=waters.length?Object.entries(country.coastalTextAliases||{}).find(([name])=>normalize(name)===value)?.[1]:null;
+   const mapId=match?.id||textAlias||null,id=country.coastalAlternatives?.[mapId]||mapId,duplicate=id?used.has(id):false;
+   const correct=!!id&&targets.includes(id)&&!duplicate;
    if(id)used.add(id);
-   return {text,id,correct,duplicate,name:match?.name||text};
+   return {text,id,mapId,correct,duplicate,name:answers.find(c=>c.id===id)?.name||text};
   });
  }
  class BorderGame{
-  constructor(catalog,snapshot={},now=()=>Date.now()){
+  constructor(catalog,snapshot={},now=()=>Date.now(),waters=[]){
    this.timer=new GameTimer(snapshot,now);
-   this.catalog=catalog;this.rounds=[];this.current=null;
+   this.catalog=catalog;this.waters=waters;this.rounds=[];this.current=null;
    for(const round of Array.isArray(snapshot.rounds)?snapshot.rounds:[]){
-    if(this.country(round.id)&&Array.isArray(round.entries))this.rounds.push({id:round.id,entries:round.entries.filter(x=>typeof x==='string'),done:true});
+    if(this.country(round.id)&&Array.isArray(round.entries))this.rounds.push({id:round.id,entries:round.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(round.targets,this.country(round.id).borders),coastal:round.coastal??(Array.isArray(round.targets)&&waters.length>0),done:true});
    }
    const current=snapshot.current;
-   if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current=this.country(current.id).borders.length?{id:current.id,entries:current.entries.filter(x=>typeof x==='string'),done:!!current.done}:null;
+   if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current=this.targetsFor(current.id).length?{id:current.id,entries:current.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(current.targets,current.done?this.country(current.id).borders:this.targetsFor(current.id)),coastal:current.coastal??((!current.done||Array.isArray(current.targets))&&waters.length>0),done:!!current.done}:null;
    if(this.current&&!this.current.done&&this.rounds.some(r=>r.id===this.current.id))this.current=null;
   }
   country(id){return this.catalog.find(c=>c.id===id);}
-  remaining(candidates=this.catalog){const completed=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>c.borders.length&&!completed.has(c.id));}
-  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.country(id).borders.length)throw new Error('Choose a country with land neighbours');if(this.rounds.some(r=>r.id===id))throw new Error('Country already completed');this.current={id,entries:[],done:false};return this.current;}
+  cleanTargets(ids,fallback){return [...new Set((Array.isArray(ids)?ids:fallback).filter(id=>this.catalog.some(c=>c.id===id)||this.waters.some(w=>w.id===id)))];}
+  targetsFor(id){const c=this.country(id);return c?[...c.borders,...(c.coastalWaters||[]).filter(id=>this.waters.some(w=>w.id===id))]:[];}
+  targets(round=this.current){return round?.targets||this.country(round?.id)?.borders||[];}
+  answer(id){return this.country(id)||this.waters.find(w=>w.id===id);}
+  remaining(candidates=this.catalog){const completed=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>this.targetsFor(c.id).length&&!completed.has(c.id));}
+  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.targetsFor(id).length)throw new Error('Choose a country with neighbours');if(this.rounds.some(r=>r.id===id))throw new Error('Country already completed');this.current={id,entries:[],targets:this.targetsFor(id),coastal:this.waters.length>0,done:false};return this.current;}
   add(text){
    text=String(text).trim();
    if(!this.current||this.current.done||!normalize(text))return false;
@@ -42,14 +47,14 @@
    this.timer.start();this.current.entries.push(text);return true;
   }
   remove(index){if(this.current&&!this.current.done)this.current.entries.splice(index,1);}
-  results(round=this.current){return round?judgeBorders(this.country(round.id),round.entries,this.catalog):[];}
+  results(round=this.current){return round?judgeBorders(this.country(round.id),round.entries,this.catalog,round.coastal===false?[]:this.waters,this.targets(round)):[];}
   finish(){
    if(!this.current||this.current.done)return false;
    this.timer.start();this.current.done=true;this.rounds.push({...this.current,entries:[...this.current.entries]});if(!this.remaining().length)this.timer.stop();return true;
   }
   score(){
    let points=0,maximum=0;
-   for(const round of this.rounds){points+=this.results(round).filter(r=>r.correct).length;maximum+=this.country(round.id).borders.length;}
+   for(const round of this.rounds){points+=this.results(round).filter(r=>r.correct).length;maximum+=this.targets(round).length;}
    return {points,maximum,rounds:this.rounds.length};
   }
   statistics(){const {points:correct,maximum:asked,rounds}=this.score();const incorrect=this.rounds.reduce((sum,round)=>sum+this.results(round).filter(r=>!r.correct&&!r.duplicate).length,0);return {rounds,asked,correct,missed:asked-correct,incorrect};}
