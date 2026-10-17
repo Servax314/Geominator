@@ -13,7 +13,7 @@
 #country-preview.revealed :is(path, circle) { fill: #d99c85; }
 
 /* A quiet input border keeps the answer ready without a focus ring around the card. */
-#country-name:focus { outline: none; border-color: var(--green); caret-color: var(--green); }
+#quiz-input:focus { outline: none; border-color: var(--green); caret-color: var(--green); }
 #guess-form { margin-top: 16px; }
 #check-button:disabled { opacity: .45; cursor: default; }
 .answer-shortcut { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 10px 0 0; }
@@ -27,7 +27,7 @@
 .resume-actions > span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 @media(max-width:480px) { .resume-notice { left: 16px; bottom: 16px; } }
 
-#country-name[aria-invalid="true"] { border-color: #f2b1a0; box-shadow: 0 0 0 3px #f2b1a033; }
+#quiz-input[aria-invalid="true"] { border-color: #f2b1a0; box-shadow: 0 0 0 3px #f2b1a033; }
 
 
 

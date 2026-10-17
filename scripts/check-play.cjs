@@ -30,11 +30,11 @@ const run=source=>vm.runInContext(source,context);
 const catalog=JSON.parse(fs.readFileSync(require.resolve('../dist/countries.json'),'utf8')).countries;
 context.catalog=catalog.map(country=>({...country,geometry:null}));
 run('countries=catalog;byId=new Map(countries.map(c=>[c.properties.id,c]));');
-run('clearSelection()');assert.equal(element('guess-form').hidden,true);assert.equal(element('country-name').disabled,true);
+run('clearSelection()');assert.equal(element('guess-form').hidden,true);assert.equal(element('quiz-input').disabled,true);
 
 values=[0xffffffff,4];assert.equal(run('randomIndex(3)'),1,'Biased tail values must be redrawn');
 run('randomCountry()');const first=run('selected.properties.id');
-assert.equal(element('guess-form').hidden,false);assert.equal(element('country-name').disabled,false);
+assert.equal(element('guess-form').hidden,false);assert.equal(element('quiz-input').disabled,false);
 run('randomCountry()');assert.notEqual(run('selected.properties.id'),first,'Skip the current country when alternatives remain');
 const beforeMiss=run('selected.properties.id');assert.equal(run("submitGuess('not a country').correct"),false);
 assert.equal(run('selected.properties.id'),beforeMiss,'An incorrect answer stays available for retry');
@@ -43,12 +43,12 @@ assert.equal(run('submitGuess(selected.properties.aliases[0]).name'),oldName,'Re
 assert.equal(run('selected.properties.id'),beforeMiss,'A correct guess keeps the country selected');assert.equal(run('solved.has(selected.properties.id)'),true);
 assert.equal(element('question').textContent,oldName);assert.equal(element('unguess-country').hidden,false);
 assert.equal(document.activeElement.id,'answer-card');
-assert.equal(element('guess-form').hidden,true,'A guessed country has no answer form');assert.equal(element('country-name').disabled,true);
+assert.equal(element('guess-form').hidden,true,'A guessed country has no answer form');assert.equal(element('quiz-input').disabled,true);
 const completedCount=run('solved.size'),wrongCount=run('wrong.size');
 listeners.get('guess-form:submit')({preventDefault(){}});
 assert.equal(run('selected.properties.id'),beforeMiss,'Repeated Enter keeps a completed country selected');
 assert.equal(run('solved.size'),completedCount);assert.equal(run('wrong.size'),wrongCount);
-element('country-name').value='another answer';listeners.get('country-name:input')();
+element('quiz-input').value='another answer';listeners.get('quiz-input:input')();
 assert.equal(run('selected.properties.id'),beforeMiss,'Typing does not skip a completed country');
 run('randomCountry()');
 const beforeUncover=run('selected.properties.id'),uncoverName=run('selected.properties.name');
@@ -63,13 +63,13 @@ assert.equal(run('unguessCountry().changed'),true);assert.equal(run('selected.pr
 assert.equal(run('revealed.has(selected.properties.id)'),false);assert.equal(element('check-button').disabled,false);
 assert.equal(element('guess-form').hidden,false,'Unguessing restores the answer form');
 
-for(const target of ['country-name','zoom-in','clear-selection']){
+for(const target of ['quiz-input','zoom-in','clear-selection']){
  let prevented=false;const before=run('selected.properties.id');
  listeners.get('keydown')({key:'Tab',target:element(target),preventDefault(){prevented=true;}});
- assert.equal(prevented,true);assert.notEqual(run('selected.properties.id'),before);assert.equal(document.activeElement.id,'country-name');
+ assert.equal(prevented,true);assert.notEqual(run('selected.properties.id'),before);assert.equal(document.activeElement.id,'quiz-input');
 }
 let prevented=false;
-listeners.get('keydown')({key:'Tab',shiftKey:true,target:element('country-name'),preventDefault(){prevented=true;}});
+listeners.get('keydown')({key:'Tab',shiftKey:true,target:element('quiz-input'),preventDefault(){prevented=true;}});
 assert.equal(prevented,false,'Shift+Tab keeps normal control navigation');
 element('info-dialog').open=true;
 listeners.get('keydown')({key:'Tab',target:element('close-dialog'),preventDefault(){prevented=true;}});
@@ -154,8 +154,8 @@ for(let i=0;i<catalog.length;i++){
  if(i<catalog.length-1)run('randomCountry()');
 }
 assert.equal(seen.size,200);assert.equal(run('solved.size'),200);assert.equal(run('session.startedAt'),null);
-assert.equal(run('randomCountry().selected'),false);assert.equal(element('country-name').disabled,true);
-assert.equal(run('unguessCountry().changed'),true);assert.equal(element('country-name').disabled,false);
+assert.equal(run('randomCountry().selected'),false);assert.equal(element('quiz-input').disabled,true);
+assert.equal(run('unguessCountry().changed'),true);assert.equal(element('quiz-input').disabled,false);
 assert.equal(run('randomCountry().selected'),true,'The sole remaining country stays playable');
 run('session.reset();clearSelection();pastSession={snapshot:{solved:["FRA"],wrong:["MCO"],revealed:[],startedAt:Date.now()-5000},until:Date.now()+15000};showResumeOffer();');
 assert.equal(element('resume-notice').hidden,false);assert.equal(element('resume-countdown').textContent,15);

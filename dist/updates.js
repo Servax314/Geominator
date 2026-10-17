@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:13,label:'3.3.1',date:'2026-10-17',title:'Fewer unwanted typing suggestions',changes:[
+   'Quiz answer fields now ask browsers to turn off saved form suggestions, autocorrection and predictive text across all games.',
+   'Answer labels and prompts no longer resemble contact-name or address fields. Typing, accents, Enter to submit and Tab to randomize work as before.'
+  ],developerNotes:[
+   'The map input is now quiz-input / quiz-response, with neutral answer labels and placeholders. app.js, style.css and the play checks use the new ID; quiz storage and country IDs are unchanged.',
+   'All five answer forms and fields use autocomplete=off. Text fields additionally set autocorrect=off, autocapitalize=off, spellcheck=false and writingsuggestions=false. These are browser hints, not a guarantee: Safari may ignore autocomplete=off for its own AutoFill settings. No hidden decoy fields or password-autofill workarounds are used.'
+  ]},
   {version:12,label:'3.3',date:'2026-10-17',title:'Separate seas, accurate coastal answers',changes:[
    'Each named coastal sea, gulf or ocean now earns its own point. For Turkey, Aegean Sea, Sea of Marmara, Mediterranean Sea and Black Sea are separate answers. Naming one never completes another.',
    'Correction maps mark only the waters you actually guessed in green. Missed waters remain orange. Alternative names for the same feature are shown as already counted, without a red error.',

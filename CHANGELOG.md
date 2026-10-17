@@ -2,6 +2,16 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.3.1 — 2026-10-17: Fewer unwanted typing suggestions
+
+- Quiz answer fields now ask browsers to turn off saved form suggestions, autocorrection and predictive text across all games.
+- Answer labels and prompts no longer resemble contact-name or address fields. Typing, accents, Enter to submit and Tab to randomize work as before.
+
+Developer notes:
+
+- The map input is now quiz-input / quiz-response, with neutral answer labels and placeholders. app.js, style.css and the play checks use the new ID; quiz storage and country IDs are unchanged.
+- All five answer forms and fields use autocomplete=off. Text fields additionally set autocorrect=off, autocapitalize=off, spellcheck=false and writingsuggestions=false. These are browser hints, not a guarantee: Safari may ignore autocomplete=off for its own AutoFill settings. No hidden decoy fields or password-autofill workarounds are used.
+
 ## 3.3 — 2026-10-17: Separate seas, accurate coastal answers
 
 - Each named coastal sea, gulf or ocean now earns its own point. For Turkey, Aegean Sea, Sea of Marmara, Mediterranean Sea and Black Sea are separate answers. Naming one never completes another.

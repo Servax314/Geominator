@@ -53,7 +53,7 @@ function updateProgress(){
  if(n===total&&total)$('map-hint').textContent='The whole world, completed';
  updateTimer();
 }
-function focusAnswer(){if(window.GeominatorModes?.activeGame&&window.GeominatorModes.activeGame!=='map')return;if(document.activeElement?.closest?.('.game-navigation,.mode-switch'))return;if(!$('info-dialog').open)(!$('country-name').disabled?$('country-name'):$('answer-card')).focus({preventScroll:true});}
+function focusAnswer(){if(window.GeominatorModes?.activeGame&&window.GeominatorModes.activeGame!=='map')return;if(document.activeElement?.closest?.('.game-navigation,.mode-switch'))return;if(!$('info-dialog').open)(!$('quiz-input').disabled?$('quiz-input'):$('answer-card')).focus({preventScroll:true});}
 function stopAnswerAnimation(){
  answerAnimation?.cancel();answerAnimation=null;clearTimeout(answerAnimationTimer);answerAnimationTimer=null;
  $('answer-card').removeAttribute('data-success');
@@ -62,7 +62,7 @@ function animateAnswer(correct){
  stopAnswerAnimation();
  // CSS choreographs the celebration and supplies a still version for reduced motion.
  if(correct){const card=$('answer-card');card.setAttribute('data-success','true');answerAnimationTimer=setTimeout(()=>{card.removeAttribute('data-success');answerAnimationTimer=null;},1300);return;}
- const target=$('country-name');
+ const target=$('quiz-input');
  if(!target.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const frames=[
   {transform:'translateX(0)'},{transform:'translateX(-11px)'},{transform:'translateX(10px)'},
@@ -74,12 +74,12 @@ function animateAnswer(correct){
 function updateAnswerInput(){
  const available=!!selected&&!solved.has(selected.properties.id);
  $('guess-form').hidden=!available;
- $('country-name').disabled=!available;
- $('country-name').placeholder='Enter a country name';
+ $('quiz-input').disabled=!available;
+ $('quiz-input').placeholder='Type your answer';
  $('check-button').disabled=!available;
  $('answer-shortcut').textContent=available?'Tab: random country · Enter: check answer':'Tab: random country';
 }
-function clearSelection(){stopAnswerAnimation();selected=null;$('selected-state').hidden=true;$('empty-state').hidden=false;$('answer-eyebrow').textContent='YOUR NEXT DISCOVERY';$('map-hint').textContent=solved.size===countries.length&&countries.length?'The whole world, completed':'Click any country to begin';$('country-name').value='';$('country-name').removeAttribute('aria-invalid');$('feedback').textContent='';for(const id of ['uncover-country','unguess-country'])$(id).hidden=true;updateProgress();updateAnswerInput();focusAnswer();}
+function clearSelection(){stopAnswerAnimation();selected=null;$('selected-state').hidden=true;$('empty-state').hidden=false;$('answer-eyebrow').textContent='YOUR NEXT DISCOVERY';$('map-hint').textContent=solved.size===countries.length&&countries.length?'The whole world, completed':'Click any country to begin';$('quiz-input').value='';$('quiz-input').removeAttribute('aria-invalid');$('feedback').textContent='';for(const id of ['uncover-country','unguess-country'])$(id).hidden=true;updateProgress();updateAnswerInput();focusAnswer();}
 function focusCountry(country,{preserveZoom=false}={}){
  if(!svg||!zoom)return;
  svg.interrupt().call(zoom.transform,GeominatorMap.focus(d3,country,projection,path,d3.zoomTransform(svg.node()),{preserveZoom}));
@@ -90,7 +90,7 @@ function chooseCountry(country,{focus=true,bringIntoView=false,preserveZoom=fals
  selected=country;
  $('empty-state').hidden=true;$('selected-state').hidden=false;$('answer-eyebrow').textContent=solved.has(country.properties.id)?(revealed.has(country.properties.id)?'AN UNCOVERED COUNTRY':'A PLACE YOU KNOW'):'YOUR NEXT DISCOVERY';
  $('region-label').textContent=country.properties.region;$('map-hint').textContent='Selected · '+country.properties.region;
- $('feedback').textContent='';$('feedback').className='feedback';$('country-name').value='';$('country-name').removeAttribute('aria-invalid');
+ $('feedback').textContent='';$('feedback').className='feedback';$('quiz-input').value='';$('quiz-input').removeAttribute('aria-invalid');
  const done=solved.has(country.properties.id);
  $('uncover-country').hidden=done;$('unguess-country').hidden=!done;$('question').textContent=done?country.properties.name:'What’s this country?';updateAnswerInput();
  const preview=d3.select('#country-preview').classed('solved',done).classed('revealed',revealed.has(country.properties.id));preview.selectAll('*').remove();
@@ -110,13 +110,13 @@ function completeSelected({reveal=false}={}){
 function submitGuess(value){
  if(!selected)return {correct:false,error:'Select a country first.'};
  if(solved.has(selected.properties.id))return {correct:true,alreadyCompleted:true,name:selected.properties.name};
- if(typeof value!=='string'||!normalize(value))return {correct:false,error:'Enter a country name.'};
+ if(typeof value!=='string'||!normalize(value))return {correct:false,error:'Enter an answer.'};
  dismissPastSession();
  session.start();
  const correct=selected.properties.aliases.some(a=>normalize(a)===normalize(value));
  if(correct){const name=selected.properties.name;completeSelected();animateAnswer(true);return {correct:true,name,...readProgress()};}
  session.miss(selected.properties.id);persist();updateProgress();$('feedback').className='feedback error';$('feedback').textContent='Not quite. This country counts as wrong; keep trying.';
- $('country-name').setAttribute('aria-invalid','true');$('country-name').select();animateAnswer(false);
+ $('quiz-input').setAttribute('aria-invalid','true');$('quiz-input').select();animateAnswer(false);
  return {correct:false,message:'Try again. You have unlimited attempts.',wrong:wrong.size};
 }
 function uncoverCountry(){if(!selected)throw new Error('Select a country first');if(solved.has(selected.properties.id))return {alreadyCompleted:true,name:selected.properties.name};const name=selected.properties.name;completeSelected({reveal:true});return {name,...readProgress()};}
@@ -164,11 +164,11 @@ function randomCountry(){
  if(!pool.length)return {selected:false,message:emptyScopeMessage()};
  const country=pool[randomIndex(pool.length)];chooseCountry(country,{bringIntoView:true,preserveZoom:true});return {selected:true,region:country.properties.region,countryId:country.properties.id};
 }
-$('guess-form').addEventListener('submit',e=>{e.preventDefault();submitGuess($('country-name').value);});
-$('country-name').addEventListener('input',()=>{
- const value=$('country-name').value;
- if(!selected&&value){randomCountry();$('country-name').value=value;}
- $('country-name').removeAttribute('aria-invalid');
+$('guess-form').addEventListener('submit',e=>{e.preventDefault();submitGuess($('quiz-input').value);});
+$('quiz-input').addEventListener('input',()=>{
+ const value=$('quiz-input').value;
+ if(!selected&&value){randomCountry();$('quiz-input').value=value;}
+ $('quiz-input').removeAttribute('aria-invalid');
 });
 $('clear-selection').onclick=clearSelection;$('uncover-country').onclick=uncoverCountry;$('unguess-country').onclick=unguessCountry;$('random-country').onclick=randomCountry;
 $('all-continents').onclick=()=>setRandomContinent(null);
@@ -180,10 +180,10 @@ document.addEventListener('keydown',event=>{
  if($('info-dialog').open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return;
  if(event.key==='Tab'&&!event.shiftKey){event.preventDefault();if(!event.repeat)randomCountry();focusAnswer();return;}
  // Typing works immediately even after keyboard navigation moves focus off the answer.
- if(event.key.length===1&&!(event.key===' '&&event.target.closest('button,a'))&&event.target!==$('country-name')&&!event.target.closest('input,textarea,[contenteditable="true"]')){
+ if(event.key.length===1&&!(event.key===' '&&event.target.closest('button,a'))&&event.target!==$('quiz-input')&&!event.target.closest('input,textarea,[contenteditable="true"]')){
   if(!selected&&!randomCountry().selected)return;
   if(solved.has(selected.properties.id))return;
-  event.preventDefault();focusAnswer();const input=$('country-name');input.setRangeText(event.key,input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input',{bubbles:true}));
+  event.preventDefault();focusAnswer();const input=$('quiz-input');input.setRangeText(event.key,input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input',{bubbles:true}));
  }
 },true);
 document.addEventListener('pointerup',event=>{if(event.pointerType==='mouse')setTimeout(focusAnswer,0);});
