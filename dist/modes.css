@@ -28,4 +28,5 @@
 
 .game-timer-stats{grid-template-columns:1fr}.water-side #water-wrong-count{color:#e5ac98}.water-side .uncover-water{color:var(--gold);border-color:#796c4f;margin-block:4px}.water-side .capital-actions{gap:12px}
 
-.water-lake{fill:#245e74;fill-opacity:.95}.border-water{fill:#24515e;fill-opacity:.75;stroke:#438494;stroke-width:.8;vector-effect:non-scaling-stroke}.border-water.guess-correct{fill:#579375}.border-water.guess-missed{fill:#ed9c48}.border-water.guess-incorrect{fill:#db655e}.water-correction-label{fill:#d8f3f6}
+.water-lake{fill:#245e74;fill-opacity:.95}.border-water{fill:#24515e;fill-opacity:1;stroke:#438494;stroke-width:.8;vector-effect:non-scaling-stroke}.border-water.guess-correct{fill:#579375}.border-water.guess-missed{fill:#ed9c48}.border-water.guess-incorrect{fill:#db655e}.water-correction-label{fill:#d8f3f6}
+.answer-entry.duplicate{color:var(--muted);background:#263b47;border-color:#455b69}

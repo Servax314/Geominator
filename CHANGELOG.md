@@ -2,6 +2,18 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.3 — 2026-10-17: Separate seas, accurate coastal answers
+
+- Each named coastal sea, gulf or ocean now earns its own point. For Turkey, Aegean Sea, Sea of Marmara, Mediterranean Sea and Black Sea are separate answers. Naming one never completes another.
+- Correction maps mark only the waters you actually guessed in green. Missed waters remain orange. Alternative names for the same feature are shown as already counted, without a red error.
+- Saved coastal rounds are rechecked from your original entries, so correct and missed totals may change. Your elapsed time and completed-country history are kept. Older land-only rounds keep their original question lists.
+
+Developer notes:
+
+- Removed containment-based coastalAlternatives and coastalTextAliases from matching and generated metadata. Reviewed regional seas/gulfs now enter coastalWaters as independent IDs; Bay of Bengal, Bay of Biscay and English Channel have coastal-only geometry and true French aliases. The independent Water catalog and its saved IDs remain unchanged.
+- BorderGame waterPolicy 2 migrates previous coastal round target lists and rejudges stored entry text, preserving timestamps, timers, submitted IDs and land-only snapshots. Both current and historical coastal rounds migrate idempotently. Map classes use exact feature IDs rather than a containing basin; overlapping polygons render largest first.
+- Regression checks cover Turkey in both input orders, Mediterranean-only maps with missed Aegean/Marmara, true alias deduplication, neutral duplicate presentation, incorrect waters, save migration/reload and all existing game checks. Browser visual QA is unavailable in this environment.
+
 ## 3.2 — 2026-10-14: Coastal neighbours, lakes and gulfs
 
 - Bordering countries & waters now asks for land neighbours plus coastal seas and ocean basins. Italy includes the Mediterranean Sea; regional names such as Adriatic or Tyrrhenian count under the same sea without duplicate points.

@@ -15,8 +15,9 @@
   const used=new Set(),answers=[...catalog,...waters];
   return entries.map(text=>{
    const value=normalize(text),match=answers.find(c=>[c.name,...c.aliases].some(a=>normalize(a)===value));
-   const textAlias=waters.length?Object.entries(country.coastalTextAliases||{}).find(([name])=>normalize(name)===value)?.[1]:null;
-   const mapId=match?.id||textAlias||null,id=country.coastalAlternatives?.[mapId]||mapId,duplicate=id?used.has(id):false;
+   // Only alternate names of the same feature are aliases. Geographic containment
+   // (Aegean within Mediterranean, for example) must never merge answers.
+   const id=match?.id||null,mapId=id,duplicate=id?used.has(id):false;
    const correct=!!id&&targets.includes(id)&&!duplicate;
    if(id)used.add(id);
    return {text,id,mapId,correct,duplicate,name:answers.find(c=>c.id===id)?.name||text};
@@ -27,11 +28,14 @@
    this.timer=new GameTimer(snapshot,now);
    this.catalog=catalog;this.waters=waters;this.rounds=[];this.current=null;
    for(const round of Array.isArray(snapshot.rounds)?snapshot.rounds:[]){
-    if(this.country(round.id)&&Array.isArray(round.entries))this.rounds.push({id:round.id,entries:round.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(round.targets,this.country(round.id).borders),coastal:round.coastal??(Array.isArray(round.targets)&&waters.length>0),done:true});
+    if(this.country(round.id)&&Array.isArray(round.entries))this.rounds.push({id:round.id,entries:round.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(round.targets,this.country(round.id).borders),coastal:round.coastal??(Array.isArray(round.targets)&&waters.length>0),waterPolicy:round.waterPolicy,done:true});
    }
    const current=snapshot.current;
-   if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current=this.targetsFor(current.id).length?{id:current.id,entries:current.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(current.targets,current.done?this.country(current.id).borders:this.targetsFor(current.id)),coastal:current.coastal??((!current.done||Array.isArray(current.targets))&&waters.length>0),done:!!current.done}:null;
+   if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current=this.targetsFor(current.id).length?{id:current.id,entries:current.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(current.targets,current.done?this.country(current.id).borders:this.targetsFor(current.id)),coastal:current.coastal??((!current.done||Array.isArray(current.targets))&&waters.length>0),waterPolicy:current.waterPolicy,done:!!current.done}:null;
    if(this.current&&!this.current.done&&this.rounds.some(r=>r.id===this.current.id))this.current=null;
+   // Rejudge pre-fix coastal rounds from the original entries, never from their
+   // former grouped outcomes. Keep land-only historical rounds unchanged.
+   for(const round of [...this.rounds,...(this.current?[this.current]:[])])if(round.coastal&&round.waterPolicy!==2){round.targets=this.targetsFor(round.id);round.waterPolicy=2;}
   }
   country(id){return this.catalog.find(c=>c.id===id);}
   cleanTargets(ids,fallback){return [...new Set((Array.isArray(ids)?ids:fallback).filter(id=>this.catalog.some(c=>c.id===id)||this.waters.some(w=>w.id===id)))];}
@@ -39,7 +43,7 @@
   targets(round=this.current){return round?.targets||this.country(round?.id)?.borders||[];}
   answer(id){return this.country(id)||this.waters.find(w=>w.id===id);}
   remaining(candidates=this.catalog){const completed=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>this.targetsFor(c.id).length&&!completed.has(c.id));}
-  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.targetsFor(id).length)throw new Error('Choose a country with neighbours');if(this.rounds.some(r=>r.id===id))throw new Error('Country already completed');this.current={id,entries:[],targets:this.targetsFor(id),coastal:this.waters.length>0,done:false};return this.current;}
+  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.targetsFor(id).length)throw new Error('Choose a country with neighbours');if(this.rounds.some(r=>r.id===id))throw new Error('Country already completed');this.current={id,entries:[],targets:this.targetsFor(id),coastal:this.waters.length>0,waterPolicy:2,done:false};return this.current;}
   add(text){
    text=String(text).trim();
    if(!this.current||this.current.done||!normalize(text))return false;
