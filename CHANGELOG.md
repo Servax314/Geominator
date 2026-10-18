@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.4.2 — 2026-10-18: Keep trying the flag
+
+- Flags now allows unlimited attempts. Wrong guesses keep the same flag active without revealing its name, continent or map location.
+- Guess correctly or choose Uncover country to reveal the answer and map. Repeated mistakes on the same flag count only once as wrong.
+- Existing flag progress, timers and filters are preserved.
+
+Developer notes:
+
+- Removed the Flags-specific wrong-answer completion branch so CountrySession.miss records a unique wrong country without completing or revealing it. Correct completion and explicit Uncover retain the map-reveal flow.
+- The DOM check supports --flags-only and covers blank answers, three wrong retries on the same flag, hidden geography and name, wrong-then-correct, explicit Uncover, next, filters and isolated reset. Existing country play and session checks also pass. Browser visual QA is unavailable.
+
 ## 3.4.1 — 2026-10-18: Flags first, geography after
 
 - Flags is now a recall challenge: only the flag is shown before you type and submit the country’s name. The map and continent are hidden.

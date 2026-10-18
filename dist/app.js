@@ -121,12 +121,6 @@ function submitGuess(value){
  dismissPastSession();
  session.start();
  const correct=selected.properties.aliases.some(a=>normalize(a)===normalize(value));
- if(flagMode&&!correct){
-  const name=selected.properties.name;completeSelected({reveal:true});
-  $('feedback').className='feedback error';$('feedback').textContent=`Your answer: ${value}. The country is ${name}.`;
-  focusCountry(selected,{preserveZoom:false});$('flag-next').focus({preventScroll:true});
-  return {correct:false,name,...readProgress()};
- }
  if(correct){const name=selected.properties.name;completeSelected();animateAnswer(true);if(flagMode){$('feedback').textContent='Correct!';focusCountry(selected,{preserveZoom:false});$('flag-next').focus({preventScroll:true});}return {correct:true,name,...readProgress()};}
  session.miss(selected.properties.id);persist();updateProgress();$('feedback').className='feedback error';$('feedback').textContent='Not quite. This country counts as wrong; keep trying.';
  $('quiz-input').setAttribute('aria-invalid','true');$('quiz-input').select();animateAnswer(false);
@@ -235,7 +229,7 @@ function renderFlagRound(){
  if(flagMode){
   $('flag-content').classList.toggle('show-correction-map',done);
   $('answer-eyebrow').textContent=done?'FLAG / ANSWER REVEALED':'FLAGS / RECALL CHALLENGE';
-  $('progress-message').textContent=selected?done?'Press Next flag or Tab to keep exploring.':'Identify the flag. The map appears after submission.':emptyScopeMessage();
+  $('progress-message').textContent=selected?done?'Press Next flag or Tab to keep exploring.':'Keep trying, or uncover the country to see it on the map.':emptyScopeMessage();
  }
 }
 function setFlagMode(active){
@@ -246,7 +240,7 @@ function setFlagMode(active){
  $('flag-preview').hidden=true;$('country-preview').hidden=active;
  $('empty-state').querySelector('h2').textContent=active?'A world of flags to name.':'A whole world to name.';
  $('empty-state').querySelector('p').textContent=active?'Press Random flag or Tab, then type the country’s name.':'Choose a country on the map and tell us what it’s called.';
- $('world-map').setAttribute('aria-label',active?'Revealed country location after flag submission':'Countries map; press Tab for a random unexplored country, type its name, and press Enter');
+ $('world-map').setAttribute('aria-label',active?'Revealed country location after a correct answer or uncover':'Countries map; press Tab for a random unexplored country, type its name, and press Enter');
  const mapCard=$('country-map-card'),answer=$('answer-card'),workspace=$('country-workspace');
  workspace.classList.toggle('flag-workspace',active);
  if(active){$('flag-content').append(answer,mapCard);}else{workspace.prepend(mapCard);$('country-sidebar').prepend(answer);}

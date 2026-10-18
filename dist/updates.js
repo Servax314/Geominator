@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:16,label:'3.4.2',date:'2026-10-18',title:'Keep trying the flag',changes:[
+   'Flags now allows unlimited attempts. Wrong guesses keep the same flag active without revealing its name, continent or map location.',
+   'Guess correctly or choose Uncover country to reveal the answer and map. Repeated mistakes on the same flag count only once as wrong.',
+   'Existing flag progress, timers and filters are preserved.'
+  ],developerNotes:[
+   'Removed the Flags-specific wrong-answer completion branch so CountrySession.miss records a unique wrong country without completing or revealing it. Correct completion and explicit Uncover retain the map-reveal flow.',
+   'The DOM check supports --flags-only and covers blank answers, three wrong retries on the same flag, hidden geography and name, wrong-then-correct, explicit Uncover, next, filters and isolated reset. Existing country play and session checks also pass. Browser visual QA is unavailable.'
+  ]},
   {version:15,label:'3.4.1',date:'2026-10-18',title:'Flags first, geography after',changes:[
    'Flags is now a recall challenge: only the flag is shown before you type and submit the country’s name. The map and continent are hidden.',
    'Submitting reveals the correct country and its location, even after a wrong answer. Next flag or Tab starts a new prompt and hides the map again.',
