@@ -1,6 +1,6 @@
 # Geominator
 
-Flags mode uses the Countries map, shared continent/category filters, completion and wrong scoring, uncover/unguess, random selection, and zoom controls. It displays the dataset’s flag emoji for each of the 200 countries and states. Flag appearance follows the device’s color emoji support. Progress and elapsed time are stored separately under `geominator-flags-v1`; Reset in Flags clears only that session.
+Flags mode is a recall challenge: only a random flag is prompted, with the map and region hidden until a typed answer is submitted. Submission ends the question and reveals the country and its location for both correct and incorrect answers. Next flag / Tab hides the map and selects another unfinished flag. Continent/category filters, completion and wrong scoring, uncover/unguess, and zoom controls remain available. All 200 country IDs and existing flag progress/timers are preserved under `geominator-flags-v1`; Reset affects only Flags. Flag emoji appearance follows device support.
 
 A static world-map country challenge: click a country and type its name. An elapsed timer begins on the first guess or uncover; there is no time limit or life limit. It contains 200 entries: 193 UN members, Palestine, Vatican City, Kosovo, Taiwan, Cook Islands, Niue, and Western Sahara. Dependent territories appear as geographic context, not challenge entries.
 

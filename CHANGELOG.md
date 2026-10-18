@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.4.1 — 2026-10-18: Flags first, geography after
+
+- Flags is now a recall challenge: only the flag is shown before you type and submit the country’s name. The map and continent are hidden.
+- Submitting reveals the correct country and its location, even after a wrong answer. Next flag or Tab starts a new prompt and hides the map again.
+- Your flag progress, wrong count, timer and continent/category filters are preserved.
+
+Developer notes:
+
+- The Flags answer card moves into a border-style content column. A submitted wrong answer completes the country as revealed/wrong; correct submissions complete it as guessed. Existing geominator-flags-v1 completion and timer state are retained.
+- Draft map and region hints are hidden, map selection is disabled in Flags, and selection no longer focuses the hidden map before submission. Other Countries interactions retain their original behavior. DOM regressions verify hidden draft geography, both submission outcomes, next/filter transitions, and isolated resets. Browser visual QA remains unavailable.
+
 ## 3.4 — 2026-10-18: A world of flags
 
 - New Flags mode: select a country on the world map, or press Tab, then name the country from its flag.

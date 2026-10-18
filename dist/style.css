@@ -95,3 +95,13 @@
 .flag-preview { min-height:130px; display:flex; align-items:center; justify-content:center; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-size:100px; line-height:1.3; margin:12px 0; }
 .flag-preview[hidden], #country-preview[hidden] { display:none; }
 @media(max-width:600px) { .header { flex-wrap:wrap; gap:14px; } .mode-switch { order:3; width:100%; justify-content:center; } }
+
+.flag-content { align-items:start; min-width:0; }
+.flag-content > .answer-card { width:100%; min-width:0; }
+.flag-content .map-card { position:relative; top:auto; width:100%; min-width:0; height:480px; }
+.flag-content .flag-preview { min-height:200px; font-size:150px; }
+#flag-random { float:right; margin:0 0 18px 16px; }
+#flag-next { width:100%; margin-top:15px; }
+.flag-workspace .sidebar { align-self:start; }
+@media(min-width:1350px) { .flag-content.show-correction-map { grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr); } }
+@media(max-width:600px) { .flag-content .flag-preview { font-size:120px; min-height:160px; } .flag-content .map-card { height:360px; } }
