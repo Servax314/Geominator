@@ -136,7 +136,7 @@ function randomIndex(length){
 }
 function scopeName(){return [categories.find(category=>category.id===randomCategory)?.name,randomContinent].filter(Boolean).join(' · ');}
 function scopeCountries(){return countries.filter(c=>(!randomContinent||c.properties.region===randomContinent)&&(!randomCategory||categoryIds.get(randomCategory).has(c.properties.id)));}
-function randomPool(){return scopeCountries().filter(c=>!solved.has(c.properties.id));}
+function randomPool(){return scopeCountries().filter(c=>!solved.has(c.properties.id)&&(!flagMode||!revealed.has(c.properties.id)));}
 function emptyScopeMessage(){const name=scopeName();return !name?'Every country is completed. Unguess one to play again.':scopeCountries().length?`${name} completed. Change a filter or unguess a country.`:`No countries match ${name}. Change a filter.`;}
 function updateRandomControls(){
  window.GeominatorModes?.syncFilters();
@@ -146,7 +146,7 @@ function updateRandomControls(){
  $('random-country').setAttribute('aria-label',scopeName()?`Random unexplored country: ${scopeName()}`:'Random unexplored country from all continents');
  $('all-continents').setAttribute('aria-pressed',String(randomContinent===null));
  $('all-categories').setAttribute('aria-pressed',String(randomCategory===null));
- const status=remaining===0&&scopeName()?emptyScopeMessage():scopeName()?`Random picks: ${scopeName()} (${remaining} left)`:null;
+ const status=flagMode?(remaining?`Random flags: ${scopeName()||'All countries'} (${remaining} left). Guessed and uncovered countries are excluded.`:emptyScopeMessage()):remaining===0&&scopeName()?emptyScopeMessage():scopeName()?`Random picks: ${scopeName()} (${remaining} left)`:null;
  $('continent-scope').textContent=status||'Click a continent to limit random picks.';
  $('category-scope').textContent=status||'Click a category to limit random picks.';
  for(const continent of continents)document.querySelector(`[data-continent="${continent}"]`)?.setAttribute('aria-pressed',String(continent===randomContinent));
@@ -168,7 +168,7 @@ function setRandomCategory(category){
 }
 function randomCountry(){
  let pool=randomPool();if(pool.length>1)pool=pool.filter(c=>c.properties.id!==selected?.properties.id);
- if(!pool.length)return {selected:false,message:emptyScopeMessage()};
+ if(!pool.length){if(flagMode)clearSelection();return {selected:false,message:emptyScopeMessage()};}
  const country=pool[randomIndex(pool.length)];chooseCountry(country,{bringIntoView:true,preserveZoom:true});return {selected:true,region:country.properties.region,countryId:country.properties.id};
 }
 $('guess-form').addEventListener('submit',e=>{e.preventDefault();submitGuess($('quiz-input').value);});
@@ -229,7 +229,9 @@ function renderFlagRound(){
  if(flagMode){
   $('flag-content').classList.toggle('show-correction-map',done);
   $('answer-eyebrow').textContent=done?'FLAG / ANSWER REVEALED':'FLAGS / RECALL CHALLENGE';
-  $('progress-message').textContent=selected?done?'Press Next flag or Tab to keep exploring.':'Keep trying, or uncover the country to see it on the map.':emptyScopeMessage();
+  const remaining=randomPool().length;
+  $('progress-message').textContent=done?(remaining?`${remaining} flags left. Press Next flag or Tab.`:emptyScopeMessage()):selected?'Keep trying, or uncover the country to see it on the map.':emptyScopeMessage();
+  if(!selected){$('empty-state').querySelector('h2').textContent=remaining?'A world of flags to name.':'Selection complete';$('empty-state').querySelector('p').textContent=remaining?'Press Random flag or Tab, then type the country’s name.':emptyScopeMessage();}
  }
 }
 function setFlagMode(active){

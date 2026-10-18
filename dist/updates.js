@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:17,label:'3.4.3',date:'2026-10-18',title:'Only unfinished flags in the draw',changes:[
+   'Flag suggestions exclude both guessed and uncovered countries. The filter cards show how many unfinished flags remain.',
+   'When your selection is complete, requesting another flag shows a completion message instead of leaving the previous answer on screen. Change filters, unguess a country or reset to keep playing.'
+  ],developerNotes:[
+   'Flag candidate selection checks both completion and reveal sets. Exhausted draws clear the previous selection and never fall back outside the active continent/category filters. Other Countries random-selection behavior is unchanged.',
+   'Flag DOM regressions cover repeated draws after correct/uncover, mode and filter changes, restored progress and exhausted filtered pools. Country play and session checks also pass. Browser visual QA is unavailable.'
+  ]},
   {version:16,label:'3.4.2',date:'2026-10-18',title:'Keep trying the flag',changes:[
    'Flags now allows unlimited attempts. Wrong guesses keep the same flag active without revealing its name, continent or map location.',
    'Guess correctly or choose Uncover country to reveal the answer and map. Repeated mistakes on the same flag count only once as wrong.',

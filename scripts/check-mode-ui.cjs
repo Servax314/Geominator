@@ -174,12 +174,25 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  assert.equal(run('submitGuess(selected.properties.name).correct'),true);assert.equal(el('solved-count').textContent,'2');assert.equal(el('country-map-card').hidden,false);assert.equal(run('revealed.has(selected.properties.id)'),false);
  assert.equal(run('session.startedAt!==null'),true);assert.equal(el('quiz-input').disabled,true);
  run('randomCountry()');click('uncover-country');assert.equal(el('solved-count').textContent,'3');assert.equal(el('wrong-count').textContent,'2');
+ const completedFlags=JSON.parse(storage.get('geominator-flags-v1')).solved;
+ const uncoveredFlag=run('selected.properties.id');
+ for(let i=0;i<12;i++){click('flag-random');assert.ok(!completedFlags.includes(run('selected.properties.id')),'Guessed and uncovered flags are never proposed');}
+ click('mode-capitals');click('mode-flags');assert.ok(!completedFlags.includes(run('selected.properties.id')),'Returning to Flags skips completed flags');
+ setFilter('continent','Europe');assert.ok(!completedFlags.includes(run('selected.properties.id')),'Filter changes skip completed flags');
+ // Reconstruct persisted sets to check the reload candidate pool too.
+ run(`session.restore(JSON.parse(localStorage.getItem('geominator-flags-v1')));randomCountry()`);assert.ok(!completedFlags.includes(run('selected.properties.id')));
+ run(`chooseCountry(byId.get(${JSON.stringify(uncoveredFlag)}))`);
  assert.equal(run('unguessCountry().changed'),true);assert.equal(el('solved-count').textContent,'2');assert.equal(el('country-map-card').hidden,true);
  const flagSnapshot=storage.get('geominator-flags-v1');assert.ok(JSON.parse(flagSnapshot).solved.length);
  assert.equal(storage.get('geominator-countries-v1'),flagsCountrySnapshot,'Flag actions preserve country progress');
  click('mode-capitals');click('mode-flags');assert.equal(el('solved-count').textContent,'2');assert.equal(el('country-map-card').hidden,true);
  click('mode-countries');assert.equal(el('country-map-card').hidden,false);assert.equal(el('answer-card').parentNode,el('country-sidebar'));assert.equal(el('flag-preview').hidden,true);assert.equal(el('country-preview').hidden,false);assert.equal(storage.get('geominator-countries-v1'),flagsCountrySnapshot);
  click('mode-flags');assert.equal(storage.get('geominator-flags-v1'),flagSnapshot);click('restart');click('confirm-reset');assert.equal(el('solved-count').textContent,'0');assert.equal(el('wrong-count').textContent,'0');assert.equal(el('elapsed-time').textContent,'00:00');assert.equal(storage.get('geominator-countries-v1'),flagsCountrySnapshot);
+ // Exhaustion clears the old answer and never falls back outside the filters.
+ setFilter('continent','Europe');setFilter('category','landlocked');
+ run('for(const c of scopeCountries())session.complete(c.properties.id,{reveal:true});persist();updateProgress();');
+ assert.equal(run('randomCountry().selected'),false);assert.equal(run('selected'),null);assert.equal(el('guess-form').hidden,true);assert.equal(el('country-map-card').hidden,true);assert.equal(el('flag-random').disabled,true);assert.equal(el('flag-next').disabled,true);assert.match(el('continent-scope').textContent,/completed/);
+ run('session.reset();persist();clearSelection()');
  click('mode-countries');setFilter('continent',null);setFilter('category',null);
  assert.deepEqual(errors,[]);console.log(process.argv.includes('--flags-only')?'Flags checks passed: hidden map through repeated wrong answers, retries then correct, uncover, next, filters, timers and isolated progress.':'DOM integration passed: country, capital, shape and water UIs, multi-category water filtering, click/type answers, alias checking, uncover, reset and isolated progress, hidden hard-mode feedback/map, submitted-round statistics, no-repeat pools and exhaustion, skips, neighbour-only pool, correction map paths, reused sidebar filters, uniform Tab and zoom, capital map pins, wrong/retry/correct/uncover/unguess, and session isolation.');
 })();
