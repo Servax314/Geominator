@@ -2,6 +2,15 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:14,label:'3.4',date:'2026-10-18',title:'A world of flags',changes:[
+   'New Flags mode: select a country on the world map, or press Tab, then name the country from its flag.',
+   'Practice all 200 countries and states with the same continent and category cards, map controls, completion scoring, wrong count, uncover and unguess actions as Countries.',
+   'Flags saves its own progress and elapsed timer. Switch modes freely; resetting Flags clears only that journey.'
+  ],developerNotes:[
+   'Flags reuses the Countries workspace and CountrySession behavior with isolated geominator-flags-v1 storage. Existing country IDs and session keys remain unchanged. Continent/category selections are shared with Countries; saved flag progress persists across visits.',
+   'Flag display uses the existing country dataset’s Unicode flag emoji, rendered with system color emoji fonts and a neutral accessible label that does not reveal the answer. Appearance depends on platform flag support.',
+   'DOM integration covers mode navigation, filter intersections, flag display and hidden silhouette, wrong/retry/correct, uncover/unguess, timers, reset and isolation from Countries and other games. Browser visual QA is unavailable in this environment.'
+  ]},
   {version:13,label:'3.3.1',date:'2026-10-17',title:'Fewer unwanted typing suggestions',changes:[
    'Quiz answer fields now ask browsers to turn off saved form suggestions, autocorrection and predictive text across all games.',
    'Answer labels and prompts no longer resemble contact-name or address fields. Typing, accents, Enter to submit and Tab to randomize work as before.'

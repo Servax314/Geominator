@@ -146,5 +146,26 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  const afterWater=state();assert.deepEqual(afterWater.borders,gamesBeforeWater.borders);assert.deepEqual(afterWater.capitals,gamesBeforeWater.capitals);assert.deepEqual(afterWater.shapes,gamesBeforeWater.shapes);assert.deepEqual(afterWater.countryFilters,gamesBeforeWater.countryFilters);
  click('water-reset');click('water-cancel-reset');assert.equal(el('water-score').textContent,'5 / 224');click('water-reset');click('water-confirm-reset');assert.equal(el('water-wrong-count').textContent,'0');assert.equal(el('water-elapsed-time').textContent,'00:00');assert.match(el('water-timer-status').textContent,/first answer/);assert.equal(el('water-score').textContent,'0 / 224');assert.equal(waterState().categories.length,5);
  assert.ok(JSON.parse(storage.get('geominator-games-v1')).borders.hard.rounds.length);
+ // Flags reuse the complete Countries workspace with an independent session.
+ click('game-map');const flagsCountrySnapshot=storage.get('geominator-countries-v1');
+ click('mode-flags');assert.equal(window.GeominatorModes.activeGame,'flags');
+ assert.equal(el('country-workspace').hidden,false);assert.equal(el('mode-countries').getAttribute('aria-pressed'),'false');
+ assert.equal(el('mode-flags').getAttribute('aria-pressed'),'true');assert.equal(el('game-flags').hidden,false);assert.equal(el('game-map').hidden,true);
+ assert.equal(sidebarCards[0].parentNode,el('country-sidebar'));
+ setFilter('continent','Europe');setFilter('category','landlocked');
+ run('randomCountry()');assert.equal(run('selected.properties.region'),'Europe');assert.equal(run('categoryIds.get("landlocked").has(selected.properties.id)'),true);
+ assert.equal(el('flag-preview').hidden,false);assert.equal(el('flag-preview').textContent,run('selected.properties.flag'));
+ assert.equal(el('country-preview').hidden,true);assert.equal(el('question').textContent,'Whose flag is this?');
+ assert.equal(run('submitGuess("wrong answer").correct'),false);assert.equal(el('wrong-count').textContent,'1');
+ assert.equal(run('submitGuess(selected.properties.name).correct'),true);assert.equal(el('solved-count').textContent,'1');
+ assert.equal(run('session.startedAt!==null'),true);assert.equal(el('quiz-input').disabled,true);
+ run('randomCountry();uncoverCountry()');assert.equal(el('solved-count').textContent,'2');assert.equal(el('wrong-count').textContent,'2');
+ assert.equal(run('unguessCountry().changed'),true);assert.equal(el('solved-count').textContent,'1');
+ const flagSnapshot=storage.get('geominator-flags-v1');assert.ok(JSON.parse(flagSnapshot).solved.length);
+ assert.equal(storage.get('geominator-countries-v1'),flagsCountrySnapshot,'Flag actions preserve country progress');
+ click('mode-capitals');click('mode-flags');assert.equal(el('solved-count').textContent,'1');
+ click('mode-countries');assert.equal(el('flag-preview').hidden,true);assert.equal(el('country-preview').hidden,false);assert.equal(storage.get('geominator-countries-v1'),flagsCountrySnapshot);
+ click('mode-flags');assert.equal(storage.get('geominator-flags-v1'),flagSnapshot);click('restart');click('confirm-reset');assert.equal(el('solved-count').textContent,'0');assert.equal(el('wrong-count').textContent,'0');assert.equal(el('elapsed-time').textContent,'00:00');assert.equal(storage.get('geominator-countries-v1'),flagsCountrySnapshot);
+ click('mode-countries');setFilter('continent',null);setFilter('category',null);
  assert.deepEqual(errors,[]);console.log('DOM integration passed: country, capital, shape and water UIs, multi-category water filtering, click/type answers, alias checking, uncover, reset and isolated progress, hidden hard-mode feedback/map, submitted-round statistics, no-repeat pools and exhaustion, skips, neighbour-only pool, correction map paths, reused sidebar filters, uniform Tab and zoom, capital map pins, wrong/retry/correct/uncover/unguess, and session isolation.');
 })();

@@ -2,6 +2,18 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.4 — 2026-10-18: A world of flags
+
+- New Flags mode: select a country on the world map, or press Tab, then name the country from its flag.
+- Practice all 200 countries and states with the same continent and category cards, map controls, completion scoring, wrong count, uncover and unguess actions as Countries.
+- Flags saves its own progress and elapsed timer. Switch modes freely; resetting Flags clears only that journey.
+
+Developer notes:
+
+- Flags reuses the Countries workspace and CountrySession behavior with isolated geominator-flags-v1 storage. Existing country IDs and session keys remain unchanged. Continent/category selections are shared with Countries; saved flag progress persists across visits.
+- Flag display uses the existing country dataset’s Unicode flag emoji, rendered with system color emoji fonts and a neutral accessible label that does not reveal the answer. Appearance depends on platform flag support.
+- DOM integration covers mode navigation, filter intersections, flag display and hidden silhouette, wrong/retry/correct, uncover/unguess, timers, reset and isolation from Countries and other games. Browser visual QA is unavailable in this environment.
+
 ## 3.3.1 — 2026-10-17: Fewer unwanted typing suggestions
 
 - Quiz answer fields now ask browsers to turn off saved form suggestions, autocorrection and predictive text across all games.

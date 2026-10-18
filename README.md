@@ -1,5 +1,7 @@
 # Geominator
 
+Flags mode uses the Countries map, shared continent/category filters, completion and wrong scoring, uncover/unguess, random selection, and zoom controls. It displays the dataset’s flag emoji for each of the 200 countries and states. Flag appearance follows the device’s color emoji support. Progress and elapsed time are stored separately under `geominator-flags-v1`; Reset in Flags clears only that session.
+
 A static world-map country challenge: click a country and type its name. An elapsed timer begins on the first guess or uncover; there is no time limit or life limit. It contains 200 entries: 193 UN members, Palestine, Vatican City, Kosovo, Taiwan, Cook Islands, Niue, and Western Sahara. Dependent territories appear as geographic context, not challenge entries.
 
 Serve `dist/` with any static HTTP server. D3 is vendored locally. Browser progress is stored locally under `geominator-countries-v1`; no account or database is needed.
