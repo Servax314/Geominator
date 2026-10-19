@@ -135,3 +135,24 @@
 .voice-recovery button { min-height:44px; color:var(--green); }
 .voice-recovery button:disabled { opacity:.45; }
 .flag-voice[data-voice-state=no-transcript] { border-color:var(--gold); }
+
+.maritime-toggle { display:inline-flex; align-items:center; gap:7px; font-size:12px; letter-spacing:0; color:var(--muted); cursor:pointer; min-height:34px; }
+.maritime-toggle input { width:17px; height:17px; margin:0; padding:0; accent-color:var(--green); }
+.maritime-info { font-size:11px; color:#9cbdcc; white-space:nowrap; text-decoration:underline; text-underline-offset:3px; }
+.maritime-zone { fill:#4e8194; fill-opacity:.055; stroke:#6495aa; stroke-width:.85; stroke-dasharray:5 3; stroke-opacity:.8; vector-effect:non-scaling-stroke; pointer-events:visibleStroke; }
+.maritime-context { stroke:#728693; stroke-dasharray:1.5 3; fill-opacity:.02; stroke-opacity:.65; }
+.maritime-shared { stroke:#c191b0; stroke-dasharray:2 4; }
+.maritime-interactive { pointer-events:all; cursor:pointer; }
+.maritime-interactive:hover { stroke:#d0e8f2; fill-opacity:.14; stroke-width:1.5; }
+.maritime-correct { stroke:var(--green); fill:var(--green); fill-opacity:.1; }
+.maritime-revealed { stroke:#d99c85; fill:#d99c85; fill-opacity:.1; }
+.maritime-missed { stroke:#ed9c48; fill:#ed9c48; fill-opacity:.1; }
+.maritime-wrong { stroke:#db655e; fill:#db655e; fill-opacity:.1; }
+.maritime-selected { stroke:var(--gold); fill:var(--gold); fill-opacity:.15; stroke-width:1.7; }
+@media(max-width:600px) { .maritime-toggle { min-height:44px; } }
+
+/* Let the extra map control wrap without cropping a mobile map or its legend. */
+.flag-content .map-card { height:auto; min-height:0; }
+.flag-content .map-stage { min-height:280px; }
+.flag-content #world-map { height:auto; min-height:280px; aspect-ratio:5/3; }
+@media(max-width:600px) { #country-map-card { height:auto; min-height:360px; } #country-map-card .map-stage { min-height:220px; } #country-map-card #world-map { height:auto; min-height:220px; aspect-ratio:5/3; } }

@@ -12,7 +12,7 @@ window.HTMLElement.prototype.scrollIntoView=function(){};window.HTMLElement.prot
 const voiceInstances=[];if(process.argv.includes('--voice'))window.webkitSpeechRecognition=class {constructor(){voiceInstances.push(this);}start(){this.onstart?.();}stop(){this.stopped=true;}abort(){this.aborted=true;}};
 const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/dist/'+url.split('?')[0],'utf8'))})});
 window.getComputedStyle=el=>({getPropertyValue:key=>el.style[key]||''});
-for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','app.js','game-core.js','water.js','modes.js','flag-voice.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','modes.js','flag-voice.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
 const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}}),run=code=>vm.runInContext(code,context);
 (async()=>{
  await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[],'Initialization errors');
@@ -149,6 +149,17 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  click('water-reset');click('water-cancel-reset');assert.equal(el('water-score').textContent,'5 / 224');click('water-reset');click('water-confirm-reset');assert.equal(el('water-wrong-count').textContent,'0');assert.equal(el('water-elapsed-time').textContent,'00:00');assert.match(el('water-timer-status').textContent,/first answer/);assert.equal(el('water-score').textContent,'0 / 224');assert.equal(waterState().categories.length,5);
  assert.ok(JSON.parse(storage.get('geominator-games-v1')).borders.hard.rounds.length);
  }
+ // Maritime guides make existing island answers selectable without adding quiz entries.
+ const maritime=window.GeominatorMaritime;assert.equal(maritime.ready,true);
+ const zones=(map,id)=>Array.from(el(map).querySelectorAll('.maritime-zone')).filter(path=>path.__data__.properties.countryId===id);
+ click('game-map');assert.equal(el('world-map').querySelectorAll('.maritime-zone').length,maritime.features.length*3);
+ assert.equal(zones('world-map','KIR').length,9,'All three Kiribati EEZ groups repeat across the world seam');
+ const nauru=zones('world-map','NRU')[0],beforeMaritime=run('solved.size');assert.ok(nauru.classList.contains('maritime-interactive'));assert.ok(!nauru.querySelector('title').textContent.includes('Nauru'),'No unsolved country-name tooltip');
+ nauru.dispatchEvent(new window.Event('click',{bubbles:true}));assert.equal(run('selected.properties.id'),'NRU');assert.equal(run('solved.size'),beforeMaritime,'Selecting sea area never awards a point');
+ assert.ok(nauru.classList.contains('maritime-selected'));assert.equal(run("window.GeominatorMaritime.focusFeature(byId.get('NRU')).properties.maritime"),true);
+ const maritimeToggle=document.querySelector('[data-maritime-toggle]');maritimeToggle.checked=false;maritimeToggle.onchange();assert.equal(maritime.visible,false);assert.equal(run("window.GeominatorMaritime.focusFeature(byId.get('NRU')).properties.maritime"),undefined);assert.ok(Array.from(document.querySelectorAll('[data-maritime-toggle]')).every(input=>!input.checked));assert.ok(Array.from(el('world-map').querySelectorAll('.maritime-layer')).every(layer=>layer.style.display==='none'));
+ maritime.setVisible(true);assert.ok(Array.from(document.querySelectorAll('[data-maritime-toggle]')).every(input=>input.checked));
+ assert.ok(Array.from(el('world-map').querySelectorAll('.maritime-context')).some(path=>path.__data__.properties.territoryCode==='PYF'&&path.getAttribute('role')==='img'));
  // Flags hide geography through unlimited wrong retries; correct/uncover reveals it.
  click('game-map');const flagsCountrySnapshot=storage.get('geominator-countries-v1');
  click('mode-flags');assert.equal(window.GeominatorModes.activeGame,'flags');assert.equal(el('flag-voice').hidden,false);if(process.argv.includes('--voice'))assert.equal(el('flag-voice-toggle').disabled,false);else{assert.equal(el('flag-voice-toggle').disabled,true);assert.match(el('flag-voice-status').textContent,/unavailable/);}

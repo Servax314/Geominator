@@ -234,10 +234,11 @@
  function createMap(id,interactive){
   const shape=id==='shape-map',borderMapIds=()=>{return [...new Set([...border().targets(),...border().results().filter(r=>r.id&&!r.correct&&!r.duplicate).map(r=>r.mapId||r.id)])];},current=()=>shape?shapeGame.current:border().current;
   const settings=GeominatorMap,{width,height}=settings,s=d3.select('#'+id);s.selectAll('*').remove();
-  const projection=d3.geoEquirectangular().scale(width/(2*Math.PI)).translate([width/2,height/2]),geo=d3.geoPath(projection),group=s.append('g');
+  const projection=d3.geoEquirectangular().scale(width/(2*Math.PI)).translate([width/2,height/2]),geo=d3.geoPath(projection),group=s.append('g'),maritime=[];
   for(const copy of settings.copies){
    const world=group.append('g').attr('class','mode-world-copy').attr('transform',`translate(${copy*width},0)`);
    world.append('path').datum(d3.geoGraticule().step([20,20])()).attr('d',geo).attr('class','graticule');
+   if(window.GeominatorMaritime)maritime.push(window.GeominatorMaritime.mount(world,geo,{select:interactive?id=>selectCapital(id,{bringIntoView:false}):null}));
    if(!interactive&&!shape)world.append('g').selectAll('path').data(waterFeatures.filter(f=>borderMapIds().includes(f.properties.id)).slice().sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))).join('path').attr('class','border-water').attr('data-water-id',f=>f.properties.id).attr('d',geo);
    world.append('g').selectAll('path').data(background).join('path').attr('d',geo).attr('class','territory');
    const shapes=world.append('g').selectAll('path').data(features.filter(f=>f.geometry)).join('path').attr('d',geo).attr('class','mode-country');
@@ -261,13 +262,16 @@
    const selectedId=interactive?capitalGame.selected:current()?.id,neighbours=interactive?[]:country(selectedId)?.borders||[];
    land.classed('selected',f=>f.properties.id===selectedId).classed('neighbour',f=>neighbours.includes(f.properties.id)).classed('completed',f=>interactive&&capitalGame.answers[f.properties.id]==='correct').classed('uncovered',f=>interactive&&capitalGame.answers[f.properties.id]==='revealed');
    const results=!interactive&&!shape?border().results():[],correct=new Set(results.filter(r=>r.correct).map(r=>r.id)),wrong=new Set(results.filter(r=>r.id&&!r.correct&&!r.duplicate&&!neighbours.includes(r.id)).map(r=>r.id));
+   const solvedIds=interactive?new Set(Object.entries(capitalGame.answers).filter(([,answer])=>answer==='correct').map(([id])=>id)):correct;
+   const revealedIds=interactive?new Set(Object.entries(capitalGame.answers).filter(([,answer])=>answer==='revealed').map(([id])=>id)):new Set();
+   for(const layer of maritime)layer.paint({selectedId,solved:solvedIds,revealed:revealedIds,correct,wrong,missed:new Set(!interactive&&!shape?neighbours.filter(id=>!correct.has(id)):[]),labels:interactive?new Set(Object.keys(capitalGame.answers)):new Set([selectedId,...neighbours,...wrong])});
    land.classed('guess-correct',f=>!interactive&&!shape&&correct.has(f.properties.id)).classed('guess-missed',f=>!interactive&&!shape&&neighbours.includes(f.properties.id)&&!correct.has(f.properties.id)).classed('guess-incorrect',f=>!interactive&&!shape&&wrong.has(f.properties.id));
    if(!interactive&&!shape)group.selectAll('.border-water').attr('class',f=>{const id=f.properties.id;return 'border-water '+(correct.has(id)?'guess-correct':neighbours.includes(id)||border().targets().includes(id)?'guess-missed':wrong.has(id)?'guess-incorrect':'');});
    context.style('fill',f=>{const owner=metadata.source.territoryOwners[f.properties.name];return !interactive&&!shape&&wrong.has(owner)?'#db655e':!interactive&&!shape&&correct.has(owner)?'#579375':!interactive&&!shape&&neighbours.includes(owner)?'#ed9c48':owner===selectedId?'#e8c78a':neighbours.includes(owner)?'#579375':null;});
    pins.classed('selected',p=>p.id===selectedId).classed('completed',p=>capitalGame.answers[p.id]==='correct').classed('uncovered',p=>capitalGame.answers[p.id]==='revealed');pins.filter(p=>p.id===selectedId).raise();
   }
   function focus(c,{preserveZoom=false}={}){
-   s.interrupt().call(zoom.transform,settings.focus(d3,feature(c.id),projection,geo,d3.zoomTransform(s.node()),{preserveZoom,point:c.capitals[0].point}));
+   s.interrupt().call(zoom.transform,settings.focus(d3,window.GeominatorMaritime?.focusFeature(feature(c.id))||feature(c.id),projection,geo,d3.zoomTransform(s.node()),{preserveZoom,point:c.capitals[0].point}));
   }
   function fitArea(center,scale){
    scale=settings.clamp(scale);projection.rotate([-center[0],0]);group.selectAll('path').filter(function(){return !this.closest('.mode-capital-pin');}).attr('d',geo);
@@ -294,8 +298,8 @@
   const special={FRA:[['Europe',[3,47],5],['French Guiana',[-54,4],7],['Saint Martin',[-63.05,18.06],45]],GBR:[['Britain & Ireland',[-4,54],7],['Gibraltar',[-5.35,36.12],35],['Cyprus',[33.2,35],30]],DNK:[['Denmark',[9,56],9],['Hans Island · Greenland',[-66.45,80.82],35]],NLD:[['Europe',[5.5,52],9],['Saint Martin',[-63.05,18.06],45]],CAN:[['North America',[-106,56],1.9],['Hans Island · Greenland',[-66.45,80.82],35]]};
   let areas=special[c.id];
   if(!areas){
-   const f=feature(c.id),polygons=f?.geometry?(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates):[];
-   const largest=polygons.map(coordinates=>({type:'Polygon',coordinates})).sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))[0];
+   const f=window.GeominatorMaritime?.focusFeature(feature(c.id))||feature(c.id),polygons=f?.geometry?(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates):[];
+   const largest=f?.properties.maritime?f:polygons.map(coordinates=>({type:'Polygon',coordinates})).sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))[0];
    const center=largest?d3.geoCentroid(largest):c.point;
    const bounds=largest?d3.geoBounds(largest):[[center[0]-1,center[1]-1],[center[0]+1,center[1]+1]];
    let width=(bounds[1][0]-bounds[0][0]+360)%360;const span=Math.max(width,(bounds[1][1]-bounds[0][1])*1.9,10);
@@ -318,7 +322,7 @@
   try{
    const responses=await Promise.all([fetch('countries.json?v=16'),fetch('mode-data.json?v=23'),fetch('coastal-data.json?v=29')]);if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
    const [world,modeData,coast]=await Promise.all(responses.map(r=>r.json()));metadata=modeData;features=world.countries.map(orientGeometry);background=world.background.map(orientGeometry);coastalMetadata=coast;catalog=core.makeCatalog(features,metadata).map(c=>({...c,...coast.countries[c.id]}));
-   await window.GeominatorWater.initialize(world);waterFeatures=[...window.GeominatorWater.features.filter(f=>(f.properties.categories||[f.properties.category]).some(c=>['seas','gulfs'].includes(c))),...[...coast.oceans,...(coast.additionalWaters||[])].map(orientGeometry)];borderWaters=waterFeatures.map(f=>f.properties);if(catalog.some(c=>c.coastalWaters.some(id=>!borderWaters.some(w=>w.id===id))))throw new Error('Coastal data unavailable');borderGames={easy:new core.BorderGame(catalog,saved.borders?.easy,undefined,borderWaters),hard:new core.BorderGame(catalog,saved.borders?.hard,undefined,borderWaters)};capitalGame=new core.CapitalGame(catalog,saved.capitals);shapeGame=new core.ShapeGame(catalog,saved.shapes);ready=true;setGame(game);
+   await window.GeominatorMaritime?.initialize();await window.GeominatorWater.initialize(world);waterFeatures=[...window.GeominatorWater.features.filter(f=>(f.properties.categories||[f.properties.category]).some(c=>['seas','gulfs'].includes(c))),...[...coast.oceans,...(coast.additionalWaters||[])].map(orientGeometry)];borderWaters=waterFeatures.map(f=>f.properties);if(catalog.some(c=>c.coastalWaters.some(id=>!borderWaters.some(w=>w.id===id))))throw new Error('Coastal data unavailable');borderGames={easy:new core.BorderGame(catalog,saved.borders?.easy,undefined,borderWaters),hard:new core.BorderGame(catalog,saved.borders?.hard,undefined,borderWaters)};capitalGame=new core.CapitalGame(catalog,saved.capitals);shapeGame=new core.ShapeGame(catalog,saved.shapes);ready=true;setGame(game);
   }catch(error){console.error(error);el('mode-load-status').hidden=false;el('mode-load-status').textContent='The new games couldn’t load. Refresh to try again. The original country map is still available.';}
  }
  initialize();

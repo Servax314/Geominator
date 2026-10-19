@@ -2,6 +2,22 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.6 — 2026-10-19: See the sea around the islands
+
+- Island countries now have dashed maritime-zone outlines alongside their land, especially useful for Oceania. Select a sea area to choose the same country in the country or capital map game.
+- The layer covers 50 island countries and states, plus geographical context for island territories and regions such as New Caledonia, French Polynesia, Guam and Greenland. These context areas do not add quiz answers or change your progress.
+- Kiribati’s Gilbert, Phoenix and Line groups share one country answer. Revealed flag, shape and border maps also show the guides; hidden recall prompts still reveal no map.
+- Maritime zones can be toggled on any map. EEZ guides explains the layer, source and distinction between maritime resource rights and territorial sovereignty. Source overlap/joint-regime areas have a distinct dotted style.
+
+Developer notes:
+
+- dist/island-maritime.json contains 126 Marine Regions EEZ WFS records accessed 2026-10-19, simplified to approximately 215KB. It covers all 41 existing Islands-category entries plus nine island countries sharing land borders. Context includes 72 source areas, not 72 new political entities. Direct territory ISO IDs preserve Cook Islands/Niue as separate challenge entries from New Zealand.
+- scripts/build-island-maritime.py repairs source polygons, fills detailed land holes for outer display footprints, simplifies topology at 0.03 degrees and rounds coordinates. Existing land remains above the layer. Source URL, raw SHA-256, CC BY 4.0 credit and modifications are retained, with small selection metadata in scripts/island-maritime-selection.json. No invented circular buffers are used.
+- maritime.js supplies a shared cached loader, visibility setting, source/help controls, state-aware SVG paths and aggregate focus features. Land, coastal-neighbour answer data, categories and all 200 saved challenge IDs are unchanged. Mainland countries’ remote island regions and dependent territories are context only; shared regimes do not become extra answers.
+- Country/Capital sea-area selection uses existing answer flows. Flags remains noninteractive on its revealed map; silhouettes remain land-only until their correction map. Border/shape island close-ups can fit complete maritime extents. Paths rotate with correction maps and repeat across the date line. Layer references from replaced maps are pruned. Mobile map cards grow around the extra control instead of cropping legends.
+- Geometry checks cover every source feature, finite paths in Atlantic/Pacific projections, date-line chords, hemisphere winding, all 50 mapped IDs, Kiribati groups, associated-state isolation and focus scale. DOM checks cover clickable zones, no name leakage, shared toggles, context-only regions, flag recall/voice and mode restoration. A static geographic QA plot was inspected; browser visual and real-device testing are unavailable.
+- A separate Territories & constituent countries game is recommended for Wales and missing territories. It is a proposal, not implemented in this release; adding those names to the 200-entry challenge would change scoring and mix overlapping geographic levels.
+
 ## 3.5.2 — 2026-10-19: Hear the next command
 
 - Voice now shows partial speech as soon as the browser supplies it. A brief pause, the end of speech, or Finish speaking can complete a guess when the browser does not deliver a final transcript.
