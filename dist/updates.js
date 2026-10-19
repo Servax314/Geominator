@@ -2,6 +2,18 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:18,label:'3.5',date:'2026-10-19',title:'Speak your way through Flags',changes:[
+   'Tap Start voice in Flags and allow microphone access. Spoken country names submit automatically; wrong answers keep the same flag active for another try.',
+   'Correct answers give spoken feedback, then wait for “next” to show another flag. Say “uncover” to reveal the answer or “stop listening” to turn voice off. English and French recognition are available.',
+   'Voice shows what it heard and when it is listening. It pauses during its own feedback and stops when you leave Flags, open a dialog or hide the page. Typing remains available.',
+   'Mobile Flags keeps the flag visible and avoids opening the keyboard automatically. Voice availability depends on your browser and microphone/speech permissions.'
+  ],developerNotes:[
+   'flag-voice.js adds an opt-in Web Speech API controller using SpeechRecognition or webkitSpeechRecognition, final-only utterances, single-turn recognition with foreground restart, and optional SpeechSynthesis feedback. Audio is handled by the browser speech service; Geominator does not record or upload it to a site backend. The UI notes provider processing.',
+   'Phase-aware commands accept country guesses before completion and Next afterward. English/French uncover and stop commands are supported. Session identity checks drop stale and duplicate events across rounds, manual/filter changes, feedback and mode switches; speech output suspends recognition to avoid feedback echo. Rapid disconnect loops, permission, capture, language and network failures stop with actionable status.',
+   'Voice is never persisted as enabled. Page visibility, pagehide, dialogs and leaving Flags stop capture and speech. Mobile focus no longer forces the keyboard open, and new flags scroll to the flag rather than past it to the form. Existing progress, IDs, timers and scoring are unchanged.',
+   'check-flag-voice.cjs covers the recognition state machine, retries, success/Next, uncover/stop, English/French, stale events, synthesis gating, silence restarts, errors and completion. check-mode-ui.cjs --flags-only --voice exercises the real game adapter with a mocked prefixed browser recognizer; the regular flag UI check verifies unsupported fallback. Country play/session checks pass. Real microphone, speech accuracy and mobile browser visual/audio QA remain unverified because browser tooling is unavailable.',
+   'API references: https://webaudio.github.io/web-speech-api/ and https://webkit.org/blog/11648/new-webkit-features-in-safari-14-1/ .'
+  ]},
   {version:17,label:'3.4.3',date:'2026-10-18',title:'Only unfinished flags in the draw',changes:[
    'Flag suggestions exclude both guessed and uncovered countries. The filter cards show how many unfinished flags remain.',
    'When your selection is complete, requesting another flag shows a completion message instead of leaving the previous answer on screen. Change filters, unguess a country or reset to keep playing.'

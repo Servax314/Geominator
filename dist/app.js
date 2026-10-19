@@ -57,7 +57,7 @@ function updateProgress(){
  if(n===total&&total)$('map-hint').textContent='The whole world, completed';
  updateTimer();
 }
-function focusAnswer(){if(window.GeominatorModes?.activeGame&&!['map','flags'].includes(window.GeominatorModes.activeGame))return;if(document.activeElement?.closest?.('.game-navigation,.mode-switch'))return;if(!$('info-dialog').open)(!$('quiz-input').disabled?$('quiz-input'):$('answer-card')).focus({preventScroll:true});}
+function focusAnswer(){if(flagMode&&(window.GeominatorFlagVoice?.active||window.innerWidth<601))return;if(window.GeominatorModes?.activeGame&&!['map','flags'].includes(window.GeominatorModes.activeGame))return;if(document.activeElement?.closest?.('.game-navigation,.mode-switch'))return;if(!$('info-dialog').open)(!$('quiz-input').disabled?$('quiz-input'):$('answer-card')).focus({preventScroll:true});}
 function stopAnswerAnimation(){
  answerAnimation?.cancel();answerAnimation=null;clearTimeout(answerAnimationTimer);answerAnimationTimer=null;
  $('answer-card').removeAttribute('data-success');
@@ -104,7 +104,7 @@ function chooseCountry(country,{focus=true,bringIntoView=false,preserveZoom=fals
  if(!flagMode&&country.geometry){const p=d3.geoMercator().fitExtent([[14,8],[246,122]],country);preview.append('path').attr('d',d3.geoPath(p)(country));}
  else if(!flagMode)preview.append('circle').attr('cx',130).attr('cy',65).attr('r',8).attr('fill','#e8c78a');
  updateProgress();renderFlagRound();if(bringIntoView&&(!flagMode||done))focusCountry(country,{preserveZoom});
- if(focus){focusAnswer();if(window.innerWidth<481&&!done)$('guess-form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});}
+ if(focus){focusAnswer();if(window.innerWidth<481&&!done)(flagMode?$('flag-preview'):$('guess-form')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:flagMode?'start':'nearest'});}
 }
 function completeSelected({reveal=false}={}){
  if(!selected||solved.has(selected.properties.id))return;
@@ -123,7 +123,7 @@ function submitGuess(value){
  const correct=selected.properties.aliases.some(a=>normalize(a)===normalize(value));
  if(correct){const name=selected.properties.name;completeSelected();animateAnswer(true);if(flagMode){$('feedback').textContent='Correct!';focusCountry(selected,{preserveZoom:false});$('flag-next').focus({preventScroll:true});}return {correct:true,name,...readProgress()};}
  session.miss(selected.properties.id);persist();updateProgress();$('feedback').className='feedback error';$('feedback').textContent='Not quite. This country counts as wrong; keep trying.';
- $('quiz-input').setAttribute('aria-invalid','true');$('quiz-input').select();animateAnswer(false);
+ $('quiz-input').setAttribute('aria-invalid','true');if(!window.GeominatorFlagVoice?.active)$('quiz-input').select();animateAnswer(false);
  return {correct:false,message:'Try again. You have unlimited attempts.',wrong:wrong.size};
 }
 function uncoverCountry(){if(!selected)throw new Error('Select a country first');if(solved.has(selected.properties.id))return {alreadyCompleted:true,name:selected.properties.name};const name=selected.properties.name;completeSelected({reveal:true});if(flagMode){focusCountry(selected,{preserveZoom:false});$('flag-next').focus({preventScroll:true});}return {name,...readProgress()};}
@@ -196,7 +196,7 @@ document.addEventListener('keydown',event=>{
 },true);
 document.addEventListener('pointerup',event=>{if(event.pointerType==='mouse')setTimeout(focusAnswer,0);});
 window.addEventListener('focus',focusAnswer);
-function showDialog(title,html){$('dialog-title').textContent=title;$('dialog-content').innerHTML=html;$('info-dialog').showModal();}
+function showDialog(title,html){$('dialog-title').textContent=title;$('dialog-content').innerHTML=html;$('info-dialog').showModal();window.GeominatorFlagVoice?.sync();}
 function showUpdates(){
  const newReleases=GeominatorUpdates.unreadSince(lastReadUpdate);
  const introduction=lastReadUpdate?newReleases.length?`${newReleases.length} new ${newReleases.length===1?'release':'releases'} since you last checked updates on this device.`:'You’re up to date. Here’s what has changed.':'Welcome to the workspace update history. New labels mark releases you have not checked on this device.';
@@ -221,6 +221,7 @@ $('restart').onclick=()=>{
  $('cancel-reset').onclick=()=>$('info-dialog').close();$('confirm-reset').onclick=()=>{dismissPastSession();session.reset();persist();clearSelection();$('info-dialog').close();};
 };
 function renderFlagRound(){
+ $('flag-voice').hidden=!flagMode;window.GeominatorFlagVoice?.sync();
  const done=!!selected&&solved.has(selected.properties.id);
  $('country-map-card').hidden=flagMode&&!done;
  $('flag-random').hidden=!flagMode;$('flag-next').hidden=!flagMode||!done;
