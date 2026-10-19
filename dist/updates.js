@@ -2,6 +2,17 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:20,label:'3.5.2',date:'2026-10-19',title:'Hear the next command',changes:[
+   'Voice now shows partial speech as soon as the browser supplies it. A brief pause, the end of speech, or Finish speaking can complete a guess when the browser does not deliver a final transcript.',
+   'After a correct answer, “next”, “next please”, “next flag”, “suivant” and similar next commands move on. Success uses a short tone by default; spoken feedback is optional to avoid interrupting recognition in affected browsers.',
+   'Restart mic lets you restart listening directly. If no transcript arrives, the game shows microphone, language and browser guidance instead of appearing to listen silently. Country-name matching and unlimited retries are unchanged.'
+  ],developerNotes:[
+   'User reports distinguish Safari country guesses working but Next not working, and Chrome producing no transcript. These are device reports, not a reproduced browser trace. Avoided changing alias matching or adding fuzzy country validation.',
+   'Enabled interimResults and display-only draft text. onend commits a pending utterance; onspeechend/Finish speaking requests stop() for a final, with a 1.2s fallback. A draft stable for 1.8s requests stop() rather than scoring a changing fragment immediately. All timers and draft callbacks are cancelled on round/mode changes, stop and errors; finals win over fallback without double submission.',
+   'Recognition startup and no-transcript watchdog status plus explicit restart make silent failures actionable. Next phrase variants are accepted only in the completed phase, so they cannot skip unanswered flags. Optional speech synthesis remains gated; the default short success tone is created in a gesture-unlocked AudioContext. No additional microphone stream or recording/upload endpoint was added.',
+   'Regression checks cover interim-only engines, end-of-session results, speechend and explicit finish, final/fallback races, stale drafts, no-transcript restart, Next please, real game adapter, unchanged country play and session behavior. Physical Safari/Chrome microphone testing remains unavailable.',
+   'Compatibility references: https://bugs.webkit.org/show_bug.cgi?id=321436 and https://lists.webkit.org/pipermail/webkit-unassigned/2025-March/1212621.html . These reports motivate compatibility handling and do not establish the user’s exact device cause.'
+  ]},
   {version:19,label:'3.5.1',date:'2026-10-19',title:'Room to play Flags',changes:[
    'Flags now uses the same main-panel and sidebar layout as the other recall games, with a full-width play area on mobile.',
    'The flag, voice controls and answer field keep their usable width before and after an answer. The revealed map appears beneath the play panel instead of squeezing it into another column.'

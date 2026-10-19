@@ -9,7 +9,7 @@ window.HTMLElement.prototype.focus=function(){active=this;};window.HTMLElement.p
 Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return ((o)=>o?(o.getAttribute('value')??o.textContent):'')(Array.from(this.options).find(x=>x.hasAttribute('selected'))||this.options[0]);},set(value){for(const o of this.options){if((o.getAttribute('value')??o.textContent)===String(value))o.setAttribute('selected','');else o.removeAttribute('selected');}}});
 window.HTMLElement.prototype.showModal=function(){this.open=true;};window.HTMLElement.prototype.close=function(){this.open=false;};
 window.HTMLElement.prototype.scrollIntoView=function(){};window.HTMLElement.prototype.blur=function(){active=document.body;};
-const voiceInstances=[];if(process.argv.includes('--voice'))window.webkitSpeechRecognition=class {constructor(){voiceInstances.push(this);}start(){this.onstart?.();}abort(){this.aborted=true;}};
+const voiceInstances=[];if(process.argv.includes('--voice'))window.webkitSpeechRecognition=class {constructor(){voiceInstances.push(this);}start(){this.onstart?.();}stop(){this.stopped=true;}abort(){this.aborted=true;}};
 const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/dist/'+url.split('?')[0],'utf8'))})});
 window.getComputedStyle=el=>({getPropertyValue:key=>el.style[key]||''});
 for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','app.js','game-core.js','water.js','modes.js','flag-voice.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
@@ -162,13 +162,13 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  assert.equal(el('country-map-card').hidden,true);assert.equal(el('region-label').hidden,true);assert.equal(el('answer-card').parentNode,el('flag-content'));assert.equal(el('flag-next').hidden,true);
  if(process.argv.includes('--voice')){
   const voice=window.GeominatorFlagVoice,queue=new Map();let token=0;
-  voice.schedule=fn=>{queue.set(++token,fn);return token;};voice.unschedule=id=>queue.delete(id);el('flag-voice-spoken').checked=false;
-  const flush=()=>{const callbacks=[...queue.values()];queue.clear();callbacks.forEach(fn=>fn());};
-  const say=text=>{const mic=voice.recognition;assert.ok(mic);mic.onresult({resultIndex:0,results:[Object.assign([{transcript:text}],{isFinal:true})]});};
-  click('flag-voice-toggle');assert.equal(el('flag-voice-toggle').getAttribute('aria-pressed'),'true');assert.match(el('flag-voice-status').textContent,/Listening/);
+  voice.schedule=(fn,delay)=>{queue.set(++token,{fn,delay});return token;};voice.unschedule=id=>queue.delete(id);el('flag-voice-spoken').checked=false;
+  const flush=(maxDelay=1000)=>{const callbacks=[...queue].filter(([,value])=>value.delay<=maxDelay);for(const [key] of callbacks)queue.delete(key);callbacks.forEach(([,value])=>value.fn());};
+  const say=(text,isFinal=true)=>{const mic=voice.recognition;assert.ok(mic);mic.onresult({resultIndex:0,results:[Object.assign([{transcript:text}],{isFinal})]});};
+  click('flag-voice-toggle');assert.equal(el('flag-voice-toggle').getAttribute('aria-pressed'),'true');assert.match(el('flag-voice-status').textContent,/Ready|Microphone on/);
   const voiceFlag=run('selected.properties.id');say('not a country');assert.equal(run('selected.properties.id'),voiceFlag);assert.equal(el('country-map-card').hidden,true);assert.equal(el('wrong-count').textContent,'1');assert.match(el('flag-voice-heard').textContent,/not a country/);flush();
   say(run('selected.properties.name'));assert.equal(el('solved-count').textContent,'1');assert.equal(el('country-map-card').hidden,false);assert.match(el('flag-voice-status').textContent,/Correct/);flush();
-  say('next');assert.notEqual(run('selected.properties.id'),voiceFlag);assert.equal(el('country-map-card').hidden,true);flush();
+  say('Next please',false);assert.match(el('flag-voice-heard').textContent,/Hearing.*Next please/);assert.equal(el('flag-voice-finish').disabled,false);click('flag-voice-finish');flush(1500);assert.notEqual(run('selected.properties.id'),voiceFlag);assert.equal(el('country-map-card').hidden,true);flush();
   say('uncover');assert.equal(el('country-map-card').hidden,false);assert.equal(el('solved-count').textContent,'2');flush();
   click('mode-capitals');assert.equal(voice.active,false);assert.equal(voice.recognition,null);assert.equal(el('flag-voice-toggle').getAttribute('aria-pressed'),'false');
   click('mode-flags');assert.equal(voice.active,false);click('flag-voice-toggle');voice.recognition.onerror({error:'not-allowed'});assert.equal(voice.active,false);assert.match(el('flag-voice-status').textContent,/denied/);

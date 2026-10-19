@@ -130,3 +130,8 @@
 .voice-privacy { font-size:11px; }
 .flag-voice[data-voice-state=listening] { border-color:var(--green); box-shadow:0 0 0 1px #8cedbd33; }
 @media(max-width:600px) { .flag-content input[type=text] { font-size:16px; min-height:48px; } .flag-content button { min-height:44px; } .flag-content .answer-card { padding:18px; } .flag-content .flag-preview { min-height:125px; font-size:100px; margin:6px 0; } .voice-toggle { min-width:150px; } .voice-spoken { min-height:44px; } }
+
+.voice-recovery { display:flex; flex-wrap:wrap; gap:10px 20px; }
+.voice-recovery button { min-height:44px; color:var(--green); }
+.voice-recovery button:disabled { opacity:.45; }
+.flag-voice[data-voice-state=no-transcript] { border-color:var(--gold); }
