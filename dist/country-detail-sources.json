@@ -1,0 +1,223 @@
+{
+  "accessed": "2026-10-19",
+  "modifications": "Small-country land geometry replaced, coordinates rounded to six decimals, no simplification. Monaco locator corrected to its land area. Country IDs and answer metadata retained.",
+  "countries": {
+    "AND": {
+      "provider": "geoBoundaries gbOpen",
+      "boundaryID": "AND-ADM0-62012451",
+      "yearRepresented": "2007",
+      "source": "geoBoundaries, Wikimedia Commons",
+      "license": "Public Domain",
+      "licenseSource": "commons.wikimedia.org/wiki/File",
+      "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/AND/ADM0/geoBoundaries-AND-ADM0.geojson",
+      "sha256": "6cb835ac2a6a2fffe8b81f08b4a3dc366adac4083e61cbe9918bd0ab795234b1",
+      "vertices": 755
+    },
+    "ATG": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 118
+    },
+    "BHR": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 147
+    },
+    "BRB": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 35
+    },
+    "COK": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 131
+    },
+    "DMA": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 75
+    },
+    "FSM": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 254
+    },
+    "GRD": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 64
+    },
+    "KIR": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 709
+    },
+    "KNA": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 43
+    },
+    "LCA": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 50
+    },
+    "LIE": {
+      "provider": "geoBoundaries gbOpen",
+      "boundaryID": "LIE-ADM0-60073359",
+      "yearRepresented": "2017",
+      "source": "OpenStreetMap, Wambacher",
+      "license": "Open Data Commons Open Database License 1.0",
+      "licenseSource": "www.openstreetmap.org/copyright",
+      "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/LIE/ADM0/geoBoundaries-LIE-ADM0.geojson",
+      "sha256": "8a447218181a4649807bd4803ff9ff81873b3a770f60142ec42c58220bfaeae8",
+      "vertices": 2521
+    },
+    "MCO": {
+      "provider": "geoBoundaries gbOpen",
+      "boundaryID": "MCO-ADM0-9783051",
+      "yearRepresented": "2017",
+      "source": "OpenStreetMap, Wambacher",
+      "license": "Open Data Commons Open Database License 1.0",
+      "licenseSource": "www.openstreetmap.org/copyright",
+      "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/MCO/ADM0/geoBoundaries-MCO-ADM0.geojson",
+      "sha256": "782f642ae163ac729516d8e7faa223f354c32b2719577bb332d7eb7be7e7b7c1",
+      "vertices": 840
+    },
+    "MDV": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 1454
+    },
+    "MHL": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 211
+    },
+    "MLT": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 55
+    },
+    "NIU": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 36
+    },
+    "NRU": {
+      "provider": "geoBoundaries gbOpen",
+      "boundaryID": "NRU-ADM0-75428603",
+      "yearRepresented": "2017",
+      "source": "OpenStreetMap, Wambacher",
+      "license": "Open Data Commons Open Database License 1.0",
+      "licenseSource": "www.openstreetmap.org/copyright",
+      "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/NRU/ADM0/geoBoundaries-NRU-ADM0.geojson",
+      "sha256": "3f6b35591f16f04b07d5882a38d79c95c80b1754bd34f7f1cba0a5d127688aa3",
+      "vertices": 220
+    },
+    "PLW": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 165
+    },
+    "SGP": {
+      "provider": "geoBoundaries gbOpen",
+      "boundaryID": "SGP-ADM0-21272760",
+      "yearRepresented": "2016",
+      "source": "Urban Redevelopment Authority, derived from ADM 3",
+      "license": "Open Data Commons Open Database License 1.0",
+      "licenseSource": "data.gov.sg/dataset/master-plan-2014-subzone-boundary-no-sea",
+      "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/SGP/ADM0/geoBoundaries-SGP-ADM0.geojson",
+      "sha256": "d347c753ec38568609f9414da6b85ec46d2a776d1a3c99b9634822735a335c38",
+      "vertices": 8070
+    },
+    "SMR": {
+      "provider": "geoBoundaries gbOpen",
+      "boundaryID": "SMR-ADM0-7152903",
+      "yearRepresented": "2017",
+      "source": "OpenStreetMap, Wambacher",
+      "license": "Open Data Commons Open Database License 1.0",
+      "licenseSource": "www.openstreetmap.org/copyright",
+      "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/SMR/ADM0/geoBoundaries-SMR-ADM0.geojson",
+      "sha256": "2109c65de0bcba5bc61e6d227e1c5669f8244c436fbb433f8a7405c3e8031bed",
+      "vertices": 929
+    },
+    "STP": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 96
+    },
+    "SYC": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 330
+    },
+    "TON": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 212
+    },
+    "TUV": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 69
+    },
+    "VAT": {
+      "provider": "geoBoundaries gbOpen",
+      "boundaryID": "VAT-ADM0-52476719",
+      "yearRepresented": "2017",
+      "source": "geoBoundaries, Wikimedia Commons",
+      "license": "Public Domain",
+      "licenseSource": "upload.wikimedia.org/wikipedia/commons/9/9c/Flag_map_of_Vatican_City.svg",
+      "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/VAT/ADM0/geoBoundaries-VAT-ADM0.geojson",
+      "sha256": "7deb521dbc378d5bce40dda500caca3addc1adcaea0d56658f4121a13bad7def",
+      "vertices": 154
+    },
+    "VCT": {
+      "provider": "Natural Earth 1:10m Admin 0",
+      "license": "Public Domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "vertices": 83
+    }
+  }
+}

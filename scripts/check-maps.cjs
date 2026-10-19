@@ -44,6 +44,15 @@ for(const id of ['MDV','KIR','NRU','TUV']){
  for(const scale of [1,2,8,20]){const rendered=settings.landPath(d3,f,projection,scale,categories);assert.ok(rendered&&!/NaN|Infinity/.test(rendered),id+' visible island geometry');}
  assert.notEqual(settings.landPath(d3,f,projection,1,categories),natural,id+' gains visible land at world scale');
 }
-const nauru=world.countries.find(f=>f.properties.id==='NRU');assert.equal(settings.landPath(d3,nauru,projection,20,categories),path(nauru),'Zoom restores the natural polygon');
+const nauru=world.countries.find(f=>f.properties.id==='NRU');assert.equal(settings.landPath(d3,nauru,projection,3/Math.max(path.bounds(nauru)[1][0]-path.bounds(nauru)[0][0],path.bounds(nauru)[1][1]-path.bounds(nauru)[0][1])+1,categories),path(nauru),'Zoom restores the natural polygon');
 const monaco=world.countries.find(f=>f.properties.id==='MCO');assert.equal(settings.landPath(d3,monaco,projection,1,categories),path(monaco),'Mainland geometry is unchanged');
 console.log('Minimum island land footprints render at every zoom and restore natural geometry as it becomes visible.');
+
+const detail=require('../dist/country-detail-sources.json');assert.equal(Object.keys(detail.countries).length,27);
+for(const [id,min] of Object.entries({VAT:150,MCO:800,SMR:900,LIE:2500,LCA:50,SGP:8000})){
+ const f=world.countries.find(f=>f.properties.id===id),ps=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+ assert.ok(ps.reduce((n,p)=>n+p.reduce((n,r)=>n+r.length,0),0)>=min,id+' detailed silhouette');
+ assert.ok(d3.geoArea(f)<.01,id+' remains land-sized, not a maritime outline');
+}
+assert.ok(d3.geoContains(world.countries.find(f=>f.properties.id==='MCO'),world.countries.find(f=>f.properties.id==='MCO').properties.point),'Monaco locator lies on land');
+console.log('Detailed microstates retain land-sized extents, recognisable vertex detail and the Monaco locator.');

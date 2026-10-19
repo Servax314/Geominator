@@ -2,6 +2,15 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:26,label:'3.8',date:'2026-10-19',title:'Small countries, clearer shapes',changes:[
+   'All 27 small countries now use more detailed land outlines. Microstates such as Vatican City, Monaco, San Marino and Liechtenstein have clearer, recognisable silhouettes instead of coarse polygons.',
+   'The same improved boundaries appear in Country Shapes, selected-country previews, Countries and Capitals maps, revealed Flags and correction maps, and Water’s land context.',
+   'Monaco’s locator now sits on its land. Existing progress, scoring, island visibility and thin border styles are retained.'
+  ],developerNotes:[
+   'Restored unsimplified Natural Earth 1:10m geometry for 20 small-country entries; seven reviewed replacements use geoBoundaries gbOpen land data (VAT, MCO, SMR, AND, LIE, NRU, SGP). Source IDs, represented years, licenses, URLs and raw hashes are retained in country-detail-sources.json. Coordinates retain six decimals.',
+   'Vatican improves from 7 to 154 vertices, Monaco 5 to 840, Saint Lucia 7 to 50, and Singapore 13 to 8070. Shared countries.json feeds every mode; country IDs, aliases, categories, neighbours and session keys are unchanged. Monaco’s inaccurate old locator was corrected.',
+   'Country detail is land geometry, separate from EEZ guides. No artificial smoothing or invented coastline is added. Browser visual QA is unavailable; geometry and gameplay checks validate the shared data.'
+  ]},
   {version:25,label:'3.7.2',date:'2026-10-19',title:'Natural island borders',changes:[
    'Unselected islands now use the same thin, dark borders as other land. The pale, thick outlines have been removed.',
    'Tiny islands remain visible before selection through a minimum land display size. Zooming in restores their natural scale; island locator dots remain removed.'
