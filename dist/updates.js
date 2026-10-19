@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:19,label:'3.5.1',date:'2026-10-19',title:'Room to play Flags',changes:[
+   'Flags now uses the same main-panel and sidebar layout as the other recall games, with a full-width play area on mobile.',
+   'The flag, voice controls and answer field keep their usable width before and after an answer. The revealed map appears beneath the play panel instead of squeezing it into another column.'
+  ],developerNotes:[
+   'Removed the generic border-content class from flag-content. Its inline-size containment, combined with the Countries workspace’s mobile flex align-items:start rule, allowed the flag container to collapse to its intrinsic width. Flags now has an explicit full-width grid and the recall games’ 310px/290px desktop sidebar, stacking at 780px.',
+   'Removed the nested correction-map column split and constrained the voice heading/status to the play panel. The Countries workspace still restores its original layout on mode exit. Existing Flags DOM/voice checks pass; visual browser and real-device verification remain unavailable in this environment.'
+  ]},
   {version:18,label:'3.5',date:'2026-10-19',title:'Speak your way through Flags',changes:[
    'Tap Start voice in Flags and allow microphone access. Spoken country names submit automatically; wrong answers keep the same flag active for another try.',
    'Correct answers give spoken feedback, then wait for “next” to show another flag. Say “uncover” to reveal the answer or “stop listening” to turn voice off. English and French recognition are available.',
