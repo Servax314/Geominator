@@ -158,3 +158,7 @@ Source: Flanders Marine Institute (2026), [Marine Regions EEZ WFS](https://www.m
 Rebuild with Shapely installed: download the public WFS URL in `scripts/island-maritime-selection.json` to a scratch raw JSON file, then run `python scripts/build-island-maritime.py <raw-json> scripts/island-maritime-selection.json`. Run `node scripts/check-maritime.cjs` and the existing map/play/DOM checks.
 
 For expanded content, the recommended next game in Countries mode is **Territories & constituent countries**, with separately switchable sets for UK constituent countries (including Wales), overseas territories and named island regions, clear status/parent labels, and independent progress. This is a proposed extension; it has not been added to the current country challenge.
+
+## Shared game layout
+
+All games use a visual or country-prompt column and a shared-width answer/progress sidebar (340px, 300px below 1050px). At 780px and below, the visual comes first and the full-width answer/progress panels follow. Flags has a dedicated flag panel, keeping geography hidden until a correct answer or uncover. Borders keeps its country/difficulty prompt in the main panel and its typed list in the sidebar; correction geography appears only after submission.

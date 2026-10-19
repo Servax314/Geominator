@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:23,label:'3.7',date:'2026-10-19',title:'One familiar layout across games',changes:[
+   'Flags now shows a large flag in the main panel, with the answer box beside it on desktop. Its revealed map stays in the main panel too.',
+   'Countries, Flags, Borders, Shapes, Capitals and Water share consistent sidebar widths, card spacing and answer controls. Borders now separates its country prompt from the answer list.',
+   'All games stack the visual or prompt above the answer and progress panels on mobile, with full-width inputs and comfortable touch controls.'
+  ],developerNotes:[
+   'Shared workspace rules in modes.css unify column widths, breakpoints, card padding, input sizing and filter layouts. Flags keeps its answer card in country-sidebar and moves only the revealed map between modes; its flag has a dedicated prompt card.',
+   'Borders keeps its country/difficulty prompt in border-content and its answer form, entries and correction in border-sidebar. Existing IDs, scoring, timers, saved sessions and reveal conditions are retained. Updated DOM checks verify panel ownership and mode restoration; browser visual QA is unavailable in this environment.'
+  ]},
   {version:22,label:'3.6.1',date:'2026-10-19',title:'Flags with typed answers',changes:[
    'Removed voice commands and microphone controls from Flags. Type a country name, check your answer, and use Next flag or Uncover country to continue.',
    'Unlimited retries, the full-width mobile layout, map reveals, filters and saved progress remain available.'

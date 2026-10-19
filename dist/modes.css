@@ -30,3 +30,45 @@
 
 .water-lake{fill:#245e74;fill-opacity:.95}.border-water{fill:#24515e;fill-opacity:1;stroke:#438494;stroke-width:.8;vector-effect:non-scaling-stroke}.border-water.guess-correct{fill:#579375}.border-water.guess-missed{fill:#ed9c48}.border-water.guess-incorrect{fill:#db655e}.water-correction-label{fill:#d8f3f6}
 .answer-entry.duplicate{color:var(--muted);background:#263b47;border-color:#455b69}
+
+/* One workspace pattern: visual/prompt on the left, answers and progress on the right. */
+:root { --game-sidebar:340px; --game-gap:22px; --game-card-padding:24px; }
+#country-workspace,#border-workspace,#shape-workspace,#capital-workspace,#water-workspace { display:grid; grid-template-columns:minmax(0,1fr) var(--game-sidebar); gap:var(--game-gap); align-items:start; }
+#country-sidebar,#border-sidebar,#shape-sidebar,#capital-sidebar,#water-sidebar { display:flex; flex-direction:column; gap:18px; width:100%; min-width:0; align-items:stretch; }
+.answer-card,.progress-card,.continent-card { padding:var(--game-card-padding); width:100%; min-width:0; }
+.answer-card { min-height:0; }
+.answer-card h2,.answer-card .country-prompt { font-size:28px; line-height:1.25; text-align:left; }
+.answer-card input[type=text] { width:100%; min-width:0; min-height:48px; font-size:16px; padding:14px 15px; }
+.answer-card .primary-button { min-height:46px; }
+.answer-card .input-label { margin:18px 0 8px; }
+.answer-card .feedback { overflow-wrap:anywhere; }
+.answer-card .inline-answer { display:flex; flex-direction:column; gap:10px; }
+.answer-card .inline-answer .primary-button { width:100%; min-width:0; }
+#capital-sidebar #capital-form { display:block; }
+#capital-sidebar #capital-form button { width:100%; margin-top:12px; }
+#country-sidebar .continent-card { grid-column:auto; }
+#continent-progress,#category-progress { display:block; }
+.continent-row + .continent-row { margin-top:3px; }
+.border-content,.border-content.show-correction-map { display:grid; grid-template-columns:minmax(0,1fr); gap:22px; container-type:normal; }
+.border-content.show-correction-map .mode-map-card { position:relative; top:auto; }
+.border-prompt-card { padding:28px; }
+.border-prompt-card .question-lead { margin-top:28px; }
+.border-prompt-card .game-description { margin-bottom:0; }
+.border-prompt-card .game-topline > .eyebrow { min-width:0; flex-basis:100%; }
+.border-prompt-card .difficulty-label { margin-left:0; }
+.border-side .border-play { padding:var(--game-card-padding); min-height:0; }
+.border-side .round-actions { margin-top:20px; gap:12px; }
+.border-side .round-actions .primary-button { width:100%; min-width:0; }
+.border-side .correction-list { gap:7px; }
+.border-side .correction-list li { font-size:13px; }
+@media(max-width:1050px) { :root { --game-sidebar:300px; --game-card-padding:22px; } }
+@media(max-width:780px) {
+ :root { --game-card-padding:20px; --game-gap:18px; }
+ #country-workspace,#border-workspace,#shape-workspace,#capital-workspace,#water-workspace { grid-template-columns:minmax(0,1fr); }
+ #country-workspace > .map-card,#country-workspace > .flag-content,.shape-content,.border-content { width:100%; min-width:0; order:0; }
+ #country-sidebar,#border-sidebar,#shape-sidebar,#capital-sidebar,#water-sidebar { order:1; }
+ .answer-card h2,.answer-card .country-prompt { font-size:26px; }
+ .border-prompt-card { padding:20px; }
+ #continent-progress,#category-progress { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4px 14px; }
+ .answer-card button,.random-button,.text-button { min-height:44px; }
+}

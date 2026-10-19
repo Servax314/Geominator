@@ -82,7 +82,7 @@ function updateAnswerInput(){
  $('quiz-input').disabled=!available;
  $('quiz-input').placeholder='Type your answer';
  $('check-button').disabled=!available;
- $('check-button').innerHTML=flagMode?'Submit answer <span>↵</span>':'Check answer <span>↵</span>';
+ $('check-button').innerHTML='Check answer <span>↵</span>';
  $('answer-shortcut').textContent=available?'Tab: random country · Enter: check answer':'Tab: random country';
 }
 function clearSelection(){stopAnswerAnimation();selected=null;$('selected-state').hidden=true;$('empty-state').hidden=false;$('answer-eyebrow').textContent='YOUR NEXT DISCOVERY';$('map-hint').textContent=solved.size===countries.length&&countries.length?'The whole world, completed':'Click any country to begin';$('quiz-input').value='';$('quiz-input').removeAttribute('aria-invalid');$('feedback').textContent='';for(const id of ['uncover-country','unguess-country'])$(id).hidden=true;updateProgress();updateAnswerInput();renderFlagRound();focusAnswer();}
@@ -229,6 +229,8 @@ function renderFlagRound(){
  $('region-label').hidden=flagMode&&!done;$('clear-selection').hidden=flagMode;
  $('empty-state').querySelector('.tiny-note').hidden=flagMode;
  if(flagMode){
+  $('flag-preview').hidden=!selected;
+  $('flag-prompt-empty').hidden=!!selected;
   $('flag-content').classList.toggle('show-correction-map',done);
   $('answer-eyebrow').textContent=done?'FLAG / ANSWER REVEALED':'FLAGS / RECALL CHALLENGE';
   const remaining=randomPool().length;
@@ -245,9 +247,9 @@ function setFlagMode(active){
  $('empty-state').querySelector('h2').textContent=active?'A world of flags to name.':'A whole world to name.';
  $('empty-state').querySelector('p').textContent=active?'Press Random flag or Tab, then type the country’s name.':'Choose a country on the map and tell us what it’s called.';
  $('world-map').setAttribute('aria-label',active?'Revealed country location after a correct answer or uncover':'Countries map; press Tab for a random unexplored country, type its name, and press Enter');
- const mapCard=$('country-map-card'),answer=$('answer-card'),workspace=$('country-workspace');
+ const mapCard=$('country-map-card'),workspace=$('country-workspace');
  workspace.classList.toggle('flag-workspace',active);
- if(active){$('flag-content').append(answer,mapCard);}else{workspace.prepend(mapCard);$('country-sidebar').prepend(answer);}
+ if(active){$('flag-content').append(mapCard);}else{workspace.prepend(mapCard);}
  $('flag-content').hidden=!active;
  clearSelection();if(active&&countries.length)randomCountry();else if(!active)showResumeOffer();
 }

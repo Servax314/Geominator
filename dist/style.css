@@ -96,25 +96,14 @@
 .flag-preview[hidden], #country-preview[hidden] { display:none; }
 @media(max-width:600px) { .header { flex-wrap:wrap; gap:14px; } .mode-switch { order:3; width:100%; justify-content:center; } }
 
-/* Match the other recall games: a full main panel and a separate stats sidebar. */
-.flag-workspace { display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:22px; align-items:start; }
-.flag-content { display:grid; grid-template-columns:minmax(0,1fr); gap:22px; align-items:start; width:100%; min-width:0; }
-.flag-workspace > .sidebar { display:flex; flex-direction:column; width:100%; min-width:0; }
-.flag-workspace .continent-card { width:100%; grid-column:auto; }
-.flag-workspace #continent-progress,.flag-workspace #category-progress { display:block; }
-.flag-workspace .continent-row + .continent-row { margin-top:3px; }
-@media(max-width:1050px) { .flag-workspace { grid-template-columns:minmax(0,1fr) 290px; } }
-@media(max-width:780px) { .flag-workspace { display:grid; grid-template-columns:minmax(0,1fr); } .flag-workspace #continent-progress,.flag-workspace #category-progress { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4px 14px; } }
-.flag-content > .answer-card { width:100%; min-width:0; }
-.flag-content .map-card { position:relative; top:auto; width:100%; min-width:0; height:480px; }
-.flag-content .flag-preview { min-height:200px; font-size:150px; }
-#flag-random { float:right; margin:0 0 18px 16px; }
-#flag-next { width:100%; margin-top:15px; }
-.flag-workspace .sidebar { align-self:start; }
-@media(max-width:600px) { .flag-content .flag-preview { font-size:120px; min-height:160px; } .flag-content .map-card { height:360px; } }
-
-@media(max-width:600px) { .flag-content input[type=text] { font-size:16px; min-height:48px; } .flag-content button { min-height:44px; } .flag-content .answer-card { padding:18px; } .flag-content .flag-preview { min-height:125px; font-size:100px; margin:6px 0; } }
-
+/* Flags uses the same visual panel and answer sidebar as the map games. */
+.flag-content { display:grid; grid-template-columns:minmax(0,1fr); gap:22px; width:100%; min-width:0; }
+.flag-prompt-card { min-width:0; }
+.flag-stage { display:grid; place-items:center; min-height:340px; padding:28px; }
+.flag-stage .flag-preview { display:grid; place-items:center; font-size:clamp(120px,15vw,200px); line-height:1.2; margin:0; min-height:200px; }
+.flag-stage .game-description { text-align:center; }
+.flag-content .map-card { position:relative; top:auto; width:100%; min-width:0; height:auto; min-height:0; }
+@media(max-width:780px) { .flag-stage { min-height:240px; padding:20px; } .flag-stage .flag-preview { font-size:120px; min-height:160px; } }
 
 .maritime-toggle { display:inline-flex; align-items:center; gap:7px; font-size:12px; letter-spacing:0; color:var(--muted); cursor:pointer; min-height:34px; }
 .maritime-toggle input { width:17px; height:17px; margin:0; padding:0; accent-color:var(--green); }

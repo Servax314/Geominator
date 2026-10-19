@@ -148,6 +148,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  click('water-reset');click('water-cancel-reset');assert.equal(el('water-score').textContent,'5 / 224');click('water-reset');click('water-confirm-reset');assert.equal(el('water-wrong-count').textContent,'0');assert.equal(el('water-elapsed-time').textContent,'00:00');assert.match(el('water-timer-status').textContent,/first answer/);assert.equal(el('water-score').textContent,'0 / 224');assert.equal(waterState().categories.length,5);
  assert.ok(JSON.parse(storage.get('geominator-games-v1')).borders.hard.rounds.length);
  }
+ assert.equal(el('border-form').closest('.border-play').parentNode,el('border-sidebar'));assert.equal(el('border-country').closest('.border-prompt-card').parentNode,document.querySelector('.border-content'));
  // Maritime guides make existing island answers selectable without adding quiz entries.
  const maritime=window.GeominatorMaritime;assert.equal(maritime.ready,true);
  const zones=(map,id)=>Array.from(el(map).querySelectorAll('.maritime-zone')).filter(path=>path.__data__.properties.countryId===id);
@@ -169,7 +170,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  run('randomCountry()');assert.equal(run('selected.properties.region'),'Europe');assert.equal(run('categoryIds.get("landlocked").has(selected.properties.id)'),true);
  assert.equal(el('flag-preview').hidden,false);assert.equal(el('flag-preview').textContent,run('selected.properties.flag'));
  assert.equal(el('country-preview').hidden,true);assert.equal(el('question').textContent,'Whose flag is this?');
- assert.equal(el('country-map-card').hidden,true);assert.equal(el('region-label').hidden,true);assert.equal(el('answer-card').parentNode,el('flag-content'));assert.equal(el('flag-next').hidden,true);
+ assert.equal(el('country-map-card').hidden,true);assert.equal(el('region-label').hidden,true);assert.equal(el('answer-card').parentNode,el('country-sidebar'));assert.equal(el('flag-preview').closest('section'),el('flag-prompt-card'));assert.equal(el('flag-prompt-card').parentNode,el('flag-content'));assert.equal(el('flag-next').hidden,true);
  const submittedFlag=run('selected.properties.id');
  assert.equal(run('submitGuess("   ").correct'),false);assert.equal(el('country-map-card').hidden,true);assert.equal(el('wrong-count').textContent,'0');
  for(const answer of ['wrong answer','still wrong','another wrong answer']){
@@ -202,7 +203,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  // Exhaustion clears the old answer and never falls back outside the filters.
  setFilter('continent','Europe');setFilter('category','landlocked');
  run('for(const c of scopeCountries())session.complete(c.properties.id,{reveal:true});persist();updateProgress();');
- assert.equal(run('randomCountry().selected'),false);assert.equal(run('selected'),null);assert.equal(el('guess-form').hidden,true);assert.equal(el('country-map-card').hidden,true);assert.equal(el('flag-random').disabled,true);assert.equal(el('flag-next').disabled,true);assert.match(el('continent-scope').textContent,/completed/);
+ assert.equal(run('randomCountry().selected'),false);assert.equal(run('selected'),null);assert.equal(el('flag-preview').hidden,true);assert.equal(el('flag-prompt-empty').hidden,false);assert.equal(el('guess-form').hidden,true);assert.equal(el('country-map-card').hidden,true);assert.equal(el('flag-random').disabled,true);assert.equal(el('flag-next').disabled,true);assert.match(el('continent-scope').textContent,/completed/);
  run('session.reset();persist();clearSelection()');
  click('mode-countries');setFilter('continent',null);setFilter('category',null);
  assert.deepEqual(errors,[]);console.log(process.argv.includes('--flags-only')?'Flags checks passed: hidden map through repeated wrong answers, retries then correct, uncover, next, filters, timers and isolated progress.':'DOM integration passed: country, capital, shape and water UIs, multi-category water filtering, click/type answers, alias checking, uncover, reset and isolated progress, hidden hard-mode feedback/map, submitted-round statistics, no-repeat pools and exhaustion, skips, neighbour-only pool, correction map paths, reused sidebar filters, uniform Tab and zoom, capital map pins, wrong/retry/correct/uncover/unguess, and session isolation.');
