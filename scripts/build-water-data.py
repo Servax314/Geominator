@@ -27,13 +27,14 @@ chosen={
  'Columbia':['Columbia'],'Colorado':['Colorado'],'Rio Grande':['Rio Grande'],'Orinoco':['Orinoco'],
  'Paraná':['Paraná'],'São Francisco':['São  Francisco'],'Tocantins':['Tocantins'],'Magdalena':['Magdalena']}
 extra={'Rhine':['Rhin'],'Nile':['Nil'],'Amazon':['Amazone'],'Danube':['Donau'],'Yangtze':['Chang Jiang','Yangzi','Changjiang'],'Yellow River':['Huang He','Huanghe','Fleuve Jaune'],'Rhône':['Rhone'],'Yenisei':['Yenisei','Ienissei'],'Saint Lawrence':['Saint-Laurent','St Lawrence'],'Mackenzie':['MacKenzie'],'Irrawaddy':['Ayeyarwady'],'Dnieper':['Dnipro'],'Ganges':['Ganga']}
+review=json.load(open(Path(__file__).with_name('river-outline-review.json')))
+reviewed={r['name']:r['sourceRiverIds'] for r in review['rivers']}
 for name,variants in chosen.items():
- matches=[f for f in rivers if f['properties']['name_en'] in variants]
- if name=='Colorado':matches=[f for f in matches if f['properties']['rivernum']==163]
+ matches=[f for f in rivers if f['properties']['rivernum'] in reviewed[name]]
  if not matches:raise ValueError(name+' missing')
  lines=[]
  for f in matches:
-  g=f['geometry'];lines.extend(g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']])
+  g=f['geometry'];lines.extend(line for line in (g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']]) if len(line)>=2)
  aliases=[name,*variants,*extra.get(name,[])]
  aliases += [a+' River' for a in list(aliases)]+['River '+name]
  items.append({'type':'Feature','properties':{'id':'rivers-'+slug(name),'name':name,'aliases':list(dict.fromkeys(aliases)),'category':'rivers','source':'Natural Earth river centerlines','segments':len(matches)},'geometry':{'type':'MultiLineString','coordinates':rounded(lines)}})

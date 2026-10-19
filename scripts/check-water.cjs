@@ -20,3 +20,18 @@ for(const c of restored.remaining()){restored.select(c.id);assert.equal(restored
 assert.equal(restored.remaining().length,0);assert.deepEqual(restored.score(),{correct:223,completed:224,total:224});assert.throws(()=>game.select('made-up'));
 const migrated=new core.WaterGame(catalog,{answers:{bogus:'correct','rivers-seine':'arbitrary'},selected:'bogus'});assert.deepEqual(migrated.score(),{correct:0,completed:0,total:224});assert.equal(migrated.selected,null);
 console.log('Water checks passed: 224 sourced features, finite sea/strait/river geometry, reviewed main-river selection, all aliases, retry/correct/uncover, one point per feature, restoration, filtering and full pool exhaustion.');
+
+const review=require('../dist/river-outline-review.json');assert.equal(review.rivers.length,48);
+for(const entry of review.rivers){
+ const f=features.find(f=>f.properties.id===entry.id);assert.deepEqual(f.properties.sourceRiverIds,entry.sourceRiverIds);
+ const indexes=f.properties.lakeConnectorIndexes;assert.equal(new Set(indexes).size,indexes.length);assert.ok(indexes.every(i=>Number.isInteger(i)&&i>=0&&i<f.geometry.coordinates.length));
+ assert.ok(f.geometry.coordinates.length>indexes.length,'A real river course remains '+entry.id);
+ assert.ok(entry.selectedRecords.every(r=>entry.sourceRiverIds.includes(r.riverId)));assert.ok(f.properties.outlineNote);
+}
+const river=id=>features.find(f=>f.properties.id==='rivers-'+id);
+assert.deepEqual(river('volta').properties.sourceRiverIds,[176]);assert.ok(river('volta').properties.lakeConnectorIndexes.length);
+assert.deepEqual(river('mackenzie').properties.sourceRiverIds,[34]);assert.ok(river('mackenzie').geometry.coordinates.flat().every(([x,y])=>x< -110&&y>60),'Canadian Mackenzie only');
+assert.ok(Math.min(...river('yenisei').geometry.coordinates.flat().map(p=>p[1]))<52,'Upper Yenisei restored');
+assert.ok(Math.min(...river('congo').geometry.coordinates.flat().map(p=>p[1]))< -11,'Upper Lualaba restored');
+assert.match(river('saint-lawrence').properties.outlineNote,/incomplete/);
+console.log('River review checks passed: all 48 source selections, lake connectors, separate Volta tributaries, Canadian Mackenzie, upper Yenisei/Lualaba and disclosed source limits.');

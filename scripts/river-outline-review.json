@@ -1,0 +1,421 @@
+{
+  "reviewed": "2026-10-19",
+  "policy": "Named main course, including documented local-name/upper-course continuations. Do not merge entire drainage basins, all longest-source headstreams, or separately named tributaries. Preserve mapped delta branches. Lake/reservoir centerlines are schematic connectors and must be dashed. Source gaps are not invented across.",
+  "references": [
+    "https://abv.int/en/vsip-project/",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "https://pubs.usgs.gov/circ/circ1170/gloss.htm",
+    "https://www.canada.ca/en/canadian-coast-guard/news/2024/07/canadian-coast-guard-warns-mackenzie-river-users-of-low-water-levels.html",
+    "https://esrs.jsc.nasa.gov/SearchPhotos/photo.pl?frame=62&mission=STS057&roll=104"
+  ],
+  "rivers": [
+    {
+      "id": "rivers-amazon",
+      "name": "Amazon",
+      "sourceRiverIds": [
+        2
+      ],
+      "note": "Shows the mapped Amazon/Amazonas main course. The Ucayali, Mara\u00f1\u00f3n, Negro and Madeira are separate tributaries/headstreams and are not highlighted."
+    },
+    {
+      "id": "rivers-nile",
+      "name": "Nile",
+      "sourceRiverIds": [
+        4
+      ],
+      "note": "Shows the Nile proper downstream of the White Nile / Blue Nile confluence. The separate White Nile, Blue Nile and Victoria Nile headstreams are not highlighted."
+    },
+    {
+      "id": "rivers-yangtze",
+      "name": "Yangtze",
+      "sourceRiverIds": [
+        1,
+        15,
+        18
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-yellow-river",
+      "name": "Yellow River",
+      "sourceRiverIds": [
+        66,
+        95
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-mississippi",
+      "name": "Mississippi",
+      "sourceRiverIds": [
+        3,
+        156
+      ],
+      "note": "Shows the named Mississippi main course and mapped delta branches, not the Missouri or Ohio."
+    },
+    {
+      "id": "rivers-congo",
+      "name": "Congo",
+      "sourceRiverIds": [
+        37,
+        41,
+        43,
+        45
+      ],
+      "note": "Includes its continuous upper course, the Lualaba. Other Congo-basin tributaries are excluded."
+    },
+    {
+      "id": "rivers-niger",
+      "name": "Niger",
+      "sourceRiverIds": [
+        59
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-zambezi",
+      "name": "Zambezi",
+      "sourceRiverIds": [
+        70
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-orange",
+      "name": "Orange",
+      "sourceRiverIds": [
+        98,
+        222
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-senegal",
+      "name": "Senegal",
+      "sourceRiverIds": [
+        132
+      ],
+      "note": "Shows the Senegal proper downstream of its headstream confluence, excluding the Bafing and Bakoye."
+    },
+    {
+      "id": "rivers-volta",
+      "name": "Volta",
+      "sourceRiverIds": [
+        176
+      ],
+      "note": "The main Volta only is highlighted, not the Black Volta, White Volta, Red Volta or Oti tributaries. Most of its upstream line here is a schematic connector through Lake Volta; dashed lines do not trace the reservoir shoreline."
+    },
+    {
+      "id": "rivers-danube",
+      "name": "Danube",
+      "sourceRiverIds": [
+        25,
+        38
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-rhine",
+      "name": "Rhine",
+      "sourceRiverIds": [
+        105,
+        140,
+        150
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-seine",
+      "name": "Seine",
+      "sourceRiverIds": [
+        129
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-loire",
+      "name": "Loire",
+      "sourceRiverIds": [
+        178,
+        178000
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-rhone",
+      "name": "Rh\u00f4ne",
+      "sourceRiverIds": [
+        255
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-elbe",
+      "name": "Elbe",
+      "sourceRiverIds": [
+        160
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-oder",
+      "name": "Oder",
+      "sourceRiverIds": [
+        130
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-vistula",
+      "name": "Vistula",
+      "sourceRiverIds": [
+        166
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-ebro",
+      "name": "Ebro",
+      "sourceRiverIds": [
+        155
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-tagus",
+      "name": "Tagus",
+      "sourceRiverIds": [
+        165,
+        198
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-po",
+      "name": "Po",
+      "sourceRiverIds": [
+        219
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-thames",
+      "name": "Thames",
+      "sourceRiverIds": [
+        302
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-dnieper",
+      "name": "Dnieper",
+      "sourceRiverIds": [
+        116,
+        121
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-ganges",
+      "name": "Ganges",
+      "sourceRiverIds": [
+        55
+      ],
+      "note": "Shows the Ganges main course and mapped delta branches, not the Yamuna or Brahmaputra."
+    },
+    {
+      "id": "rivers-indus",
+      "name": "Indus",
+      "sourceRiverIds": [
+        56
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-mekong",
+      "name": "Mekong",
+      "sourceRiverIds": [
+        40,
+        46
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-irrawaddy",
+      "name": "Irrawaddy",
+      "sourceRiverIds": [
+        138
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-salween",
+      "name": "Salween",
+      "sourceRiverIds": [
+        134,
+        146,
+        153
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-amur",
+      "name": "Amur",
+      "sourceRiverIds": [
+        72,
+        93
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-lena",
+      "name": "Lena",
+      "sourceRiverIds": [
+        12
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-ob",
+      "name": "Ob",
+      "sourceRiverIds": [
+        24,
+        114
+      ],
+      "note": "Shows the Ob proper, not the Irtysh or Katun/Biya headstreams."
+    },
+    {
+      "id": "rivers-yenisei",
+      "name": "Yenisei",
+      "sourceRiverIds": [
+        113,
+        145
+      ],
+      "note": "Includes the Upper Yenisei downstream of the Great/Little Yenisei confluence, but not those headstreams or the Angara tributary."
+    },
+    {
+      "id": "rivers-godavari",
+      "name": "Godavari",
+      "sourceRiverIds": [
+        179
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-volga",
+      "name": "Volga",
+      "sourceRiverIds": [
+        68
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-ural",
+      "name": "Ural",
+      "sourceRiverIds": [
+        111
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-murray",
+      "name": "Murray",
+      "sourceRiverIds": [
+        54,
+        97
+      ],
+      "note": "Shows the Murray, excluding the Darling and Murrumbidgee tributaries."
+    },
+    {
+      "id": "rivers-yukon",
+      "name": "Yukon",
+      "sourceRiverIds": [
+        53
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-mackenzie",
+      "name": "Mackenzie",
+      "sourceRiverIds": [
+        34
+      ],
+      "note": "The Canadian Mackenzie is shown, starting at Great Slave Lake. The unrelated Australian Mackenzie and the Peace, Athabasca, Slave and Liard tributaries are excluded."
+    },
+    {
+      "id": "rivers-saint-lawrence",
+      "name": "Saint Lawrence",
+      "sourceRiverIds": [
+        23
+      ],
+      "note": "The source centerline covers the upper Saint Lawrence near the Lake Ontario outlet only. Its lower river and broad estuary are not represented by this dataset; this outline is incomplete."
+    },
+    {
+      "id": "rivers-columbia",
+      "name": "Columbia",
+      "sourceRiverIds": [
+        64,
+        103
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-colorado",
+      "name": "Colorado",
+      "sourceRiverIds": [
+        163
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-rio-grande",
+      "name": "Rio Grande",
+      "sourceRiverIds": [
+        110
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-orinoco",
+      "name": "Orinoco",
+      "sourceRiverIds": [
+        75
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-parana",
+      "name": "Paran\u00e1",
+      "sourceRiverIds": [
+        36,
+        99
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-sao-francisco",
+      "name": "S\u00e3o Francisco",
+      "sourceRiverIds": [
+        104
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    },
+    {
+      "id": "rivers-tocantins",
+      "name": "Tocantins",
+      "sourceRiverIds": [
+        115,
+        335
+      ],
+      "note": "Shows the named Tocantins course, excluding the Araguaia. A gap near the middle/lower course remains in the source; it has not been joined with an invented line."
+    },
+    {
+      "id": "rivers-magdalena",
+      "name": "Magdalena",
+      "sourceRiverIds": [
+        126
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent."
+    }
+  ]
+}

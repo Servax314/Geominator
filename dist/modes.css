@@ -75,3 +75,5 @@
 
 /* Tiny island visibility comes from land size, using the normal country borders. */
 .island-land { vector-effect:non-scaling-stroke; }
+
+.water-course.water-lake-connector { stroke-dasharray:4 3; stroke-opacity:.7; }

@@ -2,6 +2,20 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.8.1 — 2026-10-19: Rivers, not whole drainage basins
+
+- Reviewed all 48 river outlines. The highlighted answer follows the named main course and documented upper-course continuations; separately named tributaries are excluded. Volta does not highlight all its upstream tributaries.
+- Removed an unrelated Australian Mackenzie from the Canadian river’s outline. Restored the Upper Yenisei and the Congo’s upper Lualaba course.
+- Lake and reservoir connectors are now dashed, so they cannot be mistaken for real shorelines or ordinary river stretches. After an answer, outline notes explain special cases and source limitations.
+- All Water answers, scores and saved progress are retained. The source still generalizes some headwaters, deltas and estuaries; known gaps are described in the outline notes.
+
+Developer notes:
+
+- scripts/river-outline-review.json pins Natural Earth rivernum IDs for all 48 questions, replacing name-only matching. Mackenzie 785 is Australian and is excluded; Canadian 34 remains. Yenisei 145 joins lower 113 at the same endpoint. Congo 37 is the continuous Lualaba upstream of 41/43/45.
+- rebuild-river-outlines.cjs updates only river geometry, source provenance, notes and river locators in water-data.json. Lake Centerline indexes identify dashed display paths while the full geometry remains the focus/click target. No hand-drawn gap connectors, extra answers or tributary aliases were added.
+- Reviewed a 48-river plot and source record names, IDs and extents. Saint Lawrence source 23 only covers the upper reach and Tocantins retains a source gap; these limitations are explicitly disclosed rather than inventing coordinates. Natural Earth base, scale-rank, 50m and North America supplement were checked for a Saint Lawrence continuation without finding one.
+- A river-by-river review and source references are exposed in Water help. Name-bearing notes are populated only after correct/uncover, preserving recall. Browser visual QA is unavailable.
+
 ## 3.8 — 2026-10-19: Small countries, clearer shapes
 
 - All 27 small countries now use more detailed land outlines. Microstates such as Vatican City, Monaco, San Marino and Liechtenstein have clearer, recognisable silhouettes instead of coarse polygons.

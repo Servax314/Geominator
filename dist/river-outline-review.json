@@ -1,0 +1,1017 @@
+{
+  "reviewed": "2026-10-19",
+  "policy": "Named main course, including documented local-name/upper-course continuations. Do not merge entire drainage basins, all longest-source headstreams, or separately named tributaries. Preserve mapped delta branches. Lake/reservoir centerlines are schematic connectors and must be dashed. Source gaps are not invented across.",
+  "references": [
+    "https://abv.int/en/vsip-project/",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "https://pubs.usgs.gov/circ/circ1170/gloss.htm",
+    "https://www.canada.ca/en/canadian-coast-guard/news/2024/07/canadian-coast-guard-warns-mackenzie-river-users-of-low-water-levels.html",
+    "https://esrs.jsc.nasa.gov/SearchPhotos/photo.pl?frame=62&mission=STS057&roll=104"
+  ],
+  "rivers": [
+    {
+      "id": "rivers-amazon",
+      "name": "Amazon",
+      "sourceRiverIds": [
+        2
+      ],
+      "note": "Shows the mapped Amazon/Amazonas main course. The Ucayali, Marañón, Negro and Madeira are separate tributaries/headstreams and are not highlighted.",
+      "selectedRecords": [
+        {
+          "riverId": 2,
+          "kind": "Lake Centerline",
+          "name": "Amazonas"
+        },
+        {
+          "riverId": 2,
+          "kind": "River",
+          "name": "Amazonas"
+        }
+      ]
+    },
+    {
+      "id": "rivers-nile",
+      "name": "Nile",
+      "sourceRiverIds": [
+        4
+      ],
+      "note": "Shows the Nile proper downstream of the White Nile / Blue Nile confluence. The separate White Nile, Blue Nile and Victoria Nile headstreams are not highlighted.",
+      "selectedRecords": [
+        {
+          "riverId": 4,
+          "kind": "Lake Centerline",
+          "name": "Nile"
+        },
+        {
+          "riverId": 4,
+          "kind": "River",
+          "name": "Nile"
+        }
+      ]
+    },
+    {
+      "id": "rivers-yangtze",
+      "name": "Yangtze",
+      "sourceRiverIds": [
+        1,
+        15,
+        18
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 15,
+          "kind": "River",
+          "name": "Jinsha"
+        },
+        {
+          "riverId": 18,
+          "kind": "River",
+          "name": "Chang Jiang"
+        },
+        {
+          "riverId": 1,
+          "kind": "River",
+          "name": "Yangtze"
+        }
+      ]
+    },
+    {
+      "id": "rivers-yellow-river",
+      "name": "Yellow River",
+      "sourceRiverIds": [
+        66,
+        95
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 66,
+          "kind": "Lake Centerline",
+          "name": "Huang"
+        },
+        {
+          "riverId": 66,
+          "kind": "River",
+          "name": "Huang"
+        },
+        {
+          "riverId": 95,
+          "kind": "River",
+          "name": "Huang"
+        }
+      ]
+    },
+    {
+      "id": "rivers-mississippi",
+      "name": "Mississippi",
+      "sourceRiverIds": [
+        3,
+        156
+      ],
+      "note": "Shows the named Mississippi main course and mapped delta branches, not the Missouri or Ohio.",
+      "selectedRecords": [
+        {
+          "riverId": 156,
+          "kind": "Lake Centerline",
+          "name": "Mississippi"
+        },
+        {
+          "riverId": 156,
+          "kind": "River",
+          "name": "Mississippi"
+        },
+        {
+          "riverId": 3,
+          "kind": "River",
+          "name": "Mississippi"
+        }
+      ]
+    },
+    {
+      "id": "rivers-congo",
+      "name": "Congo",
+      "sourceRiverIds": [
+        37,
+        41,
+        43,
+        45
+      ],
+      "note": "Includes its continuous upper course, the Lualaba. Other Congo-basin tributaries are excluded.",
+      "selectedRecords": [
+        {
+          "riverId": 37,
+          "kind": "River",
+          "name": "Lualaba"
+        },
+        {
+          "riverId": 41,
+          "kind": "River",
+          "name": "Congo"
+        },
+        {
+          "riverId": 43,
+          "kind": "River",
+          "name": "Lualaba"
+        },
+        {
+          "riverId": 45,
+          "kind": "River",
+          "name": "Congo"
+        }
+      ]
+    },
+    {
+      "id": "rivers-niger",
+      "name": "Niger",
+      "sourceRiverIds": [
+        59
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 59,
+          "kind": "Lake Centerline",
+          "name": "Niger"
+        },
+        {
+          "riverId": 59,
+          "kind": "River",
+          "name": "Niger"
+        }
+      ]
+    },
+    {
+      "id": "rivers-zambezi",
+      "name": "Zambezi",
+      "sourceRiverIds": [
+        70
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 70,
+          "kind": "Lake Centerline",
+          "name": "Zambezi"
+        },
+        {
+          "riverId": 70,
+          "kind": "River",
+          "name": "Zambezi"
+        }
+      ]
+    },
+    {
+      "id": "rivers-orange",
+      "name": "Orange",
+      "sourceRiverIds": [
+        98,
+        222
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 222,
+          "kind": "Lake Centerline",
+          "name": "Orange"
+        },
+        {
+          "riverId": 222,
+          "kind": "River",
+          "name": "Orange"
+        },
+        {
+          "riverId": 98,
+          "kind": "River",
+          "name": "Orange"
+        }
+      ]
+    },
+    {
+      "id": "rivers-senegal",
+      "name": "Senegal",
+      "sourceRiverIds": [
+        132
+      ],
+      "note": "Shows the Senegal proper downstream of its headstream confluence, excluding the Bafing and Bakoye.",
+      "selectedRecords": [
+        {
+          "riverId": 132,
+          "kind": "River",
+          "name": "Sénégal"
+        }
+      ]
+    },
+    {
+      "id": "rivers-volta",
+      "name": "Volta",
+      "sourceRiverIds": [
+        176
+      ],
+      "note": "The main Volta only is highlighted, not the Black Volta, White Volta, Red Volta or Oti tributaries. Most of its upstream line here is a schematic connector through Lake Volta; dashed lines do not trace the reservoir shoreline.",
+      "selectedRecords": [
+        {
+          "riverId": 176,
+          "kind": "Lake Centerline",
+          "name": "Volta"
+        },
+        {
+          "riverId": 176,
+          "kind": "River",
+          "name": "Volta"
+        }
+      ]
+    },
+    {
+      "id": "rivers-danube",
+      "name": "Danube",
+      "sourceRiverIds": [
+        25,
+        38
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 25,
+          "kind": "River",
+          "name": "Danube"
+        },
+        {
+          "riverId": 38,
+          "kind": "River",
+          "name": "Donau"
+        }
+      ]
+    },
+    {
+      "id": "rivers-rhine",
+      "name": "Rhine",
+      "sourceRiverIds": [
+        105,
+        140,
+        150
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 105,
+          "kind": "Lake Centerline",
+          "name": "Rhein"
+        },
+        {
+          "riverId": 105,
+          "kind": "River",
+          "name": "Rhein"
+        },
+        {
+          "riverId": 140,
+          "kind": "River",
+          "name": "Rhin"
+        },
+        {
+          "riverId": 150,
+          "kind": "River",
+          "name": "Rhine"
+        }
+      ]
+    },
+    {
+      "id": "rivers-seine",
+      "name": "Seine",
+      "sourceRiverIds": [
+        129
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 129,
+          "kind": "River",
+          "name": "Seine"
+        }
+      ]
+    },
+    {
+      "id": "rivers-loire",
+      "name": "Loire",
+      "sourceRiverIds": [
+        178,
+        178000
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 178,
+          "kind": "River",
+          "name": "Loire"
+        },
+        {
+          "riverId": 178,
+          "kind": "River",
+          "name": "Loire"
+        }
+      ]
+    },
+    {
+      "id": "rivers-rhone",
+      "name": "Rhône",
+      "sourceRiverIds": [
+        255
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 255,
+          "kind": "Lake Centerline",
+          "name": "Rhne"
+        },
+        {
+          "riverId": 255,
+          "kind": "River",
+          "name": "Rhône"
+        }
+      ]
+    },
+    {
+      "id": "rivers-elbe",
+      "name": "Elbe",
+      "sourceRiverIds": [
+        160
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 160,
+          "kind": "River",
+          "name": "Elbe"
+        }
+      ]
+    },
+    {
+      "id": "rivers-oder",
+      "name": "Oder",
+      "sourceRiverIds": [
+        130
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 130,
+          "kind": "River",
+          "name": "Oder"
+        }
+      ]
+    },
+    {
+      "id": "rivers-vistula",
+      "name": "Vistula",
+      "sourceRiverIds": [
+        166
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 166,
+          "kind": "Lake Centerline",
+          "name": "Vistula"
+        },
+        {
+          "riverId": 166,
+          "kind": "River",
+          "name": "Vistula"
+        }
+      ]
+    },
+    {
+      "id": "rivers-ebro",
+      "name": "Ebro",
+      "sourceRiverIds": [
+        155
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 155,
+          "kind": "River",
+          "name": "Ebro"
+        }
+      ]
+    },
+    {
+      "id": "rivers-tagus",
+      "name": "Tagus",
+      "sourceRiverIds": [
+        165,
+        198
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 165,
+          "kind": "Lake Centerline",
+          "name": "Tajo"
+        },
+        {
+          "riverId": 165,
+          "kind": "River",
+          "name": "Tajo"
+        },
+        {
+          "riverId": 198,
+          "kind": "River",
+          "name": "Tejo"
+        }
+      ]
+    },
+    {
+      "id": "rivers-po",
+      "name": "Po",
+      "sourceRiverIds": [
+        219
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 219,
+          "kind": "River",
+          "name": "Po"
+        }
+      ]
+    },
+    {
+      "id": "rivers-thames",
+      "name": "Thames",
+      "sourceRiverIds": [
+        302
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 302,
+          "kind": "River",
+          "name": "Thames"
+        }
+      ]
+    },
+    {
+      "id": "rivers-dnieper",
+      "name": "Dnieper",
+      "sourceRiverIds": [
+        116,
+        121
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 116,
+          "kind": "Lake Centerline",
+          "name": "Dnipro"
+        },
+        {
+          "riverId": 116,
+          "kind": "River",
+          "name": "Dnipro"
+        },
+        {
+          "riverId": 121,
+          "kind": "River",
+          "name": "Dnepre"
+        }
+      ]
+    },
+    {
+      "id": "rivers-ganges",
+      "name": "Ganges",
+      "sourceRiverIds": [
+        55
+      ],
+      "note": "Shows the Ganges main course and mapped delta branches, not the Yamuna or Brahmaputra.",
+      "selectedRecords": [
+        {
+          "riverId": 55,
+          "kind": "River",
+          "name": "Ganges"
+        }
+      ]
+    },
+    {
+      "id": "rivers-indus",
+      "name": "Indus",
+      "sourceRiverIds": [
+        56
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 56,
+          "kind": "Lake Centerline",
+          "name": "Indus"
+        },
+        {
+          "riverId": 56,
+          "kind": "River",
+          "name": "Indus"
+        }
+      ]
+    },
+    {
+      "id": "rivers-mekong",
+      "name": "Mekong",
+      "sourceRiverIds": [
+        40,
+        46
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 40,
+          "kind": "River",
+          "name": "Lancang"
+        },
+        {
+          "riverId": 46,
+          "kind": "River",
+          "name": "Mekong"
+        }
+      ]
+    },
+    {
+      "id": "rivers-irrawaddy",
+      "name": "Irrawaddy",
+      "sourceRiverIds": [
+        138
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 138,
+          "kind": "River",
+          "name": "Ayeyarwady"
+        }
+      ]
+    },
+    {
+      "id": "rivers-salween",
+      "name": "Salween",
+      "sourceRiverIds": [
+        134,
+        146,
+        153
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 134,
+          "kind": "River",
+          "name": "Nu"
+        },
+        {
+          "riverId": 146,
+          "kind": "River",
+          "name": "Nu"
+        },
+        {
+          "riverId": 153,
+          "kind": "River",
+          "name": "Salween"
+        }
+      ]
+    },
+    {
+      "id": "rivers-amur",
+      "name": "Amur",
+      "sourceRiverIds": [
+        72,
+        93
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 72,
+          "kind": "Lake Centerline",
+          "name": "Amur"
+        },
+        {
+          "riverId": 72,
+          "kind": "River",
+          "name": "Amur"
+        },
+        {
+          "riverId": 93,
+          "kind": "River",
+          "name": "Heilong Jiang"
+        }
+      ]
+    },
+    {
+      "id": "rivers-lena",
+      "name": "Lena",
+      "sourceRiverIds": [
+        12
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 12,
+          "kind": "River",
+          "name": "Lena"
+        }
+      ]
+    },
+    {
+      "id": "rivers-ob",
+      "name": "Ob",
+      "sourceRiverIds": [
+        24,
+        114
+      ],
+      "note": "Shows the Ob proper, not the Irtysh or Katun/Biya headstreams.",
+      "selectedRecords": [
+        {
+          "riverId": 114,
+          "kind": "Lake Centerline",
+          "name": "Ob"
+        },
+        {
+          "riverId": 114,
+          "kind": "River",
+          "name": "Ob"
+        },
+        {
+          "riverId": 24,
+          "kind": "River",
+          "name": "Ob"
+        }
+      ]
+    },
+    {
+      "id": "rivers-yenisei",
+      "name": "Yenisei",
+      "sourceRiverIds": [
+        113,
+        145
+      ],
+      "note": "Includes the Upper Yenisei downstream of the Great/Little Yenisei confluence, but not those headstreams or the Angara tributary.",
+      "selectedRecords": [
+        {
+          "riverId": 113,
+          "kind": "River",
+          "name": "Yenisey"
+        },
+        {
+          "riverId": 145,
+          "kind": "Lake Centerline",
+          "name": "Verkhniy Yenisey"
+        },
+        {
+          "riverId": 145,
+          "kind": "River",
+          "name": "Verkhniy Yenisey"
+        }
+      ]
+    },
+    {
+      "id": "rivers-godavari",
+      "name": "Godavari",
+      "sourceRiverIds": [
+        179
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 179,
+          "kind": "River",
+          "name": "Godävari"
+        }
+      ]
+    },
+    {
+      "id": "rivers-volga",
+      "name": "Volga",
+      "sourceRiverIds": [
+        68
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 68,
+          "kind": "Lake Centerline",
+          "name": "Volga"
+        },
+        {
+          "riverId": 68,
+          "kind": "River",
+          "name": "Volga"
+        }
+      ]
+    },
+    {
+      "id": "rivers-ural",
+      "name": "Ural",
+      "sourceRiverIds": [
+        111
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 111,
+          "kind": "Lake Centerline",
+          "name": "Ural"
+        },
+        {
+          "riverId": 111,
+          "kind": "River",
+          "name": "Ural"
+        }
+      ]
+    },
+    {
+      "id": "rivers-murray",
+      "name": "Murray",
+      "sourceRiverIds": [
+        54,
+        97
+      ],
+      "note": "Shows the Murray, excluding the Darling and Murrumbidgee tributaries.",
+      "selectedRecords": [
+        {
+          "riverId": 54,
+          "kind": "River",
+          "name": "Murray"
+        },
+        {
+          "riverId": 97,
+          "kind": "Lake Centerline",
+          "name": "Murray"
+        },
+        {
+          "riverId": 97,
+          "kind": "River",
+          "name": "Murray"
+        }
+      ]
+    },
+    {
+      "id": "rivers-yukon",
+      "name": "Yukon",
+      "sourceRiverIds": [
+        53
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 53,
+          "kind": "River",
+          "name": "Yukon"
+        }
+      ]
+    },
+    {
+      "id": "rivers-mackenzie",
+      "name": "Mackenzie",
+      "sourceRiverIds": [
+        34
+      ],
+      "note": "The Canadian Mackenzie is shown, starting at Great Slave Lake. The unrelated Australian Mackenzie and the Peace, Athabasca, Slave and Liard tributaries are excluded.",
+      "selectedRecords": [
+        {
+          "riverId": 34,
+          "kind": "Lake Centerline",
+          "name": "Mackenzie"
+        },
+        {
+          "riverId": 34,
+          "kind": "River",
+          "name": "Mackenzie"
+        }
+      ]
+    },
+    {
+      "id": "rivers-saint-lawrence",
+      "name": "Saint Lawrence",
+      "sourceRiverIds": [
+        23
+      ],
+      "note": "The source centerline covers the upper Saint Lawrence near the Lake Ontario outlet only. Its lower river and broad estuary are not represented by this dataset; this outline is incomplete.",
+      "selectedRecords": [
+        {
+          "riverId": 23,
+          "kind": "River",
+          "name": "St. Lawrence"
+        }
+      ]
+    },
+    {
+      "id": "rivers-columbia",
+      "name": "Columbia",
+      "sourceRiverIds": [
+        64,
+        103
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 103,
+          "kind": "Lake Centerline",
+          "name": "Snake"
+        },
+        {
+          "riverId": 103,
+          "kind": "River",
+          "name": "Columbia"
+        },
+        {
+          "riverId": 64,
+          "kind": "Lake Centerline",
+          "name": "Columbia"
+        },
+        {
+          "riverId": 64,
+          "kind": "River",
+          "name": "Columbia"
+        }
+      ]
+    },
+    {
+      "id": "rivers-colorado",
+      "name": "Colorado",
+      "sourceRiverIds": [
+        163
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 163,
+          "kind": "Lake Centerline",
+          "name": "Colorado"
+        },
+        {
+          "riverId": 163,
+          "kind": "River",
+          "name": "Colorado"
+        }
+      ]
+    },
+    {
+      "id": "rivers-rio-grande",
+      "name": "Rio Grande",
+      "sourceRiverIds": [
+        110
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 110,
+          "kind": "Lake Centerline",
+          "name": "Rio Grande"
+        },
+        {
+          "riverId": 110,
+          "kind": "River",
+          "name": "Rio Grande"
+        }
+      ]
+    },
+    {
+      "id": "rivers-orinoco",
+      "name": "Orinoco",
+      "sourceRiverIds": [
+        75
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 75,
+          "kind": "River",
+          "name": "Orinoco"
+        }
+      ]
+    },
+    {
+      "id": "rivers-parana",
+      "name": "Paraná",
+      "sourceRiverIds": [
+        36,
+        99
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 36,
+          "kind": "River",
+          "name": "Paraná"
+        },
+        {
+          "riverId": 99,
+          "kind": "Lake Centerline",
+          "name": "Paraná"
+        },
+        {
+          "riverId": 99,
+          "kind": "River",
+          "name": "Paraná"
+        }
+      ]
+    },
+    {
+      "id": "rivers-sao-francisco",
+      "name": "São Francisco",
+      "sourceRiverIds": [
+        104
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 104,
+          "kind": "Lake Centerline",
+          "name": "São  Francisco"
+        },
+        {
+          "riverId": 104,
+          "kind": "River",
+          "name": "São  Francisco"
+        }
+      ]
+    },
+    {
+      "id": "rivers-tocantins",
+      "name": "Tocantins",
+      "sourceRiverIds": [
+        115,
+        335
+      ],
+      "note": "Shows the named Tocantins course, excluding the Araguaia. A gap near the middle/lower course remains in the source; it has not been joined with an invented line.",
+      "selectedRecords": [
+        {
+          "riverId": 115,
+          "kind": "Lake Centerline",
+          "name": "Tocantins"
+        },
+        {
+          "riverId": 115,
+          "kind": "River",
+          "name": "Tocantins"
+        },
+        {
+          "riverId": 335,
+          "kind": "River",
+          "name": "Tocantins"
+        }
+      ]
+    },
+    {
+      "id": "rivers-magdalena",
+      "name": "Magdalena",
+      "sourceRiverIds": [
+        126
+      ],
+      "note": "Shows the named main course and its local-name continuations, where represented. Separate tributaries are excluded. Minor headwaters, estuaries and delta branches may be generalized or absent.",
+      "selectedRecords": [
+        {
+          "riverId": 126,
+          "kind": "River",
+          "name": "Magdalena"
+        }
+      ]
+    }
+  ]
+}
