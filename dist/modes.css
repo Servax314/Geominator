@@ -73,12 +73,5 @@
  .answer-card button,.random-button,.text-button { min-height:44px; }
 }
 
-/* Actual island polygons stay legible at world scale without locator dots. */
-.island-land { stroke:#93afba; stroke-width:1.35; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
-.country.island-land.solved,.mode-country.island-land.completed,.mode-country.island-land.guess-correct,.mode-country.island-land.neighbour { stroke:var(--green); }
-.country.island-land.revealed,.mode-country.island-land.uncovered { stroke:#d99c85; }
-.mode-country.island-land.guess-missed { stroke:#ed9c48; }
-.mode-country.island-land.guess-incorrect { stroke:#db655e; }
-.country.island-land.active,.mode-country.island-land.selected { stroke:var(--gold); stroke-width:1.8; }
-.country.island-land:hover,.country.island-land:focus,.mode-country.island-land.interactive:hover { stroke:#e0eef4; }
-.water-land.island-land { stroke:#7999a7; stroke-width:1.2; }
+/* Tiny island visibility comes from land size, using the normal country borders. */
+.island-land { vector-effect:non-scaling-stroke; }

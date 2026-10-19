@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:25,label:'3.7.2',date:'2026-10-19',title:'Natural island borders',changes:[
+   'Unselected islands now use the same thin, dark borders as other land. The pale, thick outlines have been removed.',
+   'Tiny islands remain visible before selection through a minimum land display size. Zooming in restores their natural scale; island locator dots remain removed.'
+  ],developerNotes:[
+   'Removed island-specific stroke colors and widths, including state overrides. Islands inherit each map’s ordinary country border and answer-state styling.',
+   'Shared landPath renders each subpixel island polygon with a three-screen-pixel minimum longest dimension around its projected center. The minimum shrinks in geographic size on zoom and ceases once the source polygon is large enough. Source geometry, quiz silhouettes, scoring, IDs and EEZ outlines are unchanged.'
+  ]},
   {version:24,label:'3.7.1',date:'2026-10-19',title:'See the islands themselves',changes:[
    'Island land outlines are visible before selection, including tiny Maldives atolls. Land stays visible alongside maritime zones and when those zones are switched off.',
    'Removed country locator dots from islands. Tiny mainland countries such as Vatican City and Monaco keep their locator dots. Capital pins and water-feature markers keep their separate purpose.'

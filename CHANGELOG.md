@@ -2,6 +2,16 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.7.2 — 2026-10-19: Natural island borders
+
+- Unselected islands now use the same thin, dark borders as other land. The pale, thick outlines have been removed.
+- Tiny islands remain visible before selection through a minimum land display size. Zooming in restores their natural scale; island locator dots remain removed.
+
+Developer notes:
+
+- Removed island-specific stroke colors and widths, including state overrides. Islands inherit each map’s ordinary country border and answer-state styling.
+- Shared landPath renders each subpixel island polygon with a three-screen-pixel minimum longest dimension around its projected center. The minimum shrinks in geographic size on zoom and ceases once the source polygon is large enough. Source geometry, quiz silhouettes, scoring, IDs and EEZ outlines are unchanged.
+
 ## 3.7.1 — 2026-10-19: See the islands themselves
 
 - Island land outlines are visible before selection, including tiny Maldives atolls. Land stays visible alongside maritime zones and when those zones are switched off.

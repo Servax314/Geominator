@@ -254,6 +254,7 @@
   const land=group.selectAll('.mode-country'),context=group.selectAll('.territory'),pins=group.selectAll('.mode-capital-pin'),labelGroups=group.selectAll('.mode-labels');
   const zoom=d3.zoom().extent([[0,0],[width,height]]).scaleExtent([settings.minZoom,settings.maxZoom]).constrain(t=>settings.constrain(d3,t)).clickDistance(4).on('zoom',event=>{
    const t=settings.constrain(d3,event.transform);s.property('__zoom',t);group.attr('transform',t);const k=t.k;
+   group.selectAll('.mode-country.island-land').attr('d',f=>settings.landPath(d3,f,projection,k));
    pins.attr('transform',p=>`translate(${projection(p.point)}) scale(${1/k})`);
    labelGroups.selectAll('text').style('font-size',12/k+'px').style('stroke-width',3/k+'px');labelGroups.selectAll('circle').attr('r',4/k);
   });

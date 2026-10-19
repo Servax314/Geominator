@@ -38,3 +38,12 @@ const categories=require('../dist/categories.js');
 for(const id of ['MDV','KIR','NRU','TUV','GBR','IRL','SGP'])assert.equal(settings.isIsland(world.countries.find(f=>f.properties.id===id),categories),true,id);
 for(const id of ['VAT','MCO','AND','LIE','SMR'])assert.equal(settings.isIsland(world.countries.find(f=>f.properties.id===id),categories),false,id);
 console.log('Island rendering classification preserves mainland microstate dots and includes island groups and shared islands.');
+
+for(const id of ['MDV','KIR','NRU','TUV']){
+ const f=world.countries.find(f=>f.properties.id===id),natural=path(f);
+ for(const scale of [1,2,8,20]){const rendered=settings.landPath(d3,f,projection,scale,categories);assert.ok(rendered&&!/NaN|Infinity/.test(rendered),id+' visible island geometry');}
+ assert.notEqual(settings.landPath(d3,f,projection,1,categories),natural,id+' gains visible land at world scale');
+}
+const nauru=world.countries.find(f=>f.properties.id==='NRU');assert.equal(settings.landPath(d3,nauru,projection,20,categories),path(nauru),'Zoom restores the natural polygon');
+const monaco=world.countries.find(f=>f.properties.id==='MCO');assert.equal(settings.landPath(d3,monaco,projection,1,categories),path(monaco),'Mainland geometry is unchanged');
+console.log('Minimum island land footprints render at every zoom and restore natural geometry as it becomes visible.');

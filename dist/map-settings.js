@@ -4,6 +4,31 @@
  // Island geography also includes countries sharing an island; quiz categories stay unchanged.
  const sharedIslandIds=new Set(['GBR','IRL','HTI','DOM','IDN','PNG','TLS','BRN','CYP']);
  settings.isIsland=(feature,categories=root.CountryCategories||[])=>sharedIslandIds.has(feature.properties.id)||categories.some(category=>category.id==='islands'&&category.countryIds.includes(feature.properties.id));
+ // Give subpixel island polygons a small land footprint rather than a bright border.
+ // The minimum is in screen pixels and falls away naturally as the map zooms in.
+ const landCache=new WeakMap();
+ settings.landPath=(d3,feature,projection,scale=1,categories=root.CountryCategories||[])=>{
+  const geo=d3.geoPath(projection);
+  if(!settings.isIsland(feature,categories)||!feature.geometry)return geo(feature);
+  let cache=landCache.get(projection);const orientation=projection.rotate().join(',');
+  if(!cache||cache.orientation!==orientation){cache={orientation,features:new WeakMap()};landCache.set(projection,cache);}
+  let parts=cache.features.get(feature);
+  if(!parts){
+   const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;
+   parts=polygons.map(coordinates=>{
+    const polygon={type:'Polygon',coordinates},bounds=geo.bounds(polygon),original=geo(polygon)||'';
+    const span=Math.max(bounds[1][0]-bounds[0][0],bounds[1][1]-bounds[0][1]),commands=[];
+    if(Number.isFinite(span)&&span>0&&span<3)d3.geoPath(projection).context({moveTo(x,y){commands.push(['moveTo',x,y]);},lineTo(x,y){commands.push(['lineTo',x,y]);},closePath(){commands.push(['closePath']);}})(polygon);
+    return {original,span,commands,cx:(bounds[0][0]+bounds[1][0])/2,cy:(bounds[0][1]+bounds[1][1])/2};
+   });cache.features.set(feature,parts);
+  }
+  return parts.map(({original,span,commands,cx,cy})=>{
+   if(!commands.length||span*scale>=3)return original;
+   const factor=3/(span*scale),out=d3.path();
+   for(const [op,x,y] of commands)if(op==='closePath')out.closePath();else out[op](cx+(x-cx)*factor,cy+(y-cy)*factor);
+   return out.toString();
+  }).join('');
+ };
  settings.clamp=scale=>Math.max(settings.minZoom,Math.min(settings.maxZoom,scale));
  settings.constrain=(d3,transform)=>{
   const center=((500-transform.x)/transform.k%settings.width+settings.width)%settings.width;

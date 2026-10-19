@@ -281,7 +281,7 @@ async function initialize(){
   for(const copy of GeominatorMap.copies){const g=mapGroup.append('g').attr('class','world-copy').attr('data-copy',copy).attr('transform',`translate(${copy*WORLD_WIDTH},0)`);renderWorld(g,copy,data.background,small);}
   markers=mapGroup.selectAll('.marker');
   zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([GeominatorMap.minZoom,GeominatorMap.maxZoom]).constrain(constrainMap).clickDistance(4).on('zoom',event=>{
-   const t=constrainMap(event.transform);svg.property('__zoom',t);mapGroup.attr('transform',t);markers.attr('r',4/t.k);mapGroup.selectAll('.marker-hit').attr('r',9/t.k);
+   const t=constrainMap(event.transform);svg.property('__zoom',t);mapGroup.attr('transform',t);mapGroup.selectAll('.country.island-land').attr('d',f=>GeominatorMap.landPath(d3,f,projection,t.k));markers.attr('r',4/t.k);mapGroup.selectAll('.marker-hit').attr('r',9/t.k);
   });
   svg.call(zoom).on('dblclick.zoom',null);svg.call(zoom.transform,d3.zoomIdentity);
   d3.select('#map-stage').on('click.clear-selection',()=>{if(!flagMode)clearSelection();});
