@@ -151,13 +151,17 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  assert.equal(el('border-form').closest('.border-play').parentNode,el('border-sidebar'));assert.equal(el('border-country').closest('.border-prompt-card').parentNode,document.querySelector('.border-content'));
  // Maritime guides make existing island answers selectable without adding quiz entries.
  const maritime=window.GeominatorMaritime;assert.equal(maritime.ready,true);
+ assert.equal(el('world-map').querySelectorAll('.marker-hit[data-id=MDV]').length,0);assert.equal(el('world-map').querySelectorAll('.marker-hit[data-id=KIR]').length,0);
+ for(const id of ['VAT','MCO'])assert.equal(el('world-map').querySelectorAll('.marker-hit[data-id='+id+']').length,3);
+ const maldives=el('world-map').querySelector('.country[data-id=MDV]');assert.ok(maldives.classList.contains('island-land'));assert.ok(maldives.getAttribute('d').length>100);assert.equal(maldives.classList.contains('solved'),false);
+ maldives.dispatchEvent(new window.Event('click',{bubbles:true}));assert.equal(run('selected.properties.id'),'MDV');assert.equal(run('solved.has("MDV")'),false);
  const zones=(map,id)=>Array.from(el(map).querySelectorAll('.maritime-zone')).filter(path=>path.__data__.properties.countryId===id);
  click('game-map');assert.equal(el('world-map').querySelectorAll('.maritime-zone').length,maritime.features.length*3);
  assert.equal(zones('world-map','KIR').length,9,'All three Kiribati EEZ groups repeat across the world seam');
  const nauru=zones('world-map','NRU')[0],beforeMaritime=run('solved.size');assert.ok(nauru.classList.contains('maritime-interactive'));assert.ok(!nauru.querySelector('title').textContent.includes('Nauru'),'No unsolved country-name tooltip');
  nauru.dispatchEvent(new window.Event('click',{bubbles:true}));assert.equal(run('selected.properties.id'),'NRU');assert.equal(run('solved.size'),beforeMaritime,'Selecting sea area never awards a point');
  assert.ok(nauru.classList.contains('maritime-selected'));assert.equal(run("window.GeominatorMaritime.focusFeature(byId.get('NRU')).properties.maritime"),true);
- const maritimeToggle=document.querySelector('[data-maritime-toggle]');maritimeToggle.checked=false;maritimeToggle.onchange();assert.equal(maritime.visible,false);assert.equal(run("window.GeominatorMaritime.focusFeature(byId.get('NRU')).properties.maritime"),undefined);assert.ok(Array.from(document.querySelectorAll('[data-maritime-toggle]')).every(input=>!input.checked));assert.ok(Array.from(el('world-map').querySelectorAll('.maritime-layer')).every(layer=>layer.style.display==='none'));
+ const maritimeToggle=document.querySelector('[data-maritime-toggle]');maritimeToggle.checked=false;maritimeToggle.onchange();assert.equal(maritime.visible,false);assert.ok(maldives.getAttribute('d'));assert.ok(maldives.classList.contains('island-land'));assert.equal(run("window.GeominatorMaritime.focusFeature(byId.get('NRU')).properties.maritime"),undefined);assert.ok(Array.from(document.querySelectorAll('[data-maritime-toggle]')).every(input=>!input.checked));assert.ok(Array.from(el('world-map').querySelectorAll('.maritime-layer')).every(layer=>layer.style.display==='none'));
  maritime.setVisible(true);assert.ok(Array.from(document.querySelectorAll('[data-maritime-toggle]')).every(input=>input.checked));
  assert.ok(Array.from(el('world-map').querySelectorAll('.maritime-context')).some(path=>path.__data__.properties.territoryCode==='PYF'&&path.getAttribute('role')==='img'));
  // Flags hide geography through unlimited wrong retries; correct/uncover reveals it.

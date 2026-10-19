@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:24,label:'3.7.1',date:'2026-10-19',title:'See the islands themselves',changes:[
+   'Island land outlines are visible before selection, including tiny Maldives atolls. Land stays visible alongside maritime zones and when those zones are switched off.',
+   'Removed country locator dots from islands. Tiny mainland countries such as Vatican City and Monaco keep their locator dots. Capital pins and water-feature markers keep their separate purpose.'
+  ],developerNotes:[
+   'All 200 country geometries already exist; no replacement geometry or artificial island circles were added. Non-scaling coastline strokes make small polygons visible at world scale in Countries, revealed Flags, Capitals, correction maps and Water context.',
+   'Shared island classification uses the existing Islands category plus nine countries sharing island land borders. It affects rendering only. Country locator dots and correction-map location circles skip islands; mainland small-country selection, scoring, saved IDs and EEZ behavior remain unchanged.'
+  ]},
   {version:23,label:'3.7',date:'2026-10-19',title:'One familiar layout across games',changes:[
    'Flags now shows a large flag in the main panel, with the answer box beside it on desktop. Its revealed map stays in the main panel too.',
    'Countries, Flags, Borders, Shapes, Capitals and Water share consistent sidebar widths, card spacing and answer controls. Borders now separates its country prompt from the answer list.',

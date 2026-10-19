@@ -75,7 +75,7 @@
    layer.append('path').datum(d3.geoGraticule().step([20,20])()).attr('class','graticule').attr('d',path);
    window.GeominatorMaritime?.mount(layer,path);
    layer.append('g').selectAll('path').data(areas).join('path').attr('class','water-feature water-area').attr('data-water-type',f=>f.properties.category).attr('data-water-id',f=>f.properties.id).attr('d',path).on('click',activate);
-   layer.append('g').selectAll('path').data([...world.background,...world.countries]).join('path').attr('class','water-land').attr('d',path);
+   layer.append('g').selectAll('path').data([...world.background,...world.countries]).join('path').attr('class','water-land').classed('island-land',f=>settings.isIsland(f)).attr('d',path);
    layer.append('g').selectAll('path').data(features.filter(f=>f.properties.category==='lakes')).join('path').attr('class','water-feature water-area water-lake').attr('data-water-id',f=>f.properties.id).attr('d',path).on('click',activate);
    const rivers=features.filter(f=>f.properties.category==='rivers');
    layer.append('g').selectAll('path').data(rivers).join('path').attr('class','water-feature water-course').attr('data-water-id',f=>f.properties.id).attr('d',path);

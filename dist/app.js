@@ -261,7 +261,7 @@ function renderWorld(group,copy,background,small){
  const activate=(event,d)=>{event.stopPropagation();if(!flagMode)chooseCountry(d);};
  const key=(event,d)=>{if(flagMode)return;if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseCountry(d);}};
  // Tab draws a random unexplored country; map shapes are activated only by an explicit click or Enter.
- group.append('g').selectAll('path').data(countries.filter(c=>c.geometry)).join('path').attr('d',path).attr('class','country').attr('tabindex',-1).attr('role','button').attr('data-id',d=>d.properties.id).on('click',activate).on('keydown',key);
+ group.append('g').selectAll('path').data(countries.filter(c=>c.geometry)).join('path').attr('d',path).attr('class','country').classed('island-land',d=>GeominatorMap.isIsland(d)).attr('tabindex',-1).attr('role','button').attr('data-id',d=>d.properties.id).on('click',activate).on('keydown',key);
  const labels=[['NORTH ATLANTIC',-35,35],['PACIFIC OCEAN',-132,0],['INDIAN OCEAN',75,-28],['SOUTH ATLANTIC',-20,-38]];
  group.append('g').selectAll('text').data(labels).join('text').attr('class','ocean-label').attr('text-anchor','middle').attr('x',d=>projection([d[1],d[2]])[0]).attr('y',d=>projection([d[1],d[2]])[1]).text(d=>d[0]);
  const dots=group.append('g').selectAll('g').data(small).join('g').attr('transform',d=>`translate(${projection(d.properties.point)})`);
@@ -277,7 +277,7 @@ async function initialize(){
   for(const set of [solved,wrong,revealed])for(const id of set)if(!byId.has(id))set.delete(id);
   projection=d3.geoEquirectangular().scale(WORLD_WIDTH/(2*Math.PI)).translate([500,300]);path=d3.geoPath(projection);
   svg=d3.select('#world-map').attr('tabindex','-1');svg.selectAll('*').remove();mapGroup=svg.append('g').attr('class','map-worlds');
-  const small=countries.filter(c=>c.properties.small||!c.geometry||path.area(c)<9);
+  const small=countries.filter(c=>!GeominatorMap.isIsland(c)&&(c.properties.small||!c.geometry||path.area(c)<9));
   for(const copy of GeominatorMap.copies){const g=mapGroup.append('g').attr('class','world-copy').attr('data-copy',copy).attr('transform',`translate(${copy*WORLD_WIDTH},0)`);renderWorld(g,copy,data.background,small);}
   markers=mapGroup.selectAll('.marker');
   zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([GeominatorMap.minZoom,GeominatorMap.maxZoom]).constrain(constrainMap).clickDistance(4).on('zoom',event=>{

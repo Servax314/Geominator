@@ -33,3 +33,8 @@ for(const f of world.countries){
  assert.ok(Math.max(bounds[1][0]-bounds[0][0],bounds[1][1]-bounds[0][1])>480,'Useful visible outline '+f.properties.name);
 }
 console.log('All 200 isolated country outlines fit with finite, visible geometry.');
+
+const categories=require('../dist/categories.js');
+for(const id of ['MDV','KIR','NRU','TUV','GBR','IRL','SGP'])assert.equal(settings.isIsland(world.countries.find(f=>f.properties.id===id),categories),true,id);
+for(const id of ['VAT','MCO','AND','LIE','SMR'])assert.equal(settings.isIsland(world.countries.find(f=>f.properties.id===id),categories),false,id);
+console.log('Island rendering classification preserves mainland microstate dots and includes island groups and shared islands.');

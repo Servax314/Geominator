@@ -241,7 +241,7 @@
    if(window.GeominatorMaritime)maritime.push(window.GeominatorMaritime.mount(world,geo,{select:interactive?id=>selectCapital(id,{bringIntoView:false}):null}));
    if(!interactive&&!shape)world.append('g').selectAll('path').data(waterFeatures.filter(f=>borderMapIds().includes(f.properties.id)).slice().sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))).join('path').attr('class','border-water').attr('data-water-id',f=>f.properties.id).attr('d',geo);
    world.append('g').selectAll('path').data(background).join('path').attr('d',geo).attr('class','territory');
-   const shapes=world.append('g').selectAll('path').data(features.filter(f=>f.geometry)).join('path').attr('d',geo).attr('class','mode-country');
+   const shapes=world.append('g').selectAll('path').data(features.filter(f=>f.geometry)).join('path').attr('d',geo).attr('class','mode-country').classed('island-land',f=>settings.isIsland(f));
    if(interactive){
     shapes.classed('interactive',true).on('click',(event,f)=>{event.stopPropagation();selectCapital(f.properties.id,{bringIntoView:false});});
     const dots=world.append('g').selectAll('g').data(pinData()).join('g').attr('class','mode-capital-pin').on('click',(event,p)=>{event.stopPropagation();selectCapital(p.id,{bringIntoView:false});});
@@ -282,7 +282,7 @@
      const polygons=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
      const points=polygons.map(coordinates=>d3.geoCentroid({type:'Polygon',coordinates}));
      const point=points.sort((a,b)=>d3.geoDistance(a,center)-d3.geoDistance(b,center))[0],p=projection(point);
-     if(countryId===c.id)labels.append('circle').attr('class','border-location').attr('cx',p[0]).attr('cy',p[1]);
+     if(countryId===c.id&&!settings.isIsland(f))labels.append('circle').attr('class','border-location').attr('cx',p[0]).attr('cy',p[1]);
      labels.append('text').attr('dy','-0.65em').attr('class','mode-map-label').attr('text-anchor','middle').attr('x',p[0]).attr('y',p[1]).text(country(countryId).name);
     }
     if(!shape)for(const f of waterFeatures.filter(f=>borderMapIds().includes(f.properties.id))){const p=projection(f.properties.point);labels.append('text').attr('class','mode-map-label water-correction-label').attr('text-anchor','middle').attr('x',p[0]).attr('y',p[1]).text(f.properties.name);}

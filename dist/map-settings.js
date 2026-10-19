@@ -1,6 +1,9 @@
 (function(root){
  'use strict';
  const settings={width:1000,height:600,minZoom:1,maxZoom:20,zoomStep:1.7,copies:[-1,0,1]};
+ // Island geography also includes countries sharing an island; quiz categories stay unchanged.
+ const sharedIslandIds=new Set(['GBR','IRL','HTI','DOM','IDN','PNG','TLS','BRN','CYP']);
+ settings.isIsland=(feature,categories=root.CountryCategories||[])=>sharedIslandIds.has(feature.properties.id)||categories.some(category=>category.id==='islands'&&category.countryIds.includes(feature.properties.id));
  settings.clamp=scale=>Math.max(settings.minZoom,Math.min(settings.maxZoom,scale));
  settings.constrain=(d3,transform)=>{
   const center=((500-transform.x)/transform.k%settings.width+settings.width)%settings.width;
