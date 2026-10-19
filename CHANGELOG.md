@@ -2,6 +2,16 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.6.1 — 2026-10-19: Flags with typed answers
+
+- Removed voice commands and microphone controls from Flags. Type a country name, check your answer, and use Next flag or Uncover country to continue.
+- Unlimited retries, the full-width mobile layout, map reveals, filters and saved progress remain available.
+
+Developer notes:
+
+- Removed the Flags speech-recognition controller, microphone and spoken-feedback interface, voice-only styles and integration hooks. Retained mobile answer-field sizing and keyboard focus behavior.
+- Updated the existing DOM integration checks for typed Flags play and removed the obsolete voice controller test. Country IDs, session keys and maritime guides are unchanged.
+
 ## 3.6 — 2026-10-19: See the sea around the islands
 
 - Island countries now have dashed maritime-zone outlines alongside their land, especially useful for Oceania. Select a sea area to choose the same country in the country or capital map game.

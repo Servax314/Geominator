@@ -143,15 +143,9 @@ Water now has **224 unique features**, with category counts of 71 seas, 48 river
 
 New geometries derive from [Natural Earth 10m lakes](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/) and marine areas, retrieved 2026-10-14 (public domain). Source URLs and digests are stored in `water-data.json`. Regenerate the original catalog with `build-water-data.py`, append the reviewed lakes/gulfs with `python scripts/extend-water-data.py <lakes.geojson> <marine.geojson>`, derive click locations with `node scripts/locate-water.cjs`, and generate the coastal metadata with `python scripts/build-coastal-data.py <marine.geojson>`. Existing Water IDs and saves are retained. The formerly all-enabled three-category setting expands to all five; customized/empty settings are kept. `check-coastal.cjs`, updated `check-water.cjs`, and the DOM check validate the expanded scoring, geometry, selectors and save migration alongside the original checks.
 
-## Flags voice play
+## Flags controls
 
-In Flags, choose English or Français, then tap **Start voice** and allow microphone/speech access. Say the country name to submit a guess automatically. Wrong guesses keep listening; a correct guess gives feedback and waits for **next** / **suivant**. Say **uncover** / **dévoile** to reveal, or **stop listening** / **arrête le micro** to stop. Success plays a short tone by default; spoken feedback can be enabled before starting. Leave spoken feedback off if subsequent recognition stops on your device. The microphone pauses while feedback plays.
-
-Voice is opt-in for each visit and stops on leaving Flags, opening a dialog, hiding the page or closing it. Normal silence timeouts reconnect in the foreground; permission, network and service failures show a restart message. Unsupported browsers retain typing. Recognition uses the browser’s speech service, which may process audio through its provider; the Site has no audio recording/upload endpoint. Actual availability and recognition accuracy depend on the browser, device, speech settings and connection. No universal mobile-browser support is promised.
-
-Implementation references: [Web Speech API](https://webaudio.github.io/web-speech-api/), [WebKit speech recognition](https://webkit.org/blog/11648/new-webkit-features-in-safari-14-1/). Validate with `node scripts/check-flag-voice.cjs`, plus `NODE_PATH=<linkedom modules> node scripts/check-mode-ui.cjs --flags-only --voice`. Real-device microphone/audio QA is still needed.
-
-Voice compatibility recovery: partial transcripts appear as **Hearing** without scoring immediately. After 1.8 seconds without an update, or on speech-end / **Finish speaking**, recognition requests a final result; a pending utterance is used after session end or a 1.2-second fallback if no final arrives. A later final cannot double-submit. **Restart mic** restarts from a direct tap. No-transcript guidance appears after a prolonged wait, including across silence reconnects. Browser service, microphone permission and in-app browser restrictions can still prevent any transcript; this cannot be resolved by country aliases. Physical-device Safari/Chrome verification is still needed.
+Type the country name and submit with Enter or Check answer. Wrong guesses allow unlimited retries; a correct guess or Uncover country reveals the map. Use Next flag or Tab to continue. Flags retains its own saved progress and filters.
 
 ## Island maritime guides
 

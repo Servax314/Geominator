@@ -9,10 +9,9 @@ window.HTMLElement.prototype.focus=function(){active=this;};window.HTMLElement.p
 Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return ((o)=>o?(o.getAttribute('value')??o.textContent):'')(Array.from(this.options).find(x=>x.hasAttribute('selected'))||this.options[0]);},set(value){for(const o of this.options){if((o.getAttribute('value')??o.textContent)===String(value))o.setAttribute('selected','');else o.removeAttribute('selected');}}});
 window.HTMLElement.prototype.showModal=function(){this.open=true;};window.HTMLElement.prototype.close=function(){this.open=false;};
 window.HTMLElement.prototype.scrollIntoView=function(){};window.HTMLElement.prototype.blur=function(){active=document.body;};
-const voiceInstances=[];if(process.argv.includes('--voice'))window.webkitSpeechRecognition=class {constructor(){voiceInstances.push(this);}start(){this.onstart?.();}stop(){this.stopped=true;}abort(){this.aborted=true;}};
 const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/dist/'+url.split('?')[0],'utf8'))})});
 window.getComputedStyle=el=>({getPropertyValue:key=>el.style[key]||''});
-for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','modes.js','flag-voice.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','modes.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
 const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}}),run=code=>vm.runInContext(code,context);
 (async()=>{
  await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[],'Initialization errors');
@@ -162,7 +161,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  assert.ok(Array.from(el('world-map').querySelectorAll('.maritime-context')).some(path=>path.__data__.properties.territoryCode==='PYF'&&path.getAttribute('role')==='img'));
  // Flags hide geography through unlimited wrong retries; correct/uncover reveals it.
  click('game-map');const flagsCountrySnapshot=storage.get('geominator-countries-v1');
- click('mode-flags');assert.equal(window.GeominatorModes.activeGame,'flags');assert.equal(el('flag-voice').hidden,false);if(process.argv.includes('--voice'))assert.equal(el('flag-voice-toggle').disabled,false);else{assert.equal(el('flag-voice-toggle').disabled,true);assert.match(el('flag-voice-status').textContent,/unavailable/);}
+ click('mode-flags');assert.equal(window.GeominatorModes.activeGame,'flags');assert.equal(el('flag-voice'),null);assert.equal(window.GeominatorFlagVoice,undefined);
  assert.equal(el('country-workspace').hidden,false);assert.equal(el('mode-countries').getAttribute('aria-pressed'),'false');
  assert.equal(el('mode-flags').getAttribute('aria-pressed'),'true');assert.equal(el('game-flags').hidden,false);assert.equal(el('game-map').hidden,true);
  assert.equal(sidebarCards[0].parentNode,el('country-sidebar'));
@@ -171,20 +170,6 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  assert.equal(el('flag-preview').hidden,false);assert.equal(el('flag-preview').textContent,run('selected.properties.flag'));
  assert.equal(el('country-preview').hidden,true);assert.equal(el('question').textContent,'Whose flag is this?');
  assert.equal(el('country-map-card').hidden,true);assert.equal(el('region-label').hidden,true);assert.equal(el('answer-card').parentNode,el('flag-content'));assert.equal(el('flag-next').hidden,true);
- if(process.argv.includes('--voice')){
-  const voice=window.GeominatorFlagVoice,queue=new Map();let token=0;
-  voice.schedule=(fn,delay)=>{queue.set(++token,{fn,delay});return token;};voice.unschedule=id=>queue.delete(id);el('flag-voice-spoken').checked=false;
-  const flush=(maxDelay=1000)=>{const callbacks=[...queue].filter(([,value])=>value.delay<=maxDelay);for(const [key] of callbacks)queue.delete(key);callbacks.forEach(([,value])=>value.fn());};
-  const say=(text,isFinal=true)=>{const mic=voice.recognition;assert.ok(mic);mic.onresult({resultIndex:0,results:[Object.assign([{transcript:text}],{isFinal})]});};
-  click('flag-voice-toggle');assert.equal(el('flag-voice-toggle').getAttribute('aria-pressed'),'true');assert.match(el('flag-voice-status').textContent,/Ready|Microphone on/);
-  const voiceFlag=run('selected.properties.id');say('not a country');assert.equal(run('selected.properties.id'),voiceFlag);assert.equal(el('country-map-card').hidden,true);assert.equal(el('wrong-count').textContent,'1');assert.match(el('flag-voice-heard').textContent,/not a country/);flush();
-  say(run('selected.properties.name'));assert.equal(el('solved-count').textContent,'1');assert.equal(el('country-map-card').hidden,false);assert.match(el('flag-voice-status').textContent,/Correct/);flush();
-  say('Next please',false);assert.match(el('flag-voice-heard').textContent,/Hearing.*Next please/);assert.equal(el('flag-voice-finish').disabled,false);click('flag-voice-finish');flush(1500);assert.notEqual(run('selected.properties.id'),voiceFlag);assert.equal(el('country-map-card').hidden,true);flush();
-  say('uncover');assert.equal(el('country-map-card').hidden,false);assert.equal(el('solved-count').textContent,'2');flush();
-  click('mode-capitals');assert.equal(voice.active,false);assert.equal(voice.recognition,null);assert.equal(el('flag-voice-toggle').getAttribute('aria-pressed'),'false');
-  click('mode-flags');assert.equal(voice.active,false);click('flag-voice-toggle');voice.recognition.onerror({error:'not-allowed'});assert.equal(voice.active,false);assert.match(el('flag-voice-status').textContent,/denied/);
-  click('restart');click('confirm-reset');setFilter('continent','Europe');setFilter('category','landlocked');
- }
  const submittedFlag=run('selected.properties.id');
  assert.equal(run('submitGuess("   ").correct'),false);assert.equal(el('country-map-card').hidden,true);assert.equal(el('wrong-count').textContent,'0');
  for(const answer of ['wrong answer','still wrong','another wrong answer']){

@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:22,label:'3.6.1',date:'2026-10-19',title:'Flags with typed answers',changes:[
+   'Removed voice commands and microphone controls from Flags. Type a country name, check your answer, and use Next flag or Uncover country to continue.',
+   'Unlimited retries, the full-width mobile layout, map reveals, filters and saved progress remain available.'
+  ],developerNotes:[
+   'Removed the Flags speech-recognition controller, microphone and spoken-feedback interface, voice-only styles and integration hooks. Retained mobile answer-field sizing and keyboard focus behavior.',
+   'Updated the existing DOM integration checks for typed Flags play and removed the obsolete voice controller test. Country IDs, session keys and maritime guides are unchanged.'
+  ]},
   {version:21,label:'3.6',date:'2026-10-19',title:'See the sea around the islands',changes:[
    'Island countries now have dashed maritime-zone outlines alongside their land, especially useful for Oceania. Select a sea area to choose the same country in the country or capital map game.',
    'The layer covers 50 island countries and states, plus geographical context for island territories and regions such as New Caledonia, French Polynesia, Guam and Greenland. These context areas do not add quiz answers or change your progress.',
