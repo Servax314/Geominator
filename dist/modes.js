@@ -68,7 +68,6 @@
  window.GeominatorModes={get activeGame(){return game;},syncFilters,setFilter,toggleFilter,handleKeydown,restoreLayout:()=>setGame(game),selfCheckData:()=>({ready,game,catalog,features,background,pool:ready?pool():[],eligible:ready?catalog.filter(c=>game!=='borders'||c.borders.length||c.coastalWaters?.length):[],filters:scope(),waterFeatures,borderWaters})};
  function setGame(next){
   game=next;setFlagMode(next==='flags');if(!['capitals','water','flags'].includes(next))countryGame=next;
-  document.querySelector('.session-note div>span').textContent='No time limit. Unlimited guesses.';
   el('coverage').querySelector('span').textContent=next==='water'?(window.GeominatorWater.total||224)+' water features':'200 countries & states';
   el('water-workspace').hidden=next!=='water'||!ready;window.GeominatorWater.setActive(next==='water'&&ready);
   el('shape-workspace').hidden=next!=='shapes'||!ready;
@@ -78,7 +77,6 @@
   el('mode-flags').setAttribute('aria-pressed',String(next==='flags'));
   el('mode-water').setAttribute('aria-pressed',String(next==='water'));
   el('game-shapes').hidden=el('game-map').hidden=el('game-borders').hidden=['capitals','water','flags'].includes(next);el('game-flags').hidden=next!=='flags';el('game-water').hidden=next!=='water';el('game-capitals').hidden=next!=='capitals';
-  document.querySelector('.subtitle').textContent=next==='flags'?'Recognise the flag. Keep trying. Uncover when you need a hand.':next==='borders'?'One country. Every neighbour. How many can you recall?':next==='water'?'Follow the water. Select a feature. Give it a name.':next==='shapes'?'One outline. One answer. Recognise the country.':next==='capitals'?'Find the country. Name its capital. Make the connection.':'Pick a country. Give it a name. Keep exploring.';
   el('mode-load-status').hidden=ready||['map','flags'].includes(next);
   if(!ready)el('mode-load-status').textContent='Loading the new games…';
   syncFilters();

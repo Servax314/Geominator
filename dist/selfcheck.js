@@ -40,7 +40,7 @@
   el('selfcheck-prompt-stage').hidden=!c||!['flags','borders'].includes(d.game);
   el('selfcheck-flag').hidden=d.game!=='flags'||!c;el('selfcheck-flag').textContent=d.game==='flags'&&c?c.flag:'';
   el('selfcheck-country-prompt').hidden=d.game!=='borders'||!c;el('selfcheck-country-prompt').textContent=d.game==='borders'&&c?c.name:'';
-  const showMap=!!c&&(!recall||rated||isolated);el('selfcheck-map').hidden=!showMap;el('selfcheck-map-controls').hidden=!showMap;
+  const showMap=!!c&&(!recall||rated||isolated);el('selfcheck-map').toggleAttribute('hidden',!showMap);el('selfcheck-map-controls').hidden=!showMap;
   if(!showMap)return;
   const selectedFeature=d.water?window.GeominatorWater.features.find(f=>f.properties.id===c.id):d.features.find(f=>f.properties.id===c.id);
   const settings=GeominatorMap,projection=isolated?d3.geoMercator().rotate([-c.point[0],0]).fitExtent([[85,55],[915,545]],selectedFeature):d3.geoEquirectangular().rotate([-c.point[0],0]).scale(1000/(2*Math.PI)).translate([500,300]),path=d3.geoPath(projection),group=svg.append('g');
@@ -74,7 +74,7 @@
   el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));el('selfcheck-workspace').hidden=!active;
   if(!active)return;
   for(const id of ['country-workspace','border-workspace','shape-workspace','capital-workspace','water-workspace'])el(id).hidden=true;
-  const d=data();document.querySelector('.subtitle').textContent='Think of the answer. Tap Yes or No. Reveal, then continue.';
+  const d=data();
   if(!d.ready){el('selfcheck-question').textContent='Loading your collection…';el('selfcheck-rating').hidden=true;return;}
   el('mode-load-status').hidden=true;
   if(currentKey!==d.game){pause();currentKey=d.game;}

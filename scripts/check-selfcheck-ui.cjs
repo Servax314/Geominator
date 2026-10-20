@@ -18,12 +18,14 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  const modes=window.GeominatorModes,read=()=>JSON.parse(storage.get('geominator-selfcheck-v1')),game=()=>modes.activeGame;
  const typedBefore={countries:JSON.parse(storage.get('geominator-countries-v1')),flags:JSON.parse(storage.get('geominator-flags-v1')||'{"solved":[]}'),water:JSON.parse(storage.get('geominator-water-v1'))};
  click('style-selfcheck');assert.equal(window.GeominatorSelfCheck.active,true);assert.equal(el('selfcheck-workspace').hidden,false);assert.equal(el('country-workspace').hidden,true);assert.equal(el('shared-continent-card').parentNode,el('selfcheck-sidebar'));
+ assert.equal(el('style-selfcheck').textContent,'Self-check');assert.equal(document.querySelector('.intro'),null);
+ assert.equal(el('selfcheck-map').hasAttribute('hidden'),false,'SVG prompt must actually be visible, not just have an expando property');
  const finished={};
  for(const [button,key] of [['game-map','map'],['mode-flags','flags'],['game-shapes','shapes'],['game-borders','borders'],['mode-capitals','capitals'],['mode-water','water']]){
   click(button);assert.equal(game(),key);assert.equal(el('selfcheck-rating').hidden,false);assert.equal(el('selfcheck-answer').textContent,'');assert.equal(el('selfcheck-reveal').hidden,true);
-  assert.equal(el(key==='flags'?'selfcheck-flag':key==='borders'?'selfcheck-country-prompt':'selfcheck-map').hidden,false);
-  if(['flags','borders'].includes(key))assert.equal(el('selfcheck-map').hidden,true);
-  const id=read().games[key].selected;assert.ok(id);click('selfcheck-yes');assert.equal(read().games[key].answers[id],'yes');assert.equal(el('selfcheck-known').textContent,'1');assert.equal(el('selfcheck-reveal').hidden,false);assert.ok(el('selfcheck-answer').textContent);assert.equal(el('selfcheck-map').hidden,false);
+  if(['flags','borders'].includes(key))assert.equal(el(key==='flags'?'selfcheck-flag':'selfcheck-country-prompt').hidden,false);else assert.equal(el('selfcheck-map').hasAttribute('hidden'),false,key+' SVG prompt visible');
+  if(['flags','borders'].includes(key))assert.equal(el('selfcheck-map').hasAttribute('hidden'),true);
+  const id=read().games[key].selected;assert.ok(id);click('selfcheck-yes');assert.equal(read().games[key].answers[id],'yes');assert.equal(el('selfcheck-known').textContent,'1');assert.equal(el('selfcheck-reveal').hidden,false);assert.ok(el('selfcheck-answer').textContent);assert.equal(el('selfcheck-map').hasAttribute('hidden'),false);assert.ok(el('selfcheck-map').querySelectorAll('path').length);
   click('selfcheck-yes');assert.equal(el('selfcheck-known').textContent,'1');click('selfcheck-revise');assert.equal(el('selfcheck-known').textContent,'0');assert.equal(el('selfcheck-unknown').textContent,'1');
   if(key==='borders')assert.ok(el('selfcheck-answer-list').children.length);
   click('selfcheck-next');assert.notEqual(read().games[key].selected,id);assert.equal(el('selfcheck-answer').textContent,'');click('selfcheck-no');assert.equal(el('selfcheck-unknown').textContent,'2');finished[key]=JSON.stringify(read().games[key].answers);

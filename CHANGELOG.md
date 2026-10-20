@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.9.1 — 2026-10-20: Get straight to playing
+
+- The Play style button is now called Self-check.
+- Fixed missing map prompts in Self-check, including Countries, Country Shapes, Capitals and Water. Map reveals after Flags and Borders ratings work too.
+- Removed the introductory banner and tightened the top spacing, bringing the game and touch controls higher on the page.
+
+Developer notes:
+
+- Self-check SVG visibility now explicitly toggles the hidden attribute. Setting SVGElement.hidden previously changed a JavaScript property without removing the initial attribute, so the global hidden selector kept maps invisible in browsers. HTML flag containers were unaffected.
+- Removed intro markup and its subtitle/session-note update hooks. Retained a visually hidden page heading. Updated regression checks assert actual SVG hidden attributes across all six games and verify the shorter label and absent intro. Scores, geometry and saved sessions are unchanged.
+
 ## 3.9 — 2026-10-20: Think it. Tap Yes or No.
 
 - Yes / No self-check is available in Countries, Flags, Country Shapes, Borders & Waters, Capitals and Water. Choose it under Play style to practise without typing.

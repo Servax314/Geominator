@@ -105,3 +105,14 @@
 #selfcheck-next { min-height:54px; }
 @media(max-width:780px) { .selfcheck-workspace { grid-template-columns:minmax(0,1fr); } .selfcheck-prompt-stage { min-height:190px; padding:20px; } .selfcheck-prompt-stage .flag-preview { font-size:110px; min-height:130px; margin:0; } #selfcheck-map { min-height:220px; } .selfcheck-visual > .mode-map-card { position:relative; top:auto; } #selfcheck-sidebar { width:100%; min-width:0; } .selfcheck-rating { grid-template-columns:1fr 1fr; } .selfcheck-rating button { min-height:60px; font-size:15px; gap:8px; } }
 @media(max-width:380px) { .selfcheck-rating { grid-template-columns:minmax(0,1fr); } }
+
+@media(max-width:780px) {
+ main { padding-top:14px; }
+ .selfcheck-workspace { gap:14px; }
+ .selfcheck-visual .map-heading { padding:12px 16px; }
+ #selfcheck-sidebar > .answer-card { padding:16px; }
+ #selfcheck-sidebar #selfcheck-question { font-size:22px; margin-top:12px; }
+ #selfcheck-instruction { margin-bottom:0; }
+ .selfcheck-rating { margin-top:16px; }
+ #selfcheck-sidebar > .answer-card > .saved-note { display:none; }
+}

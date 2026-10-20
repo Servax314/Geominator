@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:29,label:'3.9.1',date:'2026-10-20',title:'Get straight to playing',changes:[
+   'The Play style button is now called Self-check.',
+   'Fixed missing map prompts in Self-check, including Countries, Country Shapes, Capitals and Water. Map reveals after Flags and Borders ratings work too.',
+   'Removed the introductory banner and tightened the top spacing, bringing the game and touch controls higher on the page.'
+  ],developerNotes:[
+   'Self-check SVG visibility now explicitly toggles the hidden attribute. Setting SVGElement.hidden previously changed a JavaScript property without removing the initial attribute, so the global hidden selector kept maps invisible in browsers. HTML flag containers were unaffected.',
+   'Removed intro markup and its subtitle/session-note update hooks. Retained a visually hidden page heading. Updated regression checks assert actual SVG hidden attributes across all six games and verify the shorter label and absent intro. Scores, geometry and saved sessions are unchanged.'
+  ]},
   {version:28,label:'3.9',date:'2026-10-20',title:'Think it. Tap Yes or No.',changes:[
    'Yes / No self-check is available in Countries, Flags, Country Shapes, Borders & Waters, Capitals and Water. Choose it under Play style to practise without typing.',
    'Recall the answer, then tap Yes, I know or No, I don’t. Either choice reveals the answer; change your rating if needed and tap Next. Rated items do not repeat in the selected collection.',
