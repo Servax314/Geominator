@@ -2,6 +2,16 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:30,label:'3.10',date:'2026-10-20',title:'Clearer neighbours, faster map reveals',changes:[
+   'Neighbours now asks for land neighbours, seas and oceans only. Gulfs, bays, channels and straits are excluded; the Water game keeps its full collection.',
+   'Saved neighbour rounds use the new lists. Removed coastal answers are marked “No longer asked” without adding penalties, while completed countries and timers are retained.',
+   'Clarified the ocean-basin rule: Panama’s Caribbean coast counts under the Atlantic basin; Grenada has Caribbean and Atlantic sides.',
+   'Map reveals reuse prepared geometry in Self-check. Map rendering and neighbour answer checks also avoid repeated work.'
+  ],developerNotes:[
+   'Coastal policy 3 removes non-sea/ocean targets, including gulfs tagged as seas. Keep legacy water metadata for answer recognition and neutral migration of former targets. Generator and all 200 country lists use the same policy.',
+   'Self-check prepares the correction map with each prompt and reuses its SVG nodes for ratings and revisions. Shape prompts keep their isolated silhouette until reveal. Projection-aware path caches share geometry across repeated world copies; island footprints cache the current zoom scale. Typed correction maps project geometry once at their final area orientation.',
+   'Cached normalized border aliases, hoisted repeated water-target/pin calculations, removed duplicate self-check syncs and filter-card moves, and removed unused coastal metadata and flag layout classes. Added target/migration, map-cache invalidation and all-six-game SVG reuse regressions. Browser visual verification remains unavailable; functional DOM and geometry checks cover the changes.'
+  ]},
   {version:29,label:'3.9.1',date:'2026-10-20',title:'Get straight to playing',changes:[
    'The Play style button is now called Self-check.',
    'Fixed missing map prompts in Self-check, including Countries, Country Shapes, Capitals and Water. Map reveals after Flags and Borders ratings work too.',

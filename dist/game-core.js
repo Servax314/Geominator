@@ -11,16 +11,23 @@
  function makeCatalog(features,metadata){
   return features.map(feature=>({...feature.properties,...metadata.countries[feature.properties.id]}));
  }
- function judgeBorders(country,entries,catalog,waters=[],targets=country.borders){
-  const used=new Set(),answers=[...catalog,...waters];
+ const isNeighbourWater=water=>['seas','oceans'].includes(water.category)&&!(/\b(gulf|bay|channel|strait)\b/i).test(water.name);
+ const answerIndexes=new WeakMap(),emptyWaters=[];
+ function answerIndex(catalog,waters){
+  let variants=answerIndexes.get(catalog);if(!variants){variants=new WeakMap();answerIndexes.set(catalog,variants);}
+  if(!variants.has(waters)){const aliases=new Map();for(const answer of [...catalog,...waters])for(const alias of [answer.name,...answer.aliases]){const key=normalize(alias);if(!aliases.has(key))aliases.set(key,answer);}variants.set(waters,aliases);}
+  return variants.get(waters);
+ }
+ function judgeBorders(country,entries,catalog,waters=emptyWaters,targets=country.borders){
+  const used=new Set(),answers=answerIndex(catalog,waters);
   return entries.map(text=>{
-   const value=normalize(text),match=answers.find(c=>[c.name,...c.aliases].some(a=>normalize(a)===value));
+   const value=normalize(text),match=answers.get(value);
    // Only alternate names of the same feature are aliases. Geographic containment
    // (Aegean within Mediterranean, for example) must never merge answers.
    const id=match?.id||null,mapId=id,duplicate=id?used.has(id):false;
    const correct=!!id&&targets.includes(id)&&!duplicate;
    if(id)used.add(id);
-   return {text,id,mapId,correct,duplicate,name:answers.find(c=>c.id===id)?.name||text};
+   return {text,id,mapId,correct,duplicate,name:match?.name||text};
   });
  }
  class BorderGame{
@@ -28,22 +35,22 @@
    this.timer=new GameTimer(snapshot,now);
    this.catalog=catalog;this.waters=waters;this.rounds=[];this.current=null;
    for(const round of Array.isArray(snapshot.rounds)?snapshot.rounds:[]){
-    if(this.country(round.id)&&Array.isArray(round.entries))this.rounds.push({id:round.id,entries:round.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(round.targets,this.country(round.id).borders),coastal:round.coastal??(Array.isArray(round.targets)&&waters.length>0),waterPolicy:round.waterPolicy,done:true});
+    if(this.country(round.id)&&Array.isArray(round.entries))this.rounds.push({id:round.id,entries:round.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(round.targets,this.country(round.id).borders),coastal:round.coastal??(Array.isArray(round.targets)&&waters.length>0),waterPolicy:round.waterPolicy,retiredTargets:Array.isArray(round.retiredTargets)?round.retiredTargets:[],done:true});
    }
    const current=snapshot.current;
-   if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current=this.targetsFor(current.id).length?{id:current.id,entries:current.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(current.targets,current.done?this.country(current.id).borders:this.targetsFor(current.id)),coastal:current.coastal??((!current.done||Array.isArray(current.targets))&&waters.length>0),waterPolicy:current.waterPolicy,done:!!current.done}:null;
+   if(current&&this.country(current.id)&&Array.isArray(current.entries))this.current=this.targetsFor(current.id).length?{id:current.id,entries:current.entries.filter(x=>typeof x==='string'),targets:this.cleanTargets(current.targets,current.done?this.country(current.id).borders:this.targetsFor(current.id)),coastal:current.coastal??((!current.done||Array.isArray(current.targets))&&waters.length>0),waterPolicy:current.waterPolicy,retiredTargets:Array.isArray(current.retiredTargets)?current.retiredTargets:[],done:!!current.done}:null;
    if(this.current&&!this.current.done&&this.rounds.some(r=>r.id===this.current.id))this.current=null;
    // Rejudge pre-fix coastal rounds from the original entries, never from their
    // former grouped outcomes. Keep land-only historical rounds unchanged.
-   for(const round of [...this.rounds,...(this.current?[this.current]:[])])if(round.coastal&&round.waterPolicy!==2){round.targets=this.targetsFor(round.id);round.waterPolicy=2;}
+   for(const round of [...this.rounds,...(this.current?[this.current]:[])])if(round.coastal&&round.waterPolicy!==3){const targets=this.targetsFor(round.id);round.retiredTargets=[...new Set([...round.retiredTargets,...round.targets.filter(id=>!targets.includes(id)&&this.waters.some(w=>w.id===id&&!isNeighbourWater(w)))])];round.targets=targets;round.waterPolicy=3;}
   }
   country(id){return this.catalog.find(c=>c.id===id);}
   cleanTargets(ids,fallback){return [...new Set((Array.isArray(ids)?ids:fallback).filter(id=>this.catalog.some(c=>c.id===id)||this.waters.some(w=>w.id===id)))];}
-  targetsFor(id){const c=this.country(id);return c?[...c.borders,...(c.coastalWaters||[]).filter(id=>this.waters.some(w=>w.id===id))]:[];}
+  targetsFor(id){const c=this.country(id);return c?[...c.borders,...(c.coastalWaters||[]).filter(id=>this.waters.some(w=>w.id===id&&isNeighbourWater(w)))]:[];}
   targets(round=this.current){return round?.targets||this.country(round?.id)?.borders||[];}
   answer(id){return this.country(id)||this.waters.find(w=>w.id===id);}
   remaining(candidates=this.catalog){const completed=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>this.targetsFor(c.id).length&&!completed.has(c.id));}
-  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.targetsFor(id).length)throw new Error('Choose a country with neighbours');if(this.rounds.some(r=>r.id===id))throw new Error('Country already completed');this.current={id,entries:[],targets:this.targetsFor(id),coastal:this.waters.length>0,waterPolicy:2,done:false};return this.current;}
+  start(id){if(!this.country(id))throw new Error('Unknown country');if(!this.targetsFor(id).length)throw new Error('Choose a country with neighbours');if(this.rounds.some(r=>r.id===id))throw new Error('Country already completed');this.current={id,entries:[],targets:this.targetsFor(id),coastal:this.waters.length>0,waterPolicy:3,retiredTargets:[],done:false};return this.current;}
   add(text){
    text=String(text).trim();
    if(!this.current||this.current.done||!normalize(text))return false;
@@ -51,7 +58,7 @@
    this.timer.start();this.current.entries.push(text);return true;
   }
   remove(index){if(this.current&&!this.current.done)this.current.entries.splice(index,1);}
-  results(round=this.current){return round?judgeBorders(this.country(round.id),round.entries,this.catalog,round.coastal===false?[]:this.waters,this.targets(round)):[];}
+  results(round=this.current){return round?judgeBorders(this.country(round.id),round.entries,this.catalog,round.coastal===false?emptyWaters:this.waters,this.targets(round)).map(result=>({...result,retired:(round.retiredTargets||[]).includes(result.id)})):[];}
   finish(){
    if(!this.current||this.current.done)return false;
    this.timer.start();this.current.done=true;this.rounds.push({...this.current,entries:[...this.current.entries]});if(!this.remaining().length)this.timer.stop();return true;
@@ -61,7 +68,7 @@
    for(const round of this.rounds){points+=this.results(round).filter(r=>r.correct).length;maximum+=this.targets(round).length;}
    return {points,maximum,rounds:this.rounds.length};
   }
-  statistics(){const {points:correct,maximum:asked,rounds}=this.score();const incorrect=this.rounds.reduce((sum,round)=>sum+this.results(round).filter(r=>!r.correct&&!r.duplicate).length,0);return {rounds,asked,correct,missed:asked-correct,incorrect};}
+  statistics(){const {points:correct,maximum:asked,rounds}=this.score();const incorrect=this.rounds.reduce((sum,round)=>sum+this.results(round).filter(r=>!r.correct&&!r.duplicate&&!r.retired).length,0);return {rounds,asked,correct,missed:asked-correct,incorrect};}
   serialize(){return {rounds:this.rounds,current:this.current,...this.timer.serialize()};}
  }
  class ShapeGame{

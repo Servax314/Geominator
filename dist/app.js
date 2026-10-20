@@ -233,7 +233,6 @@ function renderFlagRound(){
  if(flagMode){
   $('flag-preview').hidden=!selected;
   $('flag-prompt-empty').hidden=!!selected;
-  $('flag-content').classList.toggle('show-correction-map',done);
   $('answer-eyebrow').textContent=done?'FLAG / ANSWER REVEALED':'FLAGS / RECALL CHALLENGE';
   const remaining=randomPool().length;
   $('progress-message').textContent=done?(remaining?`${remaining} flags left. Press Next flag or Tab.`:emptyScopeMessage()):selected?'Keep trying, or uncover the country to see it on the map.':emptyScopeMessage();
@@ -250,7 +249,6 @@ function setFlagMode(active){
  $('empty-state').querySelector('p').textContent=active?'Press Random flag or Tab, then type the country’s name.':'Choose a country on the map and tell us what it’s called.';
  $('world-map').setAttribute('aria-label',active?'Revealed country location after a correct answer or uncover':'Countries map; press Tab for a random unexplored country, type its name, and press Enter');
  const mapCard=$('country-map-card'),workspace=$('country-workspace');
- workspace.classList.toggle('flag-workspace',active);
  if(active){$('flag-content').append(mapCard);}else{workspace.prepend(mapCard);}
  $('flag-content').hidden=!active;
  clearSelection();if(active&&countries.length)randomCountry();else if(!active)showResumeOffer();
@@ -277,7 +275,7 @@ async function initialize(){
   const [response]=await Promise.all([fetch('countries.json?v=43'),window.GeominatorMaritime?.initialize()]);if(!response.ok)throw new Error('Map unavailable');
   const data=await response.json();countries=data.countries.map(orientGeometry);data.background.forEach(orientGeometry);byId=new Map(countries.map(c=>[c.properties.id,c]));
   for(const set of [solved,wrong,revealed])for(const id of set)if(!byId.has(id))set.delete(id);
-  projection=d3.geoEquirectangular().scale(WORLD_WIDTH/(2*Math.PI)).translate([500,300]);path=d3.geoPath(projection);
+  projection=d3.geoEquirectangular().scale(WORLD_WIDTH/(2*Math.PI)).translate([500,300]);path=GeominatorMap.cachedPath(d3,projection);
   svg=d3.select('#world-map').attr('tabindex','-1');svg.selectAll('*').remove();mapGroup=svg.append('g').attr('class','map-worlds');
   const small=countries.filter(c=>!GeominatorMap.isIsland(c)&&(c.properties.small||!c.geometry||path.area(c)<9));
   for(const copy of GeominatorMap.copies){const g=mapGroup.append('g').attr('class','world-copy').attr('data-copy',copy).attr('transform',`translate(${copy*WORLD_WIDTH},0)`);renderWorld(g,copy,data.background,small);}

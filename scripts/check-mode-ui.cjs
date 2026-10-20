@@ -86,7 +86,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  const waterPaths=(id)=>Array.from(el('border-map').querySelectorAll('.border-water')).filter(p=>p.__data__.properties.id===id);
  assert.ok(waterPaths('seas-mediterranean-sea').length===3&&waterPaths('seas-mediterranean-sea').every(p=>p.classList.contains('guess-correct')));
  assert.ok(waterPaths('seas-black-sea').length===3&&waterPaths('seas-black-sea').every(p=>p.classList.contains('guess-incorrect')));assert.match(el('border-correct-list').textContent,/Mediterranean Sea/);
- setFilter('continent','Asia');setFilter('category','islands');chooseCoastal('LKA');assert.equal(el('border-map-card').hidden,true);assert.equal(el('border-asked-count').textContent,'11');click('border-submit');assert.equal(el('border-asked-count').textContent,'15');assert.ok(waterPaths('oceans-indian-ocean').length===3&&waterPaths('oceans-indian-ocean').every(p=>p.classList.contains('guess-missed')));
+ setFilter('continent','Asia');setFilter('category','islands');chooseCoastal('LKA');assert.equal(el('border-map-card').hidden,true);assert.equal(el('border-asked-count').textContent,'11');click('border-submit');assert.equal(el('border-asked-count').textContent,'13');assert.equal(waterPaths('gulfs-gulf-of-mannar').length,0);assert.doesNotMatch(el('border-correct-list').textContent,/Gulf|Bay/);assert.ok(waterPaths('oceans-indian-ocean').length===3&&waterPaths('oceans-indian-ocean').every(p=>p.classList.contains('guess-missed')));
  setFilter('continent',null);setFilter('category',null);
  // Mediterranean must not validate the unguessed Aegean or Marmara seas.
  chooseCoastal('TUR');el('border-input').value='Mediterranean Sea';submit('border-form');click('border-submit');

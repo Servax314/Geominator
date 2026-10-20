@@ -56,3 +56,6 @@ for(const [id,min] of Object.entries({VAT:150,MCO:800,SMR:900,LIE:2500,LCA:50,SG
 }
 assert.ok(d3.geoContains(world.countries.find(f=>f.properties.id==='MCO'),world.countries.find(f=>f.properties.id==='MCO').properties.point),'Monaco locator lies on land');
 console.log('Detailed microstates retain land-sized extents, recognisable vertex detail and the Monaco locator.');
+
+const cached=settings.cachedPath(d3,projection),sample=world.countries[0];assert.equal(cached(sample),d3.geoPath(projection)(sample));assert.equal(cached(sample),cached(sample));
+for(const update of [()=>projection.rotate([35,0]),()=>projection.scale(200),()=>projection.translate([400,250]),()=>projection.precision(.2),()=>projection.clipAngle(80),()=>projection.clipExtent([[0,0],[800,500]])]){update();assert.equal(cached(sample),d3.geoPath(projection)(sample),'Cached paths follow projection changes');}

@@ -4,7 +4,7 @@
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
  let game=['map','borders','shapes','capitals','water','flags'].includes(saved.game)?saved.game:'map',countryGame=['borders','shapes'].includes(saved.countryGame)?saved.countryGame:'map';
  let difficulty=saved.difficulty==='hard'?'hard':'easy',catalog=[],features=[],background=[],metadata=null,ready=false;
- let coastalMetadata,waterFeatures=[],borderWaters=[];
+ let waterFeatures=[],borderWaters=[];
  let borderGames,capitalGame,capitalMap,borderMap,shapeGame,shapeMap,outlineMap;
  const capitalFilters={continent:['Africa','Asia','Europe','North America','South America','Oceania'].includes(saved.capitalFilters?.continent)?saved.capitalFilters.continent:null,category:CountryCategories.some(c=>c.id===saved.capitalFilters?.category)?saved.capitalFilters.category:null};
  if(saved.countryFilters){randomContinent=continents.includes(saved.countryFilters.continent)?saved.countryFilters.continent:null;randomCategory=categoryIds.has(saved.countryFilters.category)?saved.countryFilters.category:null;}
@@ -80,7 +80,7 @@
   el('mode-load-status').hidden=ready||['map','flags'].includes(next);
   if(!ready)el('mode-load-status').textContent='Loading the new games…';
   syncFilters();
-  if(window.GeominatorSelfCheck?.active){window.GeominatorSelfCheck.sync();persist();return;}
+  if(window.GeominatorSelfCheck?.active)return;
   if(ready&&next==='borders'){if(!border().current)newBorderRound();else renderBorder();}
   if(ready&&next==='shapes'){if(!shapeGame.current)newShapeRound();else renderShape();}
   if(ready&&next==='capitals'){renderCapitalPicker();if(!capitalMap)capitalMap=createMap('capital-map',true);if(!capitalGame.selected)randomCapital(false);else renderCapital();}
@@ -92,7 +92,7 @@
  el('mode-countries').onclick=()=>setGame(countryGame);el('mode-capitals').onclick=()=>setGame('capitals');
  el('game-shapes').onclick=()=>setGame('shapes');el('game-map').onclick=()=>setGame('map');el('game-borders').onclick=()=>setGame('borders');el('game-capitals').onclick=()=>setGame('capitals');
  el('category-info').onclick=()=>showDialog('Categories across your games',`<p>The sidebar’s continent and category cards work in every game. Countries shares its selections between Name countries, Bordering countries and Country shapes. Flags uses the same continent and category selections. Capitals remembers its own selections.</p><p><strong>Islands</strong> means no international land border, including borders with another country’s sovereign overseas territory. <strong>Landlocked</strong> means no open-sea coastline. Continent and category filters combine.</p><p>Countries & waters includes coastal answers, so Islands is now playable. Counts show eligible countries submitted in the current difficulty. A filter change picks another country and clears unsubmitted answers.</p><p>For the map games, counts include guessed and uncovered countries. Empty filters never select a country outside the chosen scope. Manual map selection can still choose any country.</p>`);
- const borderPolicy=`<p>Name the countries sharing an <strong>international land border</strong>, plus the country’s <strong>coastal seas and ocean basins</strong>. Countries across a sea, bridges, causeways and leased bases are not land neighbours.</p><p>Every distinct listed sea, gulf or ocean earns its own point. For example, Turkey has separate Aegean Sea, Sea of Marmara, Mediterranean Sea and Black Sea answers. Naming a containing sea or ocean never answers its subdivisions. Only alternative spellings or names of the same body count as duplicates.</p><p>Coastal waters cover the principal country and its main archipelago. Distant overseas dependencies do not add coastal answers. Existing land-border rules still count sovereign overseas boundaries: France–Brazil/Suriname and France–Netherlands on Saint Martin, UK–Spain in Gibraltar and UK–Cyprus at the base areas, and Denmark–Canada on Hans Island.</p><p>Islands are now playable because they have water neighbours. Lakes are not coastal-border answers; the historically named Caspian Sea is included. Easy checks entries immediately. Hard keeps them neutral until submission. Every distinct correct country or water body earns one point.</p><p>The scoreboard shows submitted rounds, neighbours asked (correct and missed), and incorrect guesses. It updates only on submission, keeping this question’s answer count hidden. Duplicate aliases do not inflate the totals and are shown neutrally. Saved coastal rounds are rechecked from their original guesses using the corrected separate-water lists; their totals may change. Completed countries do not repeat, even across filters or reloads. Older submitted rounds retain their original country-only question lists and totals. Reset this game to revisit completed countries with the new water questions.</p><p>The map appears after submission: correct countries and waters green, missed ones orange, resolvable incorrect guesses red. Use zoom and Area to inspect the geography. Each difficulty has its own saved elapsed timer and reset. Random country or Tab discards unfinished answers without submitting them.</p>`;
+ const borderPolicy=`<p>Name the countries sharing an <strong>international land border</strong>, plus the country’s <strong>coastal seas and ocean basins</strong>. Countries across a sea, bridges, causeways and leased bases are not land neighbours.</p><p>Only seas and oceans count as water neighbours. Gulfs, bays, channels and straits are excluded. Every distinct listed sea or ocean earns its own point. For example, Turkey has separate Aegean Sea, Sea of Marmara, Mediterranean Sea and Black Sea answers. Naming a containing sea or ocean never answers its subdivisions. Only alternative spellings or names of the same body count as duplicates.</p><p>Oceans are broad coastal basins: Panama’s Caribbean coast belongs to the Atlantic basin; Grenada has Caribbean and Atlantic sides. Coastal waters cover the principal country and its main archipelago. Distant overseas dependencies do not add coastal answers. Existing land-border rules still count sovereign overseas boundaries: France–Brazil/Suriname and France–Netherlands on Saint Martin, UK–Spain in Gibraltar and UK–Cyprus at the base areas, and Denmark–Canada on Hans Island.</p><p>Islands are now playable because they have water neighbours. Lakes are not coastal-border answers; the historically named Caspian Sea is included. Easy checks entries immediately. Hard keeps them neutral until submission. Every distinct correct country or water body earns one point.</p><p>The scoreboard shows submitted rounds, neighbours asked (correct and missed), and incorrect guesses. It updates only on submission, keeping this question’s answer count hidden. Duplicate aliases do not inflate the totals and are shown neutrally. Saved coastal rounds use the current sea-and-ocean lists. Previously accepted gulfs, bays and channels are marked “No longer asked” without adding incorrect guesses; totals may change. Completed countries do not repeat, even across filters or reloads. Older submitted rounds retain their original country-only question lists and totals. Reset this game to revisit completed countries with the new water questions.</p><p>The map appears after submission: correct countries and waters green, missed ones orange, resolvable incorrect guesses red. Use zoom and Area to inspect the geography. Each difficulty has its own saved elapsed timer and reset. Random country or Tab discards unfinished answers without submitting them.</p>`;
  el('border-rules').onclick=()=>showDialog('Which borders count?',borderPolicy);
  const originalCoverage=el('coverage').onclick;el('coverage').onclick=()=>game==='water'?window.GeominatorWater.showInfo():originalCoverage();
  const originalAbout=el('about').onclick;
@@ -134,10 +134,10 @@
   const results=current?border().results():[];const visibleResults=difficulty==='easy'||done;
   const entries=el('border-entries');entries.replaceChildren();
   for(const [index,result] of results.entries()){
-   const li=document.createElement('li');li.className='answer-entry'+(visibleResults?(result.correct?' correct':result.duplicate?' duplicate':' wrong'):'');
-   const icon=document.createElement('span');icon.className='entry-symbol';icon.textContent=visibleResults?(result.correct?'✓':result.duplicate?'＝':'×'):'•';icon.setAttribute('aria-hidden','true');li.append(icon);
+   const li=document.createElement('li');li.className='answer-entry'+(visibleResults?(result.correct?' correct':result.retired||result.duplicate?' duplicate':' wrong'):'');
+   const icon=document.createElement('span');icon.className='entry-symbol';icon.textContent=visibleResults?(result.correct?'✓':result.retired||result.duplicate?'＝':'×'):'•';icon.setAttribute('aria-hidden','true');li.append(icon);
    const text=document.createElement('span');text.textContent=result.text;li.append(text);
-   if(visibleResults){const label=document.createElement('small');label.textContent=result.correct?'Correct':result.duplicate?'Already counted':'Incorrect';li.append(label);}
+   if(visibleResults){const label=document.createElement('small');label.textContent=result.correct?'Correct':result.retired?'No longer asked':result.duplicate?'Already counted':'Incorrect';li.append(label);}
    if(difficulty==='hard'&&!done){const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove '+result.text);remove.onclick=()=>{border().remove(index);renderBorder();persist();};li.append(remove);}
    entries.append(li);
   }
@@ -167,7 +167,7 @@
  function createOutline(c){
   const settings=GeominatorMap,s=d3.select('#shape-outline'),previous=outlineMap?.scale()||1;
   const projection=d3.geoMercator().rotate([-c.point[0],0]).fitExtent([[85,55],[915,545]],feature(c.id));
-  const path=s.append('path').attr('class','country-silhouette').attr('d',d3.geoPath(projection)(feature(c.id)));
+  const path=s.append('path').attr('class','country-silhouette').attr('d',GeominatorMap.cachedPath(d3,projection)(feature(c.id)));
   const zoom=d3.zoom().extent([[0,0],[settings.width,settings.height]]).scaleExtent([settings.minZoom,settings.maxZoom]).constrain(t=>settings.constrain(d3,t)).on('zoom',event=>{const t=settings.constrain(d3,event.transform);s.property('__zoom',t);path.attr('transform',t);});
   s.call(zoom).on('dblclick.zoom',null);s.call(zoom.transform,d3.zoomIdentity.translate(500*(1-previous),300*(1-previous)).scale(previous));
   return {scale:()=>d3.zoomTransform(s.node()).k,reset:()=>s.call(zoom.transform,d3.zoomIdentity),zoomBy:factor=>s.call(zoom.scaleBy,factor)};
@@ -234,19 +234,19 @@
   capitalMap?.paint();syncFilters();
  }
  function createMap(id,interactive){
-  const shape=id==='shape-map',borderMapIds=()=>{return [...new Set([...border().targets(),...border().results().filter(r=>r.id&&!r.correct&&!r.duplicate).map(r=>r.mapId||r.id)])];},current=()=>shape?shapeGame.current:border().current;
+  const shape=id==='shape-map',borderMapIds=()=>{return [...new Set([...border().targets(),...border().results().filter(r=>r.id&&!r.correct&&!r.duplicate&&!r.retired).map(r=>r.mapId||r.id)])];},current=()=>shape?shapeGame.current:border().current;
   const settings=GeominatorMap,{width,height}=settings,s=d3.select('#'+id);s.selectAll('*').remove();
-  const projection=d3.geoEquirectangular().scale(width/(2*Math.PI)).translate([width/2,height/2]),geo=d3.geoPath(projection),group=s.append('g'),maritime=[];
+  const projection=d3.geoEquirectangular().scale(width/(2*Math.PI)).translate([width/2,height/2]),geo=GeominatorMap.cachedPath(d3,projection),group=s.append('g'),maritime=[],waterIds=new Set(!interactive&&!shape?borderMapIds():[]),capitalPins=interactive?pinData():[],renderInitial=interactive?geo:()=>null;
   for(const copy of settings.copies){
    const world=group.append('g').attr('class','mode-world-copy').attr('transform',`translate(${copy*width},0)`);
-   world.append('path').datum(d3.geoGraticule().step([20,20])()).attr('d',geo).attr('class','graticule');
-   if(window.GeominatorMaritime)maritime.push(window.GeominatorMaritime.mount(world,geo,{select:interactive?id=>selectCapital(id,{bringIntoView:false}):null}));
-   if(!interactive&&!shape)world.append('g').selectAll('path').data(waterFeatures.filter(f=>borderMapIds().includes(f.properties.id)).slice().sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))).join('path').attr('class','border-water').attr('data-water-id',f=>f.properties.id).attr('d',geo);
-   world.append('g').selectAll('path').data(background).join('path').attr('d',geo).attr('class','territory');
-   const shapes=world.append('g').selectAll('path').data(features.filter(f=>f.geometry)).join('path').attr('d',geo).attr('class','mode-country').classed('island-land',f=>settings.isIsland(f));
+   world.append('path').datum(d3.geoGraticule().step([20,20])()).attr('d',renderInitial).attr('class','graticule');
+   if(window.GeominatorMaritime)maritime.push(window.GeominatorMaritime.mount(world,renderInitial,{select:interactive?id=>selectCapital(id,{bringIntoView:false}):null}));
+   if(!interactive&&!shape)world.append('g').selectAll('path').data(waterFeatures.filter(f=>waterIds.has(f.properties.id)).slice().sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))).join('path').attr('class','border-water').attr('data-water-id',f=>f.properties.id).attr('d',renderInitial);
+   world.append('g').selectAll('path').data(background).join('path').attr('d',renderInitial).attr('class','territory');
+   const shapes=world.append('g').selectAll('path').data(features.filter(f=>f.geometry)).join('path').attr('d',renderInitial).attr('class','mode-country').classed('island-land',f=>settings.isIsland(f));
    if(interactive){
     shapes.classed('interactive',true).on('click',(event,f)=>{event.stopPropagation();selectCapital(f.properties.id,{bringIntoView:false});});
-    const dots=world.append('g').selectAll('g').data(pinData()).join('g').attr('class','mode-capital-pin').on('click',(event,p)=>{event.stopPropagation();selectCapital(p.id,{bringIntoView:false});});
+    const dots=world.append('g').selectAll('g').data(capitalPins).join('g').attr('class','mode-capital-pin').on('click',(event,p)=>{event.stopPropagation();selectCapital(p.id,{bringIntoView:false});});
     dots.append('title').text(p=>'Capital of '+country(p.id).name);
     dots.append('circle').attr('r',13).attr('cy',-8).attr('fill','transparent').attr('opacity',0);
     dots.append('path').attr('d','M0,0 C-2,-4 -7,-8 -7,-12 A7,7 0 1,1 7,-12 C7,-8 2,-4 0,0Z');dots.append('circle').attr('r',2.3).attr('cy',-12);
@@ -264,7 +264,7 @@
   function paint(){
    const selectedId=interactive?capitalGame.selected:current()?.id,neighbours=interactive?[]:country(selectedId)?.borders||[];
    land.classed('selected',f=>f.properties.id===selectedId).classed('neighbour',f=>neighbours.includes(f.properties.id)).classed('completed',f=>interactive&&capitalGame.answers[f.properties.id]==='correct').classed('uncovered',f=>interactive&&capitalGame.answers[f.properties.id]==='revealed');
-   const results=!interactive&&!shape?border().results():[],correct=new Set(results.filter(r=>r.correct).map(r=>r.id)),wrong=new Set(results.filter(r=>r.id&&!r.correct&&!r.duplicate&&!neighbours.includes(r.id)).map(r=>r.id));
+   const results=!interactive&&!shape?border().results():[],correct=new Set(results.filter(r=>r.correct).map(r=>r.id)),wrong=new Set(results.filter(r=>r.id&&!r.correct&&!r.duplicate&&!r.retired&&!neighbours.includes(r.id)).map(r=>r.id));
    const solvedIds=interactive?new Set(Object.entries(capitalGame.answers).filter(([,answer])=>answer==='correct').map(([id])=>id)):correct;
    const revealedIds=interactive?new Set(Object.entries(capitalGame.answers).filter(([,answer])=>answer==='revealed').map(([id])=>id)):new Set();
    for(const layer of maritime)layer.paint({selectedId,solved:solvedIds,revealed:revealedIds,correct,wrong,missed:new Set(!interactive&&!shape?neighbours.filter(id=>!correct.has(id)):[]),labels:interactive?new Set(Object.keys(capitalGame.answers)):new Set([selectedId,...neighbours,...wrong])});
@@ -278,7 +278,7 @@
   }
   function fitArea(center,scale){
    scale=settings.clamp(scale);projection.rotate([-center[0],0]);group.selectAll('path').filter(function(){return !this.closest('.mode-capital-pin');}).attr('d',geo);
-   labelGroups.selectAll('*').remove();const c=country(current().id),ids=[...new Set([c.id,...c.borders,...(!shape?border().results().filter(r=>r.id&&!r.correct&&!r.duplicate).map(r=>r.id):[])])];
+   labelGroups.selectAll('*').remove();const c=country(current().id),ids=[...new Set([c.id,...c.borders,...(!shape?border().results().filter(r=>r.id&&!r.correct&&!r.duplicate&&!r.retired).map(r=>r.id):[])])];
    labelGroups.each(function(){const labels=d3.select(this);
     for(const countryId of ids){
      const f=feature(countryId);if(!f?.geometry)continue;
@@ -288,12 +288,12 @@
      if(countryId===c.id&&!settings.isIsland(f))labels.append('circle').attr('class','border-location').attr('cx',p[0]).attr('cy',p[1]);
      labels.append('text').attr('dy','-0.65em').attr('class','mode-map-label').attr('text-anchor','middle').attr('x',p[0]).attr('y',p[1]).text(country(countryId).name);
     }
-    if(!shape)for(const f of waterFeatures.filter(f=>borderMapIds().includes(f.properties.id))){const p=projection(f.properties.point);labels.append('text').attr('class','mode-map-label water-correction-label').attr('text-anchor','middle').attr('x',p[0]).attr('y',p[1]).text(f.properties.name);}
+    if(!shape)for(const f of waterFeatures.filter(f=>waterIds.has(f.properties.id))){const p=projection(f.properties.point);labels.append('text').attr('class','mode-map-label water-correction-label').attr('text-anchor','middle').attr('x',p[0]).attr('y',p[1]).text(f.properties.name);}
     for(const f of background){const owner=metadata.source.territoryOwners[f.properties.name];if(!ids.includes(owner)||d3.geoDistance(d3.geoCentroid(f),center)>.45)continue;const p=projection(d3.geoCentroid(f));labels.append('text').attr('class','mode-map-label').attr('text-anchor','middle').attr('x',p[0]).attr('y',p[1]).text(country(owner).name+' · '+f.properties.name);}
    });
    const p=projection(center);s.call(zoom.transform,d3.zoomIdentity.translate(500-p[0]*scale,300-p[1]*scale).scale(scale));paint();
   }
-  s.call(zoom.transform,d3.zoomIdentity);paint();
+  if(interactive){s.call(zoom.transform,d3.zoomIdentity);paint();}
   return {paint,focus,fitArea,scale(){return d3.zoomTransform(s.node()).k;},reset(){s.call(zoom.transform,d3.zoomIdentity);},zoomBy(factor){s.call(zoom.scaleBy,factor);}};
  }
  function buildBorderAreas(c,previousScale,map=borderMap,type='border'){
@@ -323,8 +323,8 @@
  async function initialize(){
   setGame(game);
   try{
-   const responses=await Promise.all([fetch('countries.json?v=43'),fetch('mode-data.json?v=23'),fetch('coastal-data.json?v=29')]);if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
-   const [world,modeData,coast]=await Promise.all(responses.map(r=>r.json()));metadata=modeData;features=world.countries.map(orientGeometry);background=world.background.map(orientGeometry);coastalMetadata=coast;catalog=core.makeCatalog(features,metadata).map(c=>({...c,...coast.countries[c.id]}));
+   const responses=await Promise.all([fetch('countries.json?v=43'),fetch('mode-data.json?v=23'),fetch('coastal-data.json?v=47')]);if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
+   const [world,modeData,coast]=await Promise.all(responses.map(r=>r.json()));metadata=modeData;features=world.countries.map(orientGeometry);background=world.background.map(orientGeometry);catalog=core.makeCatalog(features,metadata).map(c=>({...c,...coast.countries[c.id]}));
    await window.GeominatorMaritime?.initialize();await window.GeominatorWater.initialize(world);waterFeatures=[...window.GeominatorWater.features.filter(f=>(f.properties.categories||[f.properties.category]).some(c=>['seas','gulfs'].includes(c))),...[...coast.oceans,...(coast.additionalWaters||[])].map(orientGeometry)];borderWaters=waterFeatures.map(f=>f.properties);if(catalog.some(c=>c.coastalWaters.some(id=>!borderWaters.some(w=>w.id===id))))throw new Error('Coastal data unavailable');borderGames={easy:new core.BorderGame(catalog,saved.borders?.easy,undefined,borderWaters),hard:new core.BorderGame(catalog,saved.borders?.hard,undefined,borderWaters)};capitalGame=new core.CapitalGame(catalog,saved.capitals);shapeGame=new core.ShapeGame(catalog,saved.shapes);ready=true;setGame(game);
   }catch(error){console.error(error);el('mode-load-status').hidden=false;el('mode-load-status').textContent='The new games couldn’t load. Refresh to try again. The original country map is still available.';}
  }

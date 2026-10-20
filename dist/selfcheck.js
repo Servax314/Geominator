@@ -2,7 +2,7 @@
  'use strict';
  const el=id=>document.getElementById(id),KEY='geominator-selfcheck-v1',gameNames={map:'Countries',flags:'Flags',shapes:'Country shapes',borders:'Borders & waters',capitals:'Capitals',water:'Water'};
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
- let active=saved.active===true,currentKey=null,mapController=null;const games=new Map();
+ let active=saved.active===true,currentKey=null,mapController=null,scene=null;const games=new Map();
  const waterCategoryCard=document.querySelector('.water-categories');
  const source=()=>window.GeominatorModes.selfCheckData();
  function data(){const d=source();return d.game==='water'?{...d,all:window.GeominatorWater.catalog||[],candidates:window.GeominatorWater.candidates||[],water:true}:{...d,all:d.eligible,candidates:d.pool,water:false};}
@@ -11,8 +11,8 @@
  function pause(){if(currentKey&&games.has(currentKey)){games.get(currentKey).timer.stop();persist();}}
  function chooseNext(g,d){g.next(d.candidates,randomIndex);}
  function filters(d,g){
-  for(const id of ['shared-continent-card','shared-category-card'])el(d.water?'country-sidebar':'selfcheck-sidebar').append(el(id));
-  el(d.water?'selfcheck-sidebar':'water-sidebar').append(waterCategoryCard);
+  for(const id of ['shared-continent-card','shared-category-card']){const parent=el(d.water?'country-sidebar':'selfcheck-sidebar');if(el(id).parentNode!==parent)parent.append(el(id));}
+  const parent=el(d.water?'selfcheck-sidebar':'water-sidebar');if(waterCategoryCard.parentNode!==parent)parent.append(waterCategoryCard);
   if(d.water){
    for(const row of waterCategoryCard.querySelectorAll('[data-water-category]')){const type=row.dataset.waterCategory,entries=d.all.filter(c=>(c.categories||[c.category]).includes(type)),score=g.score(entries);row.setAttribute('aria-pressed',String(window.GeominatorWater.enabledCategories.includes(type)));row.querySelector('.continent-count').textContent=score.reviewed+' / '+score.total;row.querySelector('.continent-fill').style.width=(score.total?score.reviewed/score.total*100:0)+'%';}
    el('water-scope').textContent='Self-check: '+g.remaining(d.candidates).length+' left in these categories.';
@@ -35,21 +35,25 @@
   return {name:c.name,note:c.outlineNote||''};
  }
  function draw(d,c,rated){
-  const svg=d3.select('#selfcheck-map');svg.selectAll('*').remove();svg.on('.zoom',null);mapController=null;
+  const svg=d3.select('#selfcheck-map');
   const recall=['flags','shapes','borders'].includes(d.game),isolated=d.game==='shapes'&&!rated;
   el('selfcheck-prompt-stage').hidden=!c||!['flags','borders'].includes(d.game);
   el('selfcheck-flag').hidden=d.game!=='flags'||!c;el('selfcheck-flag').textContent=d.game==='flags'&&c?c.flag:'';
   el('selfcheck-country-prompt').hidden=d.game!=='borders'||!c;el('selfcheck-country-prompt').textContent=d.game==='borders'&&c?c.name:'';
   const showMap=!!c&&(!recall||rated||isolated);el('selfcheck-map').toggleAttribute('hidden',!showMap);el('selfcheck-map-controls').hidden=!showMap;
-  if(!showMap)return;
+  if(!c){svg.selectAll('*').remove();scene=null;mapController=null;return;}
+  const key=d.game+':'+c.id;
+  if(scene?.key===key){scene.paint(rated,isolated);return;}
+  svg.selectAll('*').remove();svg.on('.zoom',null);
   const selectedFeature=d.water?window.GeominatorWater.features.find(f=>f.properties.id===c.id):d.features.find(f=>f.properties.id===c.id);
-  const settings=GeominatorMap,projection=isolated?d3.geoMercator().rotate([-c.point[0],0]).fitExtent([[85,55],[915,545]],selectedFeature):d3.geoEquirectangular().rotate([-c.point[0],0]).scale(1000/(2*Math.PI)).translate([500,300]),path=d3.geoPath(projection),group=svg.append('g');
-  const answerIds=new Set(d.game==='borders'&&rated?[...c.borders,...(c.coastalWaters||[])]:[]);
-  if(isolated){group.append('path').datum(selectedFeature).attr('class','country-silhouette').attr('d',path);}
-  else for(const copy of settings.copies){
+  const settings=GeominatorMap,projection=d3.geoEquirectangular().rotate([-c.point[0],0]).scale(1000/(2*Math.PI)).translate([500,300]),path=settings.cachedPath(d3,projection),group=svg.append('g'),layers=[];
+  const answerIds=new Set(d.game==='borders'?[...c.borders,...(c.coastalWaters||[])]:[]);
+  const silhouette=svg.append('g');
+  if(d.game==='shapes'){const outline=d3.geoMercator().rotate([-c.point[0],0]).fitExtent([[85,55],[915,545]],selectedFeature);silhouette.append('path').datum(selectedFeature).attr('class','country-silhouette').attr('d',d3.geoPath(outline));}
+  for(const copy of settings.copies){
    const world=group.append('g').attr('transform',`translate(${copy*1000},0)`);
    world.append('path').datum(d3.geoGraticule().step([20,20])()).attr('class','graticule').attr('d',path);
-   if(window.GeominatorMaritime){const layer=window.GeominatorMaritime.mount(world,path);layer.paint({selectedId:d.water?null:c.id,labels:new Set(rated?[c.id,...answerIds]:[])});}
+   if(window.GeominatorMaritime){const layer=window.GeominatorMaritime.mount(world,path);layers.push(layer);}
    world.append('g').selectAll('path').data(d.background).join('path').attr('class','territory').attr('d',path);
    world.append('g').selectAll('path').data(d.features).join('path').attr('class',f=>'mode-country'+(settings.isIsland(f)?' island-land':'')+(!d.water&&f.properties.id===c.id?' selected':'')+(answerIds.has(f.properties.id)?' neighbour':'')).attr('d',path);
    world.append('g').selectAll('circle').data(d.features.filter(f=>!settings.isIsland(f)&&f.properties.small)).join('circle').attr('cx',f=>projection(f.properties.point)[0]).attr('cy',f=>projection(f.properties.point)[1]).attr('r',3).attr('class',f=>'selfcheck-microstate'+(f.properties.id===c.id?' selected':''));
@@ -59,16 +63,25 @@
      for(const lake of [false,true])world.append('path').datum(selectedFeature).attr('class','water-course selected'+(lake?' water-lake-connector':'')).attr('d',path({type:'MultiLineString',coordinates:selectedFeature.geometry.coordinates.filter((line,i)=>connectors.includes(i)===lake)}));
     }else world.append('path').datum(selectedFeature).attr('class','water-area selected').attr('d',path);
     const p=projection(c.point);world.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4).attr('class','selfcheck-water-locator');
-   }else if(d.game==='borders'&&rated){world.append('g').selectAll('path').data(d.waterFeatures.filter(f=>answerIds.has(f.properties.id))).join('path').attr('class','border-water guess-correct').attr('d',path);}
-   if(d.game==='capitals'&&rated){for(const cap of c.capitals){const p=projection(cap.point);world.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4).attr('class','selfcheck-water-locator');}}
+   }else if(d.game==='borders'){world.append('g').selectAll('path').data(d.waterFeatures.filter(f=>answerIds.has(f.properties.id))).join('path').attr('class','border-water guess-correct').attr('d',path);}
+   if(d.game==='capitals'){for(const cap of c.capitals){const p=projection(cap.point);world.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4).attr('class','selfcheck-water-locator capital-answer');}}
   }
   const zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([1,20]).constrain(t=>settings.constrain(d3,t)).clickDistance(4).on('zoom',event=>{
    const t=settings.constrain(d3,event.transform);svg.property('__zoom',t);group.attr('transform',t);
    group.selectAll('.mode-country.island-land').attr('d',f=>settings.landPath(d3,f,projection,t.k));group.selectAll('circle').attr('r',3.5/t.k);
   });
   svg.call(zoom).on('dblclick.zoom',null);
-  const initial=isolated?d3.zoomIdentity:settings.focus(d3,selectedFeature,projection,path,d3.zoomIdentity,{point:c.point});
-  svg.call(zoom.transform,initial);mapController={zoomBy:factor=>svg.call(zoom.scaleBy,factor),fit:()=>svg.call(zoom.transform,initial)};
+  const initial=settings.focus(d3,selectedFeature,projection,path,d3.zoomIdentity,{point:c.point});
+  let outlineVisible=null;
+  const fit=()=>svg.call(zoom.transform,outlineVisible?d3.zoomIdentity:initial);
+  scene={key,paint(revealed,outline){
+   group.attr('display',outline?'none':null);silhouette.attr('display',outline?null:'none');
+   group.selectAll('.capital-answer').attr('display',revealed?null:'none');
+   for(const layer of layers)layer.paint({selectedId:d.water?null:c.id,labels:new Set(revealed?[c.id,...answerIds]:[])});
+   if(outlineVisible!==outline){outlineVisible=outline;fit();}
+  }};
+  zoom.on('zoom.outline',event=>silhouette.attr('transform',event.transform));
+  scene.paint(rated,isolated);mapController={zoomBy:factor=>svg.call(zoom.scaleBy,factor),fit};
  }
  function sync({filterChanged=false}={}){
   el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));el('selfcheck-workspace').hidden=!active;
@@ -83,7 +96,7 @@
   const c=g.country(g.selected),rated=!!g.answers[g.selected],remaining=g.remaining(d.candidates).length,score=g.score(d.candidates);
   if(!remaining)g.timer.stop();
   filters(d,g);el('selfcheck-eyebrow').textContent=gameNames[d.game].toUpperCase()+' / YES & NO';el('selfcheck-visual-label').textContent=gameNames[d.game].toUpperCase();
-  el('selfcheck-question').textContent=!c?(d.candidates.length?'Collection complete':'No items selected'):d.game==='capitals'?'Do you know the capital of '+c.name+'?':d.game==='borders'?'Can you name its neighbouring countries and coastal waters?':d.game==='flags'?'Can you name this flag’s country?':d.game==='shapes'?'Can you name this shape?':d.water?'Can you name this '+({rivers:'river',seas:'sea',straits:'strait',lakes:'lake',gulfs:'gulf'}[c.category]||'feature')+'?':'Can you name the highlighted country?';
+  el('selfcheck-question').textContent=!c?(d.candidates.length?'Collection complete':'No items selected'):d.game==='capitals'?'Do you know the capital of '+c.name+'?':d.game==='borders'?'Can you name its neighbouring countries, seas and oceans?':d.game==='flags'?'Can you name this flag’s country?':d.game==='shapes'?'Can you name this shape?':d.water?'Can you name this '+({rivers:'river',seas:'sea',straits:'strait',lakes:'lake',gulfs:'gulf'}[c.category]||'feature')+'?':'Can you name the highlighted country?';
   el('selfcheck-instruction').textContent=c?'Recall the answer in your head, then rate yourself. Both choices reveal the answer.':'Change filters or reset this self-check to review more.';
   el('selfcheck-rating').hidden=!c||rated;el('selfcheck-reveal').hidden=!rated;el('selfcheck-next').hidden=!rated;el('selfcheck-next').disabled=!remaining;
   el('selfcheck-empty').hidden=!!c&&!(!remaining&&rated);el('selfcheck-empty').textContent=!d.candidates.length?'No items match these filters.':!remaining?'You’ve reviewed every item in this selection. Change filters or reset to continue.':'';

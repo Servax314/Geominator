@@ -6,11 +6,19 @@
  settings.isIsland=(feature,categories=root.CountryCategories||[])=>sharedIslandIds.has(feature.properties.id)||categories.some(category=>category.id==='islands'&&category.countryIds.includes(feature.properties.id));
  // Give subpixel island polygons a small land footprint rather than a bright border.
  // The minimum is in screen pixels and falls away naturally as the map zooms in.
+ // Each repeated world copy shares projected geometry. Invalidate when projection changes.
+ const projectionKey=p=>[...p.rotate(),p.scale(),...p.translate(),p.precision(),p.clipAngle(),JSON.stringify(p.clipExtent())].join(',');
+ settings.cachedPath=(d3,projection)=>{
+  const path=d3.geoPath(projection);let key=null,cache=new WeakMap();
+  const render=feature=>{const next=projectionKey(projection);if(next!==key){key=next;cache=new WeakMap();}if(!cache.has(feature))cache.set(feature,path(feature));return cache.get(feature);};
+  for(const method of ['bounds','area','centroid','measure'])render[method]=feature=>path[method](feature);
+  return render;
+ };
  const landCache=new WeakMap();
  settings.landPath=(d3,feature,projection,scale=1,categories=root.CountryCategories||[])=>{
   const geo=d3.geoPath(projection);
   if(!settings.isIsland(feature,categories)||!feature.geometry)return geo(feature);
-  let cache=landCache.get(projection);const orientation=projection.rotate().join(',');
+  let cache=landCache.get(projection);const orientation=projectionKey(projection);
   if(!cache||cache.orientation!==orientation){cache={orientation,features:new WeakMap()};landCache.set(projection,cache);}
   let parts=cache.features.get(feature);
   if(!parts){
@@ -22,7 +30,9 @@
     return {original,span,commands,cx:(bounds[0][0]+bounds[1][0])/2,cy:(bounds[0][1]+bounds[1][1])/2};
    });cache.features.set(feature,parts);
   }
-  return parts.map(({original,span,commands,cx,cy})=>{
+  if(parts.renderedScale===scale)return parts.rendered;
+  parts.renderedScale=scale;
+  return parts.rendered=parts.map(({original,span,commands,cx,cy})=>{
    if(!commands.length||span*scale>=3)return original;
    const factor=3/(span*scale),out=d3.path();
    for(const [op,x,y] of commands)if(op==='closePath')out.closePath();else out[op](cx+(x-cx)*factor,cy+(y-cy)*factor);

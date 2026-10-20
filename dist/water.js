@@ -67,7 +67,7 @@
  el('water-info').onclick=showInfo;
  function createMap(world){
   const settings=GeominatorMap,{width,height}=settings,s=d3.select('#water-map');s.selectAll('*').remove();
-  const projection=d3.geoEquirectangular().scale(width/(2*Math.PI)).translate([width/2,height/2]),path=d3.geoPath(projection),group=s.append('g');
+  const projection=d3.geoEquirectangular().scale(width/(2*Math.PI)).translate([width/2,height/2]),path=GeominatorMap.cachedPath(d3,projection),group=s.append('g');
   const activate=(event,f)=>{event.stopPropagation();select(f.properties.id);};
   const key=(event,f)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate(event,f);}};
   const riverPath=(f,lake)=>path({type:'MultiLineString',coordinates:f.geometry.coordinates.filter((line,i)=>(f.properties.lakeConnectorIndexes||[]).includes(i)===lake)});
