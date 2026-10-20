@@ -1,0 +1,113 @@
+(function(){
+ 'use strict';
+ const el=id=>document.getElementById(id),KEY='geominator-selfcheck-v1',gameNames={map:'Countries',flags:'Flags',shapes:'Country shapes',borders:'Borders & waters',capitals:'Capitals',water:'Water'};
+ let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
+ let active=saved.active===true,currentKey=null,mapController=null;const games=new Map();
+ const waterCategoryCard=document.querySelector('.water-categories');
+ const source=()=>window.GeominatorModes.selfCheckData();
+ function data(){const d=source();return d.game==='water'?{...d,all:window.GeominatorWater.catalog||[],candidates:window.GeominatorWater.candidates||[],water:true}:{...d,all:d.eligible,candidates:d.pool,water:false};}
+ function session(d){if(!games.has(d.game))games.set(d.game,new GeominatorGames.SelfCheckGame(d.all,saved.games?.[d.game]));return games.get(d.game);}
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify({active,games:{...(saved.games||{}),...Object.fromEntries([...games].map(([key,value])=>[key,value.serialize()]))}}));}catch{el('selfcheck-saved').textContent='Progress is available for this visit';}}
+ function pause(){if(currentKey&&games.has(currentKey)){games.get(currentKey).timer.stop();persist();}}
+ function chooseNext(g,d){g.next(d.candidates,randomIndex);}
+ function filters(d,g){
+  for(const id of ['shared-continent-card','shared-category-card'])el(d.water?'country-sidebar':'selfcheck-sidebar').append(el(id));
+  el(d.water?'selfcheck-sidebar':'water-sidebar').append(waterCategoryCard);
+  if(d.water){
+   for(const row of waterCategoryCard.querySelectorAll('[data-water-category]')){const type=row.dataset.waterCategory,entries=d.all.filter(c=>(c.categories||[c.category]).includes(type)),score=g.score(entries);row.setAttribute('aria-pressed',String(window.GeominatorWater.enabledCategories.includes(type)));row.querySelector('.continent-count').textContent=score.reviewed+' / '+score.total;row.querySelector('.continent-fill').style.width=(score.total?score.reviewed/score.total*100:0)+'%';}
+   el('water-scope').textContent='Self-check: '+g.remaining(d.candidates).length+' left in these categories.';
+   return;
+  }
+  el('all-continents').setAttribute('aria-pressed',String(!d.filters.continent));el('all-categories').setAttribute('aria-pressed',String(!d.filters.category));
+  for(const row of document.querySelectorAll('[data-continent],[data-category]')){
+   const type=row.dataset.continent?'continent':'category',value=row.dataset.continent||row.dataset.category,entries=d.all.filter(c=>type==='continent'?c.region===value:categoryIds.get(value).has(c.id)),score=g.score(entries);
+   row.setAttribute('aria-pressed',String(d.filters[type]===value));row.querySelector('.continent-count').textContent=score.reviewed+' / '+score.total;row.querySelector('.continent-fill').style.width=(score.total?score.reviewed/score.total*100:0)+'%';
+  }
+  el('continent-scope').textContent=el('category-scope').textContent='Self-check: counts show Yes + No ratings. Filters combine.';
+ }
+ function clock(){if(!active||!currentKey||!games.has(currentKey))return;const timer=games.get(currentKey).timer;el('selfcheck-time').textContent=formatTime(timer.elapsed());el('selfcheck-timer-status').textContent=timer.startedAt!==null?'Running · no time limit':timer.elapsedMs?'Paused until your next rating':'Starts on your first rating';}
+ function answer(d,c){
+  if(d.game==='capitals')return {name:c.capitals.map(cap=>cap.name).join(' / '),note:c.note||''};
+  if(d.game==='borders'){
+   const ids=[...new Set([...c.borders,...(c.coastalWaters||[])])],names=[...d.catalog,...d.borderWaters];
+   return {name:c.name,list:ids.map(id=>names.find(a=>a.id===id)?.name).filter(Boolean).sort((a,b)=>a.localeCompare(b)),note:'One self-rating covers the full list. Each country is one review card.'};
+  }
+  return {name:c.name,note:c.outlineNote||''};
+ }
+ function draw(d,c,rated){
+  const svg=d3.select('#selfcheck-map');svg.selectAll('*').remove();svg.on('.zoom',null);mapController=null;
+  const recall=['flags','shapes','borders'].includes(d.game),isolated=d.game==='shapes'&&!rated;
+  el('selfcheck-prompt-stage').hidden=!c||!['flags','borders'].includes(d.game);
+  el('selfcheck-flag').hidden=d.game!=='flags'||!c;el('selfcheck-flag').textContent=d.game==='flags'&&c?c.flag:'';
+  el('selfcheck-country-prompt').hidden=d.game!=='borders'||!c;el('selfcheck-country-prompt').textContent=d.game==='borders'&&c?c.name:'';
+  const showMap=!!c&&(!recall||rated||isolated);el('selfcheck-map').hidden=!showMap;el('selfcheck-map-controls').hidden=!showMap;
+  if(!showMap)return;
+  const selectedFeature=d.water?window.GeominatorWater.features.find(f=>f.properties.id===c.id):d.features.find(f=>f.properties.id===c.id);
+  const settings=GeominatorMap,projection=isolated?d3.geoMercator().rotate([-c.point[0],0]).fitExtent([[85,55],[915,545]],selectedFeature):d3.geoEquirectangular().rotate([-c.point[0],0]).scale(1000/(2*Math.PI)).translate([500,300]),path=d3.geoPath(projection),group=svg.append('g');
+  const answerIds=new Set(d.game==='borders'&&rated?[...c.borders,...(c.coastalWaters||[])]:[]);
+  if(isolated){group.append('path').datum(selectedFeature).attr('class','country-silhouette').attr('d',path);}
+  else for(const copy of settings.copies){
+   const world=group.append('g').attr('transform',`translate(${copy*1000},0)`);
+   world.append('path').datum(d3.geoGraticule().step([20,20])()).attr('class','graticule').attr('d',path);
+   if(window.GeominatorMaritime){const layer=window.GeominatorMaritime.mount(world,path);layer.paint({selectedId:d.water?null:c.id,labels:new Set(rated?[c.id,...answerIds]:[])});}
+   world.append('g').selectAll('path').data(d.background).join('path').attr('class','territory').attr('d',path);
+   world.append('g').selectAll('path').data(d.features).join('path').attr('class',f=>'mode-country'+(settings.isIsland(f)?' island-land':'')+(!d.water&&f.properties.id===c.id?' selected':'')+(answerIds.has(f.properties.id)?' neighbour':'')).attr('d',path);
+   world.append('g').selectAll('circle').data(d.features.filter(f=>!settings.isIsland(f)&&f.properties.small)).join('circle').attr('cx',f=>projection(f.properties.point)[0]).attr('cy',f=>projection(f.properties.point)[1]).attr('r',3).attr('class',f=>'selfcheck-microstate'+(f.properties.id===c.id?' selected':''));
+   if(d.water){
+    if(selectedFeature.geometry.type==='MultiLineString'){
+     const connectors=c.lakeConnectorIndexes||[];
+     for(const lake of [false,true])world.append('path').datum(selectedFeature).attr('class','water-course selected'+(lake?' water-lake-connector':'')).attr('d',path({type:'MultiLineString',coordinates:selectedFeature.geometry.coordinates.filter((line,i)=>connectors.includes(i)===lake)}));
+    }else world.append('path').datum(selectedFeature).attr('class','water-area selected').attr('d',path);
+    const p=projection(c.point);world.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4).attr('class','selfcheck-water-locator');
+   }else if(d.game==='borders'&&rated){world.append('g').selectAll('path').data(d.waterFeatures.filter(f=>answerIds.has(f.properties.id))).join('path').attr('class','border-water guess-correct').attr('d',path);}
+   if(d.game==='capitals'&&rated){for(const cap of c.capitals){const p=projection(cap.point);world.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4).attr('class','selfcheck-water-locator');}}
+  }
+  const zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([1,20]).constrain(t=>settings.constrain(d3,t)).clickDistance(4).on('zoom',event=>{
+   const t=settings.constrain(d3,event.transform);svg.property('__zoom',t);group.attr('transform',t);
+   group.selectAll('.mode-country.island-land').attr('d',f=>settings.landPath(d3,f,projection,t.k));group.selectAll('circle').attr('r',3.5/t.k);
+  });
+  svg.call(zoom).on('dblclick.zoom',null);
+  const initial=isolated?d3.zoomIdentity:settings.focus(d3,selectedFeature,projection,path,d3.zoomIdentity,{point:c.point});
+  svg.call(zoom.transform,initial);mapController={zoomBy:factor=>svg.call(zoom.scaleBy,factor),fit:()=>svg.call(zoom.transform,initial)};
+ }
+ function sync({filterChanged=false}={}){
+  el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));el('selfcheck-workspace').hidden=!active;
+  if(!active)return;
+  for(const id of ['country-workspace','border-workspace','shape-workspace','capital-workspace','water-workspace'])el(id).hidden=true;
+  const d=data();document.querySelector('.subtitle').textContent='Think of the answer. Tap Yes or No. Reveal, then continue.';
+  if(!d.ready){el('selfcheck-question').textContent='Loading your collection…';el('selfcheck-rating').hidden=true;return;}
+  el('mode-load-status').hidden=true;
+  if(currentKey!==d.game){pause();currentKey=d.game;}
+  const g=session(d);if(filterChanged||!d.candidates.some(c=>c.id===g.selected))g.selected=null;
+  if(!g.selected)chooseNext(g,d);
+  const c=g.country(g.selected),rated=!!g.answers[g.selected],remaining=g.remaining(d.candidates).length,score=g.score(d.candidates);
+  if(!remaining)g.timer.stop();
+  filters(d,g);el('selfcheck-eyebrow').textContent=gameNames[d.game].toUpperCase()+' / YES & NO';el('selfcheck-visual-label').textContent=gameNames[d.game].toUpperCase();
+  el('selfcheck-question').textContent=!c?(d.candidates.length?'Collection complete':'No items selected'):d.game==='capitals'?'Do you know the capital of '+c.name+'?':d.game==='borders'?'Can you name its neighbouring countries and coastal waters?':d.game==='flags'?'Can you name this flag’s country?':d.game==='shapes'?'Can you name this shape?':d.water?'Can you name this '+({rivers:'river',seas:'sea',straits:'strait',lakes:'lake',gulfs:'gulf'}[c.category]||'feature')+'?':'Can you name the highlighted country?';
+  el('selfcheck-instruction').textContent=c?'Recall the answer in your head, then rate yourself. Both choices reveal the answer.':'Change filters or reset this self-check to review more.';
+  el('selfcheck-rating').hidden=!c||rated;el('selfcheck-reveal').hidden=!rated;el('selfcheck-next').hidden=!rated;el('selfcheck-next').disabled=!remaining;
+  el('selfcheck-empty').hidden=!!c&&!(!remaining&&rated);el('selfcheck-empty').textContent=!d.candidates.length?'No items match these filters.':!remaining?'You’ve reviewed every item in this selection. Change filters or reset to continue.':'';
+  el('selfcheck-answer').textContent='';el('selfcheck-answer-note').textContent='';el('selfcheck-answer-list').replaceChildren();
+  if(rated){const revealed=answer(d,c);el('selfcheck-answer').textContent=revealed.name;el('selfcheck-answer-note').textContent=revealed.note;for(const name of revealed.list||[]){const li=document.createElement('li');li.textContent=name;el('selfcheck-answer-list').append(li);}el('selfcheck-feedback').textContent=g.answers[c.id]==='yes'?'Marked as known. Check your answer above.':'Added to your “To learn” count.';el('selfcheck-revise').textContent=g.answers[c.id]==='yes'?'Actually, I didn’t know':'Actually, I knew it';}
+  el('selfcheck-score').textContent=score.reviewed+' / '+score.total;el('selfcheck-known').textContent=score.known;el('selfcheck-unknown').textContent=score.unknown;
+  el('selfcheck-scope').textContent=remaining+' left in this selection · '+d.candidates.length+' eligible. Tab skips to another unreviewed item.';
+  el('selfcheck-visual-note').textContent=['flags','shapes','borders'].includes(d.game)&&!rated?'Recall first. Location appears after your rating.':d.water&&c?.category==='rivers'?'Main river course · Dashed stretches connect through lakes/reservoirs.':'Scroll to zoom · Drag to explore';
+  draw(d,c,rated);clock();persist();
+ }
+ function setStyle(value){if(active===value)return;pause();active=value;persist();if(!active){el('selfcheck-workspace').hidden=true;el('water-sidebar').append(waterCategoryCard);window.GeominatorModes.restoreLayout();}else sync();el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));if(active)el('selfcheck-workspace').scrollIntoView({block:'start'});}
+ function rate(known){if(!active)return;const d=data();if(!d.ready)return;const g=session(d);if(!g.rate(known))return;sync();el('selfcheck-next').focus({preventScroll:true});el('selfcheck-reveal').scrollIntoView({block:'nearest'});}
+ function next(){if(!active)return;const d=data();if(!d.ready)return;chooseNext(session(d),d);sync();el('selfcheck-workspace').scrollIntoView({block:'start'});}
+ function handleKeydown(event){
+  if(!active)return false;
+  if(el('info-dialog').open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.target.closest?.('.game-navigation,.mode-switch,select,input,textarea'))return true;
+  if(event.key==='Tab'&&!event.shiftKey){event.preventDefault();if(!event.repeat)next();}
+  else if(!event.repeat&&['y','n'].includes(event.key.toLowerCase())&&!event.target.closest?.('button,a')){event.preventDefault();rate(event.key.toLowerCase()==='y');}
+  return true;
+ }
+ el('style-type').onclick=()=>setStyle(false);el('style-selfcheck').onclick=()=>setStyle(true);el('selfcheck-yes').onclick=()=>rate(true);el('selfcheck-no').onclick=()=>rate(false);el('selfcheck-next').onclick=next;
+ el('selfcheck-revise').onclick=()=>{const d=data();session(d).revise();sync();};
+ el('selfcheck-zoom-in').onclick=()=>mapController?.zoomBy(GeominatorMap.zoomStep);el('selfcheck-zoom-out').onclick=()=>mapController?.zoomBy(1/GeominatorMap.zoomStep);el('selfcheck-fit').onclick=()=>mapController?.fit();
+ el('selfcheck-reset').onclick=()=>{const d=data();if(!d.ready)return;showDialog('Reset '+gameNames[d.game]+' self-check?','<p>This clears only Yes / No ratings and elapsed time for this game. Typed scores and other self-check games are kept.</p><div class="round-actions"><button id="selfcheck-confirm-reset" class="primary-button">Reset self-check</button><button id="selfcheck-cancel-reset" class="text-button">Keep progress</button></div>');el('selfcheck-cancel-reset').onclick=()=>el('info-dialog').close();el('selfcheck-confirm-reset').onclick=()=>{games.set(d.game,new GeominatorGames.SelfCheckGame(d.all));el('info-dialog').close();sync();};};
+ window.GeominatorSelfCheck={get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Yes / No self-check','<p>Recall the answer in your head. Choose Yes, I know or No, I don’t; both choices reveal the answer. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Reset affects only the current self-check game. Switch back with Type answers.</p>')};
+ window.addEventListener('pagehide',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});setInterval(clock,1000);sync();
+})();

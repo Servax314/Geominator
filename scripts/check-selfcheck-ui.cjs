@@ -1,0 +1,47 @@
+// Optional DOM integration check: make linkedom 0.18.x available through NODE_PATH.
+// This validates real D3/DOM interactions; it is not browser visual QA.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {parseHTML}=require('linkedom');const repo=require('node:path').resolve(__dirname,'..');
+const {window}=parseHTML(fs.readFileSync(repo+'/dist/index.html','utf8'));const {document}=window;
+// Supply browser-only focus, storage and SVG zoom hooks; map geometry and DOM rendering use real D3.
+let active=document.body;Object.defineProperty(document,'activeElement',{get:()=>active});
+window.HTMLElement.prototype.focus=function(){active=this;};window.HTMLElement.prototype.select=function(){active=this;};
+Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return ((o)=>o?(o.getAttribute('value')??o.textContent):'')(Array.from(this.options).find(x=>x.hasAttribute('selected'))||this.options[0]);},set(value){for(const o of this.options){if((o.getAttribute('value')??o.textContent)===String(value))o.setAttribute('selected','');else o.removeAttribute('selected');}}});
+window.HTMLElement.prototype.showModal=function(){this.open=true;};window.HTMLElement.prototype.close=function(){this.open=false;};
+window.HTMLElement.prototype.scrollIntoView=function(){};window.HTMLElement.prototype.blur=function(){active=document.body;};
+const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/dist/'+url.split('?')[0],'utf8'))})});
+window.getComputedStyle=el=>({getPropertyValue:key=>el.style[key]||''});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','modes.js','selfcheck.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
+const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}}),run=code=>vm.runInContext(code,context);
+(async()=>{
+ await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[]);
+ const modes=window.GeominatorModes,read=()=>JSON.parse(storage.get('geominator-selfcheck-v1')),game=()=>modes.activeGame;
+ const typedBefore={countries:JSON.parse(storage.get('geominator-countries-v1')),flags:JSON.parse(storage.get('geominator-flags-v1')||'{"solved":[]}'),water:JSON.parse(storage.get('geominator-water-v1'))};
+ click('style-selfcheck');assert.equal(window.GeominatorSelfCheck.active,true);assert.equal(el('selfcheck-workspace').hidden,false);assert.equal(el('country-workspace').hidden,true);assert.equal(el('shared-continent-card').parentNode,el('selfcheck-sidebar'));
+ const finished={};
+ for(const [button,key] of [['game-map','map'],['mode-flags','flags'],['game-shapes','shapes'],['game-borders','borders'],['mode-capitals','capitals'],['mode-water','water']]){
+  click(button);assert.equal(game(),key);assert.equal(el('selfcheck-rating').hidden,false);assert.equal(el('selfcheck-answer').textContent,'');assert.equal(el('selfcheck-reveal').hidden,true);
+  assert.equal(el(key==='flags'?'selfcheck-flag':key==='borders'?'selfcheck-country-prompt':'selfcheck-map').hidden,false);
+  if(['flags','borders'].includes(key))assert.equal(el('selfcheck-map').hidden,true);
+  const id=read().games[key].selected;assert.ok(id);click('selfcheck-yes');assert.equal(read().games[key].answers[id],'yes');assert.equal(el('selfcheck-known').textContent,'1');assert.equal(el('selfcheck-reveal').hidden,false);assert.ok(el('selfcheck-answer').textContent);assert.equal(el('selfcheck-map').hidden,false);
+  click('selfcheck-yes');assert.equal(el('selfcheck-known').textContent,'1');click('selfcheck-revise');assert.equal(el('selfcheck-known').textContent,'0');assert.equal(el('selfcheck-unknown').textContent,'1');
+  if(key==='borders')assert.ok(el('selfcheck-answer-list').children.length);
+  click('selfcheck-next');assert.notEqual(read().games[key].selected,id);assert.equal(el('selfcheck-answer').textContent,'');click('selfcheck-no');assert.equal(el('selfcheck-unknown').textContent,'2');finished[key]=JSON.stringify(read().games[key].answers);
+ }
+ // Shared country filters keep self-check within scope and do not touch typed rounds.
+ click('game-map');modes.setFilter('continent','Europe');modes.setFilter('category','landlocked');
+ let selected=read().games.map.selected;assert.equal(run(`byId.get(${JSON.stringify(selected)}).properties.region`),'Europe');assert.equal(run(`categoryIds.get('landlocked').has(${JSON.stringify(selected)})`),true);
+ assert.equal(el('shared-continent-card').parentNode,el('selfcheck-sidebar'));click('all-categories');assert.equal(run('randomCategory'),null);
+ // Independent capital settings and water category intersection/empty handling.
+ click('mode-capitals');modes.setFilter('continent','Oceania');assert.match(el('selfcheck-question').textContent,/capital of/);
+ click('mode-water');assert.equal(document.querySelector('.water-categories').parentNode,el('selfcheck-sidebar'));
+ const toggle=type=>document.querySelector('[data-water-category="'+type+'"]').onclick();for(const type of ['seas','straits','lakes','gulfs'])toggle(type);
+ assert.ok(read().games.water.selected.startsWith('rivers-'));toggle('rivers');assert.equal(read().games.water.selected,null);assert.equal(el('selfcheck-rating').hidden,true);assert.match(el('selfcheck-empty').textContent,/No items/);click('water-all');assert.ok(read().games.water.selected);
+ // Reset only this self-check, keeping other games and typed scores.
+ click('selfcheck-reset');click('selfcheck-cancel-reset');assert.equal(el('selfcheck-unknown').textContent,'2');click('selfcheck-reset');click('selfcheck-confirm-reset');assert.equal(el('selfcheck-unknown').textContent,'0');assert.equal(JSON.stringify(read().games.flags.answers),finished.flags);
+ click('style-type');assert.equal(window.GeominatorSelfCheck.active,false);assert.equal(el('selfcheck-workspace').hidden,true);assert.equal(el('water-workspace').hidden,false);assert.equal(document.querySelector('.water-categories').parentNode,el('water-sidebar'));
+ click('mode-countries');click('game-map');assert.equal(el('country-workspace').hidden,false);assert.equal(el('shared-continent-card').parentNode,el('country-sidebar'));
+ assert.deepEqual(JSON.parse(storage.get('geominator-countries-v1')).solved,typedBefore.countries.solved);assert.deepEqual(JSON.parse(storage.get('geominator-flags-v1')||'{"solved":[]}').solved,typedBefore.flags.solved);assert.deepEqual(JSON.parse(storage.get('geominator-water-v1')).answers,typedBefore.water.answers);
+ const typed=JSON.parse(storage.get('geominator-games-v1'));assert.equal(typed.shapes.rounds.length,0);assert.equal(typed.borders.easy.rounds.length,0);assert.deepEqual(typed.capitals.answers,{});
+ assert.deepEqual(errors,[]);console.log('Self-check UI passed for all six games: hidden answers, yes/no/revision, reveal maps and border lists, next, country/capital/water filters, empty collections, reset isolation, return to typing and untouched typed scores.');
+})();

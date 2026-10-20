@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict'),{SelfCheckGame}=require('../dist/game-core.js');
+let now=1000;const catalog=[{id:'a'},{id:'b'},{id:'c'}],g=new SelfCheckGame(catalog,{},()=>now);
+assert.equal(g.next([catalog[1]],()=>0).id,'b');assert.equal(g.timer.startedAt,null);assert.equal(g.rate(true),true);now=2500;assert.equal(g.rate(false),false);assert.deepEqual(g.score(),{known:1,unknown:0,reviewed:1,total:3});assert.equal(g.revise(),true);assert.equal(g.score().unknown,1);
+assert.equal(g.next([catalog[1]],()=>0),undefined);assert.equal(g.selected,null);assert.equal(g.rate(true),false);assert.equal(g.next(catalog,()=>0).id,'a');assert.equal(g.rate(false),true);g.next(catalog,()=>0);assert.equal(g.selected,'c');assert.equal(g.rate(true),true);assert.equal(g.timer.startedAt,null);assert.equal(g.timer.elapsed(),1500);assert.equal(g.remaining().length,0);assert.deepEqual(g.score([catalog[1]]),{known:0,unknown:1,reviewed:1,total:1});
+const restored=new SelfCheckGame(catalog,JSON.parse(JSON.stringify(g.serialize())),()=>now);assert.deepEqual(restored.score(),g.score());assert.equal(restored.selected,'c');assert.equal(restored.rate(true),false);
+const invalid=new SelfCheckGame(catalog,{selected:'missing',answers:{missing:'yes',a:'bogus',b:'yes'}});assert.equal(invalid.selected,null);assert.deepEqual(invalid.score(),{known:1,unknown:0,reviewed:1,total:3});
+const other=new SelfCheckGame(catalog);assert.equal(other.score().reviewed,0);assert.equal(other.timer.startedAt,null);
+console.log('Self-check sessions passed: filtered no-repeat traversal, yes/no and revision counts, duplicate protection, timers, persistence, exhaustion and isolated sessions.');

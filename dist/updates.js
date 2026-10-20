@@ -2,6 +2,17 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:28,label:'3.9',date:'2026-10-20',title:'Think it. Tap Yes or No.',changes:[
+   'Yes / No self-check is available in Countries, Flags, Country Shapes, Borders & Waters, Capitals and Water. Choose it under Play style to practise without typing.',
+   'Recall the answer, then tap Yes, I know or No, I don’t. Either choice reveals the answer; change your rating if needed and tap Next. Rated items do not repeat in the selected collection.',
+   'Continent and country categories apply to country games; Water uses its own category filters. Each self-check has its own saved Know / To learn counts and elapsed time, separate from typed scores.',
+   'Large touch controls and stacked mobile panels keep practice usable on a phone. Type answers remains available at any time.'
+  ],developerNotes:[
+   'SelfCheckGame provides independent yes/no ratings, revision, filtered no-repeat pools, persistence and elapsed timers. selfcheck.js renders all six prompt types from the shared geometry/catalogs, preserving hidden geography before Flags/Shapes/Borders ratings and showing full corrections afterwards.',
+   'Shared category cards move into the self-check sidebar; source adapters expose read-only country/Water collections. Active self-check intercepts shared filters and keyboard routing without submitting to typed sessions. All ratings use geominator-selfcheck-v1 with independent game entries.',
+   'Borders counts one self-rating per country/list. Capitals reveals its capital names; Water retains dashed river connectors and review notes. Empty/finished selections, rating corrections, reset isolation, style restoration and existing typed gameplay are covered by checks.',
+   'Browser preview control stalled and was interrupted; browser visual verification is incomplete. Session, DOM integration and existing gameplay checks validate the implementation.'
+  ]},
   {version:27,label:'3.8.1',date:'2026-10-19',title:'Rivers, not whole drainage basins',changes:[
    'Reviewed all 48 river outlines. The highlighted answer follows the named main course and documented upper-course continuations; separately named tributaries are excluded. Volta does not highlight all its upstream tributaries.',
    'Removed an unrelated Australian Mackenzie from the Canadian river’s outline. Restored the Upper Yenisei and the Congo’s upper Lualaba course.',

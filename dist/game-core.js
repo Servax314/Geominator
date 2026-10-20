@@ -116,6 +116,23 @@
   unguess(){if(!this.answers[this.selected])return false;delete this.answers[this.selected];this.timer.start();return true;}
   serialize(){return {answers:this.answers,selected:this.selected,...this.timer.serialize()};}
  }
- const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame,GameTimer};
+ class SelfCheckGame{
+  constructor(catalog,snapshot={},now=()=>Date.now()){
+   this.catalog=catalog;this.answers={};this.timer=new GameTimer(snapshot,now);
+   for(const [id,value] of Object.entries(snapshot.answers||{}))if(this.country(id)&&['yes','no'].includes(value))this.answers[id]=value;
+   this.selected=this.country(snapshot.selected)?snapshot.selected:null;
+  }
+  country(id){return this.catalog.find(c=>c.id===id);}
+  remaining(candidates=this.catalog){return candidates.filter(c=>!this.answers[c.id]);}
+  next(candidates=this.catalog,pickIndex=length=>Math.floor(Math.random()*length)){
+   let remaining=this.remaining(candidates);if(remaining.length>1)remaining=remaining.filter(c=>c.id!==this.selected);
+   this.selected=remaining.length?remaining[pickIndex(remaining.length)%remaining.length].id:null;return this.country(this.selected);
+  }
+  rate(known){if(typeof known!=='boolean'||!this.country(this.selected)||this.answers[this.selected])return false;this.timer.start();this.answers[this.selected]=known?'yes':'no';if(!this.remaining().length)this.timer.stop();return true;}
+  revise(){if(!this.answers[this.selected])return false;this.answers[this.selected]=this.answers[this.selected]==='yes'?'no':'yes';return true;}
+  score(candidates=this.catalog){const known=candidates.filter(c=>this.answers[c.id]==='yes').length,unknown=candidates.filter(c=>this.answers[c.id]==='no').length;return {known,unknown,reviewed:known+unknown,total:candidates.length};}
+  serialize(){return {answers:this.answers,selected:this.selected,...this.timer.serialize()};}
+ }
+ const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame,GameTimer,SelfCheckGame};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorGames=api;
 })(typeof globalThis==='object'?globalThis:this);
