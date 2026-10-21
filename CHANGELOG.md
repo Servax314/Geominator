@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.11 — 2026-10-21: Name every capital
+
+- Countries with multiple listed capitals now require every capital, entered separately in any order. Found capitals and the remaining count stay visible until the set is complete.
+- Earn one point per country after finding the full set. Alternate spellings never count twice. Partial progress survives country changes and reloads; uncover reveals the full set without a point.
+- Self-check asks whether you know all capitals of a multi-capital country. Existing country completions are preserved; trying a country again starts a fresh full-set challenge.
+
+Developer notes:
+
+- CapitalGame stores validated canonical capital-name sets per country in the existing session. check accepts each distinct capital without completing the country early. Duplicate aliases are neutral; unguess clears the set; reveal preserves partial entries but awards no point. Legacy correct/revealed answers keep their status.
+- Capital prompts, progress lists, feedback and focus distinguish partial acceptance from full completion. Tests cover every permutation of the five existing multi-capital entries, persistence, malformed saved data, aliases, timers, reveal/retry and DOM interactions. Capital definitions and country IDs are unchanged.
+
 ## 3.10 — 2026-10-20: Clearer neighbours, faster map reveals
 
 - Neighbours now asks for land neighbours, seas and oceans only. Gulfs, bays, channels and straits are excluded; the Water game keeps its full collection.

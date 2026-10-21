@@ -108,20 +108,31 @@
  class CapitalGame{
   constructor(catalog,snapshot={},now=()=>Date.now()){
    this.timer=new GameTimer(snapshot,now);
-   this.catalog=catalog;this.answers={};
+   this.catalog=catalog;this.answers={};this.guesses={};this.lastCheck=null;
+   // Keep existing completions; partial sets contain canonical capital names, not aliases.
    for(const [id,answer] of Object.entries(snapshot.answers||{}))if(catalog.some(c=>c.id===id)&&['correct','revealed'].includes(answer))this.answers[id]=answer;
+   for(const country of catalog){
+    const saved=snapshot.guesses?.[country.id];
+    if(Array.isArray(saved)){const names=[...new Set(saved.filter(name=>country.capitals.some(cap=>cap.name===name)))];if(names.length)this.guesses[country.id]=names;if(names.length===country.capitals.length&&!this.answers[country.id])this.answers[country.id]='correct';}
+   }
    this.selected=catalog.some(c=>c.id===snapshot.selected)?snapshot.selected:null;
   }
-  select(id){if(!this.catalog.some(c=>c.id===id))throw new Error('Unknown country');this.selected=id;}
+  select(id){if(!this.catalog.some(c=>c.id===id))throw new Error('Unknown country');this.selected=id;this.lastCheck=null;}
+  found(id=this.selected){return this.catalog.find(c=>c.id===id)?.capitals.filter(cap=>(this.guesses[id]||[]).includes(cap.name))||[];}
   check(text){
-   const country=this.catalog.find(c=>c.id===this.selected);
+   this.lastCheck=null;const country=this.catalog.find(c=>c.id===this.selected);
    if(!country||this.answers[country.id]||!normalize(text))return null;
-   this.timer.start();const correct=country.capitals.some(capital=>capital.aliases.some(a=>normalize(a)===normalize(text)));
-   if(correct)this.answers[country.id]='correct';if(Object.keys(this.answers).length===this.catalog.length)this.timer.stop();return correct;
+   const capital=country.capitals.find(cap=>[cap.name,...cap.aliases].some(a=>normalize(a)===normalize(text)));
+   if(capital&&(this.guesses[country.id]||[]).includes(capital.name)){this.lastCheck={duplicate:true,name:capital.name};return null;}
+   this.timer.start();
+   if(!capital)return false;
+   (this.guesses[country.id]||= []).push(capital.name);this.lastCheck={name:capital.name};
+   if(this.found().length===country.capitals.length)this.answers[country.id]='correct';
+   if(Object.keys(this.answers).length===this.catalog.length)this.timer.stop();return true;
   }
   reveal(){if(this.selected&&!this.answers[this.selected]){this.timer.start();this.answers[this.selected]='revealed';if(Object.keys(this.answers).length===this.catalog.length)this.timer.stop();}}
-  unguess(){if(!this.answers[this.selected])return false;delete this.answers[this.selected];this.timer.start();return true;}
-  serialize(){return {answers:this.answers,selected:this.selected,...this.timer.serialize()};}
+  unguess(){if(!this.answers[this.selected])return false;delete this.answers[this.selected];delete this.guesses[this.selected];this.lastCheck=null;this.timer.start();return true;}
+  serialize(){return {answers:this.answers,guesses:this.guesses,selected:this.selected,...this.timer.serialize()};}
  }
  class SelfCheckGame{
   constructor(catalog,snapshot={},now=()=>Date.now()){
