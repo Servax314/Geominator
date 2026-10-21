@@ -2,6 +2,20 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.13 — 2026-10-21: Study the world. Place the capitals.
+
+- Study is now its own top-level mode. Explore countries and water together, with independent toggles for seas, rivers, straits, lakes and gulfs. Clicking a country shows its flag, name and capitals, without neighbour lists or highlights.
+- Capitals now includes Place capitals: click a location, adjust your guess, then submit. Your error is measured in kilometres; lower scores are better. Total and average distance are shown, with separate saved progress and time.
+- Placement prompts cover each listed capital, including countries with multiple capitals. The map shows no capital locations before submission; afterward, compare your guess with the actual location. Completed prompts do not repeat, and continent/category filters apply.
+- The Name capitals map now uses compact ring-and-dot markers that match the rest of the map. Study selections and water layers stay independent of quiz settings.
+
+Developer notes:
+
+- Replaced the per-game Study play style with a dedicated study game route and one combined country/Water scene. Study retains the existing storage key, migrates prior selections, and persists its own water-layer settings. Removed neighbour, correction-water and capital-pin layers from Study.
+- PlacementGame stores 206 stable country-ID/capital-index targets in geominator-placement-v1. Scores use great-circle distance with mean Earth radius 6371.0088 km; saved distances are recalculated from valid guesses. One staged click is confirmed before scoring. Duplicate submissions, completed targets and invalid points are rejected.
+- Placement maps contain country geography only before submission. Clicks are inverted through the active zoom transform and projection, with repeating-world longitude wrapping. Corrections add only the submitted target, guess and connecting arc. New prompts clear all correction geometry; country framing uses geographic centroid, never the target capital.
+- Added standalone Study, placement, restored-session, click conversion, no-leak, distance, filters, timer, reset and isolation checks. Existing typed/multi-capital and Self-check UI suites cover coexistence and the new ring markers. Browser visual verification remains unavailable after the earlier infrastructure failure.
+
 ## 3.12 — 2026-10-21: Explore in Study
 
 - Study is now available under Play style in Countries, Flags, Country shapes, Borders & waters, Capitals and Water.

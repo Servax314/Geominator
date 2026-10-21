@@ -19,7 +19,6 @@
  }
  function changeCategories(){
   if(!ready)return;
-  if(window.GeominatorStudy?.active){persist();window.GeominatorStudy.sync({filterChanged:true});return;}
   if(game.selected&&!visible(game.country(game.selected))){game.selected=null;el('water-input').value='';el('water-feedback').textContent='';}
   render();persist();window.GeominatorSelfCheck?.sync({filterChanged:true});
  }

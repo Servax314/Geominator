@@ -134,6 +134,26 @@
   unguess(){if(!this.answers[this.selected])return false;delete this.answers[this.selected];delete this.guesses[this.selected];this.lastCheck=null;this.timer.start();return true;}
   serialize(){return {answers:this.answers,guesses:this.guesses,selected:this.selected,...this.timer.serialize()};}
  }
+ const validPoint=point=>Array.isArray(point)&&point.length===2&&point.every(Number.isFinite)&&Math.abs(point[0])<=180&&Math.abs(point[1])<=90;
+ function distanceKm(a,b){const radians=Math.PI/180,lat=(b[1]-a[1])*radians,lon=(b[0]-a[0])*radians,h=Math.sin(lat/2)**2+Math.cos(a[1]*radians)*Math.cos(b[1]*radians)*Math.sin(lon/2)**2;return 6371.0088*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,h))));}
+ class PlacementGame{
+  constructor(catalog,snapshot={},now=()=>Date.now()){
+   this.catalog=catalog;this.timer=new GameTimer(snapshot,now);this.rounds=[];this.current=null;
+   for(const r of Array.isArray(snapshot.rounds)?snapshot.rounds:[])if(this.target(r.id)&&validPoint(r.guess)&&!this.rounds.some(done=>done.id===r.id))this.rounds.push({id:r.id,guess:[...r.guess],distance:distanceKm(r.guess,this.target(r.id).point)});
+   const current=snapshot.current;if(current&&this.target(current.id)){const done=this.rounds.find(r=>r.id===current.id);this.current=done?{...done,done:true}:{id:current.id,guess:validPoint(current.guess)?[...current.guess]:null,done:false};}
+   if(!this.remaining().length)this.timer.stop();
+  }
+  target(id){return this.catalog.find(c=>c.id===id);}
+  remaining(candidates=this.catalog){const ids=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>!ids.has(c.id));}
+  next(candidates=this.catalog,pick=length=>Math.floor(Math.random()*length)){
+   let left=this.remaining(candidates);if(left.length>1)left=left.filter(c=>c.id!==this.current?.id);
+   this.current=left.length?{id:left[pick(left.length)%left.length].id,guess:null,done:false}:null;return this.current;
+  }
+  place(point){if(!this.current||this.current.done||!validPoint(point))return false;this.current.guess=[...point];return true;}
+  submit(){if(!this.current||this.current.done||!validPoint(this.current.guess))return null;this.timer.start();const round={id:this.current.id,guess:[...this.current.guess],distance:distanceKm(this.current.guess,this.target(this.current.id).point)};this.rounds.push(round);this.current={...round,done:true};if(!this.remaining().length)this.timer.stop();return round.distance;}
+  score(){const total=this.rounds.reduce((sum,r)=>sum+r.distance,0);return {total,average:this.rounds.length?total/this.rounds.length:0,rounds:this.rounds.length};}
+  serialize(){return {rounds:this.rounds,current:this.current,...this.timer.serialize()};}
+ }
  class SelfCheckGame{
   constructor(catalog,snapshot={},now=()=>Date.now()){
    this.catalog=catalog;this.answers={};this.timer=new GameTimer(snapshot,now);
@@ -151,6 +171,6 @@
   score(candidates=this.catalog){const known=candidates.filter(c=>this.answers[c.id]==='yes').length,unknown=candidates.filter(c=>this.answers[c.id]==='no').length;return {known,unknown,reviewed:known+unknown,total:candidates.length};}
   serialize(){return {answers:this.answers,selected:this.selected,...this.timer.serialize()};}
  }
- const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame,GameTimer,SelfCheckGame};
+ const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame,GameTimer,SelfCheckGame,PlacementGame,distanceKm};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorGames=api;
 })(typeof globalThis==='object'?globalThis:this);

@@ -107,7 +107,7 @@
   el('selfcheck-visual-note').textContent=['flags','shapes','borders'].includes(d.game)&&!rated?'Recall first. Location appears after your rating.':d.water&&c?.category==='rivers'?'Main river course · Dashed stretches connect through lakes/reservoirs.':'Scroll to zoom · Drag to explore';
   draw(d,c,rated);clock();persist();
  }
- function setStyle(value){if(active===value)return;pause();active=value;persist();if(!active){el('selfcheck-workspace').hidden=true;el('water-sidebar').append(waterCategoryCard);window.GeominatorModes.restoreLayout();}else sync();el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));if(active)el('selfcheck-workspace').scrollIntoView({block:'start'});}
+ function setStyle(value,{restore=true}={}){if(active===value)return;pause();active=value;persist();if(!active){el('selfcheck-workspace').hidden=true;el('water-sidebar').append(waterCategoryCard);if(restore)window.GeominatorModes.restoreLayout();}else sync();el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));if(active)el('selfcheck-workspace').scrollIntoView({block:'start'});}
  function rate(known){if(!active)return;const d=data();if(!d.ready)return;const g=session(d);if(!g.rate(known))return;sync();el('selfcheck-next').focus({preventScroll:true});el('selfcheck-reveal').scrollIntoView({block:'nearest'});}
  function next(){if(!active)return;const d=data();if(!d.ready)return;chooseNext(session(d),d);sync();el('selfcheck-workspace').scrollIntoView({block:'start'});}
  function handleKeydown(event){
