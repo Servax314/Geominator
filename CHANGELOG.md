@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.14 — 2026-10-21: Less reading. Keep practising.
+
+- Self-check answer boxes now start with just I know and I don’t know. Removed the repeated game label, question, instructions and saved-progress reminder.
+- Next replaces the rating buttons in the same action area. The correction control sits beneath it as a clear button: Actually, I knew it or Actually, I didn’t know.
+- Capital country prompts stay with the map. On mobile, the action position stays steady when a revealed map expands above it.
+
+Developer notes:
+
+- Shared Self-check markup now places rating and Next controls in a fixed-height top action slot, followed by a bordered revision button and the revealed answer. Removed obsolete question/eyebrow/instruction hooks and redundant visible status copy; retained concise screen-reader status updates.
+- Capital visual headings retain the country and multi-capital count. Rating focuses Next without scrolling to the reveal and compensates for layout growth above the action slot. All six Self-check UI flows check label removal, control order, opposite revision states, viewport anchoring and unchanged scoring/map reuse. Browser visual verification remains unavailable.
+
 ## 3.13.1 — 2026-10-21: Cleaner Study selections and EEZ controls
 
 - Study selections use the country-shaped highlight without the browser’s rectangular focus overlay.

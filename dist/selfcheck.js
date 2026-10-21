@@ -88,27 +88,32 @@
   if(!active)return;
   for(const id of ['country-workspace','border-workspace','shape-workspace','capital-workspace','water-workspace'])el(id).hidden=true;
   const d=data();
-  if(!d.ready){el('selfcheck-question').textContent='Loading your collection…';el('selfcheck-rating').hidden=true;return;}
+  if(!d.ready){el('selfcheck-empty').textContent='Loading…';el('selfcheck-empty').hidden=false;el('selfcheck-actions').hidden=true;el('selfcheck-revise').hidden=true;el('selfcheck-reveal').hidden=true;return;}
   el('mode-load-status').hidden=true;
   if(currentKey!==d.game){pause();currentKey=d.game;}
   const g=session(d);if(filterChanged||!d.candidates.some(c=>c.id===g.selected))g.selected=null;
   if(!g.selected)chooseNext(g,d);
   const c=g.country(g.selected),rated=!!g.answers[g.selected],remaining=g.remaining(d.candidates).length,score=g.score(d.candidates);
   if(!remaining)g.timer.stop();
-  filters(d,g);el('selfcheck-eyebrow').textContent=gameNames[d.game].toUpperCase()+' / YES & NO';el('selfcheck-visual-label').textContent=gameNames[d.game].toUpperCase();
-  el('selfcheck-question').textContent=!c?(d.candidates.length?'Collection complete':'No items selected'):d.game==='capitals'?'Do you know '+(c.capitals.length>1?'all '+c.capitals.length+' capitals':'the capital')+' of '+c.name+'?':d.game==='borders'?'Can you name its neighbouring countries, seas and oceans?':d.game==='flags'?'Can you name this flag’s country?':d.game==='shapes'?'Can you name this shape?':d.water?'Can you name this '+({rivers:'river',seas:'sea',straits:'strait',lakes:'lake',gulfs:'gulf'}[c.category]||'feature')+'?':'Can you name the highlighted country?';
-  el('selfcheck-instruction').textContent=c?'Recall the answer in your head, then rate yourself. Both choices reveal the answer.':'Change filters or reset this self-check to review more.';
+  filters(d,g);el('selfcheck-visual-label').textContent=d.game==='capitals'&&c?c.name+(c.capitals.length>1?' · '+c.capitals.length+' capitals':''):gameNames[d.game].toUpperCase();
+  el('selfcheck-actions').hidden=!c;el('selfcheck-revise').hidden=!rated;
   el('selfcheck-rating').hidden=!c||rated;el('selfcheck-reveal').hidden=!rated;el('selfcheck-next').hidden=!rated;el('selfcheck-next').disabled=!remaining;
   el('selfcheck-empty').hidden=!!c&&!(!remaining&&rated);el('selfcheck-empty').textContent=!d.candidates.length?'No items match these filters.':!remaining?'You’ve reviewed every item in this selection. Change filters or reset to continue.':'';
-  el('selfcheck-answer').textContent='';el('selfcheck-answer-note').textContent='';el('selfcheck-answer-list').replaceChildren();
-  if(rated){const revealed=answer(d,c);el('selfcheck-answer').textContent=revealed.name;el('selfcheck-answer-note').textContent=revealed.note;for(const name of revealed.list||[]){const li=document.createElement('li');li.textContent=name;el('selfcheck-answer-list').append(li);}el('selfcheck-feedback').textContent=g.answers[c.id]==='yes'?'Marked as known. Check your answer above.':'Added to your “To learn” count.';el('selfcheck-revise').textContent=g.answers[c.id]==='yes'?'Actually, I didn’t know':'Actually, I knew it';}
+  el('selfcheck-answer').textContent='';el('selfcheck-answer-note').textContent='';el('selfcheck-answer-list').replaceChildren();el('selfcheck-answer-note').hidden=true;el('selfcheck-answer-list').hidden=true;
+  if(rated){const revealed=answer(d,c);el('selfcheck-answer').textContent=revealed.name;el('selfcheck-answer-note').textContent=revealed.note;el('selfcheck-answer-note').hidden=!revealed.note;el('selfcheck-answer-list').hidden=!revealed.list?.length;for(const name of revealed.list||[]){const li=document.createElement('li');li.textContent=name;el('selfcheck-answer-list').append(li);}el('selfcheck-feedback').textContent=g.answers[c.id]==='yes'?'Marked as known.':'Marked to learn.';el('selfcheck-revise').textContent=g.answers[c.id]==='yes'?'Actually, I didn’t know':'Actually, I knew it';}
   el('selfcheck-score').textContent=score.reviewed+' / '+score.total;el('selfcheck-known').textContent=score.known;el('selfcheck-unknown').textContent=score.unknown;
   el('selfcheck-scope').textContent=remaining+' left in this selection · '+d.candidates.length+' eligible. Tab skips to another unreviewed item.';
   el('selfcheck-visual-note').textContent=['flags','shapes','borders'].includes(d.game)&&!rated?'Recall first. Location appears after your rating.':d.water&&c?.category==='rivers'?'Main river course · Dashed stretches connect through lakes/reservoirs.':'Scroll to zoom · Drag to explore';
   draw(d,c,rated);clock();persist();
  }
  function setStyle(value,{restore=true}={}){if(active===value)return;pause();active=value;persist();if(!active){el('selfcheck-workspace').hidden=true;el('water-sidebar').append(waterCategoryCard);if(restore)window.GeominatorModes.restoreLayout();}else sync();el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));if(active)el('selfcheck-workspace').scrollIntoView({block:'start'});}
- function rate(known){if(!active)return;const d=data();if(!d.ready)return;const g=session(d);if(!g.rate(known))return;sync();el('selfcheck-next').focus({preventScroll:true});el('selfcheck-reveal').scrollIntoView({block:'nearest'});}
+ function rate(known){
+  if(!active)return;const d=data();if(!d.ready)return;const g=session(d),before=el('selfcheck-actions').getBoundingClientRect?.().top;
+  if(!g.rate(known))return;sync();el('selfcheck-next').focus({preventScroll:true});
+  // Revealed maps can grow above the actions on mobile; keep the next tap anchored.
+  const after=el('selfcheck-actions').getBoundingClientRect?.().top;
+  if(Number.isFinite(before)&&Number.isFinite(after)&&Math.abs(after-before)>1)window.scrollBy?.(0,after-before);
+ }
  function next(){if(!active)return;const d=data();if(!d.ready)return;chooseNext(session(d),d);sync();el('selfcheck-workspace').scrollIntoView({block:'start'});}
  function handleKeydown(event){
   if(!active)return false;
@@ -121,6 +126,6 @@
  el('selfcheck-revise').onclick=()=>{const d=data();session(d).revise();sync();};
  el('selfcheck-zoom-in').onclick=()=>mapController?.zoomBy(GeominatorMap.zoomStep);el('selfcheck-zoom-out').onclick=()=>mapController?.zoomBy(1/GeominatorMap.zoomStep);el('selfcheck-fit').onclick=()=>mapController?.fit();
  el('selfcheck-reset').onclick=()=>{const d=data();if(!d.ready)return;showDialog('Reset '+gameNames[d.game]+' self-check?','<p>This clears only Yes / No ratings and elapsed time for this game. Typed scores and other self-check games are kept.</p><div class="round-actions"><button id="selfcheck-confirm-reset" class="primary-button">Reset self-check</button><button id="selfcheck-cancel-reset" class="text-button">Keep progress</button></div>');el('selfcheck-cancel-reset').onclick=()=>el('info-dialog').close();el('selfcheck-confirm-reset').onclick=()=>{games.set(d.game,new GeominatorGames.SelfCheckGame(d.all));el('info-dialog').close();sync();};};
- window.GeominatorSelfCheck={setActive:setStyle,get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Yes / No self-check','<p>Recall the answer in your head. Choose Yes, I know or No, I don’t; both choices reveal the answer. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Reset affects only the current self-check game. Switch back with Type answers.</p>')};
+ window.GeominatorSelfCheck={setActive:setStyle,get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Yes / No self-check','<p>Recall the answer in your head. Choose I know or I don’t know; both choices reveal the answer. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Reset affects only the current self-check game. Switch back with Type answers.</p>')};
  window.addEventListener('pagehide',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});setInterval(clock,1000);sync();
 })();

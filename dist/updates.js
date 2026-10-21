@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:35,label:'3.14',date:'2026-10-21',title:'Less reading. Keep practising.',changes:[
+   'Self-check answer boxes now start with just I know and I don’t know. Removed the repeated game label, question, instructions and saved-progress reminder.',
+   'Next replaces the rating buttons in the same action area. The correction control sits beneath it as a clear button: Actually, I knew it or Actually, I didn’t know.',
+   'Capital country prompts stay with the map. On mobile, the action position stays steady when a revealed map expands above it.'
+  ],developerNotes:[
+   'Shared Self-check markup now places rating and Next controls in a fixed-height top action slot, followed by a bordered revision button and the revealed answer. Removed obsolete question/eyebrow/instruction hooks and redundant visible status copy; retained concise screen-reader status updates.',
+   'Capital visual headings retain the country and multi-capital count. Rating focuses Next without scrolling to the reveal and compensates for layout growth above the action slot. All six Self-check UI flows check label removal, control order, opposite revision states, viewport anchoring and unchanged scoring/map reuse. Browser visual verification remains unavailable.'
+  ]},
   {version:34,label:'3.13.1',date:'2026-10-21',title:'Cleaner Study selections and EEZ controls',changes:[
    'Study selections use the country-shaped highlight without the browser’s rectangular focus overlay.',
    'Study now includes the same Maritime zones toggle and EEZ guide information as the other maps. The saved visibility setting is shared across maps; island land stays visible when EEZ guides are off.'
