@@ -58,7 +58,7 @@ function updateProgress(){
  if(n===total&&total)$('map-hint').textContent='The whole world, completed';
  updateTimer();
 }
-function focusAnswer(){if(window.GeominatorSelfCheck?.active)return;if(flagMode&&window.innerWidth<601)return;if(window.GeominatorModes?.activeGame&&!['map','flags'].includes(window.GeominatorModes.activeGame))return;if(document.activeElement?.closest?.('.game-navigation,.mode-switch'))return;if(!$('info-dialog').open)(!$('quiz-input').disabled?$('quiz-input'):$('answer-card')).focus({preventScroll:true});}
+function focusAnswer(){if(window.GeominatorStudy?.active||window.GeominatorSelfCheck?.active)return;if(flagMode&&window.innerWidth<601)return;if(window.GeominatorModes?.activeGame&&!['map','flags'].includes(window.GeominatorModes.activeGame))return;if(document.activeElement?.closest?.('.game-navigation,.mode-switch'))return;if(!$('info-dialog').open)(!$('quiz-input').disabled?$('quiz-input'):$('answer-card')).focus({preventScroll:true});}
 function stopAnswerAnimation(){
  answerAnimation?.cancel();answerAnimation=null;clearTimeout(answerAnimationTimer);answerAnimationTimer=null;
  $('answer-card').removeAttribute('data-success');
@@ -155,7 +155,7 @@ function updateRandomControls(){
  for(const category of categories)document.querySelector(`[data-category="${category.id}"]`)?.setAttribute('aria-pressed',String(category.id===randomCategory));
 }
 function setRandomContinent(continent){
- if(window.GeominatorSelfCheck?.active)return window.GeominatorModes.setFilter('continent',continent);
+ if(window.GeominatorStudy?.active||window.GeominatorSelfCheck?.active)return window.GeominatorModes.setFilter('continent',continent);
  if(window.GeominatorModes?.activeGame&&!['map','flags'].includes(window.GeominatorModes.activeGame))return window.GeominatorModes.setFilter('continent',continent);
  if(continent!==null&&!continents.includes(continent))throw new Error('Unknown continent');
  randomContinent=continent;updateRandomControls();
@@ -163,7 +163,7 @@ function setRandomContinent(continent){
  return randomCountry();
 }
 function setRandomCategory(category){
- if(window.GeominatorSelfCheck?.active)return window.GeominatorModes.setFilter('category',category);
+ if(window.GeominatorStudy?.active||window.GeominatorSelfCheck?.active)return window.GeominatorModes.setFilter('category',category);
  if(window.GeominatorModes?.activeGame&&!['map','flags'].includes(window.GeominatorModes.activeGame))return window.GeominatorModes.setFilter('category',category);
  if(category!==null&&!categoryIds.has(category))throw new Error('Unknown category');
  randomCategory=category;updateRandomControls();
@@ -300,3 +300,8 @@ function registerTools(){
  for(const tool of tools){tool.annotations??={readOnlyHint:false,untrustedContentHint:false};try{Promise.resolve(document.modelContext.registerTool(tool,{signal:lifecycle.signal})).catch(()=>{});}catch{}}
 }
 initialize();
+
+// Study is untimed practice: pause quiz clocks without modifying any answers.
+function pauseCountryClocks(){
+ for(const [key,value] of [[STORAGE_KEY,countrySession],['geominator-flags-v1',flagSession]])if(value.startedAt!==null){value.stop();try{localStorage.setItem(key,JSON.stringify(value.serialize()));}catch{}}
+}

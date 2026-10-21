@@ -2,6 +2,16 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:32,label:'3.12',date:'2026-10-21',title:'Explore in Study',changes:[
+   'Study is now available under Play style in Countries, Flags, Country shapes, Borders & waters, Capitals and Water.',
+   'Select map items or use the item picker to see their names and information. Countries show flags, capitals and neighbours; Shapes adds an isolated outline. Capitals has selectable capital locations. Water includes feature types and available outline notes.',
+   'Continent and country categories, or Water categories, control your study collection. Small countries and overlapping features can also be selected from the picker. Zoom, world view, selected-item focus and random browsing are available.',
+   'Study remembers selected items separately, pauses quiz clocks and leaves scores, partial answers and Self-check ratings unchanged.'
+  ],developerNotes:[
+   'Added a separate study.js view using the shared country/Water catalogues, map settings, detailed geometry and maritime layers. Country modes reuse one scene; Water uses layered areas, main river courses, dashed connectors and selectable locators. Details and labels are disclosed without submitting to game sessions.',
+   'Shared filter routing, keyboard routing and navigation prioritise Study; sidebar cards restore when changing play styles. Study selections persist under geominator-study-v1. Entering Study pauses country, flag, mode and Water clocks. Existing Self-check timers pause through their existing style switch.',
+   'DOM checks cover all six study modes, direct map and picker selection, multi-capital details, outlines, filters/empty collections, category toggles, map reuse/zoom, saved selections, style restoration and unchanged quiz progress. Existing UI suites now load Study to check coexistence. Browser visual QA remains unavailable after the earlier browser infrastructure failure.'
+  ]},
   {version:31,label:'3.11',date:'2026-10-21',title:'Name every capital',changes:[
    'Countries with multiple listed capitals now require every capital, entered separately in any order. Found capitals and the remaining count stay visible until the set is complete.',
    'Earn one point per country after finding the full set. Alternate spellings never count twice. Partial progress survives country changes and reloads; uncover reveals the full set without a point.',
