@@ -161,3 +161,9 @@
 @media(max-width:780px) { #placement-map { min-height:260px; } #placement-workspace .mode-map-controls { position:static; padding:8px 12px; flex-wrap:wrap; } #placement-workspace .map-footer { flex-wrap:wrap; gap:8px; } }
 @media(max-width:480px) { .mode-switch { gap:2px; padding:3px; } .mode-switch button { min-width:0; min-height:44px; padding:8px 5px; font-size:12px; } }
 #placement-sidebar .mode-score { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-size:clamp(28px,3vw,40px); overflow-wrap:anywhere; }
+
+/* Use the selected geography itself, not a rectangular browser focus outline. */
+#study-map { user-select:none; -webkit-user-select:none; }
+#study-map .study-item:focus, #study-map .study-item:focus-visible { outline:none; }
+#study-map .study-country:focus-visible { stroke:var(--gold); stroke-width:1.3; }
+.study-workspace .map-heading { flex-wrap:wrap; }

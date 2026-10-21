@@ -2,6 +2,16 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.13.1 — 2026-10-21: Cleaner Study selections and EEZ controls
+
+- Study selections use the country-shaped highlight without the browser’s rectangular focus overlay.
+- Study now includes the same Maritime zones toggle and EEZ guide information as the other maps. The saved visibility setting is shared across maps; island land stays visible when EEZ guides are off.
+
+Developer notes:
+
+- Suppressed SVG item focus outlines and text selection within the Study map, while retaining the selected geography and a shape-following keyboard-focus stroke. Control and picker focus indicators are unchanged.
+- Registered study-map with the existing shared maritime control builder. Regression checks cover the Study toggle, synchronized visibility/checkboxes, persistence and selecting an island with EEZ hidden. Browser visual confirmation remains unavailable.
+
 ## 3.13 — 2026-10-21: Study the world. Place the capitals.
 
 - Study is now its own top-level mode. Explore countries and water together, with independent toggles for seas, rivers, straits, lakes and gulfs. Clicking a country shows its flag, name and capitals, without neighbour lists or highlights.

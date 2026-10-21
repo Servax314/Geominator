@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:34,label:'3.13.1',date:'2026-10-21',title:'Cleaner Study selections and EEZ controls',changes:[
+   'Study selections use the country-shaped highlight without the browser’s rectangular focus overlay.',
+   'Study now includes the same Maritime zones toggle and EEZ guide information as the other maps. The saved visibility setting is shared across maps; island land stays visible when EEZ guides are off.'
+  ],developerNotes:[
+   'Suppressed SVG item focus outlines and text selection within the Study map, while retaining the selected geography and a shape-following keyboard-focus stroke. Control and picker focus indicators are unchanged.',
+   'Registered study-map with the existing shared maritime control builder. Regression checks cover the Study toggle, synchronized visibility/checkboxes, persistence and selecting an island with EEZ hidden. Browser visual confirmation remains unavailable.'
+  ]},
   {version:33,label:'3.13',date:'2026-10-21',title:'Study the world. Place the capitals.',changes:[
    'Study is now its own top-level mode. Explore countries and water together, with independent toggles for seas, rivers, straits, lakes and gulfs. Clicking a country shows its flag, name and capitals, without neighbour lists or highlights.',
    'Capitals now includes Place capitals: click a location, adjust your guess, then submit. Your error is measured in kilometres; lower scores are better. Total and average distance are shown, with separate saved progress and time.',
