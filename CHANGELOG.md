@@ -2,6 +2,18 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.15 — 2026-10-22: Countries and capitals, both ways
+
+- Capitals now includes Country → capital: see a country name and type its capital. Countries with multiple listed capitals require all of them, entered separately in any order.
+- Capital → country shows a capital name and asks for its country. Each listed capital has its own prompt.
+- Both text games support your Capitals continent/category filters, retries, uncover, retrying completed prompts, and Tab to skip. Completed prompts do not repeat. Each direction has its own saved score, partial progress, timer and reset.
+
+Developer notes:
+
+- Added capital-recall and country-recall routes under Capitals, with a shared text-only view and independent sessions under geominator-capital-recall-v1. The forward game reuses CapitalGame for all-capitals completion; CountryFromCapitalGame adapts country aliases to 206 stable capital prompts using the existing answer lifecycle.
+- New game navigation, filter-card routing, keyboard handling and help preserve map Capitals, placement, Study and Self-check flows. Timers pause when leaving either recall direction. No country or capital definitions were changed.
+- Checks cover reverse aliases, all-prompt completion, unordered partial capitals, duplicate rejection, no-repeat skips, filters and empty selections, reloads, uncover/retry, independent reset and unchanged map-game progress. Browser visual verification remains unavailable.
+
 ## 3.14 — 2026-10-21: Less reading. Keep practising.
 
 - Self-check answer boxes now start with just I know and I don’t know. Removed the repeated game label, question, instructions and saved-progress reminder.

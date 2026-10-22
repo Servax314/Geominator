@@ -105,6 +105,12 @@
   score(candidates=this.catalog){return {correct:candidates.filter(c=>this.answers[c.id]==='correct').length,completed:candidates.filter(c=>this.answers[c.id]).length,total:candidates.length};}
   serialize(){return {answers:this.answers,selected:this.selected,wrong:[...this.wrong],...this.timer.serialize()};}
  }
+ class CountryFromCapitalGame extends WaterGame{
+  constructor(countries,snapshot={},now=()=>Date.now()){
+   const prompts=countries.flatMap(c=>c.capitals.map((cap,index)=>({id:c.id+':'+index,countryId:c.id,capitalName:cap.name,name:c.name,aliases:c.aliases,note:c.note||''})));
+   super(prompts,snapshot,now);
+  }
+ }
  class CapitalGame{
   constructor(catalog,snapshot={},now=()=>Date.now()){
    this.timer=new GameTimer(snapshot,now);
@@ -171,6 +177,6 @@
   score(candidates=this.catalog){const known=candidates.filter(c=>this.answers[c.id]==='yes').length,unknown=candidates.filter(c=>this.answers[c.id]==='no').length;return {known,unknown,reviewed:known+unknown,total:candidates.length};}
   serialize(){return {answers:this.answers,selected:this.selected,...this.timer.serialize()};}
  }
- const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame,GameTimer,SelfCheckGame,PlacementGame,distanceKm};
+ const api={normalize,makeCatalog,judgeBorders,BorderGame,CapitalGame,ShapeGame,WaterGame,GameTimer,SelfCheckGame,PlacementGame,distanceKm,CountryFromCapitalGame};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorGames=api;
 })(typeof globalThis==='object'?globalThis:this);

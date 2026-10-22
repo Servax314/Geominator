@@ -2,6 +2,15 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:36,label:'3.15',date:'2026-10-22',title:'Countries and capitals, both ways',changes:[
+   'Capitals now includes Country → capital: see a country name and type its capital. Countries with multiple listed capitals require all of them, entered separately in any order.',
+   'Capital → country shows a capital name and asks for its country. Each listed capital has its own prompt.',
+   'Both text games support your Capitals continent/category filters, retries, uncover, retrying completed prompts, and Tab to skip. Completed prompts do not repeat. Each direction has its own saved score, partial progress, timer and reset.'
+  ],developerNotes:[
+   'Added capital-recall and country-recall routes under Capitals, with a shared text-only view and independent sessions under geominator-capital-recall-v1. The forward game reuses CapitalGame for all-capitals completion; CountryFromCapitalGame adapts country aliases to 206 stable capital prompts using the existing answer lifecycle.',
+   'New game navigation, filter-card routing, keyboard handling and help preserve map Capitals, placement, Study and Self-check flows. Timers pause when leaving either recall direction. No country or capital definitions were changed.',
+   'Checks cover reverse aliases, all-prompt completion, unordered partial capitals, duplicate rejection, no-repeat skips, filters and empty selections, reloads, uncover/retry, independent reset and unchanged map-game progress. Browser visual verification remains unavailable.'
+  ]},
   {version:35,label:'3.14',date:'2026-10-21',title:'Less reading. Keep practising.',changes:[
    'Self-check answer boxes now start with just I know and I don’t know. Removed the repeated game label, question, instructions and saved-progress reminder.',
    'Next replaces the rating buttons in the same action area. The correction control sits beneath it as a clear button: Actually, I knew it or Actually, I didn’t know.',
