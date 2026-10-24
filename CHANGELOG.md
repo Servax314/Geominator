@@ -2,6 +2,14 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.16 — 2026-10-24: Smoother capital placement maps
+
+- The Place capitals map avoids redundant island redraws while panning and combines zoom detail updates for smoother navigation.
+
+Developer notes:
+
+- Placement now caches island and small-country selections, updates scale-dependent geography only when scale changes, skips unchanged path writes, and coalesces zoom detail work with requestAnimationFrame. Zoom-end flushes pending detail so click coordinates and final island footprints remain accurate. Capital positions remain hidden until submission.
+
 ## 3.15 — 2026-10-22: Countries and capitals, both ways
 
 - Capitals now includes Country → capital: see a country name and type its capital. Countries with multiple listed capitals require all of them, entered separately in any order.

@@ -2,6 +2,11 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:37,label:'3.16',date:'2026-10-24',title:'Smoother capital placement maps',changes:[
+   'The Place capitals map avoids redundant island redraws while panning and combines zoom detail updates for smoother navigation.'
+  ],developerNotes:[
+   'Placement now caches island and small-country selections, updates scale-dependent geography only when scale changes, skips unchanged path writes, and coalesces zoom detail work with requestAnimationFrame. Zoom-end flushes pending detail so click coordinates and final island footprints remain accurate. Capital positions remain hidden until submission.'
+  ]},
   {version:36,label:'3.15',date:'2026-10-22',title:'Countries and capitals, both ways',changes:[
    'Capitals now includes Country → capital: see a country name and type its capital. Countries with multiple listed capitals require all of them, entered separately in any order.',
    'Capital → country shows a capital name and asks for its country. Each listed capital has its own prompt.',
