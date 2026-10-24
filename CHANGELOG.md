@@ -2,6 +2,18 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.17 — 2026-10-24: Capitals, and cities beyond capitals
+
+- Choose Capitals only or Capitals + major cities across the Capitals games. The extended collection includes 598 locations: all 206 listed capitals plus 392 major cities.
+- Name city uses individual map markers. City → country asks for the country, Place city scores your placement distance, and Country → cities asks for the listed city names in any order. Continent and category filters apply throughout.
+- Each collection keeps separate progress, scores and time, including Self-check. Removed the Choose a country dropdown from the answer box. Select on the map or use the random/next controls.
+
+Developer notes:
+
+- Added reproducible Natural Earth POP_MAX >= 1,000,000 selection with source hash, retrieval date, metropolitan-estimate policy, capital deduplication and one documented suspect source-record exclusion. Hong Kong and Puerto Rico map to existing CHN/USA answers; the 200 country IDs and original capital sessions are preserved. Regional qualifiers disambiguate repeated city names in reverse prompts.
+- Extended map naming uses one stable target per city, shared with placement and reverse recall. Collection-specific snapshots isolate old capitals from extended map, recall, placement and Self-check scores. Country → cities retains unordered name-set handling. Placement keeps country-based framing with no pre-submission location clues and the optimized zoom handler.
+- Regression checks cover collection toggles and reloads, aliases, retries, filters, separate progress/time, exact placement distances, marker selection, hidden placement answers and existing Capitals/Study flows. Browser visual/performance verification remains unavailable.
+
 ## 3.16 — 2026-10-24: Smoother capital placement maps
 
 - The Place capitals map avoids redundant island redraws while panning and combines zoom detail updates for smoother navigation.

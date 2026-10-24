@@ -176,3 +176,8 @@
 #capital-recall-sidebar .feedback:empty { min-height:0; margin:0; }
 #capital-recall-uncover { margin-top:16px; }
 @media(max-width:780px) { .capital-recall-prompt-card { min-height:0; } .capital-recall-prompt-card .selfcheck-prompt-stage { min-height:120px; padding:20px; } }
+
+.city-collection { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+.city-collection>span { color:var(--muted); font-size:12px; margin-right:4px; }
+.city-collection button { border:1px solid var(--line,#34474d); background:transparent; color:inherit; padding:9px 12px; border-radius:6px; cursor:pointer; }
+.city-collection button[aria-pressed="true"] { background:#234438; border-color:var(--green); color:var(--green); }

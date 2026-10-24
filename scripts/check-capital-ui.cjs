@@ -16,14 +16,14 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
 (async()=>{
  await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[]);
  const saved=()=>JSON.parse(storage.get('geominator-games-v1')).capitals;
- click('mode-capitals');el('capital-picker').value='ZAF';el('capital-picker').onchange();
+ click('mode-capitals');window.GeominatorModes.selectCapital('ZAF');
  assert.equal(el('capital-question').textContent,'What are the capitals of');assert.equal(el('capital-partial').hidden,false);assert.match(el('capital-found-count').textContent,/0 \/ 3/);
  const guess=text=>{el('capital-input').value=text;submit('capital-form');};
  guess('Cape Town');assert.equal(saved().answers.ZAF,undefined);assert.equal(el('capital-form').hidden,false);assert.equal(el('capital-input').value,'');assert.equal(document.activeElement,el('capital-input'));assert.equal(el('capital-score').textContent,'0 / 200');assert.match(el('capital-found-count').textContent,/1 \/ 3/);assert.equal(el('capital-found-list').textContent,'✓ Cape Town');assert.equal(el('capital-revealed').hidden,true);
  guess('cape-town');assert.match(el('capital-feedback').textContent,/already counted/);assert.match(el('capital-found-count').textContent,/1 \/ 3/);
  guess('Johannesburg');assert.equal(el('capital-input').getAttribute('aria-invalid'),'true');assert.equal(saved().guesses.ZAF.length,1);
- el('capital-picker').value='FRA';el('capital-picker').onchange();assert.equal(el('capital-question').textContent,'What is the capital of');assert.equal(el('capital-partial').hidden,true);
- el('capital-picker').value='ZAF';el('capital-picker').onchange();assert.match(el('capital-found-count').textContent,/1 \/ 3/);
+ window.GeominatorModes.selectCapital('FRA');assert.equal(el('capital-question').textContent,'What is the capital of');assert.equal(el('capital-partial').hidden,true);
+ window.GeominatorModes.selectCapital('ZAF');assert.match(el('capital-found-count').textContent,/1 \/ 3/);
  guess('Pretoria');assert.equal(el('capital-form').hidden,false);assert.match(el('capital-found-count').textContent,/2 \/ 3/);guess('Bloemfontein');assert.equal(saved().answers.ZAF,'correct');assert.equal(el('capital-score').textContent,'1 / 200');assert.equal(el('capital-form').hidden,true);assert.equal(el('capital-revealed').hidden,false);assert.equal(document.activeElement,el('capital-next'));
  click('capital-unguess');assert.equal(el('capital-score').textContent,'0 / 200');assert.match(el('capital-found-count').textContent,/0 \/ 3/);guess('Pretoria');click('capital-uncover');assert.equal(saved().answers.ZAF,'revealed');assert.equal(el('capital-score').textContent,'0 / 200');assert.match(el('capital-answer').textContent,/Cape Town/);assert.match(el('capital-answer').textContent,/Bloemfontein/);
  run('randomIndex = () => '+require('../dist/countries.json').countries.findIndex(f=>f.properties.id==='ZAF'));click('style-selfcheck');assert.equal(el('selfcheck-question'),null);assert.match(el('selfcheck-visual-label').textContent,/South Africa · 3 capitals/);click('selfcheck-yes');for(const cap of ['Pretoria','Cape Town','Bloemfontein'])assert.match(el('selfcheck-answer').textContent,new RegExp(cap));

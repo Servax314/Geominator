@@ -107,7 +107,7 @@
  }
  class CountryFromCapitalGame extends WaterGame{
   constructor(countries,snapshot={},now=()=>Date.now()){
-   const prompts=countries.flatMap(c=>c.capitals.map((cap,index)=>({id:c.id+':'+index,countryId:c.id,capitalName:cap.name,name:c.name,aliases:c.aliases,note:c.note||''})));
+   const prompts=countries.flatMap(c=>c.capitals.map((cap,index)=>({id:cap.id||c.id+':'+index,countryId:c.id,capitalName:cap.promptName||cap.name,name:c.name,aliases:c.aliases,note:c.note||''})));
    super(prompts,snapshot,now);
   }
  }

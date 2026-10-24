@@ -5,20 +5,22 @@
  let game=['map','borders','shapes','capitals','placement','capital-recall','country-recall','study','water','flags'].includes(saved.game)?saved.game:'map',countryGame=['borders','shapes'].includes(saved.countryGame)?saved.countryGame:'map';
  let difficulty=saved.difficulty==='hard'?'hard':'easy',catalog=[],features=[],background=[],metadata=null,ready=false;
  let waterFeatures=[],borderWaters=[];
- let borderGames,capitalGame,capitalMap,borderMap,shapeGame,shapeMap,outlineMap;
+ let borderGames,capitalGame,capitalMap,borderMap,shapeGame,shapeMap,outlineMap,capitalOnlyGame,cityGame;
+ let extended=saved.cityCollection==='extended',cityTargets=[],cityCatalog=[];
+ const capitalCatalog=()=>extended?cityCatalog:catalog;
  const capitalFilters={continent:['Africa','Asia','Europe','North America','South America','Oceania'].includes(saved.capitalFilters?.continent)?saved.capitalFilters.continent:null,category:CountryCategories.some(c=>c.id===saved.capitalFilters?.category)?saved.capitalFilters.category:null};
  if(saved.countryFilters){randomContinent=continents.includes(saved.countryFilters.continent)?saved.countryFilters.continent:null;randomCategory=categoryIds.has(saved.countryFilters.category)?saved.countryFilters.category:null;}
- const country=id=>catalog.find(c=>c.id===id),feature=id=>features.find(c=>c.properties.id===id);
+ const country=id=>catalog.find(c=>c.id===id)||cityCatalog.find(c=>c.id===id),feature=id=>features.find(c=>c.properties.id===(cityCatalog.find(c=>c.id===id)?.countryId||id));
  const isRecall=value=>['capital-recall','country-recall'].includes(value);
  const scope=()=>['capitals','placement','capital-recall','country-recall'].includes(game)?capitalFilters:{continent:randomContinent,category:randomCategory};
- const pool=()=>{const filters=scope();return catalog.filter(c=>(game!=='borders'||(c.borders.length>0||c.coastalWaters?.length>0))&&(!filters.continent||c.region===filters.continent)&&(!filters.category||categoryIds.get(filters.category).has(c.id)));};
+ const pool=()=>{const filters=scope();return (game==='capitals'?capitalCatalog():catalog).filter(c=>(game!=='borders'||(c.borders.length>0||c.coastalWaters?.length>0))&&(!filters.continent||c.region===filters.continent)&&(!filters.category||categoryIds.get(filters.category).has(c.countryId||c.id)));};
  const scopeLabel=()=>[scope().continent,CountryCategories.find(c=>c.id===scope().category)?.name].filter(Boolean).join(' · ')||'All countries';
  const pick=(items,current)=>{const choices=items.length>1?items.filter(c=>c.id!==current):items;return choices.length?choices[randomIndex(choices.length)]:null;};
  const border=()=>borderGames[difficulty];
- const pinData=()=>catalog.flatMap(c=>c.capitals.map(cap=>({id:c.id,point:cap.point,name:cap.name})));
+ const pinData=()=>capitalCatalog().flatMap(c=>c.capitals.map(cap=>({id:c.id,point:cap.point,name:cap.name})));
  function persist(){
   if(!ready)return;
-  try{localStorage.setItem(KEY,JSON.stringify({game,countryGame,difficulty,countryFilters:{continent:randomContinent,category:randomCategory},capitalFilters,borders:{easy:borderGames.easy.serialize(),hard:borderGames.hard.serialize()},capitals:capitalGame.serialize(),shapes:shapeGame.serialize()}));}
+  try{localStorage.setItem(KEY,JSON.stringify({game,countryGame,difficulty,countryFilters:{continent:randomContinent,category:randomCategory},capitalFilters,borders:{easy:borderGames.easy.serialize(),hard:borderGames.hard.serialize()},cityCollection:extended?'extended':'capitals',capitals:capitalOnlyGame.serialize(),cities:cityGame.serialize(),shapes:shapeGame.serialize()}));}
   catch{el('shape-saved').textContent=el('border-saved').textContent=el('capital-saved').textContent='Progress is available for this visit';}
  }
  function syncFilters(){
@@ -32,14 +34,14 @@
   const filters=scope();
   el('all-continents').setAttribute('aria-pressed',String(!filters.continent));el('all-categories').setAttribute('aria-pressed',String(!filters.category));
   const completed=['map','flags'].includes(game)?solved:game==='capitals'?new Set(Object.keys(capitalGame?.answers||{})):new Set(ready?(game==='shapes'?shapeGame:border()).rounds.map(r=>r.id):[]);
-  const eligible=game==='borders'?catalog.filter(c=>c.borders.length||c.coastalWaters?.length):catalog;
+  const eligible=game==='borders'?catalog.filter(c=>c.borders.length||c.coastalWaters?.length):game==='capitals'?capitalCatalog():catalog;
   for(const row of document.querySelectorAll('[data-continent],[data-category]')){
    const type=row.dataset.continent?'continent':'category',value=row.dataset.continent||row.dataset.category;
    row.setAttribute('aria-pressed',String(filters[type]===value));
-   if(ready){const entries=eligible.filter(c=>type==='continent'?c.region===value:categoryIds.get(value).has(c.id));const count=entries.filter(c=>completed.has(c.id)).length;row.querySelector('.continent-count').textContent=count+' / '+entries.length;row.querySelector('.continent-fill').style.width=(entries.length?count/entries.length*100:0)+'%';}
+   if(ready){const entries=eligible.filter(c=>type==='continent'?c.region===value:categoryIds.get(value).has(c.countryId||c.id));const count=entries.filter(c=>completed.has(c.id)).length;row.querySelector('.continent-count').textContent=count+' / '+entries.length;row.querySelector('.continent-fill').style.width=(entries.length?count/entries.length*100:0)+'%';}
   }
   if(ready&&!['map','flags'].includes(game)){
-   const count=pool().length;const roundGame=game==='borders'||game==='shapes';const remaining=roundGame?(game==='shapes'?shapeGame:border()).remaining(pool()).length:null;const status=roundGame&&count&&!remaining?'All countries in this selection are complete. Change filters or reset.':!count?'No eligible countries match. Change a filter.':`Random picks: ${scopeLabel()}. ${roundGame?`${remaining} countries left. Counts show countries submitted.`:'Counts show capitals completed.'}`;
+   const count=pool().length;const roundGame=game==='borders'||game==='shapes';const remaining=roundGame?(game==='shapes'?shapeGame:border()).remaining(pool()).length:null;const status=roundGame&&count&&!remaining?'All countries in this selection are complete. Change filters or reset.':!count?'No eligible countries match. Change a filter.':`Random picks: ${scopeLabel()}. ${roundGame?`${remaining} countries left. Counts show countries submitted.`:(game==='capitals'&&extended?'Counts show cities completed.':'Counts show capitals completed.')}`;
    el('continent-scope').textContent=el('category-scope').textContent=status;
   }
   persist();
@@ -54,7 +56,7 @@
   if(game==='capitals')capitalFilters[type]=value;
   else if(type==='continent')randomContinent=value;else randomCategory=value;
   syncFilters();if(!ready)return;
-  if(game==='borders')newBorderRound();else if(game==='shapes')newShapeRound();else {renderCapitalPicker();randomCapital();renderCapital();}
+  if(game==='borders')newBorderRound();else if(game==='shapes')newShapeRound();else {randomCapital();renderCapital();}
  }
  function toggleFilter(type,value){setFilter(type,scope()[type]===value?null:value);}
  function handleKeydown(event){
@@ -75,7 +77,16 @@
   }
   return true;
  }
- window.GeominatorModes={get activeGame(){return game;},syncFilters,setFilter,toggleFilter,handleKeydown,restoreLayout:()=>setGame(game),pausePractice,open:setGame,selfCheckData:()=>({ready,game,catalog,features,background,pool:ready?pool():[],eligible:ready?catalog.filter(c=>game!=='borders'||c.borders.length||c.coastalWaters?.length):[],filters:scope(),waterFeatures,borderWaters})};
+ window.GeominatorModes={get activeGame(){return game;},syncFilters,setFilter,toggleFilter,handleKeydown,restoreLayout:()=>setGame(game),pausePractice,open:setGame,get extended(){return extended;},setCollection,selectCapital:id=>selectCapital(id),selfCheckData:()=>({ready,game,extended,cityTargets,cityCatalog,catalog,features,background,pool:ready?pool():[],eligible:ready?(game==='capitals'?capitalCatalog():catalog).filter(c=>game!=='borders'||c.borders.length||c.coastalWaters?.length):[],filters:scope(),waterFeatures,borderWaters})};
+ function setCollection(value){
+  const next=value==='extended';if(next===extended)return;
+  pausePractice();window.GeominatorPlacement?.pause();window.GeominatorCapitalRecall?.pause();
+  extended=next;if(ready)capitalGame=extended?cityGame:capitalOnlyGame;
+  if(capitalMap){d3.select('#capital-map').selectAll('*').remove();capitalMap=null;}
+  persist();setGame(game);
+ }
+ el('collection-info').onclick=()=>showDialog('Capitals + major cities','<p>Capitals only keeps all current capital questions. The extended collection adds 392 cities from Natural Earth with a metropolitan population estimate of at least 1 million, for 598 city locations in total. These are source estimates, not current census figures. Capital duplicates are removed.</p><p>Collection applies across Name city, Country → cities, City → country and Place city. Country → cities asks for every listed city in the country, in any order. Other games ask for individual cities. Continent and category filters use the city’s country. Each collection keeps separate saved scores and time.</p><p><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/" target="_blank" rel="noopener">Natural Earth populated places</a> · Public domain · Snapshot 24 October 2026. Hong Kong and Puerto Rico use China and United States country answers respectively. One suspect duplicate source location is excluded.</p>');
+ el('collection-capitals').onclick=()=>setCollection('capitals');el('collection-extended').onclick=()=>setCollection('extended');
  function pausePractice(){pauseCountryClocks();window.GeominatorWater.pauseClock();if(ready){for(const g of [borderGames.easy,borderGames.hard,capitalGame,shapeGame])g.timer.stop();persist();}}
  function setGame(next){
   if(['study','placement','capital-recall','country-recall'].includes(next))window.GeominatorSelfCheck?.setActive(false,{restore:false});
@@ -88,6 +99,8 @@
   window.GeominatorWater.setActive(next==='water'&&ready);
   for(const id of ['map','borders','shapes','capitals','placement','capital-recall','country-recall','water','flags'])el('game-'+id).setAttribute('aria-pressed',String(next===id));
   const countryMode=['map','borders','shapes'].includes(next),capitalMode=['capitals','placement','capital-recall','country-recall'].includes(next);
+  el('city-collection').hidden=!capitalMode;el('collection-capitals').setAttribute('aria-pressed',String(!extended));el('collection-extended').setAttribute('aria-pressed',String(extended));
+  for(const [id,label] of [['capitals',extended?'Name city':'Name capitals'],['capital-recall',extended?'Country → cities':'Country → capital'],['country-recall',extended?'City → country':'Capital → country'],['placement',extended?'Place city':'Place capitals']]){const button=el('game-'+id);button.firstChild.textContent=label+' ';}
   el('mode-countries').setAttribute('aria-pressed',String(countryMode));el('mode-capitals').setAttribute('aria-pressed',String(capitalMode));el('mode-flags').setAttribute('aria-pressed',String(next==='flags'));el('mode-water').setAttribute('aria-pressed',String(next==='water'));el('mode-study').setAttribute('aria-pressed',String(next==='study'));
   for(const id of ['map','borders','shapes'])el('game-'+id).hidden=!countryMode;
   for(const id of ['capitals','placement','capital-recall','country-recall'])el('game-'+id).hidden=!capitalMode;
@@ -99,7 +112,7 @@
   if(window.GeominatorSelfCheck?.active)return;
   if(ready&&next==='borders'){if(!border().current)newBorderRound();else renderBorder();}
   if(ready&&next==='shapes'){if(!shapeGame.current)newShapeRound();else renderShape();}
-  if(ready&&next==='capitals'){renderCapitalPicker();if(!capitalMap)capitalMap=createMap('capital-map',true);if(!capitalGame.selected)randomCapital(false);else renderCapital();}
+  if(ready&&next==='capitals'){if(!capitalMap)capitalMap=createMap('capital-map',true);if(!capitalGame.selected)randomCapital(false);else renderCapital();}
   if(['map','flags'].includes(next))updateRandomControls();persist();
  }
  el('mode-flags').onclick=el('game-flags').onclick=()=>setGame('flags');
@@ -113,7 +126,7 @@
  el('border-rules').onclick=()=>showDialog('Which borders count?',borderPolicy);
  const originalCoverage=el('coverage').onclick;el('coverage').onclick=()=>game==='water'?window.GeominatorWater.showInfo():originalCoverage();
  const originalAbout=el('about').onclick;
- el('about').onclick=()=>isRecall(game)?window.GeominatorCapitalRecall.showInfo():game==='placement'?window.GeominatorPlacement.showInfo():window.GeominatorStudy?.active?window.GeominatorStudy.showInfo():window.GeominatorSelfCheck?.active?window.GeominatorSelfCheck.showInfo():game==='water'?window.GeominatorWater.showInfo():game==='flags'?showDialog('Name the flags','<p>Press Random flag or Tab for a random unfinished flag, then type the country’s name. The map, country location and continent stay hidden until you guess correctly or choose Uncover country. Continent and category filters combine, just like Countries. Enter checks your answer. Wrong guesses keep the same flag active with unlimited retries and no map or name revealed. A correct answer or Uncover country reveals the country and its map location. Next flag or Tab starts a fresh prompt and hides the map again.</p><p>Guessed and uncovered flags count toward completion. Each country missed or uncovered counts once as wrong. Uncover reveals the name; Unguess lets you try again. Flags has its own saved progress and elapsed timer, starting on the first answer or uncover and stopping at 200 completed. Reset clears only your flag journey. Flag artwork uses your device’s flag emoji font.</p>'):game==='map'?originalAbout():game==='borders'?showDialog('Bordering countries',borderPolicy):game==='shapes'?showDialog('Country shapes','<p>Identify the isolated country outline. North is up; each outline is scaled to fit. Country aliases and unaccented names are accepted. Submission ends the round and reveals the answer and its land neighbours.</p><p>Your score is correct answers / submitted rounds. The elapsed timer starts on your first submitted answer, runs across reloads and stops when all countries are submitted. Reset clears it. Skipped drafts do not count. Submitted countries do not repeat until reset. The continent and category cards share your Countries selection. Tab selects another random country.</p>'):showDialog('Name the capitals',`<p>Choose a country on the map, click a capital marker, use the country picker, or ask for a random country. Enter each capital separately using English letters.</p><p>Accents, spaces, hyphens and punctuation are optional. Common English spellings are accepted. For countries with more than one listed capital, name every capital in any order. Each correct entry stays visible; alternate spellings of an already found capital do not count twice. Capital locations use small ring-and-dot markers. Special cases are explained after an answer is revealed.</p><p>Finding all listed capitals earns one point per country. Partial answers are saved when you change countries or reload. Previously completed countries keep their completion. Wrong answers can be retried. Uncover shows all capitals and marks the country completed without a point, including when some capitals were already found. Try this country again clears that country’s completion and found capitals. Random picks use your capital filters and skip completed countries. Progress and elapsed time are separate from the country games and saved on this device. The timer starts on your first answer or uncover, continues across reloads, and stops when all countries are complete. Trying a completed country again resumes it. Reset clears it.</p><p>Tab selects another random country in every game. Shift+Tab navigates controls. Dialogs and selection menus retain normal keyboard navigation. All maps use the same zoom limits, zoom buttons and repeating east/west navigation; random selections keep your zoom level.</p>`);
+ el('about').onclick=()=>isRecall(game)?window.GeominatorCapitalRecall.showInfo():game==='placement'?window.GeominatorPlacement.showInfo():window.GeominatorStudy?.active?window.GeominatorStudy.showInfo():window.GeominatorSelfCheck?.active?window.GeominatorSelfCheck.showInfo():game==='water'?window.GeominatorWater.showInfo():game==='flags'?showDialog('Name the flags','<p>Press Random flag or Tab for a random unfinished flag, then type the country’s name. The map, country location and continent stay hidden until you guess correctly or choose Uncover country. Continent and category filters combine, just like Countries. Enter checks your answer. Wrong guesses keep the same flag active with unlimited retries and no map or name revealed. A correct answer or Uncover country reveals the country and its map location. Next flag or Tab starts a fresh prompt and hides the map again.</p><p>Guessed and uncovered flags count toward completion. Each country missed or uncovered counts once as wrong. Uncover reveals the name; Unguess lets you try again. Flags has its own saved progress and elapsed timer, starting on the first answer or uncover and stopping at 200 completed. Reset clears only your flag journey. Flag artwork uses your device’s flag emoji font.</p>'):game==='map'?originalAbout():game==='borders'?showDialog('Bordering countries',borderPolicy):game==='shapes'?showDialog('Country shapes','<p>Identify the isolated country outline. North is up; each outline is scaled to fit. Country aliases and unaccented names are accepted. Submission ends the round and reveals the answer and its land neighbours.</p><p>Your score is correct answers / submitted rounds. The elapsed timer starts on your first submitted answer, runs across reloads and stops when all countries are submitted. Reset clears it. Skipped drafts do not count. Submitted countries do not repeat until reset. The continent and category cards share your Countries selection. Tab selects another random country.</p>'):game==='capitals'&&extended?showDialog('Name the city','<p>Select a city marker or use Random city. Type its name; accents, common aliases and NY/NYC, SF and LA are accepted. A correct answer earns one point. Wrong answers allow retries; Uncover reveals the city without a point.</p><p>Next city and Tab skip completed items. Continent and category filters use the city’s country. Each city has its own score, separate from Capitals only. Switch collections above the game tabs.</p>'):showDialog('Name the capitals',`<p>Choose a country on the map, click a capital marker, or ask for a random country. Enter each capital separately using English letters.</p><p>Accents, spaces, hyphens and punctuation are optional. Common English spellings are accepted. For countries with more than one listed capital, name every capital in any order. Each correct entry stays visible; alternate spellings of an already found capital do not count twice. Capital locations use small ring-and-dot markers. Special cases are explained after an answer is revealed.</p><p>Finding all listed capitals earns one point per country. Partial answers are saved when you change countries or reload. Previously completed countries keep their completion. Wrong answers can be retried. Uncover shows all capitals and marks the country completed without a point, including when some capitals were already found. Try this country again clears that country’s completion and found capitals. Random picks use your capital filters and skip completed countries. Progress and elapsed time are separate from the country games and saved on this device. The timer starts on your first answer or uncover, continues across reloads, and stops when all countries are complete. Trying a completed country again resumes it. Reset clears it.</p><p>Tab selects another random country in every game. Shift+Tab navigates controls. Dialogs and selection menus retain normal keyboard navigation. All maps use the same zoom limits, zoom buttons and repeating east/west navigation; random selections keep your zoom level.</p>`);
  function newBorderRound(){
   const next=pick(border().remaining(pool()),border().current?.id);
   if(!next){if(!border().current?.done||!pool().some(c=>c.id===border().current.id))border().current=null;el('border-input').value='';el('border-feedback').textContent=pool().length?'All countries in this selection are complete. Change filters or reset to play again.':'No countries with land or coastal-water neighbours match these filters.';renderBorder();persist();syncFilters();return;}
@@ -209,22 +222,15 @@
  el('shape-form').onsubmit=event=>{event.preventDefault();if(!ready)return;const result=shapeGame.submit(el('shape-input').value);if(result===null)return;renderShape();persist();syncFilters();el('shape-next').focus({preventScroll:true});};
  el('shape-random').onclick=el('shape-next').onclick=()=>{if(ready)newShapeRound();};
  el('shape-reset').onclick=()=>resetDialog('Reset Country shapes?',()=>{shapeGame=new core.ShapeGame(catalog);newShapeRound();});
- function renderCapitalPicker(){
-  const options=pool().slice().sort((a,b)=>a.name.localeCompare(b.name));const picker=el('capital-picker');picker.replaceChildren();
-  const empty=document.createElement('option');empty.value='';empty.textContent=options.length?'Pick a country…':'No countries match these filters';picker.append(empty);
-  if(capitalGame.selected&&!options.some(c=>c.id===capitalGame.selected)){const current=country(capitalGame.selected),option=document.createElement('option');option.value=current.id;option.textContent=current.name+' · outside filters';picker.append(option);}
-  for(const c of options){const option=document.createElement('option');option.value=c.id;option.textContent=c.name+(capitalGame.answers[c.id]?' · completed':'');picker.append(option);}
-  picker.value=capitalGame.selected||'';
- }
  function selectCapital(id,{bringIntoView=true,preserveZoom=false}={}){
-  capitalGame.select(id);el('capital-input').value='';el('capital-input').removeAttribute('aria-invalid');el('capital-feedback').textContent='';renderCapitalPicker();renderCapital();persist();
+  if(extended&&!cityCatalog.some(c=>c.id===id)){const choices=pool().filter(c=>c.countryId===id),unfinished=choices.filter(c=>!capitalGame.answers[c.id]);const chosen=pick(unfinished.length?unfinished:choices,capitalGame.selected);if(!chosen)return;id=chosen.id;}
+  capitalGame.select(id);el('capital-input').value='';el('capital-input').removeAttribute('aria-invalid');el('capital-feedback').textContent='';renderCapital();persist();
   if(bringIntoView)capitalMap.focus(country(id),{preserveZoom});if(!capitalGame.answers[id])el('capital-input').focus({preventScroll:true});
  }
  function randomCapital(focusMap=true){
   const next=pick(pool().filter(c=>!capitalGame.answers[c.id]),capitalGame.selected);
-  if(next)selectCapital(next.id,{bringIntoView:focusMap,preserveZoom:true});else renderCapital();
+  if(next)selectCapital(next.id,{bringIntoView:focusMap,preserveZoom:true});else {if(!pool().some(c=>c.id===capitalGame.selected))capitalGame.selected=null;renderCapital();}
  }
- el('capital-picker').onchange=()=>{if(el('capital-picker').value)selectCapital(el('capital-picker').value);};
  el('capital-random').onclick=()=>randomCapital();el('capital-next').onclick=()=>randomCapital();
  el('capital-form').onsubmit=event=>{
   event.preventDefault();const text=el('capital-input').value.trim();if(!text)return;
@@ -232,30 +238,34 @@
   const correct=capitalGame.check(text);
   if(correct===null){if(capitalGame.lastCheck?.duplicate){el('capital-feedback').className='feedback';el('capital-feedback').textContent=capitalGame.lastCheck.name+' is already counted. Enter another capital.';el('capital-input').removeAttribute('aria-invalid');el('capital-input').select();}return;}
   const complete=!!capitalGame.answers[capitalGame.selected];
-  el('capital-feedback').className='feedback '+(correct?'success':'error');el('capital-feedback').textContent=correct?(complete?'Correct! All capitals found. +1 point.':capitalGame.lastCheck.name+' is correct. Keep going: enter another capital.'):'Not quite. Try again, or uncover the capitals.';
-  el('capital-input').setAttribute('aria-invalid',String(!correct));renderCapital();renderCapitalPicker();persist();
+  el('capital-feedback').className='feedback '+(correct?'success':'error');el('capital-feedback').textContent=correct?(complete?(extended?'Correct! +1 point.':'Correct! All capitals found. +1 point.'):capitalGame.lastCheck.name+' is correct. Keep going: enter another capital.'):(extended?'Not quite. Try again, or uncover the city.':'Not quite. Try again, or uncover the capitals.');
+  el('capital-input').setAttribute('aria-invalid',String(!correct));renderCapital();persist();
   if(complete)el('capital-next').focus({preventScroll:true});else if(correct){el('capital-input').value='';el('capital-input').focus({preventScroll:true});}else el('capital-input').select();
  };
  el('capital-input').oninput=()=>{el('capital-input').removeAttribute('aria-invalid');el('capital-feedback').textContent='';};
- el('capital-uncover').onclick=()=>{capitalGame.reveal();el('capital-feedback').className='feedback';el('capital-feedback').textContent='All capitals uncovered. No point awarded.';renderCapital();renderCapitalPicker();persist();};
- el('capital-unguess').onclick=()=>{capitalGame.unguess();el('capital-feedback').textContent='';el('capital-input').value='';renderCapital();renderCapitalPicker();persist();el('capital-input').focus();};
- el('capital-reset').onclick=()=>resetDialog('Reset the capital game?',()=>{capitalGame=new core.CapitalGame(catalog);renderCapitalPicker();randomCapital(false);});
+ el('capital-uncover').onclick=()=>{capitalGame.reveal();el('capital-feedback').className='feedback';el('capital-feedback').textContent=extended?'City uncovered. No point awarded.':'All capitals uncovered. No point awarded.';renderCapital();persist();};
+ el('capital-unguess').onclick=()=>{capitalGame.unguess();el('capital-feedback').textContent='';el('capital-input').value='';renderCapital();persist();el('capital-input').focus();};
+ el('capital-reset').onclick=()=>resetDialog(extended?'Reset the city game?':'Reset the capital game?',()=>{if(extended)cityGame=new core.CapitalGame(cityCatalog);else capitalOnlyGame=new core.CapitalGame(catalog);capitalGame=extended?cityGame:capitalOnlyGame;randomCapital(false);});
  function renderCapital(){
   updateGameTimers();
   const selectedCountry=country(capitalGame.selected),answer=capitalGame.answers[capitalGame.selected],completed=Object.keys(capitalGame.answers).length;
-  el('capital-country').textContent=selectedCountry?.name||'a country you know?';el('capital-form').hidden=!selectedCountry||!!answer;el('capital-input').disabled=!selectedCountry||!!answer;
+  el('capital-journey-label').textContent=extended?'YOUR CITY JOURNEY':'YOUR CAPITAL JOURNEY';el('capital-map-title').textContent=extended?'CITIES OF THE WORLD':'CAPITALS OF THE WORLD';el('capital-map').setAttribute('aria-label','World map with country borders and '+(extended?'city':'capital')+' markers. Select a country or marker.');el('capital-sidebar').querySelector('.answer-shortcut').textContent='Tab: random '+(extended?'city':'country')+' · English spellings · accents optional';
+  el('capital-sidebar').querySelector('.eyebrow').textContent=extended?'CITIES / NAME THE CITY':'CAPITALS / NAME THE CAPITAL';
+  el('capital-unguess').textContent=extended?'Try this city again':'Try this country again';
+  el('capital-country').textContent=selectedCountry?.name||'Select a marker';el('capital-form').hidden=!selectedCountry||!!answer;el('capital-input').disabled=!selectedCountry||!!answer;
   const multiple=selectedCountry?.capitals.length>1,found=capitalGame.found();
-  el('capital-question').textContent=multiple?'What are the capitals of':'What is the capital of';
-  el('capital-input').placeholder=multiple?'Type a capital in English':'Type the capital in English';
-  el('capital-uncover').textContent=multiple?'Uncover capitals':'Uncover capital';
+  el('capital-question').textContent=extended?'Name this city in':multiple?'What are the capitals of':'What is the capital of';
+  el('capital-random').firstChild.textContent=extended?'Random city ':'Random country ';el('capital-next').textContent=extended?'Next city →':'Next country →';
+  el('capital-input').placeholder=extended?'Type the city name':multiple?'Type a capital in English':'Type the capital in English';
+  el('capital-uncover').textContent=extended?'Uncover city':multiple?'Uncover capitals':'Uncover capital';
   el('capital-partial').hidden=!selectedCountry||!!answer||!multiple;
   el('capital-found-count').textContent=selectedCountry?found.length+' / '+selectedCountry.capitals.length+' capitals found · Any order':'';
   el('capital-found-list').replaceChildren();for(const cap of found){const li=document.createElement('li');li.textContent='✓ '+cap.name;el('capital-found-list').append(li);}
   el('capital-uncover').hidden=!selectedCountry||!!answer;el('capital-unguess').hidden=!answer;el('capital-revealed').hidden=!answer;
   if(answer){el('capital-answer').textContent=selectedCountry.capitals.map(c=>c.name).join(' · ');el('capital-note').textContent=selectedCountry.note||'';}
   const points=Object.values(capitalGame.answers).filter(x=>x==='correct').length;
-  el('capital-score').replaceChildren(document.createTextNode(points+' '));const total=document.createElement('span');total.textContent='/ '+catalog.length;el('capital-score').append(total);
-  el('capital-progress-note').textContent=`${completed} countries completed · ${completed-points} uncovered`;
+  el('capital-score').replaceChildren(document.createTextNode(points+' '));const total=document.createElement('span');total.textContent='/ '+capitalCatalog().length;el('capital-score').append(total);
+  el('capital-progress-note').textContent=`${completed} ${extended?'cities':'countries'} completed · ${completed-points} uncovered`;
   const remaining=pool().filter(c=>!capitalGame.answers[c.id]).length;
   el('capital-random').disabled=el('capital-next').disabled=!remaining;
   el('capital-scope').textContent=remaining?`${scopeLabel()}: ${remaining} left to discover.`:pool().length?`${scopeLabel()} completed. Change filters or try a country again.`:`No countries match ${scopeLabel()}. Change a filter.`;
@@ -263,7 +273,7 @@
  }
  function createMap(id,interactive){
   const shape=id==='shape-map',borderMapIds=()=>{return [...new Set([...border().targets(),...border().results().filter(r=>r.id&&!r.correct&&!r.duplicate&&!r.retired).map(r=>r.mapId||r.id)])];},current=()=>shape?shapeGame.current:border().current;
-  const settings=GeominatorMap,{width,height}=settings,s=d3.select('#'+id);s.selectAll('*').remove();
+  const settings=GeominatorMap,{width,height}=settings,s=d3.select('#'+id),citiesByCountry=new Map(catalog.map(c=>[c.id,cityCatalog.filter(city=>city.countryId===c.id)]));s.selectAll('*').remove();
   const projection=d3.geoEquirectangular().scale(width/(2*Math.PI)).translate([width/2,height/2]),geo=GeominatorMap.cachedPath(d3,projection),group=s.append('g'),maritime=[],waterIds=new Set(!interactive&&!shape?borderMapIds():[]),capitalPins=interactive?pinData():[],renderInitial=interactive?geo:()=>null;
   for(const copy of settings.copies){
    const world=group.append('g').attr('class','mode-world-copy').attr('transform',`translate(${copy*width},0)`);
@@ -275,7 +285,7 @@
    if(interactive){
     shapes.classed('interactive',true).on('click',(event,f)=>{event.stopPropagation();selectCapital(f.properties.id,{bringIntoView:false});});
     const dots=world.append('g').selectAll('g').data(capitalPins).join('g').attr('class','mode-capital-marker').on('click',(event,p)=>{event.stopPropagation();selectCapital(p.id,{bringIntoView:false});});
-    dots.append('title').text(p=>'Capital of '+country(p.id).name);
+    dots.append('title').text(p=>(extended?'City in ':'Capital of ')+country(p.id).name);
     dots.append('circle').attr('class','capital-marker-hit').attr('r',12).attr('fill','transparent');
     dots.append('circle').attr('class','capital-marker-ring').attr('r',5);dots.append('circle').attr('class','capital-marker-dot').attr('r',2);
    }
@@ -290,8 +300,8 @@
   });
   s.call(zoom).on('dblclick.zoom',null);
   function paint(){
-   const selectedId=interactive?capitalGame.selected:current()?.id,neighbours=interactive?[]:country(selectedId)?.borders||[];
-   land.classed('selected',f=>f.properties.id===selectedId).classed('neighbour',f=>neighbours.includes(f.properties.id)).classed('completed',f=>interactive&&capitalGame.answers[f.properties.id]==='correct').classed('uncovered',f=>interactive&&capitalGame.answers[f.properties.id]==='revealed');
+   const selectedId=interactive?(country(capitalGame.selected)?.countryId||capitalGame.selected):current()?.id,neighbours=interactive?[]:country(selectedId)?.borders||[];
+   land.classed('selected',f=>f.properties.id===selectedId).classed('neighbour',f=>neighbours.includes(f.properties.id)).classed('completed',f=>interactive&&(extended?citiesByCountry.get(f.properties.id).length>0&&citiesByCountry.get(f.properties.id).every(c=>capitalGame.answers[c.id]==='correct'):capitalGame.answers[f.properties.id]==='correct')).classed('uncovered',f=>interactive&&(extended?cityCatalog.some(c=>c.countryId===f.properties.id&&capitalGame.answers[c.id]==='revealed'):capitalGame.answers[f.properties.id]==='revealed'));
    const results=!interactive&&!shape?border().results():[],correct=new Set(results.filter(r=>r.correct).map(r=>r.id)),wrong=new Set(results.filter(r=>r.id&&!r.correct&&!r.duplicate&&!r.retired&&!neighbours.includes(r.id)).map(r=>r.id));
    const solvedIds=interactive?new Set(Object.entries(capitalGame.answers).filter(([,answer])=>answer==='correct').map(([id])=>id)):correct;
    const revealedIds=interactive?new Set(Object.entries(capitalGame.answers).filter(([,answer])=>answer==='revealed').map(([id])=>id)):new Set();
@@ -299,7 +309,7 @@
    land.classed('guess-correct',f=>!interactive&&!shape&&correct.has(f.properties.id)).classed('guess-missed',f=>!interactive&&!shape&&neighbours.includes(f.properties.id)&&!correct.has(f.properties.id)).classed('guess-incorrect',f=>!interactive&&!shape&&wrong.has(f.properties.id));
    if(!interactive&&!shape)group.selectAll('.border-water').attr('class',f=>{const id=f.properties.id;return 'border-water '+(correct.has(id)?'guess-correct':neighbours.includes(id)||border().targets().includes(id)?'guess-missed':wrong.has(id)?'guess-incorrect':'');});
    context.style('fill',f=>{const owner=metadata.source.territoryOwners[f.properties.name];return !interactive&&!shape&&wrong.has(owner)?'#db655e':!interactive&&!shape&&correct.has(owner)?'#579375':!interactive&&!shape&&neighbours.includes(owner)?'#ed9c48':owner===selectedId?'#e8c78a':neighbours.includes(owner)?'#579375':null;});
-   pins.classed('selected',p=>p.id===selectedId).classed('completed',p=>capitalGame.answers[p.id]==='correct').classed('uncovered',p=>capitalGame.answers[p.id]==='revealed');pins.filter(p=>p.id===selectedId).raise();
+   pins.classed('selected',p=>p.id===capitalGame.selected).classed('completed',p=>capitalGame.answers[p.id]==='correct').classed('uncovered',p=>capitalGame.answers[p.id]==='revealed');pins.filter(p=>p.id===capitalGame.selected).raise();
   }
   function focus(c,{preserveZoom=false}={}){
    s.interrupt().call(zoom.transform,settings.focus(d3,window.GeominatorMaritime?.focusFeature(feature(c.id))||feature(c.id),projection,geo,d3.zoomTransform(s.node()),{preserveZoom,point:c.capitals[0].point}));
@@ -344,16 +354,20 @@
  for(const type of ['border','capital','shape']){const map=()=>type==='border'?borderMap:type==='shape'?shapeMap:capitalMap;el(type+'-map-reset').onclick=()=>map()?.reset();el(type+'-zoom-in').onclick=()=>map()?.zoomBy(GeominatorMap.zoomStep);el(type+'-zoom-out').onclick=()=>map()?.zoomBy(1/GeominatorMap.zoomStep);}
  function updateGameTimers(){
   if(!ready)return;
-  const entries=[['border',border().timer,!border().remaining().length],['shape',shapeGame.timer,!shapeGame.remaining().length],['capital',capitalGame.timer,Object.keys(capitalGame.answers).length===catalog.length]];
+  const entries=[['border',border().timer,!border().remaining().length],['shape',shapeGame.timer,!shapeGame.remaining().length],['capital',capitalGame.timer,Object.keys(capitalGame.answers).length===capitalCatalog().length]];
   for(const [prefix,timer,completed] of entries){el(prefix+'-elapsed-time').textContent=formatTime(timer.elapsed());el(prefix+'-timer-status').textContent=completed?'Completed':timer.startedAt!==null?'Running · no time limit':timer.elapsedMs?'Ready to continue':'Starts on your first answer';}
  }
  setInterval(updateGameTimers,1000);
  async function initialize(){
   setGame(game);
   try{
-   const responses=await Promise.all([fetch('countries.json?v=43'),fetch('mode-data.json?v=23'),fetch('coastal-data.json?v=47')]);if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
-   const [world,modeData,coast]=await Promise.all(responses.map(r=>r.json()));metadata=modeData;features=world.countries.map(orientGeometry);background=world.background.map(orientGeometry);catalog=core.makeCatalog(features,metadata).map(c=>({...c,...coast.countries[c.id]}));
-   await window.GeominatorMaritime?.initialize();await window.GeominatorWater.initialize(world);waterFeatures=[...window.GeominatorWater.features.filter(f=>(f.properties.categories||[f.properties.category]).some(c=>['seas','gulfs'].includes(c))),...[...coast.oceans,...(coast.additionalWaters||[])].map(orientGeometry)];borderWaters=waterFeatures.map(f=>f.properties);if(catalog.some(c=>c.coastalWaters.some(id=>!borderWaters.some(w=>w.id===id))))throw new Error('Coastal data unavailable');borderGames={easy:new core.BorderGame(catalog,saved.borders?.easy,undefined,borderWaters),hard:new core.BorderGame(catalog,saved.borders?.hard,undefined,borderWaters)};capitalGame=new core.CapitalGame(catalog,saved.capitals);shapeGame=new core.ShapeGame(catalog,saved.shapes);ready=true;setGame(game);
+   const responses=await Promise.all([fetch('countries.json?v=43'),fetch('mode-data.json?v=23'),fetch('coastal-data.json?v=47'),fetch('city-data.json?v=55')]);if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
+   const [world,modeData,coast,cityData]=await Promise.all(responses.map(r=>r.json()));metadata=modeData;features=world.countries.map(orientGeometry);background=world.background.map(orientGeometry);catalog=core.makeCatalog(features,metadata).map(c=>({...c,...coast.countries[c.id]}));
+   cityTargets=catalog.flatMap(c=>c.capitals.map((cap,index)=>({...cap,id:c.id+':'+index,countryId:c.id,countryName:c.name,region:c.region,isCapital:true}))).concat(cityData.cities.map(city=>({...city,countryName:country(city.countryId).name,region:country(city.countryId).region,isCapital:false})));
+   const cityNameCounts=new Map();for(const city of cityTargets){const name=core.normalize(city.name);cityNameCounts.set(name,(cityNameCounts.get(name)||0)+1);}
+   cityTargets=cityTargets.map(city=>({...city,promptName:city.name+(cityNameCounts.get(core.normalize(city.name))>1?' ('+(city.isCapital?'capital':city.adminRegion||'city')+')':'')}));
+   cityCatalog=cityTargets.map(city=>({...country(city.countryId),id:city.id,countryId:city.countryId,name:city.countryName,point:city.point,capitals:[{id:city.id,name:city.name,aliases:city.aliases,point:city.point}],note:city.isCapital?country(city.countryId).note||'':''}));
+   await window.GeominatorMaritime?.initialize();await window.GeominatorWater.initialize(world);waterFeatures=[...window.GeominatorWater.features.filter(f=>(f.properties.categories||[f.properties.category]).some(c=>['seas','gulfs'].includes(c))),...[...coast.oceans,...(coast.additionalWaters||[])].map(orientGeometry)];borderWaters=waterFeatures.map(f=>f.properties);if(catalog.some(c=>c.coastalWaters.some(id=>!borderWaters.some(w=>w.id===id))))throw new Error('Coastal data unavailable');borderGames={easy:new core.BorderGame(catalog,saved.borders?.easy,undefined,borderWaters),hard:new core.BorderGame(catalog,saved.borders?.hard,undefined,borderWaters)};capitalOnlyGame=new core.CapitalGame(catalog,saved.capitals);cityGame=new core.CapitalGame(cityCatalog,saved.cities);capitalGame=extended?cityGame:capitalOnlyGame;shapeGame=new core.ShapeGame(catalog,saved.shapes);ready=true;setGame(game);
   }catch(error){console.error(error);el('mode-load-status').hidden=false;el('mode-load-status').textContent='The new games couldn’t load. Refresh to try again. The original country map is still available.';}
  }
  initialize();
