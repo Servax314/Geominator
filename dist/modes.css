@@ -181,3 +181,14 @@
 .city-collection>span { color:var(--muted); font-size:12px; margin-right:4px; }
 .city-collection button { border:1px solid var(--line,#34474d); background:transparent; color:inherit; padding:9px 12px; border-radius:6px; cursor:pointer; }
 .city-collection button[aria-pressed="true"] { background:#234438; border-color:var(--green); color:var(--green); }
+
+/* Self-check results override the neutral gold prompt and follow rating revisions. */
+#selfcheck-map .mode-country.selfcheck-correct,#selfcheck-map .border-water.selfcheck-correct { fill:var(--green); }
+#selfcheck-map .mode-country.selfcheck-incorrect,#selfcheck-map .border-water.selfcheck-incorrect { fill:#db655e; }
+#selfcheck-map .water-area.selfcheck-correct { fill:#579375; stroke:var(--green); }
+#selfcheck-map .water-area.selfcheck-incorrect { fill:#a64f49; stroke:#ff9b92; }
+#selfcheck-map .water-course.selfcheck-correct { stroke:var(--green); }
+#selfcheck-map .water-course.selfcheck-incorrect { stroke:#ff9b92; }
+#selfcheck-map circle.selfcheck-correct { fill:var(--green); }
+#selfcheck-map circle.selfcheck-incorrect { fill:#db655e; }
+.flag-map-card > .flag-preview { font-size:64px; min-height:80px; margin:0; padding:8px; }

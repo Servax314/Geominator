@@ -2,6 +2,18 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.18 — 2026-10-25: Flags on the map, and clearer Self-check results
+
+- Flags now offers two games: Flags on map shows a selectable map and flag together, while Flag → country keeps the location hidden until you answer or uncover it. Each game saves its own progress and time.
+- Self-check maps show known answers in green and answers to learn in red. Changing your rating updates the map immediately, including country shapes, flags, capitals, cities, water features, small-country markers and island EEZ guides.
+- In Bordering countries & waters, the rating colours the neighbouring countries and waters being recalled. The prompted country remains the reference point.
+
+Developer notes:
+
+- Added flags-map route and remembered Flags navigation, with a separate geominator-flags-map-v1 CountrySession. Existing flag-prompt storage remains unchanged. The map game reuses the country map with an inline flag prompt, map/EEZ selection, random picks, retries, uncover and independent reset.
+- Self-check keeps prepared geometry and paints yes/no result classes from its saved ratings on each refresh. Revisions remove the previous result colour; neutral prompts remain gold. Countries retain their previous ratings, city markers follow their individual rating, and maritime layers use the same correct/wrong sets.
+- Regression checks cover both flag games and restored navigation, real map clicks, independent completion/reset, map visibility, Self-check colours/revisions across seven games, and extended-city Self-check. Browser visual verification remains unavailable.
+
 ## 3.17 — 2026-10-24: Capitals, and cities beyond capitals
 
 - Choose Capitals only or Capitals + major cities across the Capitals games. The extended collection includes 598 locations: all 206 listed capitals plus 392 major cities.

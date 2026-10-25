@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const el=id=>document.getElementById(id),KEY='geominator-selfcheck-v1',gameNames={map:'Countries',flags:'Flags',shapes:'Country shapes',borders:'Borders & waters',capitals:'Capitals',water:'Water'};
+ const el=id=>document.getElementById(id),KEY='geominator-selfcheck-v1',gameNames={map:'Countries',flags:'Flags', 'flags-map':'Flags on map',shapes:'Country shapes',borders:'Borders & waters',capitals:'Capitals',water:'Water'};
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
  let active=saved.active===true,currentKey=null,mapController=null,scene=null;const games=new Map();
  const waterCategoryCard=document.querySelector('.water-categories');
@@ -38,8 +38,8 @@
  function draw(d,c,rated){
   const svg=d3.select('#selfcheck-map');
   const recall=['flags','shapes','borders'].includes(d.game),isolated=d.game==='shapes'&&!rated;
-  el('selfcheck-prompt-stage').hidden=!c||!['flags','borders'].includes(d.game);
-  el('selfcheck-flag').hidden=d.game!=='flags'||!c;el('selfcheck-flag').textContent=d.game==='flags'&&c?c.flag:'';
+  el('selfcheck-prompt-stage').hidden=!c||!['flags','flags-map','borders'].includes(d.game);
+  el('selfcheck-flag').hidden=!['flags','flags-map'].includes(d.game)||!c;el('selfcheck-flag').textContent=['flags','flags-map'].includes(d.game)&&c?c.flag:'';
   el('selfcheck-country-prompt').hidden=d.game!=='borders'||!c;el('selfcheck-country-prompt').textContent=d.game==='borders'&&c?c.name:'';
   const showMap=!!c&&(!recall||rated||isolated);el('selfcheck-map').toggleAttribute('hidden',!showMap);el('selfcheck-map-controls').hidden=!showMap;
   if(!c){svg.selectAll('*').remove();scene=null;mapController=null;return;}
@@ -76,9 +76,21 @@
   let outlineVisible=null;
   const fit=()=>svg.call(zoom.transform,outlineVisible?d3.zoomIdentity:initial);
   scene={key,paint(revealed,outline){
+   const ratings=session(d).answers,rating=ratings[c.id],countryId=c.countryId||c.id;
+   let correct=new Set(),wrong=new Set();
+   if(d.game==='borders'){
+    if(rating)for(const id of answerIds)(rating==='yes'?correct:wrong).add(id);
+   }else if(!d.water){
+    if(d.game==='capitals'&&d.extended){if(rating)(rating==='yes'?correct:wrong).add(countryId);}
+    else for(const [id,value] of Object.entries(ratings))(value==='yes'?correct:wrong).add(id);
+   }
+   const result=(selection,getId)=>selection.classed('selfcheck-correct',f=>correct.has(getId(f))).classed('selfcheck-incorrect',f=>wrong.has(getId(f)));
+   result(group.selectAll('.mode-country,.selfcheck-microstate'),f=>f.properties.id);
+   result(group.selectAll('.border-water'),f=>f.properties.id);
+   group.selectAll('.water-area,.water-course,.selfcheck-water-locator').classed('selfcheck-correct',rating==='yes').classed('selfcheck-incorrect',rating==='no');
    group.attr('display',outline?'none':null);silhouette.attr('display',outline?null:'none');
    group.selectAll('.capital-answer').attr('display',revealed||d.extended&&d.game==='capitals'?null:'none');
-   for(const layer of layers)layer.paint({selectedId:d.water?null:c.id,labels:new Set(revealed?[c.id,...answerIds]:[])});
+   for(const layer of layers)layer.paint({selectedId:d.water||correct.has(countryId)||wrong.has(countryId)?null:countryId,correct,wrong,labels:new Set(revealed?[countryId,...answerIds,...correct,...wrong]:[...correct,...wrong])});
    if(outlineVisible!==outline){outlineVisible=outline;fit();}
   }};
   zoom.on('zoom.outline',event=>silhouette.attr('transform',event.transform));
@@ -105,6 +117,7 @@
   el('selfcheck-score').textContent=score.reviewed+' / '+score.total;el('selfcheck-known').textContent=score.known;el('selfcheck-unknown').textContent=score.unknown;
   el('selfcheck-scope').textContent=remaining+' left in this selection · '+d.candidates.length+' eligible. Tab skips to another unreviewed item.';
   el('selfcheck-visual-note').textContent=['flags','shapes','borders'].includes(d.game)&&!rated?'Recall first. Location appears after your rating.':d.water&&c?.category==='rivers'?'Main river course · Dashed stretches connect through lakes/reservoirs.':'Scroll to zoom · Drag to explore';
+  if(rated)el('selfcheck-visual-note').textContent+=' · Green: known · Red: to learn';
   draw(d,c,rated);clock();persist();
  }
  function setStyle(value,{restore=true}={}){if(active===value)return;pause();active=value;persist();if(!active){el('selfcheck-workspace').hidden=true;el('water-sidebar').append(waterCategoryCard);if(restore)window.GeominatorModes.restoreLayout();}else sync();el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));if(active)el('selfcheck-workspace').scrollIntoView({block:'start'});}
@@ -127,6 +140,6 @@
  el('selfcheck-revise').onclick=()=>{const d=data();session(d).revise();sync();};
  el('selfcheck-zoom-in').onclick=()=>mapController?.zoomBy(GeominatorMap.zoomStep);el('selfcheck-zoom-out').onclick=()=>mapController?.zoomBy(1/GeominatorMap.zoomStep);el('selfcheck-fit').onclick=()=>mapController?.fit();
  el('selfcheck-reset').onclick=()=>{const d=data();if(!d.ready)return;showDialog('Reset '+gameNames[d.game]+' self-check?','<p>This clears only Yes / No ratings and elapsed time for this game. Typed scores and other self-check games are kept.</p><div class="round-actions"><button id="selfcheck-confirm-reset" class="primary-button">Reset self-check</button><button id="selfcheck-cancel-reset" class="text-button">Keep progress</button></div>');el('selfcheck-cancel-reset').onclick=()=>el('info-dialog').close();el('selfcheck-confirm-reset').onclick=()=>{games.set(sessionKey(d),new GeominatorGames.SelfCheckGame(d.all));el('info-dialog').close();sync();};};
- window.GeominatorSelfCheck={setActive:setStyle,get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Yes / No self-check','<p>Recall the answer in your head. Choose I know or I don’t know; both choices reveal the answer. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Reset affects only the current self-check game. Switch back with Type answers.</p>')};
+ window.GeominatorSelfCheck={setActive:setStyle,get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Yes / No self-check','<p>Recall the answer in your head. Choose I know or I don’t know; both choices reveal the answer. Green marks known answers and red marks answers to learn on the map. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Reset affects only the current self-check game. Switch back with Type answers.</p>')};
  window.addEventListener('pagehide',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});setInterval(clock,1000);sync();
 })();
