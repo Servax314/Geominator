@@ -1,12 +1,21 @@
 (function(){
  'use strict';
- const el=id=>document.getElementById(id),KEY='geominator-selfcheck-v1',gameNames={map:'Countries',flags:'Flags', 'flags-map':'Flags on map',shapes:'Country shapes',borders:'Borders & waters',capitals:'Capitals',water:'Water'};
+ const el=id=>document.getElementById(id),KEY='geominator-selfcheck-v1',gameNames={map:'Countries',flags:'Flags', 'flags-map':'Flags on map',shapes:'Country shapes',borders:'Borders & waters',capitals:'Cities','capital-recall':'Country → cities','country-recall':'City → country',placement:'Place city',water:'Water'};
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
  let active=saved.active===true,currentKey=null,mapController=null,scene=null;const games=new Map();
  const waterCategoryCard=document.querySelector('.water-categories');
  const source=()=>window.GeominatorModes.selfCheckData();
- const sessionKey=d=>d.game==='capitals'&&d.extended?'cities':d.game;
- function data(){let d=source();if(d.game==='capitals'&&d.extended)d={...d,catalog:d.cityCatalog};return d.game==='water'?{...d,all:window.GeominatorWater.catalog||[],candidates:window.GeominatorWater.candidates||[],water:true}:{...d,all:d.eligible,candidates:d.pool,water:false};}
+ const sessionKey=d=>d.game==='capitals'&&d.extended?'cities':d.extended&&['capital-recall','country-recall','placement'].includes(d.game)?d.game+'-cities':d.game;
+ const gameName=d=>d.game==='capital-recall'?(d.extended?'Country → cities':'Country → capital'):d.game==='country-recall'?(d.extended?'City → country':'Capital → country'):d.game==='placement'?(d.extended?'Place city':'Place capitals'):gameNames[d.game];
+ function data(){
+  let d=source();if(d.game==='capitals'&&d.extended)d={...d,catalog:d.cityCatalog};
+  if(['capital-recall','country-recall','placement'].includes(d.game)){
+   const ids=new Set(d.pool.map(c=>c.id)),locations=d.cityTargets.filter(c=>d.extended||c.isCapital);
+   const all=d.game==='capital-recall'?d.catalog.map(c=>({...c,capitals:locations.filter(t=>t.countryId===c.id)})):locations.map(t=>({...t,point:d.catalog.find(c=>c.id===t.countryId).point,capitals:[t]}));
+   return {...d,all,candidates:all.filter(c=>ids.has(c.countryId||c.id)),water:false};
+  }
+  return d.game==='water'?{...d,all:window.GeominatorWater.catalog||[],candidates:window.GeominatorWater.candidates||[],water:true}:{...d,all:d.eligible,candidates:d.pool,water:false};
+ }
  function session(d){if(!games.has(sessionKey(d)))games.set(sessionKey(d),new GeominatorGames.SelfCheckGame(d.all,saved.games?.[sessionKey(d)]));return games.get(sessionKey(d));}
  function persist(){try{localStorage.setItem(KEY,JSON.stringify({active,games:{...(saved.games||{}),...Object.fromEntries([...games].map(([key,value])=>[key,value.serialize()]))}}));}catch{el('selfcheck-saved').textContent='Progress is available for this visit';}}
  function pause(){if(currentKey&&games.has(currentKey)){games.get(currentKey).timer.stop();persist();}}
@@ -28,7 +37,8 @@
  }
  function clock(){if(!active||!currentKey||!games.has(currentKey))return;const timer=games.get(currentKey).timer;el('selfcheck-time').textContent=formatTime(timer.elapsed());el('selfcheck-timer-status').textContent=timer.startedAt!==null?'Running · no time limit':timer.elapsedMs?'Paused until your next rating':'Starts on your first rating';}
  function answer(d,c){
-  if(d.game==='capitals')return {name:c.capitals.map(cap=>cap.name).join(' / '),note:c.note||''};
+  if(['capitals','capital-recall','placement'].includes(d.game))return {name:c.capitals.map(cap=>cap.name).join(' / '),note:c.note||''};
+  if(d.game==='country-recall')return {name:c.countryName,note:c.promptName||c.name};
   if(d.game==='borders'){
    const ids=[...new Set([...c.borders,...(c.coastalWaters||[])])],names=[...d.catalog,...d.borderWaters];
    return {name:c.name,list:ids.map(id=>names.find(a=>a.id===id)?.name).filter(Boolean).sort((a,b)=>a.localeCompare(b)),note:'One self-rating covers the full list. Each country is one review card.'};
@@ -37,13 +47,15 @@
  }
  function draw(d,c,rated){
   const svg=d3.select('#selfcheck-map');
-  const recall=['flags','shapes','borders'].includes(d.game),isolated=d.game==='shapes'&&!rated;
-  el('selfcheck-prompt-stage').hidden=!c||!['flags','flags-map','borders'].includes(d.game);
+  const recall=['flags','shapes','borders','capital-recall','country-recall'].includes(d.game),isolated=d.game==='shapes'&&!rated;
+  const textPrompt=['borders','capital-recall','country-recall','placement'].includes(d.game);
+  el('selfcheck-prompt-stage').classList.toggle('compact-city-prompt',d.game==='placement'||rated&&['capital-recall','country-recall'].includes(d.game));
+  el('selfcheck-prompt-stage').hidden=!c||!(['flags','flags-map'].includes(d.game)||textPrompt);
   el('selfcheck-flag').hidden=!['flags','flags-map'].includes(d.game)||!c;el('selfcheck-flag').textContent=['flags','flags-map'].includes(d.game)&&c?c.flag:'';
-  el('selfcheck-country-prompt').hidden=d.game!=='borders'||!c;el('selfcheck-country-prompt').textContent=d.game==='borders'&&c?c.name:'';
+  el('selfcheck-country-prompt').hidden=!textPrompt||!c;el('selfcheck-country-prompt').textContent=textPrompt&&c?(d.game==='placement'?c.name+' — '+c.countryName:d.game==='country-recall'?c.promptName||c.name:c.name):'';
   const showMap=!!c&&(!recall||rated||isolated);el('selfcheck-map').toggleAttribute('hidden',!showMap);el('selfcheck-map-controls').hidden=!showMap;
   if(!c){svg.selectAll('*').remove();scene=null;mapController=null;return;}
-  const key=d.game+':'+c.id;
+  const key=sessionKey(d)+':'+c.id;
   if(scene?.key===key){scene.paint(rated,isolated);return;}
   svg.selectAll('*').remove();svg.on('.zoom',null);
   const selectedFeature=d.water?window.GeominatorWater.features.find(f=>f.properties.id===(c.countryId||c.id)):d.features.find(f=>f.properties.id===(c.countryId||c.id));
@@ -65,7 +77,7 @@
     }else world.append('path').datum(selectedFeature).attr('class','water-area selected').attr('d',path);
     const p=projection(c.point);world.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4).attr('class','selfcheck-water-locator');
    }else if(d.game==='borders'){world.append('g').selectAll('path').data(d.waterFeatures.filter(f=>answerIds.has(f.properties.id))).join('path').attr('class','border-water guess-correct').attr('d',path);}
-   if(d.game==='capitals'){for(const cap of c.capitals){const p=projection(cap.point);world.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4).attr('class','selfcheck-water-locator capital-answer');}}
+   if(['capitals','capital-recall','country-recall','placement'].includes(d.game)){for(const cap of c.capitals){const p=projection(cap.point);world.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4).attr('class','selfcheck-water-locator capital-answer');}}
   }
   const zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([1,20]).constrain(t=>settings.constrain(d3,t)).clickDistance(4).on('zoom',event=>{
    const t=settings.constrain(d3,event.transform);svg.property('__zoom',t);group.attr('transform',t);
@@ -81,7 +93,7 @@
    if(d.game==='borders'){
     if(rating)for(const id of answerIds)(rating==='yes'?correct:wrong).add(id);
    }else if(!d.water){
-    if(d.game==='capitals'&&d.extended){if(rating)(rating==='yes'?correct:wrong).add(countryId);}
+    if(d.game==='capitals'&&d.extended||['placement','country-recall'].includes(d.game)){if(rating)(rating==='yes'?correct:wrong).add(countryId);}
     else for(const [id,value] of Object.entries(ratings))(value==='yes'?correct:wrong).add(id);
    }
    const result=(selection,getId)=>selection.classed('selfcheck-correct',f=>correct.has(getId(f))).classed('selfcheck-incorrect',f=>wrong.has(getId(f)));
@@ -99,7 +111,7 @@
  function sync({filterChanged=false}={}){
   el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));el('selfcheck-workspace').hidden=!active;
   if(!active)return;
-  for(const id of ['country-workspace','border-workspace','shape-workspace','capital-workspace','water-workspace'])el(id).hidden=true;
+  for(const id of ['country-workspace','border-workspace','shape-workspace','capital-workspace','water-workspace','capital-recall-workspace','placement-workspace'])el(id).hidden=true;
   const d=data();
   if(!d.ready){el('selfcheck-empty').textContent='Loading…';el('selfcheck-empty').hidden=false;el('selfcheck-actions').hidden=true;el('selfcheck-revise').hidden=true;el('selfcheck-reveal').hidden=true;return;}
   el('mode-load-status').hidden=true;
@@ -108,7 +120,7 @@
   if(!g.selected)chooseNext(g,d);
   const c=g.country(g.selected),rated=!!g.answers[g.selected],remaining=g.remaining(d.candidates).length,score=g.score(d.candidates);
   if(!remaining)g.timer.stop();
-  filters(d,g);el('selfcheck-visual-label').textContent=d.game==='capitals'&&c?c.name+(c.capitals.length>1?' · '+c.capitals.length+' capitals':''):gameNames[d.game].toUpperCase();
+  filters(d,g);el('selfcheck-visual-label').textContent=d.game==='capitals'&&c?c.name+(c.capitals.length>1?' · '+c.capitals.length+' capitals':''):gameName(d).toUpperCase();
   el('selfcheck-actions').hidden=!c;el('selfcheck-revise').hidden=!rated;
   el('selfcheck-rating').hidden=!c||rated;el('selfcheck-reveal').hidden=!rated;el('selfcheck-next').hidden=!rated;el('selfcheck-next').disabled=!remaining;
   el('selfcheck-empty').hidden=!!c&&!(!remaining&&rated);el('selfcheck-empty').textContent=!d.candidates.length?'No items match these filters.':!remaining?'You’ve reviewed every item in this selection. Change filters or reset to continue.':'';
@@ -116,11 +128,11 @@
   if(rated){const revealed=answer(d,c);el('selfcheck-answer').textContent=revealed.name;el('selfcheck-answer-note').textContent=revealed.note;el('selfcheck-answer-note').hidden=!revealed.note;el('selfcheck-answer-list').hidden=!revealed.list?.length;for(const name of revealed.list||[]){const li=document.createElement('li');li.textContent=name;el('selfcheck-answer-list').append(li);}el('selfcheck-feedback').textContent=g.answers[c.id]==='yes'?'Marked as known.':'Marked to learn.';el('selfcheck-revise').textContent=g.answers[c.id]==='yes'?'Actually, I didn’t know':'Actually, I knew it';}
   el('selfcheck-score').textContent=score.reviewed+' / '+score.total;el('selfcheck-known').textContent=score.known;el('selfcheck-unknown').textContent=score.unknown;
   el('selfcheck-scope').textContent=remaining+' left in this selection · '+d.candidates.length+' eligible. Tab skips to another unreviewed item.';
-  el('selfcheck-visual-note').textContent=['flags','shapes','borders'].includes(d.game)&&!rated?'Recall first. Location appears after your rating.':d.water&&c?.category==='rivers'?'Main river course · Dashed stretches connect through lakes/reservoirs.':'Scroll to zoom · Drag to explore';
+  el('selfcheck-visual-note').textContent=['flags','shapes','borders','capital-recall','country-recall'].includes(d.game)&&!rated?'Recall first. Location appears after your rating.':d.game==='placement'&&!rated?'Think of the location. The city marker appears after your rating.':d.water&&c?.category==='rivers'?'Main river course · Dashed stretches connect through lakes/reservoirs.':'Scroll to zoom · Drag to explore';
   if(rated)el('selfcheck-visual-note').textContent+=' · Green: known · Red: to learn';
   draw(d,c,rated);clock();persist();
  }
- function setStyle(value,{restore=true}={}){if(active===value)return;pause();active=value;persist();if(!active){el('selfcheck-workspace').hidden=true;el('water-sidebar').append(waterCategoryCard);if(restore)window.GeominatorModes.restoreLayout();}else sync();el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));if(active)el('selfcheck-workspace').scrollIntoView({block:'start'});}
+ function setStyle(value,{restore=true}={}){if(active===value)return;pause();if(value){window.GeominatorModes.pausePractice();window.GeominatorCapitalRecall?.pause();window.GeominatorPlacement?.pause();}active=value;persist();if(!active){el('selfcheck-workspace').hidden=true;el('water-sidebar').append(waterCategoryCard);if(restore)window.GeominatorModes.restoreLayout();}else sync();el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));if(active)el('selfcheck-workspace').scrollIntoView({block:'start'});}
  function rate(known){
   if(!active)return;const d=data();if(!d.ready)return;const g=session(d),before=el('selfcheck-actions').getBoundingClientRect?.().top;
   if(!g.rate(known))return;sync();el('selfcheck-next').focus({preventScroll:true});
@@ -139,7 +151,7 @@
  el('style-type').onclick=()=>setStyle(false);el('style-selfcheck').onclick=()=>setStyle(true);el('selfcheck-yes').onclick=()=>rate(true);el('selfcheck-no').onclick=()=>rate(false);el('selfcheck-next').onclick=next;
  el('selfcheck-revise').onclick=()=>{const d=data();session(d).revise();sync();};
  el('selfcheck-zoom-in').onclick=()=>mapController?.zoomBy(GeominatorMap.zoomStep);el('selfcheck-zoom-out').onclick=()=>mapController?.zoomBy(1/GeominatorMap.zoomStep);el('selfcheck-fit').onclick=()=>mapController?.fit();
- el('selfcheck-reset').onclick=()=>{const d=data();if(!d.ready)return;showDialog('Reset '+gameNames[d.game]+' self-check?','<p>This clears only Yes / No ratings and elapsed time for this game. Typed scores and other self-check games are kept.</p><div class="round-actions"><button id="selfcheck-confirm-reset" class="primary-button">Reset self-check</button><button id="selfcheck-cancel-reset" class="text-button">Keep progress</button></div>');el('selfcheck-cancel-reset').onclick=()=>el('info-dialog').close();el('selfcheck-confirm-reset').onclick=()=>{games.set(sessionKey(d),new GeominatorGames.SelfCheckGame(d.all));el('info-dialog').close();sync();};};
- window.GeominatorSelfCheck={setActive:setStyle,get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Yes / No self-check','<p>Recall the answer in your head. Choose I know or I don’t know; both choices reveal the answer. Green marks known answers and red marks answers to learn on the map. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Reset affects only the current self-check game. Switch back with Type answers.</p>')};
+ el('selfcheck-reset').onclick=()=>{const d=data();if(!d.ready)return;showDialog('Reset '+gameName(d)+' self-check?','<p>This clears only Yes / No ratings and elapsed time for this game. Typed scores and other self-check games are kept.</p><div class="round-actions"><button id="selfcheck-confirm-reset" class="primary-button">Reset self-check</button><button id="selfcheck-cancel-reset" class="text-button">Keep progress</button></div>');el('selfcheck-cancel-reset').onclick=()=>el('info-dialog').close();el('selfcheck-confirm-reset').onclick=()=>{games.set(sessionKey(d),new GeominatorGames.SelfCheckGame(d.all));el('info-dialog').close();sync();};};
+ window.GeominatorSelfCheck={setActive:setStyle,get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Yes / No self-check','<p>Recall the answer in your head. Choose I know or I don’t know; both choices reveal the answer. Green marks known answers and red marks answers to learn on the map. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Country → cities asks you to recall the full listed city set. City → country asks for the country of the named city. Place city asks you to picture the location before revealing its marker. Reset affects only the current game and collection. Switch back with Type answers or Place on map.</p>')};
  window.addEventListener('pagehide',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});setInterval(clock,1000);sync();
 })();

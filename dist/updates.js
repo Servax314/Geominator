@@ -2,6 +2,15 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:40,label:'3.19',date:'2026-10-26',title:'Cities, with a play style for every game',changes:[
+   'Capitals mode is now Cities. Capitals only and Capitals + major cities remain available in all four games.',
+   'Country → capital/cities, Capital/City → country, and Place capitals/city now support Self-check alongside their normal play style. Your selected style stays active when switching city games or collections.',
+   'Self-check hides recall answers and city locations until you rate yourself, then reveals a green or red correction map. Each game and collection saves its own ratings and time, separately from typed answers and placement distances.'
+  ],developerNotes:[
+   'The newer recall and placement routes previously hid practice-style and forced Self-check off. They now share Self-check routing for filters, keyboard, layout and help. Placement labels its normal style Place on map; text games retain Type answers. Existing capital route IDs and storage keys are preserved.',
+   'Self-check adapters use country cards for forward unordered city-list recall, and stable individual city/capital targets for reverse recall and placement. New route/collection session keys isolate ratings; existing map-capital and extended-city Self-check saves remain intact. Country-based placement framing and hidden markers prevent location leaks before rating. Switching style pauses normal-game timers.',
+   'DOM regression checks cover all four city games, both collections, persistent style, filters, hidden answers, correction colours/revision, score/reset isolation and saved Self-check placement reload. Existing city, capital recall, placement and Self-check checks are retained.'
+  ]},
   {version:39,label:'3.18',date:'2026-10-25',title:'Flags on the map, and clearer Self-check results',changes:[
    'Flags now offers two games: Flags on map shows a selectable map and flag together, while Flag → country keeps the location hidden until you answer or uncover it. Each game saves its own progress and time.',
    'Self-check maps show known answers in green and answers to learn in red. Changing your rating updates the map immediately, including country shapes, flags, capitals, cities, water features, small-country markers and island EEZ guides.',
