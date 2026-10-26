@@ -1,0 +1,39 @@
+Geominator capital pronunciation guides — 26 October 2026
+
+Each displayed IPA guide links to its source. Language and source are shown in its tooltip.
+English forms are preferred. Some entries use an explicitly labelled local-language variant.
+Compound English names combine dictionary pronunciations of their component words; these
+are identified in the source data. Approximate editorial guides for Alofi and Avarua are
+marked with ≈ and are not represented as verified dictionary pronunciations.
+
+Wiktionary and Wikipedia contributors
+Per-entry article links are retained in pronunciations.js and its source JSON.
+IPA excerpts and adaptations are shared under CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes: one pronunciation selected, HTML removed, selected compound names assembled,
+and metadata added. The share-alike licence applies to these data, not unrelated site code.
+
+ipa-dict / CMUdict
+https://github.com/open-dict-data/ipa-dict
+US English data from ipa-dict, based on cmudict-ipa with syllabify stress markers.
+Original sources and authors: https://github.com/open-dict-data/ipa-dict#credits
+MIT License — Copyright (c) 2016 dohliam.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies
+or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+Selected pronunciation references: Cambridge Dictionary (Dodoma, Lobamba and Tarawa),
+© Cambridge University Press; Collins English Dictionary (Maseru), © HarperCollins.
+Only the individual phonetic forms are referenced; dictionary articles are not reproduced.
+
+Full editorial records: scripts/capital-pronunciation-data.json in the Site source.

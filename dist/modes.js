@@ -261,9 +261,9 @@
   el('capital-uncover').textContent=extended?'Uncover city':multiple?'Uncover capitals':'Uncover capital';
   el('capital-partial').hidden=!selectedCountry||!!answer||!multiple;
   el('capital-found-count').textContent=selectedCountry?found.length+' / '+selectedCountry.capitals.length+' capitals found · Any order':'';
-  el('capital-found-list').replaceChildren();for(const cap of found){const li=document.createElement('li');li.textContent='✓ '+cap.name;el('capital-found-list').append(li);}
+  el('capital-found-list').replaceChildren();for(const cap of found){const li=document.createElement('li');GeominatorPronunciation.render(li,[cap.name],{prefix:'✓ '});el('capital-found-list').append(li);}
   el('capital-uncover').hidden=!selectedCountry||!!answer;el('capital-unguess').hidden=!answer;el('capital-revealed').hidden=!answer;
-  if(answer){el('capital-answer').textContent=selectedCountry.capitals.map(c=>c.name).join(' · ');el('capital-note').textContent=selectedCountry.note||'';}
+  GeominatorPronunciation.render(el('capital-answer'),answer?selectedCountry.capitals.map(c=>c.name):[]);if(answer)el('capital-note').textContent=selectedCountry.note||'';
   const points=Object.values(capitalGame.answers).filter(x=>x==='correct').length;
   el('capital-score').replaceChildren(document.createTextNode(points+' '));const total=document.createElement('span');total.textContent='/ '+capitalCatalog().length;el('capital-score').append(total);
   el('capital-progress-note').textContent=`${completed} ${extended?'cities':'countries'} completed · ${completed-points} uncovered`;

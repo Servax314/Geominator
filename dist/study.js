@@ -9,7 +9,7 @@
  function persist(){try{localStorage.setItem(KEY,JSON.stringify({selection,enabledCategories:[...enabled]}));}catch{}}
  function information(c){
   el('study-information').replaceChildren();el('study-details').hidden=!c;el('study-empty').hidden=!!c;el('study-name').textContent=c?.name||'';el('study-flag').hidden=!c?.capitals;el('study-note').textContent='';if(!c)return;
-  if(c.capitals){el('study-flag').textContent=c.flag;el('study-flag').setAttribute('aria-label',c.name+' flag');el('study-kind').textContent=c.region;const heading=document.createElement('p');heading.className='eyebrow';heading.textContent=c.capitals.length>1?'CAPITALS':'CAPITAL';const list=document.createElement('ul');list.className='correction-list';for(const cap of c.capitals){const li=document.createElement('li');li.textContent=cap.name;list.append(li);}el('study-information').append(heading,list);el('study-note').textContent=c.note||'';}
+  if(c.capitals){el('study-flag').textContent=c.flag;el('study-flag').setAttribute('aria-label',c.name+' flag');el('study-kind').textContent=c.region;const heading=document.createElement('p');heading.className='eyebrow';heading.textContent=c.capitals.length>1?'CAPITALS':'CAPITAL';const list=document.createElement('ul');list.className='correction-list';for(const cap of c.capitals){const li=document.createElement('li');GeominatorPronunciation.render(li,[cap.name]);list.append(li);}el('study-information').append(heading,list);el('study-note').textContent=c.note||'';}
   else{el('study-kind').textContent=(c.categories||[c.category]).map(t=>kinds[t]).join(' · ');el('study-note').textContent=c.outlineNote||'';}
  }
  function createMap(d){

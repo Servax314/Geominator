@@ -2,6 +2,15 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:41,label:'3.20',date:'2026-10-26',title:'Capital names, with pronunciation guides',changes:[
+   'Capital names now include a small IPA pronunciation guide underneath when shown as a question or revealed answer, in both normal games and Self-check.',
+   'Countries with multiple capitals show a separate guide for each name, including partial correct answers. Study also includes the guides. Hidden answers stay hidden until guessed, uncovered or self-rated.',
+   'Each guide links to its source. Tooltips identify the language or pronunciation variant; approximate guides are marked ≈.'
+  ],developerNotes:[
+   'Added a synchronous shared pronunciation renderer and 206 capital guides with per-entry language, provenance and approximation flags. English dictionary forms are preferred, with labelled local forms for some names and dictionary-component compounds. Alofi and Avarua use explicitly marked editorial approximations. Attribution is bundled in pronunciation-sources.txt.',
+   'Integrated per-name guide pairs into map-name answers, partial capital sets, both recall directions, placement prompts, Self-check question/reveal adapters and Study. Guide nodes are cleared when the question changes and are never rendered for a hidden capital answer. Country-only prompts and answers do not acquire an accidental capital hint.',
+   'DOM checks cover all 206 entries and every Cities game/play style, multi-capital lists, Study, source links, dynamic clearing and answer/location secrecy. Existing scoring and saved IDs are unchanged. Browser visual verification remains unavailable.'
+  ]},
   {version:40,label:'3.19',date:'2026-10-26',title:'Cities, with a play style for every game',changes:[
    'Capitals mode is now Cities. Capitals only and Capitals + major cities remain available in all four games.',
    'Country → capital/cities, Capital/City → country, and Place capitals/city now support Self-check alongside their normal play style. Your selected style stays active when switching city games or collections.',

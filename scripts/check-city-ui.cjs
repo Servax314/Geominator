@@ -19,7 +19,7 @@ if(process.argv.includes('--selfcheck-resume')){
  storage.set('geominator-games-v1',JSON.stringify({game:'placement',cityCollection:'extended'}));
  storage.set('geominator-selfcheck-v1',JSON.stringify({active:true,games:{'placement-cities':{selected:istanbul.id,answers:{[istanbul.id]:'no'},elapsedMs:2500}}}));
 }
-for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
 const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}}),run=code=>vm.runInContext(code,context);
 (async()=>{
  await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[]);
