@@ -34,19 +34,25 @@ All time used for scheduling is server time. A second device fetches the current
 
 ## Scheduling and grading
 
-Use pinned `ts-fsrs` 5.4.2 with untouched defaults, including the default short-term learning steps. Only Again and Good are submitted. Personal parameter fitting is not implemented.
+Use pinned `ts-fsrs` 5.4.2 with untouched defaults, including the default short-term learning steps. All four FSRS ratings are submitted; the server derives ratings from recall evidence. Personal parameter fitting is not implemented.
 
-- Incorrect, incomplete, or revealed answer: Again.
-- Correct without hints: Good.
+- Incorrect, incomplete, hinted, or typed-uncovered answer: Again. A failed guess keeps the question open; its evidence remains a failure even if a later guess succeeds. Successful recall after an error is not mislabelled Hard.
+- Correct without hints or failed guesses: Easy for a fast response, Good for a steady response, Hard after hesitation. The product time budget is 6 seconds per expected typed answer plus 0.1 second per letter, or 10 seconds for placement. Easy is within that budget; Hard is above three times it. Hidden-tab time is excluded. These are initial application heuristics, not FSRS formulas or fitted personal parameters. Missing legacy timing remains Good.
 - Opening a pronunciation source during a question is recorded as a hint. A hint always forces Again; the separate recalled flag can still record a correct aided response.
-- Self-check records the user's explicit assessment.
+- Self-check first reveals without grading, then asks Pass/Fail. Its clock stops at Reveal, so inspection time does not distort the rating. Pass uses the time bands above with a 5-second Easy budget; Fail is Again. Hints opened before revealing remain recorded. Free practice uses the same Reveal/Pass/Fail flow and its existing local classification correction.
 - Typed scheduled reviews accept canonical English names, ignoring case, accents and punctuation. Conservative Damerau-Levenshtein typos are accepted (one edit for 5–8 letters; two for longer names). Known alternative spellings and exact names of another real answer are rejected. Four-letter names allow an adjacent letter swap; other short-name errors require an exact match. This policy is specific to scheduled reviews; existing free-practice alias handling is retained.
-- Placement reviews use a visible 100 km tolerance for Good, otherwise Again; exact distance is retained. Normal practice keeps its existing distance score.
+- Placement reviews use a visible 100 km correctness tolerance, with time-based ratings for first-pass success; exact distance is retained. Normal practice keeps its existing distance score.
 
 New sessions offer 20 items at a time, without imposing a daily cap. New items are interleaved across eligible challenge types and spread across countries before sibling facts are repeated. Due items are ordered by their server due time. Country filters use union within a selected group and intersection across continent/category groups. Water has no artificial country/continent membership and is excluded by active country filters.
 
 ## Initial release scope
 
-Review today is the account-backed learning workflow. Existing free practice and old scores remain device-local; old completion totals are not invented into review attempts or assigned fabricated review dates. Users start/enrol new review items explicitly. A review cannot advance while a save is unconfirmed. An in-page pending retry is retained only in memory; there is no persistent offline queue, background offline review, or conflict merge.
+Review today is the account-backed learning workflow. Existing free practice and old scores remain device-local; old completion totals are not invented into review attempts or assigned fabricated review dates. Users start/enrol new review items explicitly. Results render immediately, and online users may advance while saves run in the background. A bounded in-memory queue retains immutable payloads and attempt IDs, and serialises writes. A known failure or offline connection pauses advancement; the user can retry uncertain submissions without double scheduling. A browser warning protects unsaved work on navigation; it is not a persistent offline queue. Keep the page open until all saves are acknowledged. Later acknowledgements cannot repaint another question. New sessions and preference changes wait for pending review saves; no conflict merge is implemented.
 
 History can be paged without losing attempts that share a timestamp. Resetting a free-practice game does not erase learning history or schedules.
+
+## Self-check corrections
+
+A change of Pass/Fail appends an audit attempt containing `correctionOf`, pointing to the original review UUID. It recomputes FSRS from that review's immutable `before_json` at the original recall time, rather than treating the change as another repetition. The current schedule receives a new optimistic version; evidence keeps the original duration while its aggregate contribution is zero. History shows the original decision and every correction. Only the latest review can be corrected; a subsequent actual review or a stale device version rejects the correction. Every source/history/state read and conditional write is scoped to the authenticated owner, and correction retries are payload-hashed and idempotent.
+
+Review collection preferences now use `collections: ['capitals', 'extended']` or null for all. A legacy `collection` string is accepted and normalised. Extended is a superset; choosing both creates a union with no duplicate item IDs. Game selections are independent and multi-select.

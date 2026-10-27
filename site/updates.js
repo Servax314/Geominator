@@ -2,6 +2,16 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:43,label:'3.22',date:'2026-10-27',title:'Smoother reviews, more flexible practice',changes:[
+   'See your result and move to the next question immediately while reviews save in the background. A visible status reports pending saves and connection problems.',
+   'Combine several games and city collections with selectable buttons. Overlapping collections keep one schedule for each question.',
+   'Try again after a wrong guess, or uncover when ready. Each guess and its timing are retained. Reviews now use all four FSRS ratings: Again, Hard, Good and Easy, with response time informing successful recall.',
+   'Self-check now starts with Reveal, followed by Pass and Fail. Change the classification before moving on, including after a scheduled review has saved. Revealing for comparison does not itself count as a failure.'
+  ],developerNotes:[
+   'Background saves use immutable per-attempt payloads in a bounded, in-memory queue. Sequential acknowledgements cannot repaint later prompts. Uncertain retries reuse the same identifier. Known failures pause advancement; leaving with pending work triggers a browser warning. No persistent offline review queue or conflict merging was added.',
+   'Server-derived recall-v2 grading retains all guesses and elapsed times. A failed guess, hint or typed uncover forces Again even after eventual success, following FSRS recall semantics. Unaided success uses task-scaled response-time heuristics for Hard/Good/Easy; these thresholds are application policy, not FSRS equations. Hidden-tab time and Self-check answer-inspection time are excluded. Default ts-fsrs parameters are unchanged.',
+   'Self-check corrections append an ownership-scoped, idempotent audit record and atomically replace the current schedule using the original pre-review card and recall timestamp. Optimistic locking rejects stale corrections or changes after a later review. Corrections do not add an FSRS repetition or double-count duration. Old attempts and stable item IDs remain intact.'
+  ]},
   {version:42,label:'3.21',date:'2026-10-27',title:'Your reviews, across devices',changes:[
    'Select several continent or category rows at once. Items can match any selected row within a group; continent and category groups still combine.',
    'Sign in with ChatGPT and open Review today for account-backed spaced repetition. Due reviews and new items use one consistent screen across countries, shapes, neighbours, flags, cities and water.',

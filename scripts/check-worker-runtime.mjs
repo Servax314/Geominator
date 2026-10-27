@@ -21,6 +21,12 @@ try{
  response=await post();assert.equal(response.status,200);assert.equal((await response.json()).duplicate,true);
  response=await mf.dispatchFetch(origin+'/api/reviews',{headers});const state=await response.json();assert.equal(state.states.length,1);assert.equal(state.states[0].version,1);
  response=await mf.dispatchFetch(origin+'/api/reviews/history',{headers:{'oai-authenticated-user-id':'test_bob','oai-authenticated-user-email':'bob@example.test'}});assert.equal((await response.json()).attempts.length,0);
+ const selfItem=JSON.parse(fs.readFileSync('site/review-catalog.json','utf8')).items.find(i=>i.challenge==='flag-map'&&i.countryId==='FRA'),selfBody={attemptId:'22222222-2222-4222-8222-222222222222',itemId:selfItem.id,expectedVersion:0,style:'selfcheck',recalled:false,durationMs:1000};
+ response=await mf.dispatchFetch(origin+'/api/reviews',{method:'POST',headers:{...headers,'Content-Type':'application/json',Origin:origin},body:JSON.stringify(selfBody)});assert.equal(response.status,200);assert.equal((await response.json()).rating,'Again');
+ const correction={attemptId:'33333333-3333-4333-8333-333333333333',reviewAttemptId:selfBody.attemptId,expectedVersion:1,recalled:true};
+ const correct=()=>mf.dispatchFetch(origin+'/api/reviews/correction',{method:'POST',headers:{...headers,'Content-Type':'application/json',Origin:origin},body:JSON.stringify(correction)});
+ response=await correct();assert.equal(response.status,200,await response.clone().text());assert.equal((await response.json()).rating,'Easy');response=await correct();assert.equal((await response.json()).duplicate,true);
+ response=await mf.dispatchFetch(origin+'/api/reviews',{headers});const corrected=(await response.json()).states.find(s=>s.itemId===selfItem.id);assert.equal(corrected.version,2);assert.equal(corrected.card.reps,1);
  response=await mf.dispatchFetch(origin+'/');assert.equal(response.status,200);assert.match(await response.text(),/mode-review/);for(const asset of ['/filters.js','/reviews.js','/review-core.js','/review-catalog.json']){const assetResponse=await mf.dispatchFetch(origin+asset);assert.equal(assetResponse.status,200,asset);}
  console.log('Built Worker runtime passed: public page, optional sign-in identity, anonymous API rejection, origin/CSRF enforcement, real D1 migrations, atomic FSRS save, replay deduplication, persisted state and separate user history.');
 }finally{await mf.dispose();}

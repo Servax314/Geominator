@@ -12,21 +12,31 @@
   const limit=canonical.length<5?(shortSwap?1:0):canonical.length<9?1:2;
   const close=limit>0&&Math.abs(value.length-canonical.length)<=limit&&distance(value,canonical)<=limit;return {correct:close,typo:close,name:answer.name};
  }
+ // These are product grading heuristics, not FSRS equations. FSRS receives only the rating.
+ function timing(item,style){
+  const easyMs=style==='selfcheck'?5000:item.challenge==='city-location'?10000:item.answers.reduce((sum,a)=>sum+6000+100*normalize(a.name).length,0);
+  return {easyMs,hardMs:easyMs*3};
+ }
  function judge(item,payload,allNames=[]){
-  if(payload.revealed)return {recalled:false,rating:'Again',typos:[]};
-  if(payload.style==='selfcheck')return {recalled:payload.recalled===true,rating:payload.recalled===true&&!payload.hintUsed?'Good':'Again',typos:[]};
-  if(item.challenge==='city-location'){
-   const a=payload.point,b=item.point;if(!Array.isArray(a)||a.length!==2||!a.every(Number.isFinite)||Math.abs(a[0])>180||Math.abs(a[1])>90)return {recalled:false,rating:'Again',typos:[]};
-   const rad=Math.PI/180,h=Math.sin((b[1]-a[1])*rad/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin((b[0]-a[0])*rad/2)**2,km=6371.0088*2*Math.asin(Math.sqrt(Math.min(1,h)));
-   return {recalled:km<=100,rating:km<=100&&!payload.hintUsed?'Good':'Again',distanceKm:km,typos:[]};
-  }
-  const found=new Set(),typos=[];let wrong=false;
-  for(const text of payload.answers||[]){const matches=item.answers.map((answer,i)=>({...match(text,answer,allNames),i})).filter(x=>x.correct);const result=matches.find(x=>!found.has(x.i));if(!result){wrong=true;continue;}found.add(result.i);if(result.typo)typos.push({typed:text,accepted:item.answers[result.i].name});}
-  const recalled=!wrong&&found.size===item.answers.length;return {recalled,rating:recalled&&!payload.hintUsed?'Good':'Again',typos,found:found.size};
+  const found=new Set(),typos=[];let wrong=false,distanceKm=null,recalled=false;
+  const location=point=>{if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return Infinity;const b=item.point,rad=Math.PI/180,h=Math.sin((b[1]-point[1])*rad/2)**2+Math.cos(point[1]*rad)*Math.cos(b[1]*rad)*Math.sin((b[0]-point[0])*rad/2)**2;return 6371.0088*2*Math.asin(Math.sqrt(Math.min(1,h)));};
+  function accept(text,target){const matches=item.answers.map((answer,i)=>({...match(text,answer,allNames),i})).filter(x=>x.correct);return matches.find(x=>!target.has(x.i));}
+  if(payload.style==='selfcheck')recalled=payload.recalled===true;
+  else if(item.challenge==='city-location'){distanceKm=location(payload.point);recalled=distanceKm<=100;}
+  else {for(const text of payload.answers||[]){const result=accept(text,found);if(!result){wrong=true;continue;}found.add(result.i);if(result.typo)typos.push({typed:text,accepted:item.answers[result.i].name});}recalled=!wrong&&found.size===item.answers.length;}
+  let incorrectGuesses=0;const seen=new Set();
+  for(const guess of payload.guesses||[]){if(item.challenge==='city-location'){if(location(guess.point)>100)incorrectGuesses++;}else{const matched=accept(guess.answer,seen);if(matched)seen.add(matched.i);else incorrectGuesses++;}}
+  const limits=timing(item,payload.style),duration=payload.durationMs||0;let rating='Good',reason='Recalled without help';
+  if(payload.revealed||payload.hintUsed||!recalled||incorrectGuesses){rating='Again';reason=payload.revealed?'Answer uncovered':payload.hintUsed?'Hint used':incorrectGuesses?'An earlier guess was incorrect':'Not recalled';}
+  else if(payload.style==='selfcheck'&&payload.selfRating){rating=payload.selfRating;reason='Self-assessed recall';}
+  else if(duration>limits.hardMs){rating='Hard';reason='Recalled with hesitation';}
+  else if(duration>0&&duration<=limits.easyMs){rating='Easy';reason='Fast, unaided recall';}
+  if(payload.revealed)recalled=false;
+  return {recalled,rating,reason,typos,found:found.size,distanceKm:Number.isFinite(distanceKm)?distanceKm:null,guesses:(payload.guesses||[]).length,incorrectGuesses};
  }
  function filter(items,filters={}){
   const vals=x=>x==null?[]:Array.isArray(x)?x:[x];
-  return items.filter(item=>(!vals(filters.continent).length||vals(filters.continent).includes(item.region))&&(!vals(filters.category).length||vals(filters.category).some(c=>item.categories.includes(c)))&&(!vals(filters.challenges).length||vals(filters.challenges).includes(item.challenge))&&(filters.collection!=='capitals'||!item.majorOnly));
+  return items.filter(item=>(!vals(filters.continent).length||vals(filters.continent).includes(item.region))&&(!vals(filters.category).length||vals(filters.category).some(c=>item.categories.includes(c)))&&(!vals(filters.challenges).length||vals(filters.challenges).includes(item.challenge))&&(!vals(filters.collections??filters.collection).length||vals(filters.collections??filters.collection).includes('extended')||!item.majorOnly));
  }
- const api={normalize,distance,match,judge,filter};if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorReviewCore=api;
+ const api={normalize,distance,match,judge,timing,filter};if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorReviewCore=api;
 })(typeof globalThis==='object'?globalThis:this);

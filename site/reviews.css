@@ -9,3 +9,6 @@
 
 #review-sidebar{display:flex;flex-direction:column;min-width:0}#review-sidebar>*{order:initial}#review-answer-card{min-height:0}
 @media(max-width:480px){.mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.mode-switch button{min-height:40px}}
+.review-options{border:0;padding:0;margin:18px 0}.review-options legend{font-size:12px;color:var(--muted);margin-bottom:8px}.review-chips{display:flex;gap:7px;flex-wrap:wrap}.review-chips button{font:inherit;font-size:12px;line-height:1.4;padding:9px 12px;background:#142a35;color:var(--text);border:1px solid #425865;border-radius:6px;cursor:pointer;min-height:40px}.review-chips button[aria-pressed=true]{background:#203f38;border-color:var(--green);color:var(--green)}.review-chips button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.review-grading-help{font-size:12px;line-height:1.6;color:var(--muted);margin:16px 0}.review-grading-help summary{cursor:pointer;color:var(--text)}.review-rating.hard{color:var(--gold)}#review-selfcheck{display:grid;grid-template-columns:1fr 1fr}#review-selfcheck[hidden]{display:none}#review-sync-status{overflow-wrap:anywhere}#review-resolve{margin-top:10px}
+
+.review-sync-panel{font-size:12px;line-height:1.5;padding:0 2px}.review-sync-panel p{margin:0 0 8px}#review-revise{margin:10px 0}#review-next{margin-top:0}
