@@ -2,16 +2,16 @@
 // This validates real D3/DOM interactions; it is not browser visual QA.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {parseHTML}=require('linkedom');const repo=require('node:path').resolve(__dirname,'..');
-const {window}=parseHTML(fs.readFileSync(repo+'/dist/index.html','utf8'));const {document}=window;
+const {window}=parseHTML(fs.readFileSync(repo+'/site/index.html','utf8'));const {document}=window;
 // Supply browser-only focus, storage and SVG zoom hooks; map geometry and DOM rendering use real D3.
 let active=document.body;Object.defineProperty(document,'activeElement',{get:()=>active});
 window.HTMLElement.prototype.focus=function(){active=this;};window.HTMLElement.prototype.select=function(){active=this;};
 Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return ((o)=>o?(o.getAttribute('value')??o.textContent):'')(Array.from(this.options).find(x=>x.hasAttribute('selected'))||this.options[0]);},set(value){for(const o of this.options){if((o.getAttribute('value')??o.textContent)===String(value))o.setAttribute('selected','');else o.removeAttribute('selected');}}});
 window.HTMLElement.prototype.showModal=function(){this.open=true;};window.HTMLElement.prototype.close=function(){this.open=false;};
 window.HTMLElement.prototype.scrollIntoView=function(){};window.HTMLElement.prototype.blur=function(){active=document.body;};
-const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/dist/'+url.split('?')[0],'utf8'))})});
+const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/site/'+url.split('?')[0],'utf8'))})});
 window.getComputedStyle=el=>({getPropertyValue:key=>el.style[key]||''});
-for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','filters.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(repo+'/site/'+name,'utf8'),context,{filename:name});
 const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}}),run=code=>vm.runInContext(code,context);
 (async()=>{
  await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[]);
@@ -40,7 +40,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  let selected=read().games.map.selected;assert.equal(run(`byId.get(${JSON.stringify(selected)}).properties.region`),'Europe');assert.equal(run(`categoryIds.get('landlocked').has(${JSON.stringify(selected)})`),true);
  assert.equal(el('shared-continent-card').parentNode,el('selfcheck-sidebar'));click('all-categories');assert.equal(run('randomCategory'),null);
  // Independent capital settings and water category intersection/empty handling.
- click('mode-capitals');modes.setFilter('continent','Oceania');assert.ok(el('selfcheck-visual-label').textContent.includes(require('../dist/countries.json').countries.find(f=>f.properties.id===read().games.capitals.selected).properties.name),'Country prompt remains with the map');
+ click('mode-capitals');modes.setFilter('continent','Oceania');assert.ok(el('selfcheck-visual-label').textContent.includes(require('../site/countries.json').countries.find(f=>f.properties.id===read().games.capitals.selected).properties.name),'Country prompt remains with the map');
  click('mode-water');assert.equal(document.querySelector('.water-categories').parentNode,el('selfcheck-sidebar'));
  const toggle=type=>document.querySelector('[data-water-category="'+type+'"]').onclick();for(const type of ['seas','straits','lakes','gulfs'])toggle(type);
  assert.ok(read().games.water.selected.startsWith('rivers-'));toggle('rivers');assert.equal(read().games.water.selected,null);assert.equal(el('selfcheck-rating').hidden,true);assert.match(el('selfcheck-empty').textContent,/No items/);click('water-all');assert.ok(read().games.water.selected);

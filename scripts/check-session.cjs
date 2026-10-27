@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const Session=require('../dist/session.js');
+const Session=require('../site/session.js');
 let now=1000;const s=new Session({},()=>now);
 assert.equal(s.elapsed(),0);assert.equal(s.startedAt,null);
 s.miss('FRA');now+=2000;s.miss('FRA');assert.equal(s.wrong.size,1);assert.equal(s.elapsed(),2000);

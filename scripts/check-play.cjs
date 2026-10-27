@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const CountrySession=require('../dist/session.js');
-const CountryCategories=require('../dist/categories.js');
-const GeominatorUpdates=require('../dist/updates.js');
+const CountrySession=require('../site/session.js');
+const CountryCategories=require('../site/categories.js');
+const GeominatorUpdates=require('../site/updates.js');
 
 // Exercise game transitions without a browser, with only presentation APIs stubbed.
 const elements=new Map(),listeners=new Map(),intervals=[],storage=new Map();
@@ -24,10 +24,11 @@ const context=vm.createContext({document,CountrySession,CountryCategories,Geomin
  crypto:{getRandomValues(array){array[0]=values.length?values.shift():next++;return array;}},
  fetch(){return new Promise(()=>{});}
 });
-const appSource=fs.readFileSync(require.resolve('../dist/app.js'),'utf8');
+const appSource=fs.readFileSync(require.resolve('../site/app.js'),'utf8');
+vm.runInContext(fs.readFileSync(require.resolve('../site/filters.js'),'utf8'),context);
 vm.runInContext(appSource,context);
 const run=source=>vm.runInContext(source,context);
-const catalog=JSON.parse(fs.readFileSync(require.resolve('../dist/countries.json'),'utf8')).countries;
+const catalog=JSON.parse(fs.readFileSync(require.resolve('../site/countries.json'),'utf8')).countries;
 context.catalog=catalog.map(country=>({...country,geometry:null}));
 run('countries=catalog;byId=new Map(countries.map(c=>[c.properties.id,c]));');
 run('clearSelection()');assert.equal(element('guess-form').hidden,true);assert.equal(element('quiz-input').disabled,true);

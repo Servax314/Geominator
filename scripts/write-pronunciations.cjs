@@ -32,5 +32,5 @@ const helper=String.raw`
  if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorPronunciation=api;
 })(typeof globalThis==='object'?globalThis:this);
 `;
-fs.writeFileSync(root+'/dist/pronunciations.js',header+'(function(root){\n "use strict";\n const entries='+JSON.stringify(data.entries)+';\n'+helper);
+fs.writeFileSync(root+'/site/pronunciations.js',header+'(function(root){\n "use strict";\n const entries='+JSON.stringify(data.entries)+';\n'+helper);
 console.log('Wrote '+Object.keys(data.entries).length+' capital pronunciation guides.');

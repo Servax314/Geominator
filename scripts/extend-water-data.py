@@ -2,7 +2,7 @@
 import json,re,hashlib,unicodedata,argparse
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('lakes');p.add_argument('marine');args=p.parse_args()
-data=json.loads(Path('dist/water-data.json').read_text());lakes=json.load(open(args.lakes))['features'];marine=json.load(open(args.marine))['features']
+data=json.loads(Path('site/water-data.json').read_text());lakes=json.load(open(args.lakes))['features'];marine=json.load(open(args.marine))['features']
 def slug(s):return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
 def rounded(v):return [rounded(x) for x in v] if isinstance(v,list) else round(v,5) if isinstance(v,float) else v
 features=[f for f in data['features'] if f['properties']['category'] not in ['lakes','gulfs']]
@@ -36,4 +36,4 @@ for name in names:
  f=matches[0];p=f['properties'];aliases=[name,p['name'],p.get('name_fr')];aliases=[a for a in aliases if a];aliases.append(re.sub('^Gulf of ','',name))
  features.append({'type':'Feature','properties':{'id':'gulfs-'+slug(name),'name':name,'aliases':list(dict.fromkeys(aliases)),'category':'gulfs','source':'Natural Earth marine areas','wikidata':p.get('wikidataid')},'geometry':{'type':f['geometry']['type'],'coordinates':rounded(f['geometry']['coordinates'])}})
 data['features']=features;data['source']['lakes']={'url':'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson','sha256':hashlib.sha256(Path(args.lakes).read_bytes()).hexdigest(),'retrieved':'2026-10-14'};data['source']['extensions']={'retrieved':'2026-10-14','marine_sha256':hashlib.sha256(Path(args.marine).read_bytes()).hexdigest(),'policy':'Reviewed selection of major natural lakes and gulfs. Caspian belongs to both seas and lakes, sharing one question. North and South Aral basins share one Aral Sea question. Lake extents are generalized source snapshots, not current shoreline surveys.'}
-Path('dist/water-data.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n');print(len(features),'unique features; lakes',1+len(chosen),'gulfs',len(names))
+Path('site/water-data.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n');print(len(features),'unique features; lakes',1+len(chosen),'gulfs',len(names))

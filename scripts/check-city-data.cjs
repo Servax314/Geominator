@@ -1,5 +1,5 @@
-const assert=require('node:assert/strict'),core=require('../dist/game-core.js'),data=require('../dist/city-data.json');
-const countries=core.makeCatalog(require('../dist/countries.json').countries,require('../dist/mode-data.json'));
+const assert=require('node:assert/strict'),core=require('../site/game-core.js'),data=require('../site/city-data.json');
+const countries=core.makeCatalog(require('../site/countries.json').countries,require('../site/mode-data.json'));
 assert.equal(countries.length,200);assert.equal(data.source.minimumPopulation,1e6);assert.equal(data.cities.length,392);
 const ids=new Set();for(const city of data.cities){assert.ok(!ids.has(city.id));ids.add(city.id);assert.ok(countries.some(c=>c.id===city.countryId));assert.ok(city.populationEstimate>=1e6);assert.ok(city.point.length===2&&city.point.every(Number.isFinite));assert.ok(Math.abs(city.point[0])<=180&&Math.abs(city.point[1])<=90);}
 for(const name of ['Istanbul','Abidjan','New York City','San Francisco','Los Angeles','Hong Kong','San Juan'])assert.ok(data.cities.some(c=>c.name===name),name+' included');

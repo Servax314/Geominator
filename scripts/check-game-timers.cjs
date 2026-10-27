@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),{GameTimer,BorderGame,ShapeGame,CapitalGame,WaterGame}=require('../dist/game-core.js');
+const assert=require('node:assert/strict'),{GameTimer,BorderGame,ShapeGame,CapitalGame,WaterGame}=require('../site/game-core.js');
 let time=10000;const now=()=>time;
 const catalog=[{id:'A',name:'Alpha',aliases:['Alfa'],borders:['B'],capitals:[{name:'A City',aliases:['A City']}]},{id:'B',name:'Beta',aliases:[],borders:['A'],capitals:[{name:'B City',aliases:['B City']}]}];
 const timer=new GameTimer({},now);assert.equal(timer.elapsed(),0);assert.equal(timer.startedAt,null);timer.start();time+=2500;assert.equal(timer.elapsed(),2500);timer.start();assert.equal(timer.elapsed(),2500);

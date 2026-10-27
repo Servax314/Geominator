@@ -4,7 +4,7 @@ Keep challenge IDs, aliases, category membership and saved sessions unchanged.
 import hashlib,json,pathlib,sys
 root=pathlib.Path(__file__).resolve().parents[1]
 ne_path=pathlib.Path(sys.argv[1]);gb_dir=pathlib.Path(sys.argv[2])
-world=json.loads((root/'dist/countries.json').read_text())
+world=json.loads((root/'site/countries.json').read_text())
 ne={f['properties']['ADM0_A3']:f for f in json.loads(ne_path.read_text())['features']}
 reviewed={'VAT','MCO','SMR','AND','LIE','NRU','SGP'}
 def rounded(x):
@@ -27,7 +27,7 @@ for f in world['countries']:
  source['vertices']=vertices(f['geometry']);sources[id]=source
  # The old Monaco locator was outside the detailed land boundary.
  if id=='MCO':p['point']=[7.4246,43.7384]
-(root/'dist/countries.json').write_text(json.dumps(world,separators=(',',':')))
+(root/'site/countries.json').write_text(json.dumps(world,separators=(',',':')))
 manifest={'accessed':'2026-10-19','modifications':'Small-country land geometry replaced, coordinates rounded to six decimals, no simplification. Monaco locator corrected to its land area. Country IDs and answer metadata retained.','countries':sources}
-(root/'dist/country-detail-sources.json').write_text(json.dumps(manifest,indent=2)+'\n')
+(root/'site/country-detail-sources.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print('Updated',len(sources),'small-country geometries.')

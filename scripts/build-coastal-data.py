@@ -1,7 +1,7 @@
 """Reviewed coastal neighbours; each distinct named body is a separate answer."""
 import json,argparse,hashlib
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('marine');args=p.parse_args();marine=json.load(open(args.marine))['features'];water=json.loads(Path('dist/water-data.json').read_text())['features'];world=json.loads(Path('dist/countries.json').read_text())['countries']
+p=argparse.ArgumentParser();p.add_argument('marine');args=p.parse_args();marine=json.load(open(args.marine))['features'];water=json.loads(Path('site/water-data.json').read_text())['features'];world=json.loads(Path('site/countries.json').read_text())['countries']
 ids={f['properties']['id'] for f in world};countries={i:{'coastalWaters':[]} for i in sorted(ids)};allwater={f['properties']['name']:f['properties']['id'] for f in water}
 def body(name,cs):
  id=allwater.get(name,'oceans-'+name.lower().replace(' ','-'))
@@ -52,7 +52,7 @@ for name,cs,point in [('Bay of Bengal','IND BGD LKA MMR',[87,15]),('Bay of Bisca
 allowed={f['properties']['id'] for f in water if f['properties']['category']=='seas' and not any(kind in f['properties']['name'].lower() for kind in ['gulf','bay','channel','strait'])}
 for c in countries.values():c['coastalWaters']=[i for i in c['coastalWaters'] if i.startswith('oceans-') or i in allowed]
 # Remaining tiny island catalog members use their surrounding basin.
-coastal_missing=[f['properties']['id'] for f in world if not countries[f['properties']['id']]['coastalWaters'] and not json.loads(Path('dist/mode-data.json').read_text())['countries'][f['properties']['id']]['borders']]
+coastal_missing=[f['properties']['id'] for f in world if not countries[f['properties']['id']]['coastalWaters'] and not json.loads(Path('site/mode-data.json').read_text())['countries'][f['properties']['id']]['borders']]
 if coastal_missing:raise ValueError('Uncovered island questions: '+str(coastal_missing))
 oceans=[]
 for name,parts,point in [('Atlantic Ocean',['North Atlantic Ocean','South Atlantic Ocean'],[-30,0]),('Pacific Ocean',['North Pacific Ocean','South Pacific Ocean'],[-145,0]),('Indian Ocean',['Indian Ocean'],[75,-15]),('Arctic Ocean',['Arctic Ocean'],[0,85]),('Southern Ocean',['Southern Ocean'],[0,-70])]:
@@ -63,4 +63,4 @@ for name,parts,point in [('Atlantic Ocean',['North Atlantic Ocean','South Atlant
  if not polygons:raise ValueError(name)
  id='oceans-'+name.lower().replace(' ','-');oceans.append({'type':'Feature','properties':{'id':id,'name':name,'category':'oceans','aliases':[name,name.replace(' Ocean',''),{'Atlantic Ocean':'océan Atlantique','Pacific Ocean':'océan Pacifique','Indian Ocean':'océan Indien','Arctic Ocean':'océan Arctique','Southern Ocean':'océan Austral'}[name]],'point':point},'geometry':{'type':'MultiPolygon','coordinates':polygons}})
 source={'retrieved':'2026-10-17','geometry':'Natural Earth 10m marine areas (public domain)','marine_sha256':hashlib.sha256(Path(args.marine).read_bytes()).hexdigest(),'references':['https://www.naturalearthdata.com/downloads/10m-physical-vectors/','https://www.cia.gov/the-world-factbook/about/archives/2021/','https://marineregions.org/gazetteer.php?id=2356&p=details','https://www.mfa.gov.tr/site_media/html/maritime_delimitation.pdf'],'policy':'Reviewed main-country and main-archipelago coastlines. Distant overseas dependencies do not add coastal answers. Only seas and oceans count; gulfs, bays, channels and straits are excluded. Oceans count as broad coastal basins, including marginal seas. Each named sea is a separate answer. Containing basins never grant credit for their subdivisions; only names of the same feature share a point. These are geographical coastal neighbours, not maritime boundaries or countries across the sea.'}
-Path('dist/coastal-data.json').write_text(json.dumps({'source':source,'countries':countries,'oceans':oceans,'additionalWaters':additional},ensure_ascii=False,separators=(',',':'))+'\n');print('Coastal data: 200 countries,',sum(bool(c['coastalWaters']) for c in countries.values()),'with water answers')
+Path('site/coastal-data.json').write_text(json.dumps({'source':source,'countries':countries,'oceans':oceans,'additionalWaters':additional},ensure_ascii=False,separators=(',',':'))+'\n');print('Coastal data: 200 countries,',sum(bool(c['coastalWaters']) for c in countries.values()),'with water answers')

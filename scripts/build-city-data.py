@@ -5,7 +5,7 @@ All current capitals are added at runtime using their existing stable IDs and co
 import hashlib,json,math,pathlib,sys,unicodedata
 root=pathlib.Path(__file__).resolve().parents[1]
 raw=pathlib.Path(sys.argv[1]).read_bytes();source=json.loads(raw)
-metadata=json.loads((root/'dist/mode-data.json').read_text())['countries']
+metadata=json.loads((root/'site/mode-data.json').read_text())['countries']
 threshold=1000000
 norm=lambda s: ''.join(c for c in unicodedata.normalize('NFKD',s.lower()) if c.isascii() and c.isalnum())
 def distance(a,b):
@@ -28,5 +28,5 @@ for f in source['features']:
 rows.sort(key=lambda c:(c['countryId'],c['name']))
 assert len({c['id'] for c in rows})==len(rows)
 result={'source':{'url':'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/','download':'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson','sha256':hashlib.sha256(raw).hexdigest(),'retrieved':'2026-10-24','license':'Public domain','policy':'All existing capitals, plus Natural Earth populated places with POP_MAX >= 1,000,000, within the existing 200-country catalog. POP_MAX is a source metropolitan estimate, not a current census. Capital duplicates matched within 25 km or by name. No discretionary size exceptions.','minimumPopulation':threshold,'countryMappings':{'HKG':'CHN','PRI':'USA'},'excludedSourceRecords':[{'id':'ne:1159148899','reason':'Suspect Vila Velha Amapá record repeats the Espírito Santo metropolitan population at a remote namesake location. Omitted pending source correction.','reference':'https://www.ibge.gov.br/biblioteca/visualizacao/dtb/amapa/oiapoque.pdf'}],'excludedOutsideCountryCatalog':skipped},'cities':rows}
-(root/'dist/city-data.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
+(root/'site/city-data.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(rows),'additional cities;',skipped,'outside country catalog')

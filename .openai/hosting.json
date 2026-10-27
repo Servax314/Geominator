@@ -1,6 +1,5 @@
 {
-  "static": {
-    "directory": "dist"
-  },
-  "project_id": "appgprj_6ac655f85034819190a0e74571cd5cda"
+  "project_id": "appgprj_6ac655f85034819190a0e74571cd5cda",
+  "d1": "DB",
+  "r2": null
 }

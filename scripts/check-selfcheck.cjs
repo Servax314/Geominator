@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),{SelfCheckGame}=require('../dist/game-core.js');
+const assert=require('node:assert/strict'),{SelfCheckGame}=require('../site/game-core.js');
 let now=1000;const catalog=[{id:'a'},{id:'b'},{id:'c'}],g=new SelfCheckGame(catalog,{},()=>now);
 assert.equal(g.next([catalog[1]],()=>0).id,'b');assert.equal(g.timer.startedAt,null);assert.equal(g.rate(true),true);now=2500;assert.equal(g.rate(false),false);assert.deepEqual(g.score(),{known:1,unknown:0,reviewed:1,total:3});assert.equal(g.revise(),true);assert.equal(g.score().unknown,1);
 assert.equal(g.next([catalog[1]],()=>0),undefined);assert.equal(g.selected,null);assert.equal(g.rate(true),false);assert.equal(g.next(catalog,()=>0).id,'a');assert.equal(g.rate(false),true);g.next(catalog,()=>0);assert.equal(g.selected,'c');assert.equal(g.rate(true),true);assert.equal(g.timer.startedAt,null);assert.equal(g.timer.elapsed(),1500);assert.equal(g.remaining().length,0);assert.deepEqual(g.score([catalog[1]]),{known:0,unknown:1,reviewed:1,total:1});

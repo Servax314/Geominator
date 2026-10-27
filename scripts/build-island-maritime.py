@@ -7,9 +7,9 @@ import argparse,hashlib,json
 from pathlib import Path
 from shapely.geometry import shape,Polygon,MultiPolygon,mapping
 from shapely import make_valid,union_all
-p=argparse.ArgumentParser();p.add_argument('raw');p.add_argument('selection');p.add_argument('--output',default='dist/island-maritime.json');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('raw');p.add_argument('selection');p.add_argument('--output',default='site/island-maritime.json');args=p.parse_args()
 raw=Path(args.raw).read_bytes();data=json.loads(raw);selection=json.loads(Path(args.selection).read_text());playable=set(selection['playable'])
-world=json.loads(Path('dist/countries.json').read_text());names={f['properties']['id']:f['properties']['name'] for f in world['countries']}
+world=json.loads(Path('site/countries.json').read_text());names={f['properties']['id']:f['properties']['name'] for f in world['countries']}
 def polygons(g):
  if g.geom_type=='Polygon':return [g]
  if hasattr(g,'geoms'):return [p for child in g.geoms for p in polygons(child)]

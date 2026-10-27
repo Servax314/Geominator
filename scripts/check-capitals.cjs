@@ -1,5 +1,5 @@
-const assert=require('node:assert/strict'),{CapitalGame,makeCatalog}=require('../dist/game-core.js');
-const catalog=makeCatalog(require('../dist/countries.json').countries,require('../dist/mode-data.json'));
+const assert=require('node:assert/strict'),{CapitalGame,makeCatalog}=require('../site/game-core.js');
+const catalog=makeCatalog(require('../site/countries.json').countries,require('../site/mode-data.json'));
 const multiple=catalog.filter(c=>c.capitals.length>1);
 function permutations(items){return items.length?items.flatMap((item,i)=>permutations(items.filter((_,j)=>j!==i)).map(rest=>[item,...rest])):[[]];}
 for(const c of multiple)for(const order of permutations(c.capitals)){

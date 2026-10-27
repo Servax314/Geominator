@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const d3=require('../dist/vendor/d3.min.js'),core=require('../dist/game-core.js'),data=require('../dist/water-data.json');
+const d3=require('../site/vendor/d3.min.js'),core=require('../site/game-core.js'),data=require('../site/water-data.json');
 const features=data.features,catalog=features.map(f=>f.properties),ids=new Set();
 assert.equal(catalog.length,224);assert.deepEqual(Object.fromEntries(['seas','rivers','straits','lakes','gulfs'].map(type=>[type,catalog.filter(c=>(c.categories||[c.category]).includes(type)).length])),{seas:71,rivers:48,straits:42,lakes:42,gulfs:22});
 for(const f of features){
@@ -21,7 +21,7 @@ assert.equal(restored.remaining().length,0);assert.deepEqual(restored.score(),{c
 const migrated=new core.WaterGame(catalog,{answers:{bogus:'correct','rivers-seine':'arbitrary'},selected:'bogus'});assert.deepEqual(migrated.score(),{correct:0,completed:0,total:224});assert.equal(migrated.selected,null);
 console.log('Water checks passed: 224 sourced features, finite sea/strait/river geometry, reviewed main-river selection, all aliases, retry/correct/uncover, one point per feature, restoration, filtering and full pool exhaustion.');
 
-const review=require('../dist/river-outline-review.json');assert.equal(review.rivers.length,48);
+const review=require('../site/river-outline-review.json');assert.equal(review.rivers.length,48);
 for(const entry of review.rivers){
  const f=features.find(f=>f.properties.id===entry.id);assert.deepEqual(f.properties.sourceRiverIds,entry.sourceRiverIds);
  const indexes=f.properties.lakeConnectorIndexes;assert.equal(new Set(indexes).size,indexes.length);assert.ok(indexes.every(i=>Number.isInteger(i)&&i>=0&&i<f.geometry.coordinates.length));

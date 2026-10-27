@@ -1,8 +1,8 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),d3=require('../dist/vendor/d3.min.js'),settings=require('../dist/map-settings.js');
-const data=require('../dist/island-maritime.json'),world=require('../dist/countries.json'),categories=require('../dist/categories.js');
+const assert=require('node:assert/strict'),fs=require('node:fs'),d3=require('../site/vendor/d3.min.js'),settings=require('../site/map-settings.js');
+const data=require('../site/island-maritime.json'),world=require('../site/countries.json'),categories=require('../site/categories.js');
 const ids=new Set(world.countries.map(f=>f.properties.id)),features=data.features;
 assert.equal(world.countries.length,200);assert.equal(new Set(features.map(f=>f.properties.id)).size,features.length);assert.equal(data.source.license,'CC BY 4.0');assert.match(data.source.rawSha256,/^[a-f0-9]{64}$/);
-assert.ok(fs.statSync(require.resolve('../dist/island-maritime.json')).size<500000,'Simplified layer stays small enough for mobile');
+assert.ok(fs.statSync(require.resolve('../site/island-maritime.json')).size<500000,'Simplified layer stays small enough for mobile');
 const orient=f=>{for(const polygon of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)if(d3.geoArea({type:'Polygon',coordinates:polygon})>2*Math.PI)polygon.forEach(ring=>ring.reverse());return f;};
 for(const f of features){
  const p=f.properties;assert.ok(!p.countryId||ids.has(p.countryId));assert.ok(p.territory&&p.kind&&p.mrgid);

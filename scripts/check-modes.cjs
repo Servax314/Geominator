@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {normalize,makeCatalog,BorderGame,CapitalGame}=require('../dist/game-core.js');
-const world=require('../dist/countries.json'),data=require('../dist/mode-data.json'),categories=require('../dist/categories.js');
+const {normalize,makeCatalog,BorderGame,CapitalGame}=require('../site/game-core.js');
+const world=require('../site/countries.json'),data=require('../site/mode-data.json'),categories=require('../site/categories.js');
 const catalog=makeCatalog(world.countries,data),byId=new Map(catalog.map(c=>[c.id,c]));
 assert.equal(catalog.length,200);
 for(const c of catalog){
@@ -40,7 +40,7 @@ capitals.select('GNQ');assert.equal(capitals.check('Malabo'),false);assert.equal
 capitals.select('GBR');capitals.reveal();assert.equal(capitals.check('London'),null);assert.equal(capitals.answers.GBR,'revealed');
 assert.deepEqual(new CapitalGame(catalog,JSON.parse(JSON.stringify(capitals.serialize()))).serialize(),capitals.serialize());
 for(const c of catalog)for(const cap of c.capitals)for(const alias of cap.aliases){const game=new CapitalGame(catalog);game.select(c.id);assert.equal(game.check(normalize(alias)),true,`${c.id}: ${alias}`);}
-const html=fs.readFileSync(require.resolve('../dist/index.html'),'utf8');assert.match(html,/id="border-map-card"[^>]*hidden/);assert.match(html,/id="border-correction"[^>]*hidden/);
+const html=fs.readFileSync(require.resolve('../site/index.html'),'utf8');assert.match(html,/id="border-map-card"[^>]*hidden/);assert.match(html,/id="border-correction"[^>]*hidden/);
 console.log('Modes checks passed: all 200 catalogs, symmetric borders, category consistency, duplicate-safe scoring, dynamic totals, islands, idempotent submission, save/restore, all capital aliases and separate completion.');
 
 assert.deepEqual(byId.get('LKA').borders,[],'Sri Lanka has no land neighbours');
@@ -68,7 +68,7 @@ console.log('Border completion and statistics passed: no repeats through all 159
 
 // Country shapes count one submitted answer per round, preserve aliases and exhaust the pool.
 {
- const {ShapeGame}=require('../dist/game-core.js');
+ const {ShapeGame}=require('../site/game-core.js');
  const shapes=new ShapeGame(catalog);shapes.start('FRA');shapes.start('DEU');assert.deepEqual(shapes.score(),{correct:0,rounds:0});
  assert.equal(shapes.submit('Germany'),true);assert.equal(shapes.submit('Germany'),null);assert.deepEqual(shapes.score(),{correct:1,rounds:1});
  shapes.start('FRA');assert.equal(shapes.submit('Brazil'),false);assert.deepEqual(shapes.score(),{correct:1,rounds:2});

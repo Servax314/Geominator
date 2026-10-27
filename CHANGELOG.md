@@ -2,6 +2,21 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.21 — 2026-10-27: Your reviews, across devices
+
+- Select several continent or category rows at once. Items can match any selected row within a group; continent and category groups still combine.
+- Sign in with ChatGPT and open Review today for account-backed spaced repetition. Due reviews and new items use one consistent screen across countries, shapes, neighbours, flags, cities and water.
+- Each challenge has its own learning schedule: recognising a flag with a map is separate from flag-only recall, and naming a city is separate from placing it. Collections and play styles do not duplicate the same question’s schedule.
+- Reviews use FSRS defaults with Again and Good. Scheduled typed reviews accept small typos but require the canonical English name. Wrong, incomplete, hinted or revealed answers count as Again. Placement reviews use a visible 100 km tolerance.
+- Review history, schedules and review preferences follow your signed-in account. Internet access and a confirmed save are required before advancing. Free practice and its existing scores remain on your device.
+
+Developer notes:
+
+- Migrated the existing static interface intact from dist/ to site/ and added the Sites Vinext/D1 server layer. Public assets are generated from site/ before builds; project identity and public access are preserved. Dispatch-owned sign-in is used without a custom auth stack.
+- Authenticated APIs scope every operation to the server-derived user ID, require same-origin JSON for writes, bound payloads, and disable private response caching. D1 transactional batches insert append-only attempt evidence and update the FSRS card using an optimistic version. Payload-hashed per-user attempt UUIDs make network retries idempotent. Timestamp/UUID cursors preserve complete history pagination.
+- Pinned ts-fsrs 5.4.2 with untouched defaults. The review registry has 3597 challenge IDs, frozen capital identities, definition hashes, raw evidence, hints/reveal flags, before/after memory state and algorithm version. New batches interleave skills and spread countries before sibling facts. Old local completion totals are not fabricated into review history.
+- Validated service logic with real SQLite, lost-response/offline/cross-device UI flows, multi-category unions, conservative typo and alternate-name rules, and built workerd runtime with actual D1 bindings, authenticated headers and CSRF checks. Browser visual and real hosted sign-in handoff verification remain unavailable.
+
 ## 3.20 — 2026-10-26: Capital names, with pronunciation guides
 
 - Capital names now include a small IPA pronunciation guide underneath when shown as a question or revealed answer, in both normal games and Self-check.

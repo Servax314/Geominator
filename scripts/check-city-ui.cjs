@@ -2,16 +2,16 @@
 // This validates real D3/DOM interactions; it is not browser visual QA.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {parseHTML}=require('linkedom');const repo=require('node:path').resolve(__dirname,'..');
-const {window}=parseHTML(fs.readFileSync(repo+'/dist/index.html','utf8'));const {document}=window;
+const {window}=parseHTML(fs.readFileSync(repo+'/site/index.html','utf8'));const {document}=window;
 // Supply browser-only focus, storage and SVG zoom hooks; map geometry and DOM rendering use real D3.
 let active=document.body;Object.defineProperty(document,'activeElement',{get:()=>active});
 window.HTMLElement.prototype.focus=function(){active=this;};window.HTMLElement.prototype.select=function(){active=this;};
 Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return ((o)=>o?(o.getAttribute('value')??o.textContent):'')(Array.from(this.options).find(x=>x.hasAttribute('selected'))||this.options[0]);},set(value){for(const o of this.options){if((o.getAttribute('value')??o.textContent)===String(value))o.setAttribute('selected','');else o.removeAttribute('selected');}}});
 window.HTMLElement.prototype.showModal=function(){this.open=true;};window.HTMLElement.prototype.close=function(){this.open=false;};
 window.HTMLElement.prototype.scrollIntoView=function(){};window.HTMLElement.prototype.blur=function(){active=document.body;};
-const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/dist/'+url.split('?')[0],'utf8'))})});
+const storage=new Map(),errors=[];const context=vm.createContext({window,document,console:{log:console.log,error:error=>errors.push(error)},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},navigator:{maxTouchPoints:0},SVGElement:window.SVGElement,Element:window.Element,performance,crypto:require('node:crypto').webcrypto,Uint32Array,Event:window.Event,AbortController,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(repo+'/site/'+url.split('?')[0],'utf8'))})});
 window.getComputedStyle=el=>({getPropertyValue:key=>el.style[key]||''});
-const cityRows=require('../dist/city-data.json').cities,sf=cityRows.find(c=>c.name==='San Francisco'&&c.countryId==='USA'),ny=cityRows.find(c=>c.name==='New York City'),istanbul=cityRows.find(c=>c.name==='Istanbul');
+const cityRows=require('../site/city-data.json').cities,sf=cityRows.find(c=>c.name==='San Francisco'&&c.countryId==='USA'),ny=cityRows.find(c=>c.name==='New York City'),istanbul=cityRows.find(c=>c.name==='Istanbul');
 storage.set('geominator-city-recall-v1',JSON.stringify({reverse:{selected:sf.id}}));
 storage.set('geominator-placement-cities-v1',JSON.stringify({current:{id:istanbul.id,guess:null,done:false}}));
 if(process.argv.includes('--resume'))storage.set('geominator-games-v1',JSON.stringify({game:'capitals',cityCollection:'extended',cities:{selected:sf.id,answers:{[sf.id]:'correct'}}}));
@@ -19,7 +19,7 @@ if(process.argv.includes('--selfcheck-resume')){
  storage.set('geominator-games-v1',JSON.stringify({game:'placement',cityCollection:'extended'}));
  storage.set('geominator-selfcheck-v1',JSON.stringify({active:true,games:{'placement-cities':{selected:istanbul.id,answers:{[istanbul.id]:'no'},elapsedMs:2500}}}));
 }
-for(const name of ['vendor/d3.min.js','session.js','categories.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(repo+'/dist/'+name,'utf8'),context,{filename:name});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','filters.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(repo+'/site/'+name,'utf8'),context,{filename:name});
 const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}}),run=code=>vm.runInContext(code,context);
 (async()=>{
  await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[]);
@@ -56,7 +56,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
    click('selfcheck-no');assert.equal(snapshot().answers[selected],'no');assert.ok(el('selfcheck-answer').textContent);assert.equal(el('selfcheck-map').hasAttribute('hidden'),false);assert.ok(el('selfcheck-map').querySelectorAll('.capital-answer.selfcheck-incorrect').length);
    click('selfcheck-revise');assert.equal(snapshot().answers[selected],'yes');assert.ok(el('selfcheck-map').querySelectorAll('.capital-answer.selfcheck-correct').length);assert.equal(el('selfcheck-map').querySelectorAll('.capital-answer.selfcheck-incorrect').length,0);
    assert.deepEqual(state(collection==='extended'?'geominator-city-recall-v1':'geominator-capital-recall-v1'),before.recall);assert.deepEqual(state(collection==='extended'?'geominator-placement-cities-v1':'geominator-placement-v1'),before.placement,'Self-rating does not change distance scores');
-   click('selfcheck-next');assert.notEqual(snapshot().selected,selected);window.GeominatorModes.setFilter('continent','Oceania');const item=snapshot().selected;assert.ok(item);const target=route==='capital-recall'?require('../dist/countries.json').countries.find(c=>c.properties.id===item).properties:window.GeominatorModes.selfCheckData().cityTargets.find(c=>c.id===item);assert.equal(target.region,'Oceania');window.GeominatorModes.setFilter('continent',null);
+   click('selfcheck-next');assert.notEqual(snapshot().selected,selected);window.GeominatorModes.setFilter('continent','Oceania');const item=snapshot().selected;assert.ok(item);const target=route==='capital-recall'?require('../site/countries.json').countries.find(c=>c.properties.id===item).properties:window.GeominatorModes.selfCheckData().cityTargets.find(c=>c.id===item);assert.equal(target.region,'Oceania');window.GeominatorModes.setFilter('continent',null);
    click('about');assert.match(el('info-dialog').textContent,/Yes \/ No self-check/);el('info-dialog').close();
    click('style-type');assert.equal(window.GeominatorSelfCheck.active,false);assert.equal(el(route==='placement'?'placement-workspace':'capital-recall-workspace').hidden,false);assert.equal(el('practice-style').hidden,false);click('style-selfcheck');
   }
