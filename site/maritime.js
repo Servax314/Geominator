@@ -1,7 +1,7 @@
 (function(root){
  'use strict';
  const KEY='geominator-maritime-visible',mounts=new Set();
- let visible=true,ready=false,failed=false,promise=null,features=[],byCountry=new Map();
+ let visible=true,ready=false,failed=false,promise=null,features=[],byCountry=new Map(),sourceData=null;
  try{visible=localStorage.getItem(KEY)!=='false';}catch{}
  function orient(feature){
   const geometry=feature.geometry,polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;
@@ -32,8 +32,8 @@
   if(promise)return promise;
   promise=(async()=>{
    try{
-    const response=await fetch('island-maritime.json?v=38');if(!response.ok)throw new Error('Maritime data unavailable');
-    const data=await response.json();await root.GeominatorCountryCollections?.initialize();features=data.features.map(orient);
+    const response=sourceData?{ok:true,json:async()=>sourceData}:await fetch('island-maritime.json?v=38');if(!response.ok)throw new Error('Maritime data unavailable');
+    const data=sourceData||await response.json();if(!sourceData)sourceData=JSON.parse(JSON.stringify(data));await root.GeominatorCountryCollections?.initialize();features=JSON.parse(JSON.stringify(data.features)).map(orient);
     if(root.GeominatorCountryCollections?.active==='iso'){const iso=root.GeominatorCountryCollections.data,aliases={'Bonaire':'BES','Saba':'BES','Sint-Eustatius':'BES','Cocos Islands':'CCK','Faeroe':'FRO','Falkland / Malvinas Islands':'FLK','Pitcairn':'PCN','Heard and McDonald Islands':'HMD','Saint-Pierre and Miquelon':'SPM','South Georgia and the South Sandwich Islands':'SGS','Collectivity of Saint Martin':'MAF','Wake Island / Enenkio':'UMI','Jarvis Island':'UMI','Palmyra Atoll':'UMI','Howland and Baker Islands':'UMI','Johnston Atoll':'UMI','Jan Mayen':'SJM','Svalbard':'SJM','Ascension':'SHN','Tristan da Cunha':'SHN','Crozet Islands':'ATF','Amsterdam and Saint Paul Islands':'ATF','Kerguélen':'ATF','Juan de Nova Island':'ATF','Bassas da India':'ATF','Europa Island':'ATF'};for(const f of features){const id=aliases[f.properties.territory]||iso.maritimeNames[f.properties.territory];if(id){f.properties.countryId=id;f.properties.countryName=iso.world.countries.find(c=>c.properties.id===id).properties.name;}}}
     const groups=new Map();for(const f of features){const id=f.properties.countryId;if(!id)continue;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(f);}
     for(const [id,parts] of groups){const geometry={type:'MultiPolygon',coordinates:parts.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)};const point=d3.geoCentroid({type:'Feature',geometry});byCountry.set(id,{type:'Feature',properties:{id,point,small:false,maritime:true},geometry});}
@@ -74,5 +74,5 @@
   const known=state.solved?.has(id)||state.revealed?.has(id)||state.labels?.has(id);
   return (known?(p.countryName===p.territory?p.countryName:p.countryName+' / '+p.territory):'Island country')+' · EEZ guide'+shared;
  }
- root.GeominatorMaritime={initialize,mount,focusFeature,setVisible,showInfo,get visible(){return visible;},get ready(){return ready;},get features(){return features;}};
+ root.GeominatorMaritime={async changeCountryCollection(){mounts.clear();byCountry.clear();promise=null;ready=false;await initialize();},initialize,mount,focusFeature,setVisible,showInfo,get visible(){return visible;},get ready(){return ready;},get features(){return features;}};
 })(window);

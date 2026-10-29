@@ -1,0 +1,7 @@
+Local flag source artwork and provenance
+
+BLM, GLP, MYT, SPM SVGs from Alexei Sobolenko, @alexsobolenko/flag-icons 1.1.0, flags/4x3 (MIT, as declared in its package.json): https://github.com/alexsobolenko/flag-icons . BLM classic arms flag, GLP traditional black-field flag, MYT arms flag, SPM ship/Basque/Breton/Norman flag. SVG viewport corrected to remove surplus transparent area; raster previews are resized WebP derivatives.
+GF, RE, WF: Geominator geometric vector renderings of the traditional French Guiana flag, Lo Mavéli and Wallis and Futuna flag. Source descriptions: data/territory-flags.json. Simple geometric flag designs; GF and WF source designs public domain. RE design by Guy Pignolet, flag registered with Société française de vexillologie (2003); used as a local flag, not the French national flag.
+MQ remains bundled flag-icons (MIT), 2023 territorial design. Standard flag-icons attribution remains in vendor/flags/LICENSE.txt.
+
+Flags are educational symbols. Distinct local designs do not imply independence or official national-flag status. Saint Martin retains the French flag: the often-copied blue triangle design is spurious, so it is not substituted. Combined ISO areas BES, SHN, SJM and UMI are not assigned one constituent island’s flag.

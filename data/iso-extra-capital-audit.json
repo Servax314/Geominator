@@ -1,0 +1,429 @@
+{
+  "reviewed": "2026-10-29",
+  "policy": "Verified own capital or administrative centre only; never substitute the administrator capital. Preserve the existing 10 exclusions. Brades rather than evacuated Plymouth is the Montserrat seat.",
+  "source": "data/iso-capital-coordinates.json (REST Countries snapshot), Natural Earth populated places, reviewed collection policy",
+  "areas": {
+    "ABW": {
+      "expected": [
+        "Oranjestad"
+      ],
+      "sourceNames": [
+        "Oranjestad"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "AIA": {
+      "expected": [
+        "The Valley"
+      ],
+      "sourceNames": [
+        "The Valley"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "ALA": {
+      "expected": [
+        "Mariehamn"
+      ],
+      "sourceNames": [
+        "Mariehamn"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "ASM": {
+      "expected": [
+        "Pago Pago"
+      ],
+      "sourceNames": [
+        "Pago Pago"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "ATA": {
+      "expected": [],
+      "sourceNames": [],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "ATF": {
+      "expected": [],
+      "sourceNames": [
+        "Port-aux-Français"
+      ],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "BES": {
+      "expected": [],
+      "sourceNames": [
+        "Kralendijk"
+      ],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "BLM": {
+      "expected": [
+        "Gustavia"
+      ],
+      "sourceNames": [
+        "Gustavia"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "BMU": {
+      "expected": [
+        "Hamilton"
+      ],
+      "sourceNames": [
+        "Hamilton"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "BVT": {
+      "expected": [],
+      "sourceNames": [],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "CCK": {
+      "expected": [
+        "West Island"
+      ],
+      "sourceNames": [
+        "West Island"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "CUW": {
+      "expected": [
+        "Willemstad"
+      ],
+      "sourceNames": [
+        "Willemstad"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "CXR": {
+      "expected": [
+        "Flying Fish Cove"
+      ],
+      "sourceNames": [
+        "Flying Fish Cove"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "CYM": {
+      "expected": [
+        "George Town"
+      ],
+      "sourceNames": [
+        "George Town"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "FLK": {
+      "expected": [
+        "Stanley"
+      ],
+      "sourceNames": [
+        "Stanley"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "FRO": {
+      "expected": [
+        "Tórshavn"
+      ],
+      "sourceNames": [
+        "Tórshavn"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "GGY": {
+      "expected": [
+        "St. Peter Port"
+      ],
+      "sourceNames": [
+        "St. Peter Port"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "GIB": {
+      "expected": [
+        "Gibraltar"
+      ],
+      "sourceNames": [
+        "Gibraltar"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "GLP": {
+      "expected": [
+        "Basse-Terre"
+      ],
+      "sourceNames": [
+        "Basse-Terre"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "GRL": {
+      "expected": [
+        "Nuuk"
+      ],
+      "sourceNames": [
+        "Nuuk"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "GUF": {
+      "expected": [
+        "Cayenne"
+      ],
+      "sourceNames": [
+        "Cayenne"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "GUM": {
+      "expected": [
+        "Hagåtña"
+      ],
+      "sourceNames": [
+        "Hagåtña"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "HKG": {
+      "expected": [],
+      "sourceNames": [
+        "City of Victoria"
+      ],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "HMD": {
+      "expected": [],
+      "sourceNames": [],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "IMN": {
+      "expected": [
+        "Douglas"
+      ],
+      "sourceNames": [
+        "Douglas"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "IOT": {
+      "expected": [],
+      "sourceNames": [
+        "Diego Garcia"
+      ],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "JEY": {
+      "expected": [
+        "Saint Helier"
+      ],
+      "sourceNames": [
+        "Saint Helier"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "MAC": {
+      "expected": [],
+      "sourceNames": [],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "MAF": {
+      "expected": [
+        "Marigot"
+      ],
+      "sourceNames": [
+        "Marigot"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "MNP": {
+      "expected": [
+        "Saipan"
+      ],
+      "sourceNames": [
+        "Saipan"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "MSR": {
+      "expected": [
+        "Brades"
+      ],
+      "sourceNames": [
+        "Plymouth"
+      ],
+      "note": "Brades is the current seat of government. Plymouth is the historical capital."
+    },
+    "MTQ": {
+      "expected": [
+        "Fort-de-France"
+      ],
+      "sourceNames": [
+        "Fort-de-France"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "MYT": {
+      "expected": [
+        "Mamoudzou"
+      ],
+      "sourceNames": [
+        "Mamoudzou"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "NCL": {
+      "expected": [
+        "Nouméa"
+      ],
+      "sourceNames": [
+        "Nouméa"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "NFK": {
+      "expected": [
+        "Kingston"
+      ],
+      "sourceNames": [
+        "Kingston"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "PCN": {
+      "expected": [
+        "Adamstown"
+      ],
+      "sourceNames": [
+        "Adamstown"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "PRI": {
+      "expected": [
+        "San Juan"
+      ],
+      "sourceNames": [
+        "San Juan"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "PYF": {
+      "expected": [
+        "Papeetē"
+      ],
+      "sourceNames": [
+        "Papeetē"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "REU": {
+      "expected": [
+        "Saint-Denis"
+      ],
+      "sourceNames": [
+        "Saint-Denis"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "SGS": {
+      "expected": [
+        "King Edward Point"
+      ],
+      "sourceNames": [
+        "King Edward Point"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "SHN": {
+      "expected": [
+        "Jamestown"
+      ],
+      "sourceNames": [
+        "Jamestown"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "SJM": {
+      "expected": [
+        "Longyearbyen"
+      ],
+      "sourceNames": [
+        "Longyearbyen"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "SPM": {
+      "expected": [
+        "Saint-Pierre"
+      ],
+      "sourceNames": [
+        "Saint-Pierre"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "SXM": {
+      "expected": [
+        "Philipsburg"
+      ],
+      "sourceNames": [
+        "Philipsburg"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "TCA": {
+      "expected": [
+        "Cockburn Town"
+      ],
+      "sourceNames": [
+        "Cockburn Town"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "TKL": {
+      "expected": [],
+      "sourceNames": [
+        "Fakaofo"
+      ],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "UMI": {
+      "expected": [],
+      "sourceNames": [
+        "Washington DC"
+      ],
+      "note": "No single capital or verified administrative-centre question is included. This area remains playable in Countries and Flags."
+    },
+    "VGB": {
+      "expected": [
+        "Road Town"
+      ],
+      "sourceNames": [
+        "Road Town"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "VIR": {
+      "expected": [
+        "Charlotte Amalie"
+      ],
+      "sourceNames": [
+        "Charlotte Amalie"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    },
+    "WLF": {
+      "expected": [
+        "Mata-Utu"
+      ],
+      "sourceNames": [
+        "Mata-Utu"
+      ],
+      "note": "A territory’s capital or administrative centre; inclusion does not imply sovereignty."
+    }
+  }
+}

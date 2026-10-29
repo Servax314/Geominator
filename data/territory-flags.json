@@ -1,0 +1,54 @@
+{
+  "asOf": "2026-10-29",
+  "policy": "Use distinct territorial or widely used local flags for learning; label unofficial status after reveal. Retain national flags where no distinct flag for the whole ISO area is verified. Administrator badges always use the national flag.",
+  "areas": {
+    "BLM": {
+      "code": "bl",
+      "revision": "local-v2",
+      "note": "Local unofficial flag · France remains the national flag.",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Barthélemy_(local).svg"
+    },
+    "GUF": {
+      "code": "gf",
+      "revision": "local-v2",
+      "note": "Traditional local flag · France remains the national flag.",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_French_Guiana.svg"
+    },
+    "GLP": {
+      "code": "gp",
+      "revision": "local-v2",
+      "note": "Traditional local flag · France remains the national flag.",
+      "source": "https://commons.wikimedia.org/wiki/Flags_of_subdivisions_of_France"
+    },
+    "MTQ": {
+      "code": "mq",
+      "revision": "local-v2",
+      "note": "Territorial flag adopted in 2023 · France remains the national flag.",
+      "source": "https://www.collectivitedemartinique.mq/"
+    },
+    "MYT": {
+      "code": "yt",
+      "revision": "local-v2",
+      "note": "Local unofficial flag with departmental arms · France remains the national flag.",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mayotte_(local).svg"
+    },
+    "REU": {
+      "code": "re",
+      "revision": "local-v2",
+      "note": "Lo Mavéli local flag · France remains the national flag.",
+      "source": "https://www.crwflags.com/fotw/flags/re.html"
+    },
+    "SPM": {
+      "code": "pm",
+      "revision": "local-v2",
+      "note": "Local unofficial flag · France remains the national flag.",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint-Pierre_and_Miquelon.svg"
+    },
+    "WLF": {
+      "code": "wf",
+      "revision": "local-v2",
+      "note": "Local unofficial flag · France remains the national flag.",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Wallis_and_Futuna.svg"
+    }
+  }
+}

@@ -2,6 +2,21 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.25 — 2026-10-29: Territory flags and faster collection switching
+
+- Extra territories show a small parent-country flag beneath their names. Hover or tap it for the relationship; Antarctica has no single sovereign country.
+- Saint Barthélemy, French Guiana, Guadeloupe, Martinique, Mayotte, Réunion, Saint Pierre and Miquelon, and Wallis and Futuna now use their distinct territorial or local flags. Unofficial designs are identified after reveal. Genuine shared national flags still accept the matching places.
+- Flag previews are smaller, the next three are preloaded, and the hidden map is no longer repainted for each unanswered flag.
+- Country collections switch in place without reloading the website. Datasets are cached, and Base, ISO and Extras keep their own correct totals and progress.
+- All 50 extra areas’ capital/centre entries and exclusions were checked. Corrected flag questions become available to learn afresh; other progress and saved review history are retained.
+
+Developer notes:
+
+- Added 50 display-only affiliations with accessible SVG/WebP badges, Crown-dependency/Kingdom labels, dispute context and the Antarctic exception. Added an explicit 50-area capital audit; existing capital data and exclusions are unchanged.
+- Restored eight local flag cues, replacing the broad French grouping with France/Saint Martin. Other genuine national-flag groups remain. Artwork provenance and unofficial status are recorded. Bundled 250 WebP previews at 384px, totalling about 1.33 MB, with decoding/prefetch and stable image nodes.
+- Collection changes pause and save existing models, load cached dataset promises, rebind storage namespaces, and rebuild maps/models without document reload. Extras toggles use existing models. Dependent modes, maritime ownership, Study, categories and reviews reset their view context correctly.
+- All 4091 prior review IDs and hashes are retained. Changed flag cues use local-v2 IDs; superseded cues are retired from queues without rewriting history or schedules. One-time local flag-score migration preserves a backup and reopens only the eight changed cues.
+
 ## 3.24 — 2026-10-29: Focus on the extra places
 
 - The Journey counter and progress bar now show the selected country collection’s actual total: 200 for Base or 249 for ISO.

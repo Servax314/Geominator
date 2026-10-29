@@ -107,6 +107,7 @@
   for(let i=1;i<line.length;i++){const length=d3.geoDistance(line[i-1],line[i]);if(distance+length>=halfway)return d3.geoInterpolate(line[i-1],line[i])((halfway-distance)/length);distance+=length;}return line[0];
  }
  async function initialize(world){
+  if(ready){worldContext=world;map=null;d3.select('#water-map').selectAll('*').remove();return;}
   try{const response=await fetch('water-data.json?v=44');if(!response.ok)throw new Error('Water data unavailable');const data=await response.json();features=data.features.map(orient);for(const f of features)f.properties.point=locator(f);catalog=features.map(f=>f.properties);game=new GeominatorGames.WaterGame(catalog,saved);if(game.selected&&!visible(game.country(game.selected)))game.selected=null;worldContext=world;ready=true;el('water-load-status').textContent='';render();persist();}
   catch(error){console.error(error);el('water-load-status').textContent='Water couldn’t load. Refresh to try again.';}
  }

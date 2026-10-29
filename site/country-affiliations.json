@@ -1,0 +1,304 @@
+{
+  "asOf": "2026-10-29",
+  "areas": {
+    "ATF": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "Administered by France · Antarctic claims subject to the Antarctic Treaty"
+    },
+    "BLM": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "GLP": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "GUF": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "MAF": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "MTQ": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "MYT": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France · also claimed by Comoros"
+    },
+    "NCL": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "PYF": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "REU": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "SPM": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "WLF": {
+      "parentId": "FRA",
+      "name": "France",
+      "flag": "🇫🇷",
+      "label": "France"
+    },
+    "AIA": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "BMU": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "CYM": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "FLK": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "Administered by the United Kingdom · also claimed by Argentina"
+    },
+    "GIB": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "IOT": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "Administered by the United Kingdom · sovereignty disputed by Mauritius"
+    },
+    "MSR": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "PCN": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "SGS": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "Administered by the United Kingdom · also claimed by Argentina"
+    },
+    "SHN": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "TCA": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "VGB": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "United Kingdom"
+    },
+    "GGY": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "British Crown dependency · UK responsible for defence and international relations"
+    },
+    "IMN": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "British Crown dependency · UK responsible for defence and international relations"
+    },
+    "JEY": {
+      "parentId": "GBR",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "label": "British Crown dependency · UK responsible for defence and international relations"
+    },
+    "ASM": {
+      "parentId": "USA",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "label": "United States"
+    },
+    "GUM": {
+      "parentId": "USA",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "label": "United States"
+    },
+    "MNP": {
+      "parentId": "USA",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "label": "United States"
+    },
+    "PRI": {
+      "parentId": "USA",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "label": "United States"
+    },
+    "UMI": {
+      "parentId": "USA",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "label": "United States"
+    },
+    "VIR": {
+      "parentId": "USA",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "label": "United States"
+    },
+    "ABW": {
+      "parentId": "NLD",
+      "name": "Netherlands",
+      "flag": "🇳🇱",
+      "label": "Constituent country of the Kingdom of the Netherlands"
+    },
+    "BES": {
+      "parentId": "NLD",
+      "name": "Netherlands",
+      "flag": "🇳🇱",
+      "label": "Netherlands"
+    },
+    "CUW": {
+      "parentId": "NLD",
+      "name": "Netherlands",
+      "flag": "🇳🇱",
+      "label": "Constituent country of the Kingdom of the Netherlands"
+    },
+    "SXM": {
+      "parentId": "NLD",
+      "name": "Netherlands",
+      "flag": "🇳🇱",
+      "label": "Constituent country of the Kingdom of the Netherlands"
+    },
+    "CCK": {
+      "parentId": "AUS",
+      "name": "Australia",
+      "flag": "🇦🇺",
+      "label": "Australia"
+    },
+    "CXR": {
+      "parentId": "AUS",
+      "name": "Australia",
+      "flag": "🇦🇺",
+      "label": "Australia"
+    },
+    "HMD": {
+      "parentId": "AUS",
+      "name": "Australia",
+      "flag": "🇦🇺",
+      "label": "Australia"
+    },
+    "NFK": {
+      "parentId": "AUS",
+      "name": "Australia",
+      "flag": "🇦🇺",
+      "label": "Australia"
+    },
+    "FRO": {
+      "parentId": "DNK",
+      "name": "Denmark",
+      "flag": "🇩🇰",
+      "label": "Denmark"
+    },
+    "GRL": {
+      "parentId": "DNK",
+      "name": "Denmark",
+      "flag": "🇩🇰",
+      "label": "Denmark"
+    },
+    "BVT": {
+      "parentId": "NOR",
+      "name": "Norway",
+      "flag": "🇳🇴",
+      "label": "Norway"
+    },
+    "SJM": {
+      "parentId": "NOR",
+      "name": "Norway",
+      "flag": "🇳🇴",
+      "label": "Norway"
+    },
+    "HKG": {
+      "parentId": "CHN",
+      "name": "China",
+      "flag": "🇨🇳",
+      "label": "China"
+    },
+    "MAC": {
+      "parentId": "CHN",
+      "name": "China",
+      "flag": "🇨🇳",
+      "label": "China"
+    },
+    "ALA": {
+      "parentId": "FIN",
+      "name": "Finland",
+      "flag": "🇫🇮",
+      "label": "Finland"
+    },
+    "TKL": {
+      "parentId": "NZL",
+      "name": "New Zealand",
+      "flag": "🇳🇿",
+      "label": "New Zealand"
+    },
+    "ATA": {
+      "parentId": null,
+      "name": "No single sovereign country",
+      "label": "Antarctic Treaty · no single sovereign country"
+    }
+  }
+}
