@@ -20,7 +20,7 @@
  function judge(item,payload,allNames=[]){
   const found=new Set(),typos=[];let wrong=false,distanceKm=null,recalled=false;
   const location=point=>{if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return Infinity;const b=item.point,rad=Math.PI/180,h=Math.sin((b[1]-point[1])*rad/2)**2+Math.cos(point[1]*rad)*Math.cos(b[1]*rad)*Math.sin((b[0]-point[0])*rad/2)**2;return 6371.0088*2*Math.asin(Math.sqrt(Math.min(1,h)));};
-  function accept(text,target){const matches=item.answers.map((answer,i)=>({...match(text,answer,allNames),i})).filter(x=>x.correct);return matches.find(x=>!target.has(x.i));}
+  function accept(text,target){if(item.acceptedNames?.some(name=>normalize(name)===normalize(text))&&!target.has(0))return {correct:true,typo:false,i:0,name:item.answers[0].name};const matches=item.answers.map((answer,i)=>({...match(text,answer,allNames),i})).filter(x=>x.correct);return matches.find(x=>!target.has(x.i));}
   if(payload.style==='selfcheck')recalled=payload.recalled===true;
   else if(item.challenge==='city-location'){distanceKm=location(payload.point);recalled=distanceKm<=100;}
   else {for(const text of payload.answers||[]){const result=accept(text,found);if(!result){wrong=true;continue;}found.add(result.i);if(result.typo)typos.push({typed:text,accepted:item.answers[result.i].name});}recalled=!wrong&&found.size===item.answers.length;}
@@ -36,7 +36,7 @@
  }
  function filter(items,filters={}){
   const vals=x=>x==null?[]:Array.isArray(x)?x:[x];
-  return items.filter(item=>(!vals(filters.continent).length||vals(filters.continent).includes(item.region))&&(!vals(filters.category).length||vals(filters.category).some(c=>item.categories.includes(c)))&&(!vals(filters.challenges).length||vals(filters.challenges).includes(item.challenge))&&(!vals(filters.collections??filters.collection).length||vals(filters.collections??filters.collection).includes('extended')||!item.majorOnly));
+  return items.filter(item=>(!item.countryCollections||item.countryCollections.includes(filters.countryCollection||'base'))&&(!vals(filters.continent).length||vals(filters.continent).includes(item.region))&&(!vals(filters.category).length||vals(filters.category).some(c=>item.categories.includes(c)))&&(!vals(filters.challenges).length||vals(filters.challenges).includes(item.challenge))&&(!vals(filters.collections??filters.collection).length||vals(filters.collections??filters.collection).includes('extended')||!item.majorOnly));
  }
  const api={normalize,distance,match,judge,timing,filter};if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorReviewCore=api;
 })(typeof globalThis==='object'?globalThis:this);

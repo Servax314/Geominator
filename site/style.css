@@ -125,3 +125,5 @@
 .flag-content .map-stage { min-height:280px; }
 .flag-content #world-map { height:auto; min-height:280px; aspect-ratio:5/3; }
 @media(max-width:600px) { #country-map-card { height:auto; min-height:360px; } #country-map-card .map-stage { min-height:220px; } #country-map-card #world-map { height:auto; min-height:220px; aspect-ratio:5/3; } }
+
+.country-collection{flex-wrap:wrap;margin-left:0;margin-right:auto}.country-collection small{flex-basis:100%;font-size:11px;line-height:1.5;color:var(--muted)}.country-collection small:empty{display:none}.country-collection button{white-space:nowrap}.review-options{min-width:0}

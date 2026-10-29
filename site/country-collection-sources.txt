@@ -1,0 +1,20 @@
+Geominator country collections — snapshot 29 October 2026
+
+Country-code membership and names:
+https://github.com/mledoze/countries
+Open Database License (ODbL): https://opendatacommons.org/licenses/odbl/1-0/
+
+Natural Earth 1:10m map units and populated places (public domain):
+https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+https://www.naturalearthdata.com/about/terms-of-use/
+
+Additional capital coordinates: REST Countries snapshot, with reviewed exclusions.
+https://github.com/restcountries/restcountries/blob/master/src/main/resources/countriesV3.1.json
+Mozilla Public License 2.0: https://www.mozilla.org/en-US/MPL/2.0/
+
+Montserrat government seat (Brades): https://www.gov.ms/contact-us/
+Coastal reference: https://marineregions.org/gazetteer.php?id=2356&p=details
+
+The complete collection metadata, input hashes, availability policy, map geometry
+and corrections are bundled in country-collections.json. ISO membership does not
+imply sovereignty; Base remains the original 200-entry game.

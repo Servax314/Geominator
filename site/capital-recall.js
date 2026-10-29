@@ -1,12 +1,12 @@
 (function(){
  'use strict';
- const el=id=>document.getElementById(id),KEY='geominator-capital-recall-v1',core=GeominatorGames;
+ const el=id=>document.getElementById(id),KEY=(window.GeominatorCountryCollections?.storageKey('geominator-capital-recall-v1')||'geominator-capital-recall-v1'),core=GeominatorGames;
  let models=null,viewKey=null,collection=null;
  const active=()=>!window.GeominatorSelfCheck?.active&&['capital-recall','country-recall'].includes(window.GeominatorModes.activeGame),direction=()=>window.GeominatorModes.activeGame==='country-recall'?'reverse':'forward',source=()=>{const d=window.GeominatorModes.selfCheckData();if(!d.extended)return d;const catalog=d.catalog.map(c=>({...c,capitals:d.cityTargets.filter(t=>t.countryId===c.id).map(t=>({id:t.id,name:t.name,promptName:t.promptName,aliases:t.aliases,point:t.point}))}));return {...d,catalog,pool:catalog.filter(c=>d.pool.some(p=>p.id===c.id))};};
- function prepare(d){const key=d.extended?'extended':'capitals';if(models&&collection===key)return;if(models){for(const g of Object.values(models))g.timer.stop();persist();}collection=key;viewKey=null;let snapshot={};try{snapshot=JSON.parse(localStorage.getItem(d.extended?'geominator-city-recall-v1':KEY)||'{}')||{};}catch{}models={forward:new core.CapitalGame(d.catalog,snapshot.forward),reverse:new core.CountryFromCapitalGame(d.catalog,snapshot.reverse)};}
+ function prepare(d){const key=d.extended?'extended':'capitals';if(models&&collection===key)return;if(models){for(const g of Object.values(models))g.timer.stop();persist();}collection=key;viewKey=null;let snapshot={};try{snapshot=JSON.parse(localStorage.getItem(d.extended?(window.GeominatorCountryCollections?.storageKey('geominator-city-recall-v1')||'geominator-city-recall-v1'):KEY)||'{}')||{};}catch{}models={forward:new core.CapitalGame(d.catalog,snapshot.forward),reverse:new core.CountryFromCapitalGame(d.catalog,snapshot.reverse)};}
  const game=()=>models?.[direction()];
  function pool(d,g=game()){if(direction()==='forward')return d.pool;const ids=new Set(d.pool.map(c=>c.id));return g.catalog.filter(c=>ids.has(c.countryId));}
- function persist(){if(models)try{localStorage.setItem(collection==='extended'?'geominator-city-recall-v1':KEY,JSON.stringify({forward:models.forward.serialize(),reverse:models.reverse.serialize()}));}catch{}}
+ function persist(){if(models)try{localStorage.setItem(collection==='extended'?(window.GeominatorCountryCollections?.storageKey('geominator-city-recall-v1')||'geominator-city-recall-v1'):KEY,JSON.stringify({forward:models.forward.serialize(),reverse:models.reverse.serialize()}));}catch{}}
  function choose(g,d){let left=pool(d,g).filter(c=>!g.answers[c.id]);if(left.length>1)left=left.filter(c=>c.id!==g.selected);if(left.length)g.select(left[randomIndex(left.length)].id);else g.selected=null;}
  function clock(){if(!active()||!models)return;const g=game();el('capital-recall-time').textContent=formatTime(g.timer.elapsed());el('capital-recall-timer-status').textContent=Object.keys(g.answers).length===g.catalog.length?'Completed':g.timer.startedAt!==null?'Running · no time limit':g.timer.elapsedMs?'Paused until your next answer':'Starts on your first answer';}
  function filters(d,g){
@@ -24,7 +24,7 @@
   el('capital-recall-direction').textContent=reverse?(d.extended?'CITY → COUNTRY':'CAPITAL → COUNTRY'):(d.extended?'COUNTRY → CITIES':'COUNTRY → CAPITAL');
   el('capital-recall-prompt').textContent=c?(reverse?c.capitalName:c.name):items.length?'Selection complete':'No prompts selected';
   GeominatorPronunciation.below(el('capital-recall-prompt'),c&&reverse?c.capitalName:'');
-  el('capital-recall-label').textContent=reverse?'Country':d.extended?'Next city':c?.capitals.length>1?'Next capital':'Capital';el('capital-recall-input').placeholder=reverse?'Type the country':d.extended?'Type a city':'Type a capital';
+  el('capital-recall-label').textContent=reverse?'Country':d.extended?'Next city':d.countryCollection==='iso'?'Capital / centre':c?.capitals.length>1?'Next capital':'Capital';el('capital-recall-input').placeholder=reverse?'Type the country':d.extended?'Type a city':'Type a capital';
   el('capital-recall-form').hidden=!c||done;el('capital-recall-input').disabled=!c||done;el('capital-recall-uncover').hidden=!c||done;el('capital-recall-next').hidden=!done;el('capital-recall-next').disabled=!left;el('capital-recall-retry').hidden=!done;el('capital-recall-random').disabled=!left;
   el('capital-recall-partial').hidden=reverse||!c||done||c.capitals.length<2;el('capital-recall-found-list').replaceChildren();
   if(!reverse&&c){const found=g.found();el('capital-recall-found-count').textContent=found.length+' / '+c.capitals.length+(d.extended?' cities · Any order':' capitals · Any order');for(const cap of found){const li=document.createElement('li');GeominatorPronunciation.render(li,[cap.name],{prefix:'✓ '});el('capital-recall-found-list').append(li);}}

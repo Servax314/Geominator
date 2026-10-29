@@ -3,7 +3,7 @@
  const settings={width:1000,height:600,minZoom:1,maxZoom:20,zoomStep:1.7,copies:[-1,0,1]};
  // Island geography also includes countries sharing an island; quiz categories stay unchanged.
  const sharedIslandIds=new Set(['GBR','IRL','HTI','DOM','IDN','PNG','TLS','BRN','CYP']);
- settings.isIsland=(feature,categories=root.CountryCategories||[])=>sharedIslandIds.has(feature.properties.id)||categories.some(category=>category.id==='islands'&&category.countryIds.includes(feature.properties.id));
+ settings.isIsland=(feature,categories=root.CountryCategories||[])=>feature.properties.isIsland===true||sharedIslandIds.has(feature.properties.id)||categories.some(category=>category.id==='islands'&&category.countryIds.includes(feature.properties.id));
  // Give subpixel island polygons a small land footprint rather than a bright border.
  // The minimum is in screen pixels and falls away naturally as the map zooms in.
  // Each repeated world copy shares projected geometry. Invalidate when projection changes.

@@ -2,6 +2,19 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.23 — 2026-10-29: Choose your country collection
+
+- Choose Base (the original 200 countries and states) or ISO 3166-1 (249 countries and areas) across Countries, Flags and Cities. The choice stays selected when changing modes.
+- ISO adds playable territories including French Guiana, Greenland and Puerto Rico. Maps, silhouettes, borders, continent/category filters and city-to-country answers follow the selected collection. Kosovo remains Base-only; Wales is outside ISO 3166-1.
+- Cities keeps an independent Capitals / Extended choice. ISO offers verified capital or administrative-centre questions for 239 areas; no capital is invented for the remaining areas. Shared national flags accept matching names in the flag-only game.
+- Base progress is preserved. Free-practice scores and time are separate for each country collection. Review today shares unchanged questions and keeps separate schedules when borders, expected answers or map cues differ.
+
+Developer notes:
+
+- Added a dated 249-entry snapshot from officially-assigned mledoze ISO metadata, Natural Earth map-unit geometry and populated places, plus reviewed coordinate and coastal policies. UMI groups nine islands; SJM includes Jan Mayen. France, Norway and Netherlands are split into their ISO units without changing the Base source files.
+- A shared button selector reloads into the chosen dataset, restoring the active game, city collection, play style and filters. Existing Base storage keys remain intact; ISO practice uses its own namespace. The same choice scopes review queues and account preferences. Shared national flags are grouped fairly, and ISO maritime guides resolve newly playable territories.
+- All 3597 existing review IDs and definition hashes are retained. Collection membership is outside definition hashes. Unchanged questions share schedules; changed ISO definitions receive explicit separate IDs. New capital identities are registered. Country collection is independent of the existing city collection. No database schema or historical record is rewritten.
+
 ## 3.22 — 2026-10-27: Smoother reviews, more flexible practice
 
 - See your result and move to the next question immediately while reviews save in the background. A visible status reports pending saves and connection problems.

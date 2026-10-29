@@ -1,12 +1,12 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const STORAGE_KEY='geominator-countries-v1',RESUME_KEY='geominator-previous-quiz',WORLD_WIDTH=1000;
+const STORAGE_KEY=(window.GeominatorCountryCollections?.storageKey('geominator-countries-v1')||'geominator-countries-v1'),RESUME_KEY=(window.GeominatorCountryCollections?.storageKey('geominator-previous-quiz')||'geominator-previous-quiz'),WORLD_WIDTH=1000;
 let stored={},pending=null,storageAvailable=true;
 try{stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');pending=JSON.parse(localStorage.getItem(RESUME_KEY)||'null');}catch{storageAvailable=false;}
 const visit=CountrySession.forVisit(stored,pending),countrySession=visit.session;
-let flagStored={};try{flagStored=JSON.parse(localStorage.getItem('geominator-flags-v1')||'{}')||{};}catch{}
+let flagStored={};try{flagStored=JSON.parse(localStorage.getItem((window.GeominatorCountryCollections?.storageKey('geominator-flags-v1')||'geominator-flags-v1'))||'{}')||{};}catch{}
 const flagSession=new CountrySession(flagStored);
-let flagMapStored={};try{flagMapStored=JSON.parse(localStorage.getItem('geominator-flags-map-v1')||'{}')||{};}catch{}
+let flagMapStored={};try{flagMapStored=JSON.parse(localStorage.getItem((window.GeominatorCountryCollections?.storageKey('geominator-flags-map-v1')||'geominator-flags-map-v1'))||'{}')||{};}catch{}
 const flagMapSession=new CountrySession(flagMapStored);
 let session=countrySession,flagMode=false,flagMapMode=false;
 let pastSession=visit.offer,resumeInterval=null;
@@ -15,7 +15,7 @@ try{if(pastSession)localStorage.setItem(RESUME_KEY,JSON.stringify(pastSession));
 let solved=session.solved,wrong=session.wrong,revealed=session.revealed;
 let countries=[],byId=new Map(),selected=null,randomContinent=null,randomCategory=null,projection,path,zoom,mapGroup,markers,svg;
 let answerAnimation=null,answerAnimationTimer=null;const maritimeLayers=[];
-const continents=['Africa','Asia','Europe','North America','South America','Oceania'];
+const continents=['Africa','Asia','Europe','North America','South America','Oceania'];if(window.GeominatorCountryCollections?.active==='iso')continents.push('Antarctica');
 const categories=CountryCategories,categoryIds=new Map(categories.map(category=>[category.id,new Set(category.countryIds)]));
 const UPDATES_KEY='geominator-updates-read';
 let lastReadUpdate=0;
@@ -23,7 +23,7 @@ try{const value=Number(localStorage.getItem(UPDATES_KEY));if(Number.isInteger(va
 function updateReleaseBadge(){const count=GeominatorUpdates.unreadSince(lastReadUpdate).length;$('updates-badge').hidden=count===0;$('updates-badge').textContent=`${count} new`;}
 updateReleaseBadge();
 const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
-function persist(){try{localStorage.setItem(flagMode?(flagMapMode?'geominator-flags-map-v1':'geominator-flags-v1'):STORAGE_KEY,JSON.stringify(session.serialize()));}catch{storageAvailable=false;$('saved-note').textContent='Progress is available for this session';}}
+function persist(){try{localStorage.setItem(flagMode?(flagMapMode?(window.GeominatorCountryCollections?.storageKey('geominator-flags-map-v1')||'geominator-flags-map-v1'):(window.GeominatorCountryCollections?.storageKey('geominator-flags-v1')||'geominator-flags-v1')):STORAGE_KEY,JSON.stringify(session.serialize()));}catch{storageAvailable=false;$('saved-note').textContent='Progress is available for this session';}}
 function dismissPastSession(){
  if(flagMode)return;
  pastSession=null;$('resume-notice').hidden=true;clearInterval(resumeInterval);resumeInterval=null;
@@ -32,7 +32,7 @@ function dismissPastSession(){
 function showResumeOffer(){
  if(flagMode||!pastSession)return;
  const previous=new CountrySession(pastSession.snapshot);
- $('resume-summary').textContent=`${previous.solved.size} / 200 completed · ${previous.wrong.size} wrong`;
+ $('resume-summary').textContent=`${previous.solved.size} / ${countries.length||200} completed · ${previous.wrong.size} wrong`;
  const tick=()=>{const seconds=Math.ceil((pastSession.until-Date.now())/1000);if(seconds<=0){dismissPastSession();return;}$('resume-countdown').textContent=seconds;};
  tick();if(!pastSession)return;$('resume-notice').hidden=false;resumeInterval=setInterval(tick,250);
 }
@@ -114,8 +114,8 @@ function completeSelected({reveal=false}={}){
  if(!selected||solved.has(selected.properties.id))return;
  dismissPastSession();
  const completed=selected;
- session.complete(completed.properties.id,{reveal});persist();chooseCountry(completed,{focus:false});
- $('feedback').className='feedback success';$('feedback').textContent=solved.size===countries.length?'All 200 completed!':'';
+ for(const id of flagMode&&!flagMapMode?(completed.properties.flagGroup||[completed.properties.id]):[completed.properties.id])session.complete(id,{reveal});persist();chooseCountry(completed,{focus:false});
+ $('feedback').className='feedback success';$('feedback').textContent=solved.size===countries.length?'All '+countries.length+' completed!':'';
  focusAnswer();
 }
 function submitGuess(value){
@@ -124,14 +124,14 @@ function submitGuess(value){
  if(typeof value!=='string'||!normalize(value))return {correct:false,error:'Enter an answer.'};
  dismissPastSession();
  session.start();
- const correct=selected.properties.aliases.some(a=>normalize(a)===normalize(value));
- if(correct){const name=selected.properties.name;completeSelected();animateAnswer(true);if(flagMode){$('feedback').textContent='Correct!';focusCountry(selected,{preserveZoom:false});$('flag-next').focus({preventScroll:true});}return {correct:true,name,...readProgress()};}
+ const correct=[...selected.properties.aliases,...(flagMode&&!flagMapMode?selected.properties.flagNames||[]:[])].some(a=>normalize(a)===normalize(value));
+ if(correct){const name=selected.properties.name;completeSelected();animateAnswer(true);if(flagMode){$('feedback').textContent=selected.properties.flagNames?'Correct. Shared flag: '+selected.properties.flagNames.join(' / '):'Correct!';focusCountry(selected,{preserveZoom:false});$('flag-next').focus({preventScroll:true});}return {correct:true,name,...readProgress()};}
  session.miss(selected.properties.id);persist();updateProgress();$('feedback').className='feedback error';$('feedback').textContent='Not quite. This country counts as wrong; keep trying.';
  $('quiz-input').setAttribute('aria-invalid','true');$('quiz-input').select();animateAnswer(false);
  return {correct:false,message:'Try again. You have unlimited attempts.',wrong:wrong.size};
 }
 function uncoverCountry(){if(!selected)throw new Error('Select a country first');if(solved.has(selected.properties.id))return {alreadyCompleted:true,name:selected.properties.name};const name=selected.properties.name;completeSelected({reveal:true});if(flagMode){focusCountry(selected,{preserveZoom:false});$('flag-next').focus({preventScroll:true});}return {name,...readProgress()};}
-function unguessCountry(){if(!selected||!session.unguess(selected.properties.id))return {changed:false};persist();chooseCountry(selected);return {changed:true,...readProgress()};}
+function unguessCountry(){if(!selected||!session.unguess(selected.properties.id))return {changed:false};if(flagMode&&!flagMapMode)for(const id of selected.properties.flagGroup||[])session.unguess(id);persist();chooseCountry(selected);return {changed:true,...readProgress()};}
 function randomIndex(length){
  // Rejection sampling gives every remaining country equal odds without a fixed sequence.
  const range=2**32,limit=range-range%length,value=new Uint32Array(1);
@@ -216,8 +216,8 @@ $('category-info').onclick=()=>showDialog('How categories work',`<p><strong>Isla
 $('close-dialog').onclick=()=>$('info-dialog').close();
 $('info-dialog').addEventListener('close',focusAnswer);
 $('info-dialog').addEventListener('click',e=>{if(e.target===$('info-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
-$('about').onclick=()=>showDialog('Name the world, at your pace.',`<ol><li>Click a country, use Random country, or press Tab anywhere during play for a fresh random unexplored country. The zoom level stays the same. Select a row in By continent or By category to limit random picks. The filters combine: Islands and Oceania picks only islands in Oceania. Click an active row again or its All button to clear that filter.</li><li>Just start typing, then press Enter. The answer box appears for unexplored countries and is ready for typing. A correct guess turns the country green and keeps it selected. Press Tab when you’re ready for another country. Incorrect guesses stay on the same country for another attempt.</li><li>Uncover country reveals the answer, completes it, and keeps it selected. Each country with an incorrect guess or an uncovered answer counts once as wrong.</li><li>Use View completed countries to select a completed country and unguess it. Its previous wrong count stays recorded.</li></ol><p>Shift+Tab navigates the page controls. Dialogs use standard Tab navigation.</p><p>The elapsed timer starts with your first guess or uncover, keeps running across reloads, and stops when all 200 are completed. Unguessing after completion resumes it. There’s no time limit or limit on guesses.</p><p>Scroll to zoom and drag to explore. The map repeats east and west, so you can pan straight across the Pacific. Clicking a blank map area clears the selection.</p><p>English and French names and common alternatives are accepted. Progress, wrong countries, and the timer are saved on this device. Returning after 12 hours starts a blank quiz; a small notice offers 15 seconds to continue the previous one. Continuing gives it another 12 hours. An open quiz is never interrupted.</p>`);
-$('coverage').onclick=()=>showDialog('What’s included?',`<p>The challenge contains <strong>200 countries and states</strong>: the 193 UN member states, Palestine and Vatican City, plus Kosovo, Taiwan, Cook Islands, Niue, and Western Sahara.</p><p>Recognition and borders vary between countries. The additional entries are included for geographical completeness; their inclusion does not imply a position on sovereignty.</p><p>Dependent territories appear as muted land for context and are not part of the challenge. The continent tracker uses the same 200-entry dataset, with Central America and the Caribbean grouped into North America, and Russia grouped into Europe.</p><p>Map boundaries: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Detailed small-country land: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, including © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), Wikimedia Commons (public domain) and Singapore Urban Redevelopment Authority (ODbL). <a href="country-detail-sources.json" target="_blank" rel="noopener">Country source details</a>. Names and alternatives: <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">countries dataset</a>.</p>`);
+$('about').onclick=()=>showDialog('Name the world, at your pace.',`<ol><li>Click a country, use Random country, or press Tab anywhere during play for a fresh random unexplored country. The zoom level stays the same. Select a row in By continent or By category to limit random picks. The filters combine: Islands and Oceania picks only islands in Oceania. Click an active row again or its All button to clear that filter.</li><li>Just start typing, then press Enter. The answer box appears for unexplored countries and is ready for typing. A correct guess turns the country green and keeps it selected. Press Tab when you’re ready for another country. Incorrect guesses stay on the same country for another attempt.</li><li>Uncover country reveals the answer, completes it, and keeps it selected. Each country with an incorrect guess or an uncovered answer counts once as wrong.</li><li>Use View completed countries to select a completed country and unguess it. Its previous wrong count stays recorded.</li></ol><p>Shift+Tab navigates the page controls. Dialogs use standard Tab navigation.</p><p>The elapsed timer starts with your first guess or uncover, keeps running across reloads, and stops when all ${countries.length} are completed. Unguessing after completion resumes it. There’s no time limit or limit on guesses.</p><p>Scroll to zoom and drag to explore. The map repeats east and west, so you can pan straight across the Pacific. Clicking a blank map area clears the selection.</p><p>English and French names and common alternatives are accepted. Progress, wrong countries, and the timer are saved on this device. Returning after 12 hours starts a blank quiz; a small notice offers 15 seconds to continue the previous one. Continuing gives it another 12 hours. An open quiz is never interrupted.</p>`);
+$('coverage').onclick=()=>showDialog('Country collections',`<p><strong>Base · 200</strong> keeps the original countries and states: 193 UN members, Palestine, Vatican City, Kosovo, Taiwan, Cook Islands, Niue and Western Sahara.</p><p><strong>ISO 3166-1 · 249</strong> uses the officially assigned ISO entries, including territories such as French Guiana, Greenland and Puerto Rico. Kosovo remains Base-only. Wales belongs to ISO 3166-2 and is outside this collection.</p><p>Use the country collection buttons across Countries, Flags and Cities. Cities also has an independent Capitals / Extended choice. Capitals games ask only about available capitals or administrative centres; areas with no verified centre are skipped.</p><p>Shared national flags accept matching place names in Flag → country. Territories sharing the flag are completed together. Flags with a map still ask for the selected place. Inclusion is geographical, not a sovereignty claim.</p><p>Base progress is kept intact. Each country collection has separate free-practice progress and time. Account-backed reviews share unchanged questions; different border answers and map cues have separate schedules.</p><p>Boundaries: Natural Earth and the existing detailed-country sources. Metadata: mledoze/countries (ODbL). <a href="country-collections.json" target="_blank" rel="noopener">ISO data and provenance</a> · <a href="country-detail-sources.json" target="_blank" rel="noopener">Detailed country sources</a>.</p>`);
 $('view-named').onclick=()=>{
  showDialog('Your completed countries',solved.size?`<p>${solved.size} of ${countries.length} completed. Select one to view it or unguess it.</p><div class="named-list"></div>`:'<p>Your discoveries will appear here. Choose a country on the map to begin.</p>');
  if(solved.size){const list=document.querySelector('.named-list');countries.filter(c=>solved.has(c.properties.id)).sort((a,b)=>a.properties.name.localeCompare(b.properties.name)).forEach(c=>{const b=document.createElement('button');b.textContent=c.properties.name+(revealed.has(c.properties.id)?' · uncovered':'');b.onclick=()=>{$('info-dialog').close();chooseCountry(c,{bringIntoView:true});};list.append(b);});}
@@ -276,11 +276,12 @@ function constrainMap(transform){return GeominatorMap.constrain(d3,transform);}
 
 async function initialize(){
  try{
-  const [response]=await Promise.all([fetch('countries.json?v=43'),window.GeominatorMaritime?.initialize()]);if(!response.ok)throw new Error('Map unavailable');
-  const data=await response.json();countries=data.countries.map(orientGeometry);data.background.forEach(orientGeometry);byId=new Map(countries.map(c=>[c.properties.id,c]));
+  const [response]=await Promise.all([fetch('countries.json?v=43'),window.GeominatorMaritime?.initialize(),window.GeominatorCountryCollections?.initialize()]);if(!response.ok)throw new Error('Map unavailable');
+  const raw=await response.json(),data=window.GeominatorCountryCollections?.world(raw)||raw;countries=data.countries.map(orientGeometry);data.background.forEach(orientGeometry);byId=new Map(countries.map(c=>[c.properties.id,c]));
   for(const set of [solved,wrong,revealed])for(const id of set)if(!byId.has(id))set.delete(id);
   projection=d3.geoEquirectangular().scale(WORLD_WIDTH/(2*Math.PI)).translate([500,300]);path=GeominatorMap.cachedPath(d3,projection);
   svg=d3.select('#world-map').attr('tabindex','-1');svg.selectAll('*').remove();mapGroup=svg.append('g').attr('class','map-worlds');
+  for(const category of categories)categoryIds.set(category.id,new Set(category.countryIds));
   const small=countries.filter(c=>!GeominatorMap.isIsland(c)&&(c.properties.small||!c.geometry||path.area(c)<9));
   for(const copy of GeominatorMap.copies){const g=mapGroup.append('g').attr('class','world-copy').attr('data-copy',copy).attr('transform',`translate(${copy*WORLD_WIDTH},0)`);renderWorld(g,copy,data.background,small);}
   markers=mapGroup.selectAll('.marker');
@@ -307,5 +308,5 @@ initialize();
 
 // Study is untimed practice: pause quiz clocks without modifying any answers.
 function pauseCountryClocks(){
- for(const [key,value] of [[STORAGE_KEY,countrySession],['geominator-flags-v1',flagSession],['geominator-flags-map-v1',flagMapSession]])if(value.startedAt!==null){value.stop();try{localStorage.setItem(key,JSON.stringify(value.serialize()));}catch{}}
+ for(const [key,value] of [[STORAGE_KEY,countrySession],[(window.GeominatorCountryCollections?.storageKey('geominator-flags-v1')||'geominator-flags-v1'),flagSession],[(window.GeominatorCountryCollections?.storageKey('geominator-flags-map-v1')||'geominator-flags-map-v1'),flagMapSession]])if(value.startedAt!==null){value.stop();try{localStorage.setItem(key,JSON.stringify(value.serialize()));}catch{}}
 }

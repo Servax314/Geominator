@@ -19,7 +19,7 @@ const race=await Promise.allSettled([saveReview({user:a,db,body:raceA,now}),save
 const italy=catalog.items.find(i=>i.challenge==='country-map'&&i.countryId==='ITA'),same=attempt(italy),dupes=await Promise.all([saveReview({user:a,db,body:same,now}),saveReview({user:a,db,body:same,now})]);assert.equal(dupes[0].due,dupes[1].due);
 const paris=catalog.items.find(i=>i.challenge==='city-country'&&i.cityId==='FRA:0');assert.equal((await saveReview({user:a,db,body:attempt(paris,{style:'selfcheck',recalled:true,hintUsed:true}),now})).rating,'Again');
 const shape=catalog.items.find(i=>i.challenge==='country-shape'&&i.countryId==='FRA');assert.equal((await saveReview({user:a,db,body:attempt(shape,{revealed:true}),now})).rating,'Again');
-const flags=catalog.items.filter(i=>i.countryId==='FRA'&&i.challenge.startsWith('flag-'));assert.equal(new Set(flags.map(i=>i.id)).size,2);
+const flags=catalog.items.filter(i=>i.countryId==='FRA'&&i.challenge.startsWith('flag-')&&i.countryCollections.includes('base'));assert.equal(new Set(flags.map(i=>i.id)).size,2);
 await mustFail(()=>saveReview({user:a,db,body:attempt(france,{userId:'bob'}),now}),400);
 // Inject a failed second statement: history and schedule must both roll back.
 const rollbackItem=catalog.items.find(i=>i.challenge==='country-map'&&i.countryId==='ESP'),rollbackDb={...db,async batch(statements){return db.batch([statements[0],{sql:'INSERT INTO missing_table VALUES (1)',params:[]}]);}};
@@ -46,3 +46,8 @@ await mustFail(()=>correctReview({user:a,db,body:{...correction,attemptId:attemp
 const back=await correctReview({user:a,db,body:{...correction,attemptId:attempt().attemptId,expectedVersion:2,recalled:false},now:new Date(now.getTime()+120000)});assert.equal(back.rating,'Again');assert.equal(back.version,3);
 const unowned=attempt().attemptId;await mustFail(()=>correctReview({user:a,db,body:{...correction,attemptId:unowned,reviewAttemptId:good.attemptId},now}),400);
 console.log('Self-check corrections passed: immutable original history, no extra FSRS repetition or elapsed time, original recall timestamp, idempotency, multiple classification changes, stale-version rejection and owner isolation.');
+// Country collection membership is validated without duplicating unchanged facts.
+const isoQueue=await loadReviews({user:b,db,countryCollection:'iso',filters:{challenges:['country-map']},queue:'new',limit:100,now});assert.equal(isoQueue.preferences.countryCollection,'iso');assert.equal(isoQueue.counts.total,249);assert.ok(isoQueue.queue.every(q=>catalog.items.find(i=>i.id===q.itemId).countryCollections.includes('iso')));
+const guiana=catalog.items.find(i=>i.challenge==='country-map'&&i.countryId==='GUF'),territoryBody=attempt(guiana,{answers:['French Guiana']});assert.equal((await saveReview({user:b,db,body:territoryBody,now})).rating,'Good');assert.ok((await loadReviews({user:b,db,countryCollection:'iso',now})).states.some(s=>s.itemId===guiana.id));
+await savePreferences({user:b,db,value:{countryCollection:'iso',collections:['capitals','extended'],continent:['Antarctica']},now});assert.equal((await loadReviews({user:b,db,now})).preferences.countryCollection,'iso');await mustFail(()=>savePreferences({user:b,db,value:{countryCollection:'everything'},now}),400);
+console.log('Country collection server passed: exact ISO queue membership, territory save/restore, independent country/city collection preferences, Antarctic filters, legacy Base default and rejected invalid collection IDs.');

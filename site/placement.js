@@ -1,11 +1,11 @@
 (function(){
  'use strict';
- const el=id=>document.getElementById(id),KEY='geominator-placement-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
+ const el=id=>document.getElementById(id),KEY=(window.GeominatorCountryCollections?.storageKey('geominator-placement-v1')||'geominator-placement-v1');let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
  let model=null,targets=[],scene=null,shown=null,collection=null;
  const active=()=>!window.GeominatorSelfCheck?.active&&window.GeominatorModes.activeGame==='placement',source=()=>window.GeominatorModes.selfCheckData();
- function prepare(d){const key=d.extended?'extended':'capitals';if(model&&collection===key)return;if(model){model.timer.stop();persist();}collection=key;shown=null;let snapshot=saved;if(d.extended)try{snapshot=JSON.parse(localStorage.getItem('geominator-placement-cities-v1')||'{}')||{};}catch{snapshot={};}else try{snapshot=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{snapshot={};}targets=d.extended?d.cityTargets:d.catalog.flatMap(c=>c.capitals.map((cap,index)=>({id:c.id+':'+index,countryId:c.id,countryName:c.name,name:cap.name,point:cap.point})));model=new GeominatorGames.PlacementGame(targets,snapshot);}
+ function prepare(d){const key=d.extended?'extended':'capitals';if(model&&collection===key)return;if(model){model.timer.stop();persist();}collection=key;shown=null;let snapshot=saved;if(d.extended)try{snapshot=JSON.parse(localStorage.getItem((window.GeominatorCountryCollections?.storageKey('geominator-placement-cities-v1')||'geominator-placement-cities-v1'))||'{}')||{};}catch{snapshot={};}else try{snapshot=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{snapshot={};}targets=d.extended?d.cityTargets:d.catalog.flatMap(c=>c.capitals.map((cap,index)=>({id:c.id+':'+index,countryId:c.id,countryName:c.name,name:cap.name,point:cap.point})));model=new GeominatorGames.PlacementGame(targets,snapshot);}
  const candidates=d=>{const ids=new Set(d.pool.map(c=>c.id));return targets.filter(c=>ids.has(c.countryId));};
- function persist(){if(model)try{localStorage.setItem(collection==='extended'?'geominator-placement-cities-v1':KEY,JSON.stringify(model.serialize()));}catch{}}
+ function persist(){if(model)try{localStorage.setItem(collection==='extended'?(window.GeominatorCountryCollections?.storageKey('geominator-placement-cities-v1')||'geominator-placement-cities-v1'):KEY,JSON.stringify(model.serialize()));}catch{}}
  function clock(){if(!model)return;el('placement-time').textContent=formatTime(model.timer.elapsed());el('placement-timer-status').textContent=!model.remaining().length?'Completed':model.timer.startedAt!==null?'Running · no time limit':model.timer.elapsedMs?'Paused until your next submission':'Starts on your first submission';}
  function choosePoint(point){if(!active()||!model?.place(point))return false;persist();sync();return true;}
  function createMap(d){

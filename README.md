@@ -2,6 +2,8 @@
 
 The existing buildless game interface lives in `site/`. The server uses the Sites Vinext starter, dispatch-owned ChatGPT authentication and D1. `scripts/prepare-review.cjs` builds the shared review registry and copies authored assets into generated `public/`; production output is generated in `dist/`.
 
+Read [COUNTRY-COLLECTIONS.md](COUNTRY-COLLECTIONS.md) for Base/ISO membership, territory geometry, country/city collections and progress boundaries.
+
 Read [REVIEW-DESIGN.md](REVIEW-DESIGN.md) for stable item IDs, ownership checks, atomic/idempotent reviews, grading, history and the online-only release scope. Existing free-practice scores remain local; Review today is the account-backed workflow.
 
 - Build: use the Sites `build-site.mjs` workflow (runs `prebuild`).

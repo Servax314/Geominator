@@ -1,8 +1,8 @@
 (function(){
  'use strict';
- const el=id=>document.getElementById(id),KEY='geominator-selfcheck-v1',gameNames={map:'Countries',flags:'Flags', 'flags-map':'Flags on map',shapes:'Country shapes',borders:'Borders & waters',capitals:'Cities','capital-recall':'Country → cities','country-recall':'City → country',placement:'Place city',water:'Water'};
+ const el=id=>document.getElementById(id),KEY=(window.GeominatorCountryCollections?.storageKey('geominator-selfcheck-v1')||'geominator-selfcheck-v1'),gameNames={map:'Countries',flags:'Flags', 'flags-map':'Flags on map',shapes:'Country shapes',borders:'Borders & waters',capitals:'Cities','capital-recall':'Country → cities','country-recall':'City → country',placement:'Place city',water:'Water'};
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
- let active=saved.active===true,currentKey=null,mapController=null,scene=null,revealKey=null;const games=new Map();
+ let active=window.GeominatorCountryCollections?.navigationState?.selfCheck??saved.active===true,currentKey=null,mapController=null,scene=null,revealKey=null;const games=new Map();
  const waterCategoryCard=document.querySelector('.water-categories');
  const source=()=>window.GeominatorModes.selfCheckData();
  const sessionKey=d=>d.game==='capitals'&&d.extended?'cities':d.extended&&['capital-recall','country-recall','placement'].includes(d.game)?d.game+'-cities':d.game;
@@ -11,7 +11,7 @@
   let d=source();if(d.game==='capitals'&&d.extended)d={...d,catalog:d.cityCatalog};
   if(['capital-recall','country-recall','placement'].includes(d.game)){
    const ids=new Set(d.pool.map(c=>c.id)),locations=d.cityTargets.filter(c=>d.extended||c.isCapital);
-   const all=d.game==='capital-recall'?d.catalog.map(c=>({...c,capitals:locations.filter(t=>t.countryId===c.id)})):locations.map(t=>({...t,point:d.catalog.find(c=>c.id===t.countryId).point,capitals:[t]}));
+   const all=d.game==='capital-recall'?d.catalog.map(c=>({...c,capitals:locations.filter(t=>t.countryId===c.id)})):locations.map(t=>({...t,point:d.catalog.find(c=>c.id===t.countryId)?.point||t.point,capitals:[t]}));
    return {...d,all,candidates:all.filter(c=>ids.has(c.countryId||c.id)),water:false};
   }
   return d.game==='water'?{...d,all:window.GeominatorWater.catalog||[],candidates:window.GeominatorWater.candidates||[],water:true}:{...d,all:d.eligible,candidates:d.pool,water:false};
@@ -43,7 +43,7 @@
    const ids=[...new Set([...c.borders,...(c.coastalWaters||[])])],names=[...d.catalog,...d.borderWaters];
    return {name:c.name,list:ids.map(id=>names.find(a=>a.id===id)?.name).filter(Boolean).sort((a,b)=>a.localeCompare(b)),note:'One self-rating covers the full list. Each country is one review card.'};
   }
-  return {name:c.name,note:c.outlineNote||''};
+  return {name:d.game==='flags'&&c.flagNames?c.flagNames.join(' / '):c.name,note:d.game==='flags'&&c.flagNames?'Shared national flag. Any matching place is a valid recall.':c.outlineNote||''};
  }
  function draw(d,c,rated){
   const svg=d3.select('#selfcheck-map');
@@ -154,6 +154,6 @@
  el('selfcheck-revise').onclick=()=>{const d=data();session(d).revise();sync();};
  el('selfcheck-zoom-in').onclick=()=>mapController?.zoomBy(GeominatorMap.zoomStep);el('selfcheck-zoom-out').onclick=()=>mapController?.zoomBy(1/GeominatorMap.zoomStep);el('selfcheck-fit').onclick=()=>mapController?.fit();
  el('selfcheck-reset').onclick=()=>{const d=data();if(!d.ready)return;showDialog('Reset '+gameName(d)+' self-check?','<p>This clears only Pass / Fail ratings and elapsed time for this game. Typed scores and other self-check games are kept.</p><div class="round-actions"><button id="selfcheck-confirm-reset" class="primary-button">Reset self-check</button><button id="selfcheck-cancel-reset" class="text-button">Keep progress</button></div>');el('selfcheck-cancel-reset').onclick=()=>el('info-dialog').close();el('selfcheck-confirm-reset').onclick=()=>{revealKey=null;games.set(sessionKey(d),new GeominatorGames.SelfCheckGame(d.all));el('info-dialog').close();sync();};};
- window.GeominatorSelfCheck={setActive:setStyle,get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Self-check','<p>Recall the answer in your head. Tap Reveal, compare your answer, then choose Pass or Fail. Green marks known answers and red marks answers to learn on the map. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Country → cities asks you to recall the full listed city set. City → country asks for the country of the named city. Place city asks you to picture the location before revealing its marker. Reset affects only the current game and collection. Switch back with Type answers or Place on map.</p>')};
+ window.GeominatorSelfCheck={setActive:setStyle,pause,get active(){return active;},sync,handleKeydown,showInfo:()=>showDialog('Self-check','<p>Recall the answer in your head. Tap Reveal, compare your answer, then choose Pass or Fail. Green marks known answers and red marks answers to learn on the map. Check it, change your rating if needed, then tap Next.</p><p>Selected continent, country category and Water category filters control the collection. Rated items do not repeat in a pass. Borders asks for the full neighbouring-country and coastal-water list as one card.</p><p>Know and To learn are your own ratings. Progress and elapsed time are saved separately for each game, and do not change typed scores. Country → cities asks you to recall the full listed city set. City → country asks for the country of the named city. Place city asks you to picture the location before revealing its marker. Reset affects only the current game and collection. Switch back with Type answers or Place on map.</p>')};
  window.addEventListener('pagehide',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});setInterval(clock,1000);sync();
 })();
