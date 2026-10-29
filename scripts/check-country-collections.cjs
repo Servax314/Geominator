@@ -12,3 +12,10 @@ const paris=reviews.find(i=>i.challenge==='city-location'&&i.cityId==='FRA:0');a
 const shared=core.filter(reviews,{countryCollection:'iso',challenges:['flag-country']}).find(i=>i.countryId==='FRA');assert.equal(core.judge(shared,{style:'typed',answers:['Réunion'],durationMs:1000,guesses:[{answer:'Réunion',elapsedMs:1000}]},[]).rating,'Easy');
 assert.ok(data.world.background.some(f=>f.properties.name==='Kosovo'));assert.ok(!data.world.background.some(f=>f.properties.name==='Greenland'));
 console.log('Country collection data passed: exact 249 ISO entries, preserved Base 200, geometry splits, aliases, symmetric territory borders, real capital availability, ISO city ownership, fair shared flags, review membership and stable/shared versus changed question IDs.');
+
+const extra=new Set(data.extraIds);assert.equal(extra.size,50);assert.ok([...extra].every(id=>!base.countries.some(f=>f.properties.id===id)));
+for(const f of [...base.countries,...data.world.countries]){const code=[...f.properties.flag].map(ch=>String.fromCharCode(ch.codePointAt(0)-0x1f1e6+97)).join('');assert.match(code,/^[a-z]{2}$/);const svg=fs.readFileSync(require('node:path').join(__dirname,'../site/vendor/flags/',code+'.svg'),'utf8');assert.match(svg,/<svg/);assert.doesNotMatch(svg,/<script|<foreignObject|onload=/i);}
+for(const f of data.world.countries){const p=d3.geoMercator().rotate([-f.properties.point[0],0]).fitExtent([[10,10],[990,590]],f),shape=d3.geoPath(p)(f);assert.ok(shape);assert.doesNotMatch(shape,/NaN|Infinity/);}
+assert.equal(core.filter(reviews,{countryCollection:'iso',extrasOnly:true,challenges:['country-map']}).length,50);
+const sharedAfrica=core.filter(reviews,{countryCollection:'iso',extrasOnly:true,challenges:['flag-country'],continent:['Africa']}).find(i=>i.countryId==='FRA');assert.ok(sharedAfrica,'A shared flag stays available in the extra territory’s continent');assert.ok(sharedAfrica.countryScopes.some(c=>c.extra&&c.region==='Africa'));
+console.log('Complete audit passed: all Base/ISO flag files, all 249 finite silhouettes, exact 50-entry extra membership and shared-flag geographic focus.');

@@ -63,12 +63,12 @@
    if(!this.current||this.current.done)return false;
    this.timer.start();this.current.done=true;this.rounds.push({...this.current,entries:[...this.current.entries]});if(!this.remaining().length)this.timer.stop();return true;
   }
-  score(){
-   let points=0,maximum=0;
-   for(const round of this.rounds){points+=this.results(round).filter(r=>r.correct).length;maximum+=this.targets(round).length;}
-   return {points,maximum,rounds:this.rounds.length};
+  score(candidates=this.catalog){
+   const ids=new Set(candidates.map(c=>c.id)),rounds=this.rounds.filter(r=>ids.has(r.id));let points=0,maximum=0;
+   for(const round of rounds){points+=this.results(round).filter(r=>r.correct).length;maximum+=this.targets(round).length;}
+   return {points,maximum,rounds:rounds.length};
   }
-  statistics(){const {points:correct,maximum:asked,rounds}=this.score();const incorrect=this.rounds.reduce((sum,round)=>sum+this.results(round).filter(r=>!r.correct&&!r.duplicate&&!r.retired).length,0);return {rounds,asked,correct,missed:asked-correct,incorrect};}
+  statistics(candidates=this.catalog){const ids=new Set(candidates.map(c=>c.id)),{points:correct,maximum:asked,rounds}=this.score(candidates);const incorrect=this.rounds.filter(r=>ids.has(r.id)).reduce((sum,round)=>sum+this.results(round).filter(r=>!r.correct&&!r.duplicate&&!r.retired).length,0);return {rounds,asked,correct,missed:asked-correct,incorrect};}
   serialize(){return {rounds:this.rounds,current:this.current,...this.timer.serialize()};}
  }
  class ShapeGame{
@@ -85,7 +85,7 @@
   remaining(candidates=this.catalog){const used=new Set(this.rounds.map(r=>r.id));return candidates.filter(c=>!used.has(c.id));}
   start(id){if(!this.country(id)||!this.remaining().some(c=>c.id===id))throw new Error('Country unavailable');this.current={id,done:false};}
   submit(answer){if(!this.current||this.current.done||!normalize(answer))return null;this.timer.start();this.current={...this.judge(this.current.id,String(answer).trim()),done:true};this.rounds.push({...this.current});if(!this.remaining().length)this.timer.stop();return this.current.correct;}
-  score(){return {correct:this.rounds.filter(r=>r.correct).length,rounds:this.rounds.length};}
+  score(candidates=this.catalog){const ids=new Set(candidates.map(c=>c.id)),rounds=this.rounds.filter(r=>ids.has(r.id));return {correct:rounds.filter(r=>r.correct).length,rounds:rounds.length};}
   serialize(){return {rounds:this.rounds,current:this.current,...this.timer.serialize()};}
  }
  class WaterGame{
@@ -157,7 +157,7 @@
   }
   place(point){if(!this.current||this.current.done||!validPoint(point))return false;this.current.guess=[...point];return true;}
   submit(){if(!this.current||this.current.done||!validPoint(this.current.guess))return null;this.timer.start();const round={id:this.current.id,guess:[...this.current.guess],distance:distanceKm(this.current.guess,this.target(this.current.id).point)};this.rounds.push(round);this.current={...round,done:true};if(!this.remaining().length)this.timer.stop();return round.distance;}
-  score(){const total=this.rounds.reduce((sum,r)=>sum+r.distance,0);return {total,average:this.rounds.length?total/this.rounds.length:0,rounds:this.rounds.length};}
+  score(candidates=this.catalog){const ids=new Set(candidates.map(c=>c.id)),rounds=this.rounds.filter(r=>ids.has(r.id)),total=rounds.reduce((sum,r)=>sum+r.distance,0);return {total,average:rounds.length?total/rounds.length:0,rounds:rounds.length};}
   serialize(){return {rounds:this.rounds,current:this.current,...this.timer.serialize()};}
  }
  class SelfCheckGame{

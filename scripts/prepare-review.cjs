@@ -36,6 +36,9 @@ function generate(countries,major,collection){
 }
 generate(base,load('city-data.json').cities,'base');generate(extended,iso.cities,'iso');
 for(const w of water){const item={id:'r1:water-map:water:'+w.id,entityId:'water:'+w.id,challenge:'water-map',countryId:null,countryName:'',region:null,categories:w.categories||[w.category],name:w.name,note:w.outlineNote||'',point:w.point,answers:[{name:w.name,aliases:w.aliases||[]}],featureId:w.id};item.definitionHash=crypto.createHash('sha256').update(JSON.stringify(item)).digest('hex');item.countryCollections=['base','iso'];items.push(item);}
+// A focus filter is membership, never a new review definition or schedule.
+const extraIds=new Set(iso.extraIds),extraByName=new Map(iso.world.countries.filter(f=>extraIds.has(f.properties.id)).map(f=>[f.properties.name,f.properties.id]));
+for(const item of items){item.extraCountryIds=[...new Set([...(extraIds.has(item.countryId)?[item.countryId]:[]),...(item.acceptedNames||[]).map(name=>extraByName.get(name)).filter(Boolean)])];if(item.acceptedNames)item.countryScopes=item.acceptedNames.map(name=>iso.world.countries.find(f=>f.properties.name===name)).filter(Boolean).map(f=>({id:f.properties.id,name:f.properties.name,region:f.properties.region,categories:Object.entries(iso.categories).filter(([,ids])=>ids.includes(f.properties.id)).map(([key])=>key),extra:extraIds.has(f.properties.id)}));}
 const groups=new Map();for(const item of items){if(!groups.has(item.challenge))groups.set(item.challenge,[]);groups.get(item.challenge).push(item);}
 const mixed=[];for(let i=0;;i++){let count=0;for(const group of groups.values())if(group[i]){mixed.push(group[i]);count++;}if(!count)break;}
 const output={version:2,items:mixed};fs.writeFileSync(root+'/lib/review-catalog.json',JSON.stringify(output));fs.writeFileSync(root+'/site/review-catalog.json',JSON.stringify(output));

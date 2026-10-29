@@ -36,7 +36,8 @@
  }
  function filter(items,filters={}){
   const vals=x=>x==null?[]:Array.isArray(x)?x:[x];
-  return items.filter(item=>(!item.countryCollections||item.countryCollections.includes(filters.countryCollection||'base'))&&(!vals(filters.continent).length||vals(filters.continent).includes(item.region))&&(!vals(filters.category).length||vals(filters.category).some(c=>item.categories.includes(c)))&&(!vals(filters.challenges).length||vals(filters.challenges).includes(item.challenge))&&(!vals(filters.collections??filters.collection).length||vals(filters.collections??filters.collection).includes('extended')||!item.majorOnly));
+  return items.filter(item=>(!item.countryCollections||item.countryCollections.includes(filters.countryCollection||'base'))&&(!vals(filters.challenges).length||vals(filters.challenges).includes(item.challenge))&&(!vals(filters.collections??filters.collection).length||vals(filters.collections??filters.collection).includes('extended')||!item.majorOnly)&&
+   (item.countryScopes||[{region:item.region,categories:item.categories,extra:item.extraCountryIds?.length>0}]).some(scope=>(!filters.extrasOnly||filters.countryCollection==='iso'&&scope.extra)&&(!vals(filters.continent).length||vals(filters.continent).includes(scope.region))&&(!vals(filters.category).length||vals(filters.category).some(c=>scope.categories.includes(c)))));
  }
  const api={normalize,distance,match,judge,timing,filter};if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorReviewCore=api;
 })(typeof globalThis==='object'?globalThis:this);

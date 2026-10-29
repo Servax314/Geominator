@@ -9,7 +9,7 @@
  function persist(){try{localStorage.setItem(KEY,JSON.stringify({selection,enabledCategories:[...enabled]}));}catch{}}
  function information(c){
   el('study-information').replaceChildren();el('study-details').hidden=!c;el('study-empty').hidden=!!c;el('study-name').textContent=c?.name||'';el('study-flag').hidden=!c?.capitals;el('study-note').textContent='';if(!c)return;
-  if(c.capitals){el('study-flag').textContent=c.flag;el('study-flag').setAttribute('aria-label',c.name+' flag');el('study-kind').textContent=c.region;const heading=document.createElement('p');heading.className='eyebrow';heading.textContent=c.capitals.length>1?'CAPITALS':'CAPITAL';const list=document.createElement('ul');list.className='correction-list';for(const cap of c.capitals){const li=document.createElement('li');GeominatorPronunciation.render(li,[cap.name]);list.append(li);}el('study-information').append(heading,list);el('study-note').textContent=c.note||'';}
+  if(c.capitals){if(window.GeominatorCountryCollections)window.GeominatorCountryCollections.renderFlag(el('study-flag'),c.flag);else el('study-flag').textContent=c.flag;el('study-flag').setAttribute('aria-label',c.name+' flag');el('study-kind').textContent=c.region;const heading=document.createElement('p');heading.className='eyebrow';heading.textContent=c.capitals.length>1?'CAPITALS / CENTRES':'CAPITAL / CENTRE';const list=document.createElement('ul');list.className='correction-list';for(const cap of c.capitals){const li=document.createElement('li');GeominatorPronunciation.render(li,[cap.name]);list.append(li);}if(!c.capitals.length){const li=document.createElement('li');li.textContent='No capital / centre question is included for this area.';list.append(li);}el('study-information').append(heading,list);el('study-note').textContent=c.note||'';}
   else{el('study-kind').textContent=(c.categories||[c.category]).map(t=>kinds[t]).join(' · ');el('study-note').textContent=c.outlineNote||'';}
  }
  function createMap(d){
@@ -58,7 +58,7 @@
   if(!d.items.some(c=>c.id===selection))selection=null;
   const c=d.items.find(c=>c.id===selection),picker=el('study-picker');picker.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Choose a country or water feature…';picker.append(blank);
   for(const item of d.items.slice().sort((a,b)=>a.name.localeCompare(b.name))){const option=document.createElement('option');option.value=item.id;option.textContent=item.name;picker.append(option);}picker.value=selection||'';
-  el('study-empty').textContent='Click a country or enabled water feature to see its information.';el('study-random').disabled=!d.items.length;el('study-fit').disabled=!c;el('study-map-status').textContent='200 countries · '+d.waters.length+' water features'+(c?' · '+c.name:'');
+  el('study-empty').textContent='Click a country or enabled water feature to see its information.';el('study-random').disabled=!d.items.length;el('study-fit').disabled=!c;el('study-map-status').textContent=d.catalog.length+' countries / areas · '+d.waters.length+' water features'+(c?' · '+c.name:'');
   if(!scene)scene=createMap(d);scene.paint(d,c);information(c);persist();
  }
  function select(id,{focus=true}={}){if(!active())return;const d=data(),c=d.items.find(c=>c.id===id);if(!c)return;selection=id;sync();if(focus)scene.focus(c);}

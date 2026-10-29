@@ -7,7 +7,7 @@
  const toggle=(value,item)=>pack(has(value,item)?values(value).filter(x=>x!==item):[...values(value),item]);
  function matches(country,filters,categories=root.CountryCategories||[]){
   const c=country.properties||country,id=c.countryId||c.id;
-  return (!values(filters.continent).length||has(filters.continent,c.region))&&(!values(filters.category).length||values(filters.category).some(key=>categories.some(category=>category.id===key&&category.countryIds.includes(id))));
+  return (!(root.GeominatorCountryCollections||root.window?.GeominatorCountryCollections)|| (root.GeominatorCountryCollections||root.window.GeominatorCountryCollections).includesCountry(country))&&(!values(filters.continent).length||has(filters.continent,c.region))&&(!values(filters.category).length||values(filters.category).some(key=>categories.some(category=>category.id===key&&category.countryIds.includes(id))));
  }
  const api={values,pack,clean,has,toggle,matches};if(typeof module==='object'&&module.exports)module.exports=api;else root.GeominatorFilters=api;
 })(typeof globalThis==='object'?globalThis:this);

@@ -2,6 +2,19 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.24 — 2026-10-29: Focus on the extra places
+
+- The Journey counter and progress bar now show the selected country collection’s actual total: 200 for Base or 249 for ISO.
+- Use Extras only beside the ISO collection button to practise the 50 ISO entries outside Base. The filter works across Countries, Flags, Cities, Self-check and Review today, and shares progress with the full ISO collection.
+- Journey totals, scores, random questions and manual selection follow Extras only. Other countries stay visible as map context. Cities offers 40 capital/centre locations and 41 extended city locations in this focus.
+- Flags now use bundled SVG images, so all country and territory flags display consistently across devices. Every ISO map entry, flag and available capital/centre was checked for selection and display.
+
+Developer notes:
+
+- Removed the static /200 Journey denominator and aria-valuemax. Counts, wrong/uncovered totals and completion state derive from the focused country list. Focus filters pools and score summaries while retaining the full game models and ISO storage namespace, so hidden progress is not dropped.
+- Added explicit 50-entry membership and an extrasOnly preference/query filter. Membership and shared-flag geographic scopes live outside review definition hashes; all 4091 existing item IDs/hashes remain unchanged. Shared flags remain eligible in an extra territory’s own continent/category, and reveal that territory as map context.
+- Bundled all 250 flag-icons SVGs used by Base/ISO, with MIT licence and content hashes. Shared flag groups retain their existing recognition rules. Automated audit selects/reveals all 249 ISO places, checks all flags, all 239 available capital/centre countries, Extra focus totals and progress retention.
+
 ## 3.23 — 2026-10-29: Choose your country collection
 
 - Choose Base (the original 200 countries and states) or ISO 3166-1 (249 countries and areas) across Countries, Flags and Cities. The choice stays selected when changing modes.

@@ -25,3 +25,13 @@ Every existing Base practice key remains unchanged. ISO practice keys add `-iso3
 Review item membership is `countryCollections: ['base', 'iso']` or a single collection. Membership is not part of a definition hash. All 3597 pre-existing IDs and hashes remain unchanged. Identical questions share their ID. Different ISO expected answers, geographical cues, country contexts and shared-flag definitions get an explicit `:iso` ID, so the scheduler cannot mistake one question for another. Existing stored attempts/schedules are never rewritten. The API defaults legacy preferences to Base and validates `countryCollection`. Each read/write still derives and scopes ownership on the server.
 
 The country collection buttons reload only after background review saves finish. Base and ISO browser scores are intentionally separate; they are not fabricated into FSRS history. `REVIEW-DESIGN.md` describes the unchanged scheduling and atomic-save model.
+
+## Extras-only focus (29 October 2026)
+
+The ISO selector has a persistent **Extras only · 50** toggle. This is a filter over the existing ISO collection and uses the same storage and review IDs. It includes the 50 ISO IDs absent from Base, not “249 minus 200”: the sets overlap in 199 because Kosovo is Base-only. Other countries remain visible map context and available as neighbour answers, but cannot become focused prompts or manual targets. Turning the filter off restores the full ISO view without discarding any stored progress. A game reset still clears that game's entire country-collection progress, as explained in its reset dialog.
+
+Journey totals, wrong counts and score summaries use the focused entries. The model retains all ISO answers/rounds so filtering cannot erase progress. Extras has 40 capital/centre areas/locations and 41 extended city locations (the additional major city is Hong Kong). The ten unavailable centre entries remain excluded under the same documented policy.
+
+Review focus is an account preference and a validated query filter. Shared-flag cards carry geographic membership for their matching territories, so a French flag can be reviewed under French Guiana/South America or Réunion/Africa without creating a second schedule. Review definition hashes are unchanged. Water is excluded by Extras only, because it is a country focus.
+
+Flags are local SVGs from https://github.com/lipis/flag-icons, under MIT. All 250 Base/ISO codes are bundled in `site/vendor/flags/`; the licence and dated content-hash manifest accompany them. Rendering does not depend on operating-system emoji support and reveals no country name in an unsolved image's accessible text.

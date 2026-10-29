@@ -30,7 +30,7 @@
   }
   el('all-continents').setAttribute('aria-pressed',String(!d.filters.continent));el('all-categories').setAttribute('aria-pressed',String(!d.filters.category));
   for(const row of document.querySelectorAll('[data-continent],[data-category]')){
-   const type=row.dataset.continent?'continent':'category',value=row.dataset.continent||row.dataset.category,entries=d.all.filter(c=>type==='continent'?c.region===value:categoryIds.get(value).has(c.countryId||c.id)),score=g.score(entries);
+   const type=row.dataset.continent?'continent':'category',value=row.dataset.continent||row.dataset.category,entries=d.all.filter(c=>(!window.GeominatorCountryCollections||window.GeominatorCountryCollections.includesCountry(c))&&(type==='continent'?c.region===value:categoryIds.get(value).has(c.countryId||c.id))),score=g.score(entries);
    row.setAttribute('aria-pressed',String(GeominatorFilters.has(d.filters[type],value)));row.querySelector('.continent-count').textContent=score.reviewed+' / '+score.total;row.querySelector('.continent-fill').style.width=(score.total?score.reviewed/score.total*100:0)+'%';
   }
   el('continent-scope').textContent=el('category-scope').textContent='Self-check: counts show Pass + Fail ratings. Filters combine.';
@@ -51,7 +51,7 @@
   const textPrompt=['borders','capital-recall','country-recall','placement'].includes(d.game);
   el('selfcheck-prompt-stage').classList.toggle('compact-city-prompt',d.game==='placement'||rated&&['capital-recall','country-recall'].includes(d.game));
   el('selfcheck-prompt-stage').hidden=!c||!(['flags','flags-map'].includes(d.game)||textPrompt);
-  el('selfcheck-flag').hidden=!['flags','flags-map'].includes(d.game)||!c;el('selfcheck-flag').textContent=['flags','flags-map'].includes(d.game)&&c?c.flag:'';
+  el('selfcheck-flag').hidden=!['flags','flags-map'].includes(d.game)||!c;if(window.GeominatorCountryCollections)window.GeominatorCountryCollections.renderFlag(el('selfcheck-flag'),['flags','flags-map'].includes(d.game)&&c?c.flag:'');else el('selfcheck-flag').textContent=['flags','flags-map'].includes(d.game)&&c?c.flag:'';
   el('selfcheck-country-prompt').hidden=!textPrompt||!c;el('selfcheck-country-prompt').textContent=textPrompt&&c?(d.game==='placement'?c.name+' — '+c.countryName:d.game==='country-recall'?c.promptName||c.name:c.name):'';
   GeominatorPronunciation.below(el('selfcheck-country-prompt'),c&&['placement','country-recall'].includes(d.game)?c.capitals[0].name:'');
   const showMap=!!c&&(!recall||rated||isolated);el('selfcheck-map').toggleAttribute('hidden',!showMap);el('selfcheck-map-controls').hidden=!showMap;
