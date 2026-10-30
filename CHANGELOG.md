@@ -2,6 +2,15 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.27 — 2026-10-30: A single Saint Helena flag cue
+
+- Saint Helena now uses its own single flag in gameplay, removing the three-flag giveaway. The reveal explains that this flag belongs to Saint Helena island within the combined ISO entry.
+- The flag reference keeps Saint Helena, Ascension and Tristan da Cunha’s flags individually labelled.
+
+Developer notes:
+
+- Restored SH artwork from the retained SH-HL source and updated the reproducible artwork builder, audit fingerprint and cached asset versions. New single-v4 review cues preserve previous definitions; only SHN local flag progress reopens.
+
 ## 3.26 — 2026-10-30: Every extra territory flag explained
 
 - Saint Helena, Ascension and Tristan da Cunha now shows its three distinct island flags together. Caribbean Netherlands likewise shows Bonaire, Sint Eustatius and Saba separately within its combined entry.

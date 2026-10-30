@@ -2,6 +2,12 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:48,label:'3.27',date:'2026-10-30',title:'A single Saint Helena flag cue',changes:[
+   'Saint Helena now uses its own single flag in gameplay, removing the three-flag giveaway. The reveal explains that this flag belongs to Saint Helena island within the combined ISO entry.',
+   'The flag reference keeps Saint Helena, Ascension and Tristan da Cunha’s flags individually labelled.'
+  ],developerNotes:[
+   'Restored SH artwork from the retained SH-HL source and updated the reproducible artwork builder, audit fingerprint and cached asset versions. New single-v4 review cues preserve previous definitions; only SHN local flag progress reopens.'
+  ]},
   {version:47,label:'3.26',date:'2026-10-30',title:'Every extra territory flag explained',changes:[
    'Saint Helena, Ascension and Tristan da Cunha now shows its three distinct island flags together. Caribbean Netherlands likewise shows Bonaire, Sint Eustatius and Saba separately within its combined entry.',
    'Open “50 territory flags” in the footer for a complete visual reference with flag status, scope and sources. National flags retained for places such as Svalbard and Jan Mayen have explicit explanations.',

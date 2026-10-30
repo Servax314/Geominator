@@ -1193,8 +1193,8 @@
     "sh": {
       "source": "vendor/flags/sh.svg",
       "file": "vendor/flags/sh.webp",
-      "bytes": 9726,
-      "sha256": "dc23a21c9cc35ded74c782ceb80e82164e0c72e00ddd635e5c302ca8c8966283"
+      "bytes": 11790,
+      "sha256": "bbf834c648e5dc74f5e17aa6268ce53e74cc1aa6ef27b2effc31c73f213daf7c"
     },
     "si": {
       "source": "vendor/flags/si.svg",

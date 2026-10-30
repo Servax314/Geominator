@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-10-30",
-  "policy": "All 50 ISO extras have an explicit selection, scope/status, source and asset fingerprint. National flags require a documented exception. Composite previews show separate flags, not an invented combined flag. Local designs do not imply official status or sovereignty.",
+  "policy": "All 50 extras have explicit choices, scope/status, sources and artwork fingerprints. SHN uses one representative constituent flag in gameplay; the reference retains all three labelled flags. National flags require documented exceptions.",
   "areas": {
     "ABW": {
       "name": "Aruba",
@@ -462,8 +462,8 @@
     "SHN": {
       "name": "Saint Helena, Ascension and Tristan da Cunha",
       "code": "sh",
-      "status": "Separate constituent flags shown together",
-      "note": "Three separate flags, left to right: Saint Helena, Ascension Island, Tristan da Cunha. This ISO entry groups the territories; there is no single distinct flag for the whole grouping.",
+      "status": "Saint Helena island flag — representative gameplay cue",
+      "note": "Flag of Saint Helena island, used as the single flag cue for this combined ISO entry. Ascension Island and Tristan da Cunha have their own separate flags; all three are shown individually in the flag reference.",
       "sources": [
         "https://www.sainthelena.gov.sh/st-helena/history-and-heritage/st-helena-flag/",
         "https://www.sainthelena.gov.sh/st-helena/history-and-heritage/st-helena-flag/",
@@ -471,7 +471,7 @@
         "https://crwflags.com/FOTW/FLAGS/sh-tc.html"
       ],
       "asset": "vendor/flags/sh.webp",
-      "svgSha256": "81a6d593e32b33729a24742d10e767bb88742854c85109385780ddbd7b488dfa",
+      "svgSha256": "043640d8408a18d3856b8a52f29b2c5f6e2fab8b3e8d620f72de5fbabf9a4130",
       "constituents": [
         {
           "name": "Saint Helena",

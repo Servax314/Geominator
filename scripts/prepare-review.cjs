@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),load=name=>require(root+'/site/'+name),core=load('game-core.js'),review=load('review-core.js');
-const territoryFlags=require('../data/territory-flags.json').areas,legacyFlags=[...require('../data/review-flags-v45.json'),...require('../data/review-flags-v46.json')];
+const territoryFlags=require('../data/territory-flags.json').areas,legacyFlags=[...require('../data/review-flags-v45.json'),...require('../data/review-flags-v46.json'),...require('../data/review-flags-v47.json')];
 const iso=load('country-collections.json'),coast=load('coastal-data.json'),cats=load('categories.js');
 const base=core.makeCatalog(load('countries.json').countries,load('mode-data.json')).map(c=>({...c,...coast.countries[c.id]}));
 const extended=core.makeCatalog(iso.world.countries,iso.metadata).map(c=>({...c,coastalWaters:[],...coast.countries[c.id],...(c.coastalWaters?{coastalWaters:c.coastalWaters}:{})}));

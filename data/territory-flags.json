@@ -1,6 +1,6 @@
 {
   "asOf": "2026-10-30",
-  "policy": "Use actual territorial/local flags with status notes. For SHN and BES show separate constituent flags together, never an invented combined flag. Retain national flags only with an explicit documented reason.",
+  "policy": "Use actual territorial/local flags with status notes. SHN uses Saint Helena island’s flag as a single representative cue, with its limited scope explained after reveal. BES shows constituent flags together. Retain national flags only with an explicit documented reason.",
   "areas": {
     "BLM": {
       "code": "bl",
@@ -52,8 +52,8 @@
     },
     "SHN": {
       "code": "sh",
-      "revision": "constituents-v3",
-      "note": "Three separate flags, left to right: Saint Helena, Ascension Island, Tristan da Cunha. This ISO entry groups the territories; there is no single distinct flag for the whole grouping.",
+      "revision": "single-v4",
+      "note": "Flag of Saint Helena island, used as the single flag cue for this combined ISO entry. Ascension Island and Tristan da Cunha have their own separate flags; all three are shown individually in the flag reference.",
       "source": "https://www.sainthelena.gov.sh/st-helena/history-and-heritage/st-helena-flag/"
     },
     "BES": {

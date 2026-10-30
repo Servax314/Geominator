@@ -6,6 +6,9 @@ import pathlib,re,xml.etree.ElementTree as ET
 root=pathlib.Path(__file__).resolve().parents[1]
 ET.register_namespace('','http://www.w3.org/2000/svg')
 for code,parts in [('sh',['sh-hl','sh-ac','sh-ta']),('bq',['bq-bo','bq-se','bq-sa'])]:
+ if code=='sh':
+  (root/'site/vendor/flags/sh.svg').write_bytes((root/'site/vendor/constituent-flags/sh-hl.svg').read_bytes())
+  continue
  display=ET.Element('{http://www.w3.org/2000/svg}svg',{'viewBox':'0 0 640 480'})
  for i,part in enumerate(parts):
   node=ET.parse(root/f'site/vendor/constituent-flags/{part}.svg').getroot()
