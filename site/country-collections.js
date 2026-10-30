@@ -9,13 +9,19 @@
    const key='geominator-selfcheck-v1-iso3166-1',raw=localStorage.getItem(key);if(raw){const saved=JSON.parse(raw);localStorage.setItem(key+'-before-local-v2',raw);for(const game of ['flags','flags-map'])for(const id of ids)if(saved.games?.[game]?.answers)delete saved.games[game].answers[id];localStorage.setItem(key,JSON.stringify(saved));}localStorage.setItem('geominator-local-flags-v2-migrated','true');
   }catch{/* Keep playable session state if browser storage is unavailable. */}
  }
- if(active==='iso')migrateLocalFlags();
+ function migrateConstituentFlags(){
+  try{if(localStorage.getItem('geominator-constituent-flags-v3-migrated')==='true')return;const ids=new Set(['SHN','BES','NLD']);
+   for(const key of ['geominator-flags-v1-iso3166-1','geominator-flags-map-v1-iso3166-1']){const raw=localStorage.getItem(key);if(!raw)continue;const snapshot=JSON.parse(raw);localStorage.setItem(key+'-before-constituents-v3',raw);for(const prop of ['solved','wrong','revealed'])if(Array.isArray(snapshot[prop]))snapshot[prop]=snapshot[prop].filter(id=>!ids.has(id));localStorage.setItem(key,JSON.stringify(snapshot));}
+   const key='geominator-selfcheck-v1-iso3166-1',raw=localStorage.getItem(key);if(raw){const saved=JSON.parse(raw);localStorage.setItem(key+'-before-constituents-v3',raw);for(const game of ['flags','flags-map'])for(const id of ids)if(saved.games?.[game]?.answers)delete saved.games[game].answers[id];localStorage.setItem(key,JSON.stringify(saved));}localStorage.setItem('geominator-constituent-flags-v3-migrated','true');
+  }catch{/* Keep playable session state if browser storage is unavailable. */}
+ }
+ if(active==='iso'){migrateLocalFlags();migrateConstituentFlags();}
  const jsonCache=new Map(),baseCategories=(root.CountryCategories||[]).map(c=>[c.id,[...c.countryIds]]);
  function json(url){if(!jsonCache.has(url))jsonCache.set(url,fetch(url).then(r=>{if(!r.ok)throw new Error('Data unavailable');return r.json();}).catch(e=>{jsonCache.delete(url);throw e;}));return jsonCache.get(url);}
  function storageKey(key){return active==='iso'?key+'-iso3166-1':key;}
  function navigation(){try{const value=JSON.parse(localStorage.getItem(navigationKey)||'null');localStorage.removeItem(navigationKey);navigationState=value||{};return navigationState;}catch{return {};}}
  async function loadISO(){
-  if(!promise)promise=Promise.all([json('country-collections.json?v=64'),json('country-affiliations.json?v=64')]).then(([d,a])=>{data=d;affiliations=a.areas;extraIds=new Set(data.extraIds);}).catch(e=>{promise=null;throw e;});return promise;
+  if(!promise)promise=Promise.all([json('country-collections.json?v=66'),json('country-affiliations.json?v=64')]).then(([d,a])=>{data=d;affiliations=a.areas;extraIds=new Set(data.extraIds);}).catch(e=>{promise=null;throw e;});return promise;
  }
  async function initialize(){
   if(active==='iso')await loadISO();
@@ -23,8 +29,8 @@
  }
  function includesCountry(country){const c=country?.properties||country;return !extrasOnly||extraIds.has(c?.countryId||c?.id);}
  function filter(items){return items.filter(includesCountry);}
- function flagSource(value){const flag=typeof value==='string'?value:value?.flag||value?.properties?.flag||'',chars=[...flag];if(chars.length!==2)return null;const code=chars.map(ch=>String.fromCharCode(ch.codePointAt(0)-0x1f1e6+97)).join('');return /^[a-z]{2}$/.test(code)?'vendor/flags/'+code+'.webp':null;}
- function renderFlag(node,value){const src=flagSource(value);if(!src){node.textContent=typeof value==='string'?value:value?.flag||'';return;}if(node.firstElementChild?.dataset.flagSource===src)return;const image=document.createElement('img');image.className='country-flag-image';image.dataset.flagSource=src;image.addEventListener('error',()=>{const code=src.split('/').pop().slice(0,2),local=['bl','gf','gp','yt','re','pm','wf'].includes(code);image.src='vendor/'+(local?'territory-flags/':'flags/')+code+'.svg';},{once:true});image.src=src;image.alt='Flag';image.width=160;image.height=120;image.decoding='async';image.fetchPriority='high';node.replaceChildren(image);}
+ function flagSource(value){const flag=typeof value==='string'?value:value?.flag||value?.properties?.flag||'',chars=[...flag];if(chars.length!==2)return null;const code=chars.map(ch=>String.fromCharCode(ch.codePointAt(0)-0x1f1e6+97)).join('');return /^[a-z]{2}$/.test(code)?'vendor/flags/'+code+'.webp?v=66':null;}
+ function renderFlag(node,value){const src=flagSource(value);if(!src){node.textContent=typeof value==='string'?value:value?.flag||'';return;}if(node.firstElementChild?.dataset.flagSource===src)return;const image=document.createElement('img');image.className='country-flag-image';image.dataset.flagSource=src;image.addEventListener('error',()=>{const code=src.split('/').pop().slice(0,2),local=['bl','gf','gp','yt','re','pm','wf'].includes(code);image.src='vendor/'+(local?'territory-flags/':'flags/')+code+'.svg?v=66';},{once:true});image.src=src;image.alt='Flag';image.width=160;image.height=120;image.decoding='async';image.fetchPriority='high';node.replaceChildren(image);}
  const preloaded=new Map(),flagQueues=new Map();
  function preloadFlags(values){for(const value of values){const src=flagSource(value);if(!src||preloaded.has(src))continue;const image=document.createElement('img');image.decoding='async';image.src=src;preloaded.set(src,image);image.decode?.().catch(()=>{});}}
  function nextFlag(items,currentId,key='practice'){
@@ -54,7 +60,7 @@
   try{
    if(value==='iso')await loadISO();
    root.GeominatorModes?.pausePractice();root.GeominatorSelfCheck?.pause();root.GeominatorPlacement?.pause();root.GeominatorCapitalRecall?.pause();
-   if(root.GeominatorReviews?.unsavedCount)throw new Error('Finish saving reviews before changing collection.');const changed=value!==active;active=value;extrasOnly=focus;if(active==='iso')migrateLocalFlags();flagQueues.clear();root.GeominatorReviews?.changeCountryCollection();
+   if(root.GeominatorReviews?.unsavedCount)throw new Error('Finish saving reviews before changing collection.');const changed=value!==active;active=value;extrasOnly=focus;if(active==='iso'){migrateLocalFlags();migrateConstituentFlags();}flagQueues.clear();root.GeominatorReviews?.changeCountryCollection();
    localStorage.setItem(selectionKey,value);localStorage.setItem('geominator-country-extras-only',String(focus));
    if(changed){
     await initialize();root.GeominatorPlacement?.changeCountryCollection();root.GeominatorCapitalRecall?.changeCountryCollection();root.GeominatorSelfCheck?.changeCountryCollection();root.GeominatorStudy?.changeCountryCollection();

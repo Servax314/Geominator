@@ -1,0 +1,593 @@
+{
+  "reviewed": "2026-10-30",
+  "policy": "All 50 ISO extras have an explicit selection, scope/status, source and asset fingerprint. National flags require a documented exception. Composite previews show separate flags, not an invented combined flag. Local designs do not imply official status or sovereignty.",
+  "areas": {
+    "ABW": {
+      "name": "Aruba",
+      "code": "aw",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/aw.html"
+      ],
+      "asset": "vendor/flags/aw.webp",
+      "svgSha256": "6cabd9394138d55a421da65a8a5b7aebd612c5df48d97fd23790ebfbd59bd1ac"
+    },
+    "AIA": {
+      "name": "Anguilla",
+      "code": "ai",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/ai.html"
+      ],
+      "asset": "vendor/flags/ai.webp",
+      "svgSha256": "974c6af4adba3aed291f00a7eddaa8940853f8a7ca9be0c17ff8064714f27c51"
+    },
+    "ALA": {
+      "name": "Åland Islands",
+      "code": "ax",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/ax.html"
+      ],
+      "asset": "vendor/flags/ax.webp",
+      "svgSha256": "1f2bddd37b8663637561e785b3dd0286a9dd6b9966d2a7955ff5d3bfb87654a4"
+    },
+    "ASM": {
+      "name": "American Samoa",
+      "code": "as",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/as.html"
+      ],
+      "asset": "vendor/flags/as.webp",
+      "svgSha256": "6f356d18cc09efabdae58579373f5dc89b25695b42cb4e92d7ebc9e94477b81f"
+    },
+    "ATA": {
+      "name": "Antarctica",
+      "code": "aq",
+      "status": "Unofficial proposal",
+      "note": "Unofficial Antarctica proposal by Graham Bartram; Antarctica has no universally adopted official flag.",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/aq!.html"
+      ],
+      "asset": "vendor/flags/aq.webp",
+      "svgSha256": "1cdfb7443088d61a5747d4d7538d3c5bef85cd1f7ec649f5e44e8e4029cefb07"
+    },
+    "ATF": {
+      "name": "French Southern and Antarctic Lands",
+      "code": "tf",
+      "status": "Administration flag",
+      "note": "Flag of the French Southern and Antarctic Lands administration.",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/tf.html"
+      ],
+      "asset": "vendor/flags/tf.webp",
+      "svgSha256": "0bf7174a781219bcc47895ff64101403a41632e62711f96a1d3dc8a1e1bbb531"
+    },
+    "BES": {
+      "name": "Caribbean Netherlands",
+      "code": "bq",
+      "status": "Separate constituent flags shown together",
+      "note": "Three separate island flags, left to right: Bonaire, Sint Eustatius, Saba. There is no single distinct Caribbean Netherlands flag.",
+      "sources": [
+        "https://crwflags.com/FotW/FLAGS/bq.html"
+      ],
+      "asset": "vendor/flags/bq.webp",
+      "svgSha256": "64200cca989a867f5678bcf5e5d2d85803e61087fe99639ee1d329f31b77571b",
+      "constituents": [
+        {
+          "name": "Bonaire",
+          "asset": "vendor/constituent-flags/bq-bo.svg",
+          "source": "https://crwflags.com/FotW/FLAGS/bq.html"
+        },
+        {
+          "name": "Sint Eustatius",
+          "asset": "vendor/constituent-flags/bq-se.svg",
+          "source": "https://crwflags.com/FotW/FLAGS/bq.html"
+        },
+        {
+          "name": "Saba",
+          "asset": "vendor/constituent-flags/bq-sa.svg",
+          "source": "https://crwflags.com/FotW/FLAGS/bq.html"
+        }
+      ]
+    },
+    "BLM": {
+      "name": "Saint Barthélemy",
+      "code": "bl",
+      "status": "Local / unofficial design",
+      "note": "Local unofficial flag · France remains the national flag.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Barthélemy_(local).svg"
+      ],
+      "asset": "vendor/flags/bl.webp",
+      "svgSha256": "d511eb84cf9313e11f8b648de6a0122d4fa6c1662b0111890303b7867ad71d24"
+    },
+    "BMU": {
+      "name": "Bermuda",
+      "code": "bm",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/bm.html"
+      ],
+      "asset": "vendor/flags/bm.webp",
+      "svgSha256": "65e4636aa41be4ff0613f19d2c56af41a2b43cd44522f83cf3e6d89fbd16aba0"
+    },
+    "BVT": {
+      "name": "Bouvet Island",
+      "code": "no",
+      "status": "National flag — no separate territorial flag",
+      "note": "Norway’s national flag is used; Bouvet Island has no separate territorial flag.",
+      "sources": [
+        "https://www.crwflags.net/fotw/Flags/bv.html"
+      ],
+      "asset": "vendor/flags/no.webp",
+      "svgSha256": "ceea17af051dceefd5759a824213eb40ac8a8095aa88a6874a7bbc8de637357a"
+    },
+    "CCK": {
+      "name": "Cocos (Keeling) Islands",
+      "code": "cc",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/cc.html"
+      ],
+      "asset": "vendor/flags/cc.webp",
+      "svgSha256": "57265e7cd109321f517c6e8d6e82318f1a82814cd00b9fd405943feb09911bc9"
+    },
+    "CUW": {
+      "name": "Curaçao",
+      "code": "cw",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/cw.html"
+      ],
+      "asset": "vendor/flags/cw.webp",
+      "svgSha256": "c845d0cad7f00344a2729257315afbf81c70c08bf0772211eb913a716b9aae7c"
+    },
+    "CXR": {
+      "name": "Christmas Island",
+      "code": "cx",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/cx.html"
+      ],
+      "asset": "vendor/flags/cx.webp",
+      "svgSha256": "316d011952bf1b8ea518ee829006529e105187c8075457c9a5060c6b28a1e9ae"
+    },
+    "CYM": {
+      "name": "Cayman Islands",
+      "code": "ky",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/ky.html"
+      ],
+      "asset": "vendor/flags/ky.webp",
+      "svgSha256": "a15e10f11df6e945230ea2870d578330065e56b7e0624e40c9cba6ab28b64272"
+    },
+    "FLK": {
+      "name": "Falkland Islands",
+      "code": "fk",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/fk.html"
+      ],
+      "asset": "vendor/flags/fk.webp",
+      "svgSha256": "34676edea491307813e055ea141cc6886f266e958ea35825a0bc6adbccb5ae63"
+    },
+    "FRO": {
+      "name": "Faroe Islands",
+      "code": "fo",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/fo.html"
+      ],
+      "asset": "vendor/flags/fo.webp",
+      "svgSha256": "ec85991b8a9255cae6ea4241413ae3bd836d8afd985cc3a6cc5f91a37a00a1b4"
+    },
+    "GGY": {
+      "name": "Guernsey",
+      "code": "gg",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/gg.html"
+      ],
+      "asset": "vendor/flags/gg.webp",
+      "svgSha256": "ea806b4831074904a767c9744ca6defc2d8f44b8565c56528f5dcd1ecc54e9f5"
+    },
+    "GIB": {
+      "name": "Gibraltar",
+      "code": "gi",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/gi.html"
+      ],
+      "asset": "vendor/flags/gi.webp",
+      "svgSha256": "483f5768d4c360c28a751dd121872ed9a2f6568fc358816a95378284526e1d0b"
+    },
+    "GLP": {
+      "name": "Guadeloupe",
+      "code": "gp",
+      "status": "Local / unofficial design",
+      "note": "Traditional local flag · France remains the national flag.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Flags_of_subdivisions_of_France"
+      ],
+      "asset": "vendor/flags/gp.webp",
+      "svgSha256": "ee9d78d0ee512858949eb8571960d1366e73ce751833b0da91154c2f74f88456"
+    },
+    "GRL": {
+      "name": "Greenland",
+      "code": "gl",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/gl.html"
+      ],
+      "asset": "vendor/flags/gl.webp",
+      "svgSha256": "15a60b078ed13383947233241fd26f2a3a6e7e88658ef3b90f2bd6c4e658411e"
+    },
+    "GUF": {
+      "name": "French Guiana",
+      "code": "gf",
+      "status": "Local / unofficial design",
+      "note": "Traditional local flag · France remains the national flag.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Flag_of_French_Guiana.svg"
+      ],
+      "asset": "vendor/flags/gf.webp",
+      "svgSha256": "cb5464e28e5fafd01fa1222c9605d6b7e67eb683e881fe59a3eb048f7f0b7b6b"
+    },
+    "GUM": {
+      "name": "Guam",
+      "code": "gu",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/gu.html"
+      ],
+      "asset": "vendor/flags/gu.webp",
+      "svgSha256": "f49a02cc01b2c97d43e89260ed852e9bf7c5006fbbc384a2c786819ba6a6695f"
+    },
+    "HKG": {
+      "name": "Hong Kong",
+      "code": "hk",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/hk.html"
+      ],
+      "asset": "vendor/flags/hk.webp",
+      "svgSha256": "d9d142b2b97ec3b8190bff3802072c1b4f15573a679eead89a0ce59986dcad0c"
+    },
+    "HMD": {
+      "name": "Heard Island and McDonald Islands",
+      "code": "au",
+      "status": "National flag — no separate territorial flag",
+      "note": "Australia’s national flag is used; Heard Island and McDonald Islands have no separate flag.",
+      "sources": [
+        "https://www.pmc.gov.au/resources/australian-symbols-booklet/state-and-territory-symbols/symbols-other-territories-australia"
+      ],
+      "asset": "vendor/flags/au.webp",
+      "svgSha256": "cbb2206c5e59a25d79228306af973666a191e163f0ae337681f447977e6edb18"
+    },
+    "IMN": {
+      "name": "Isle of Man",
+      "code": "im",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/im.html"
+      ],
+      "asset": "vendor/flags/im.webp",
+      "svgSha256": "6edaeb06a7ad667f801dec7deda2aa6aa9632df904c3cb7fc558f0c5061516e4"
+    },
+    "IOT": {
+      "name": "British Indian Ocean Territory",
+      "code": "io",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/io.html"
+      ],
+      "asset": "vendor/flags/io.webp",
+      "svgSha256": "3b82705371d04eb663b1e477d24f91e55063f2a9ed4ffb542449abe90f2e12a2"
+    },
+    "JEY": {
+      "name": "Jersey",
+      "code": "je",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/je.html"
+      ],
+      "asset": "vendor/flags/je.webp",
+      "svgSha256": "200badc2286f389d5f36d63e8bfbb9adf1f16b7b996d0e40d2a19833b8fbc7cb"
+    },
+    "MAC": {
+      "name": "Macau",
+      "code": "mo",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/mo.html"
+      ],
+      "asset": "vendor/flags/mo.webp",
+      "svgSha256": "e1f783f6a43285a4338ee45cfe6f76db67801174968935b9f985d44d17914c83"
+    },
+    "MAF": {
+      "name": "Saint Martin",
+      "code": "fr",
+      "status": "National flag — territorial adoption pending",
+      "note": "France’s national flag remains official. A territorial flag is being selected in 2026; official adoption is planned for December 2026. The blue-triangle design circulating online is spurious.",
+      "sources": [
+        "https://www.mysaintmartinflag.com/fr"
+      ],
+      "asset": "vendor/flags/fr.webp",
+      "svgSha256": "a526851c372e3372b1596be71af355ea72b1650bbc4c06e6e2c226900d3de6cc"
+    },
+    "MNP": {
+      "name": "Northern Mariana Islands",
+      "code": "mp",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/mp.html"
+      ],
+      "asset": "vendor/flags/mp.webp",
+      "svgSha256": "fffb725bb0e0cdcdfb548bcd43f3eb9e10201d48a050d1249ebd35419d5cabbe"
+    },
+    "MSR": {
+      "name": "Montserrat",
+      "code": "ms",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/ms.html"
+      ],
+      "asset": "vendor/flags/ms.webp",
+      "svgSha256": "c5d14004b158c9e4d8693b3cb50f4331b72516877a6af805316c0b54da6ae1fc"
+    },
+    "MTQ": {
+      "name": "Martinique",
+      "code": "mq",
+      "status": "Territorial flag (2023)",
+      "note": "Territorial flag adopted in 2023 · France remains the national flag.",
+      "sources": [
+        "https://www.collectivitedemartinique.mq/"
+      ],
+      "asset": "vendor/flags/mq.webp",
+      "svgSha256": "94315e14207c968bbaae8673d446075bd406263756986a86dd19852aff91a20e"
+    },
+    "MYT": {
+      "name": "Mayotte",
+      "code": "yt",
+      "status": "Local / unofficial design",
+      "note": "Local unofficial flag with departmental arms · France remains the national flag.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Flag_of_Mayotte_(local).svg"
+      ],
+      "asset": "vendor/flags/yt.webp",
+      "svgSha256": "f6ed4975d7f834a036bbd8a5cb59147c1515922055d41d7f1bb3291df2e43bfe"
+    },
+    "NCL": {
+      "name": "New Caledonia",
+      "code": "nc",
+      "status": "Kanak flag — used alongside French flag",
+      "note": "Kanak flag, widely used alongside France’s national flag; it is not a sole official flag for all New Caledonia.",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/nc.html"
+      ],
+      "asset": "vendor/flags/nc.webp",
+      "svgSha256": "f914e0e0c744c4d78dfb3f1da3d8049adb31fb4ff1d6fe9a70cce2aff2aa8aae"
+    },
+    "NFK": {
+      "name": "Norfolk Island",
+      "code": "nf",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/nf.html"
+      ],
+      "asset": "vendor/flags/nf.webp",
+      "svgSha256": "c42c0423a879ba6131dc1342d42139a2fa5a714fa3c7c2cbb265ae1d85bb281c"
+    },
+    "PCN": {
+      "name": "Pitcairn Islands",
+      "code": "pn",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/pn.html"
+      ],
+      "asset": "vendor/flags/pn.webp",
+      "svgSha256": "b647b2f7d9c6961b120f05a8ce196d6a79ec2082163e2b33f831947849aa7da4"
+    },
+    "PRI": {
+      "name": "Puerto Rico",
+      "code": "pr",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/pr.html"
+      ],
+      "asset": "vendor/flags/pr.webp",
+      "svgSha256": "968c343f7074f4312871383337f26454040aaa84f304460d518da549b2549f8d"
+    },
+    "PYF": {
+      "name": "French Polynesia",
+      "code": "pf",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/pf.html"
+      ],
+      "asset": "vendor/flags/pf.webp",
+      "svgSha256": "67391766bf25f74433f1de41d7c2370215b23a375064b1345b12f9d0e0b6d35c"
+    },
+    "REU": {
+      "name": "Réunion",
+      "code": "re",
+      "status": "Local / unofficial design",
+      "note": "Lo Mavéli local flag · France remains the national flag.",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/re.html"
+      ],
+      "asset": "vendor/flags/re.webp",
+      "svgSha256": "7b5a5202ed96511c206fd9fcbcd07c6fd36588941ea013f16d942e525e75635c"
+    },
+    "SGS": {
+      "name": "South Georgia",
+      "code": "gs",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/gs.html"
+      ],
+      "asset": "vendor/flags/gs.webp",
+      "svgSha256": "71b1be86c54f5066be18bd92b32bc45df56780ce8c38e7aa3a1b81b4b2d1f58e"
+    },
+    "SHN": {
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "code": "sh",
+      "status": "Separate constituent flags shown together",
+      "note": "Three separate flags, left to right: Saint Helena, Ascension Island, Tristan da Cunha. This ISO entry groups the territories; there is no single distinct flag for the whole grouping.",
+      "sources": [
+        "https://www.sainthelena.gov.sh/st-helena/history-and-heritage/st-helena-flag/",
+        "https://www.sainthelena.gov.sh/st-helena/history-and-heritage/st-helena-flag/",
+        "https://www.ascension.gov.ac/first-ever-ascension-flag-to-fly",
+        "https://crwflags.com/FOTW/FLAGS/sh-tc.html"
+      ],
+      "asset": "vendor/flags/sh.webp",
+      "svgSha256": "81a6d593e32b33729a24742d10e767bb88742854c85109385780ddbd7b488dfa",
+      "constituents": [
+        {
+          "name": "Saint Helena",
+          "asset": "vendor/constituent-flags/sh-hl.svg",
+          "source": "https://www.sainthelena.gov.sh/st-helena/history-and-heritage/st-helena-flag/"
+        },
+        {
+          "name": "Ascension Island",
+          "asset": "vendor/constituent-flags/sh-ac.svg",
+          "source": "https://www.ascension.gov.ac/first-ever-ascension-flag-to-fly"
+        },
+        {
+          "name": "Tristan da Cunha",
+          "asset": "vendor/constituent-flags/sh-ta.svg",
+          "source": "https://crwflags.com/FOTW/FLAGS/sh-tc.html"
+        }
+      ]
+    },
+    "SJM": {
+      "name": "Svalbard and Jan Mayen",
+      "code": "no",
+      "status": "National flag — no separate territorial flag",
+      "note": "Norway’s national flag is used. Neither Svalbard nor Jan Mayen has a separate territorial flag.",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/sj.html"
+      ],
+      "asset": "vendor/flags/no.webp",
+      "svgSha256": "ceea17af051dceefd5759a824213eb40ac8a8095aa88a6874a7bbc8de637357a"
+    },
+    "SPM": {
+      "name": "Saint Pierre and Miquelon",
+      "code": "pm",
+      "status": "Local / unofficial design",
+      "note": "Local unofficial flag · France remains the national flag.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Flag_of_Saint-Pierre_and_Miquelon.svg"
+      ],
+      "asset": "vendor/flags/pm.webp",
+      "svgSha256": "10cc79ca2b0f93864b6b16599a55f82c6b1c3af3f2b6be81ecde99031fc5f5f2"
+    },
+    "SXM": {
+      "name": "Sint Maarten",
+      "code": "sx",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/sx.html"
+      ],
+      "asset": "vendor/flags/sx.webp",
+      "svgSha256": "3088bb73f80188d67a504d8b34921a719720ab8e5839c6bdb56397670bb224f6"
+    },
+    "TCA": {
+      "name": "Turks and Caicos Islands",
+      "code": "tc",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/tc.html"
+      ],
+      "asset": "vendor/flags/tc.webp",
+      "svgSha256": "b8d8c6898f888af85d64bb33aeaf1c507f28489215fae298d8a152f1d0156961"
+    },
+    "TKL": {
+      "name": "Tokelau",
+      "code": "tk",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/tk.html"
+      ],
+      "asset": "vendor/flags/tk.webp",
+      "svgSha256": "8040c00b82d542b3ff7c2b4cf4542ea7d36bb4f252fd3a954dcf60f3a99303a2"
+    },
+    "UMI": {
+      "name": "United States Minor Outlying Islands",
+      "code": "us",
+      "status": "National flag — combined ISO area",
+      "note": "The US national flag is used for this combined ISO entry. Individual-island unofficial designs are not a flag for the whole grouping.",
+      "sources": [
+        "https://crwflags.com/FotW/FLAGS/um.html"
+      ],
+      "asset": "vendor/flags/us.webp",
+      "svgSha256": "e7be4240cf57987926673708f09233be1ab6bdf35acc7b86bd32a263f197a2a7"
+    },
+    "VGB": {
+      "name": "British Virgin Islands",
+      "code": "vg",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/vg.html"
+      ],
+      "asset": "vendor/flags/vg.webp",
+      "svgSha256": "986913ded6a6365a65906d9185ead0c4411c5d71710fc2dfa4f47c16e4f708ab"
+    },
+    "VIR": {
+      "name": "United States Virgin Islands",
+      "code": "vi",
+      "status": "Distinct territorial flag",
+      "note": "",
+      "sources": [
+        "https://www.crwflags.com/fotw/flags/vi.html"
+      ],
+      "asset": "vendor/flags/vi.webp",
+      "svgSha256": "69e264ecc5c61b1750863f7863d74860a8f3ef152167c0537deb633eadced21f"
+    },
+    "WLF": {
+      "name": "Wallis and Futuna",
+      "code": "wf",
+      "status": "Local / unofficial design",
+      "note": "Local unofficial flag · France remains the national flag.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Flag_of_Wallis_and_Futuna.svg"
+      ],
+      "asset": "vendor/flags/wf.webp",
+      "svgSha256": "ad34db05b0badcbab865a0cbcd45cd0251479a20aa505173f276ca4a45b4fc6e"
+    }
+  }
+}

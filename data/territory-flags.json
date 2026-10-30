@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-10-29",
-  "policy": "Use distinct territorial or widely used local flags for learning; label unofficial status after reveal. Retain national flags where no distinct flag for the whole ISO area is verified. Administrator badges always use the national flag.",
+  "asOf": "2026-10-30",
+  "policy": "Use actual territorial/local flags with status notes. For SHN and BES show separate constituent flags together, never an invented combined flag. Retain national flags only with an explicit documented reason.",
   "areas": {
     "BLM": {
       "code": "bl",
@@ -49,6 +49,18 @@
       "revision": "local-v2",
       "note": "Local unofficial flag · France remains the national flag.",
       "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Wallis_and_Futuna.svg"
+    },
+    "SHN": {
+      "code": "sh",
+      "revision": "constituents-v3",
+      "note": "Three separate flags, left to right: Saint Helena, Ascension Island, Tristan da Cunha. This ISO entry groups the territories; there is no single distinct flag for the whole grouping.",
+      "source": "https://www.sainthelena.gov.sh/st-helena/history-and-heritage/st-helena-flag/"
+    },
+    "BES": {
+      "code": "bq",
+      "revision": "constituents-v3",
+      "note": "Three separate island flags, left to right: Bonaire, Sint Eustatius, Saba. There is no single distinct Caribbean Netherlands flag.",
+      "source": "https://crwflags.com/FotW/FLAGS/bq.html"
     }
   }
 }

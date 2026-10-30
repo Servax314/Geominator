@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.26 — 2026-10-30: Every extra territory flag explained
+
+- Saint Helena, Ascension and Tristan da Cunha now shows its three distinct island flags together. Caribbean Netherlands likewise shows Bonaire, Sint Eustatius and Saba separately within its combined entry.
+- Open “50 territory flags” in the footer for a complete visual reference with flag status, scope and sources. National flags retained for places such as Svalbard and Jan Mayen have explicit explanations.
+- Unofficial designs and special cases are identified after reveal. Corrected flag cues reopen for practice while saved review history is preserved.
+
+Developer notes:
+
+- Added an exhaustive 50-ID flag decision manifest and artwork fingerprints; scripts/write-flag-audit.cjs fails for missing decisions, asset drift or undocumented shared national flags.
+- SHN and BES previews contain separate real flags, never an invented combined flag. Removed BES from the NLD shared-answer group. New constituent-v3 review cues and targeted local score migration preserve all old history.
+
 ## 3.25 — 2026-10-29: Territory flags and faster collection switching
 
 - Extra territories show a small parent-country flag beneath their names. Hover or tap it for the relationship; Antarctica has no single sovereign country.

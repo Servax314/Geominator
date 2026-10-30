@@ -106,14 +106,18 @@ for cid in set(iso)-set(base):
 # France/UK/Denmark lose some borders but retain others; existing base categories remain sound.
 # Several coded areas use the same national flag. Do not make an indistinguishable
 # flag-only question demand one arbitrary territory name.
-flag_groups=[['FRA','MAF'],['NOR','SJM','BVT'],['USA','UMI'],['AUS','HMD'],['NLD','BES']]
+flag_groups=[['FRA','MAF'],['NOR','SJM','BVT'],['USA','UMI'],['AUS','HMD']]
 for ids in flag_groups:
  flag=iso_features[ids[0]]['properties']['flag']
  names=[iso_features[id]['properties']['name'] for id in ids]
  for id in ids:
   props=iso_features[id]['properties'];props['flag']=flag;props['flagGroup']=ids;props['flagNames']=names
   if id!=ids[0]:props['flagRepresentative']=ids[0]
-for cid,entry in load(root/'data/territory-flags.json')['areas'].items():iso_features[cid]['properties']['flagNote']=entry['note']
+for cid,entry in load(root/'data/territory-flags.json')['areas'].items():
+ iso_features[cid]['properties']['flagNote']=entry['note']
+ iso_features[cid]['properties']['flag']=''.join(chr(0x1f1e6+ord(ch)-97) for ch in entry['code'])
+for cid,entry in load(root/'data/iso-flag-audit.json')['areas'].items():
+ if entry.get('note'):iso_features[cid]['properties']['flagNote']=entry['note']
 source={'retrieved':'2026-10-29','membership':'mledoze/countries status=officially-assigned (249); Kosovo has a user-assigned code and remains Base-only. Wales is ISO 3166-2, not ISO 3166-1.','metadata':'https://github.com/mledoze/countries','geometry':'https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_map_units.geojson','places':'https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_populated_places.geojson','capitalCoordinates':'https://github.com/restcountries/restcountries/blob/master/src/main/resources/countriesV3.1.json','licenses':'Metadata ODbL; Natural Earth public domain; REST Countries coordinate snapshot MPL-2.0.','hashes':{pathlib.Path(p).name:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in [sys.argv[1],sys.argv[2],root/'data/country-metadata-source.json',root/'data/iso-capital-coordinates.json']},'capitalPolicy':'Verified capital/administrative-centre targets only. Excludes areas without a capital, rotating seats, uninhabited areas and unverified research/military bases.','corrections':['Join Jan Mayen to Svalbard under SJM; group all nine US minor outlying units under UMI.','Use Brades as Montserrat government seat (https://www.gov.ms/contact-us/).','Do not treat historical City of Victoria as a present-day capital of Hong Kong.','Keep reviewed Base details; split France, Netherlands and Norway for ISO geometry.','Boundary graph uses ISO-level neighbours: French Guiana–Brazil/Suriname, Greenland–Canada, Saint Martin–Sint Maarten, Gibraltar–Spain.']}
 outmeta['source']['territoryOwners']={k:v for k,v in outmeta['source']['territoryOwners'].items() if k not in playable_names};outmeta['source']['borderPolicy']='ISO collection units, including their retained overseas parts; no maritime borders, bridges or causeways.'
 maritime_names={f['properties']['GEOUNIT']:cid for cid in iso for f in groups[cid]};maritime_names.update({f['properties']['name']:f['properties']['id'] for f in features})

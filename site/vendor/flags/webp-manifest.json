@@ -179,8 +179,8 @@
     "bq": {
       "source": "vendor/flags/bq.svg",
       "file": "vendor/flags/bq.webp",
-      "bytes": 428,
-      "sha256": "22a0e7f6f99d91c28d3122dd2f47652822a48e2dbb3ba26cddb307c15d7e4fed"
+      "bytes": 6384,
+      "sha256": "1ffd45575d840ce8407ef9943d4763a089937a9f9f09d69b87c0539d4feb744d"
     },
     "br": {
       "source": "vendor/flags/br.svg",
@@ -1193,8 +1193,8 @@
     "sh": {
       "source": "vendor/flags/sh.svg",
       "file": "vendor/flags/sh.webp",
-      "bytes": 9578,
-      "sha256": "aea391e5d4ca87f210c394248c93490d818772d2738b697266e8cfe8b58f594b"
+      "bytes": 9726,
+      "sha256": "dc23a21c9cc35ded74c782ceb80e82164e0c72e00ddd635e5c302ca8c8966283"
     },
     "si": {
       "source": "vendor/flags/si.svg",

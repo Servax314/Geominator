@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),load=name=>require(root+'/site/'+name),core=load('game-core.js'),review=load('review-core.js');
-const territoryFlags=require('../data/territory-flags.json').areas,legacyFlags=require('../data/review-flags-v45.json');
+const territoryFlags=require('../data/territory-flags.json').areas,legacyFlags=[...require('../data/review-flags-v45.json'),...require('../data/review-flags-v46.json')];
 const iso=load('country-collections.json'),coast=load('coastal-data.json'),cats=load('categories.js');
 const base=core.makeCatalog(load('countries.json').countries,load('mode-data.json')).map(c=>({...c,...coast.countries[c.id]}));
 const extended=core.makeCatalog(iso.world.countries,iso.metadata).map(c=>({...c,coastalWaters:[],...coast.countries[c.id],...(c.coastalWaters?{coastalWaters:c.coastalWaters}:{})}));
@@ -19,7 +19,7 @@ function generate(countries,major,collection){
   const changedCue=collection==='iso'&&iso.geometryChanged.includes(c?.id)&&['country-map','country-shape','flag-map','capital-map-set'].includes(challenge);
   const original=byId.get(item.id);
   if(changedCue||original&&original.definitionHash!==hash(item)){item.id+=':iso';item.entityId=entityId+':iso';}
-  if(collection==='iso'&&challenge.startsWith('flag-')&&(territoryFlags[c.id]||c.id==='FRA')){item.id+=':local-v2';item.entityId+=':local-v2';item.flagCueRevision='local-v2';}
+  if(collection==='iso'&&challenge.startsWith('flag-')&&(territoryFlags[c.id]||c.id==='FRA'||c.id==='NLD')){const revision=territoryFlags[c.id]?.revision||(c.id==='NLD'?'constituents-v3':'local-v2');item.id+=':'+revision;item.entityId+=':'+revision;item.flagCueRevision=revision;}
   item.definitionHash=hash(item);
   if(byId.has(item.id)){byId.get(item.id).countryCollections.push(collection);return;}
   item.countryCollections=[collection];byId.set(item.id,item);items.push(item);

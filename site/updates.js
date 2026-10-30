@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:47,label:'3.26',date:'2026-10-30',title:'Every extra territory flag explained',changes:[
+   'Saint Helena, Ascension and Tristan da Cunha now shows its three distinct island flags together. Caribbean Netherlands likewise shows Bonaire, Sint Eustatius and Saba separately within its combined entry.',
+   'Open “50 territory flags” in the footer for a complete visual reference with flag status, scope and sources. National flags retained for places such as Svalbard and Jan Mayen have explicit explanations.',
+   'Unofficial designs and special cases are identified after reveal. Corrected flag cues reopen for practice while saved review history is preserved.'
+  ],developerNotes:[
+   'Added an exhaustive 50-ID flag decision manifest and artwork fingerprints; scripts/write-flag-audit.cjs fails for missing decisions, asset drift or undocumented shared national flags.',
+   'SHN and BES previews contain separate real flags, never an invented combined flag. Removed BES from the NLD shared-answer group. New constituent-v3 review cues and targeted local score migration preserve all old history.'
+  ]},
   {version:46,label:'3.25',date:'2026-10-29',title:'Territory flags and faster collection switching',changes:[
    'Extra territories show a small parent-country flag beneath their names. Hover or tap it for the relationship; Antarctica has no single sovereign country.',
    'Saint Barthélemy, French Guiana, Guadeloupe, Martinique, Mayotte, Réunion, Saint Pierre and Miquelon, and Wallis and Futuna now use their distinct territorial or local flags. Unofficial designs are identified after reveal. Genuine shared national flags still accept the matching places.',
