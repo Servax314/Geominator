@@ -2,6 +2,15 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.28 — 2026-11-07: Maritime zones within reach on phones
+
+- Phone players can toggle Maritime zones directly beside the game settings. The control stays available across modes, making small islands easier to find.
+- Self-check maps now have their own Maritime zones toggle. All controls share the same saved setting.
+
+Developer notes:
+
+- Registered a mobile-only control host and the previously omitted selfcheck-map with the shared maritime control builder. Existing synchronized layer visibility and device persistence are reused; no data or review definitions change.
+
 ## 3.27 — 2026-10-30: A single Saint Helena flag cue
 
 - Saint Helena now uses its own single flag in gameplay, removing the three-flag giveaway. The reveal explains that this flag belongs to Saint Helena island within the combined ISO entry.

@@ -136,3 +136,12 @@
 .country-affiliation-badge:focus-visible{outline:2px solid #55775b;outline-offset:3px}
 .country-affiliation-badge:is(:hover,:focus)::after{content:attr(data-label);position:absolute;z-index:30;left:0;top:calc(100% + 5px);width:max-content;max-width:min(260px,70vw);padding:7px 9px;border-radius:5px;background:#28362f;color:#fff;font:12px/1.4 sans-serif;box-shadow:0 2px 8px #0002;pointer-events:none}
 .country-affiliation-neutral{font-size:11px;line-height:1.3;color:#72756f}
+
+/* Keep the shared island guides within reach of phone players in every mode. */
+.mobile-map-layers { display:none; }
+@media(max-width:780px) {
+ .mobile-map-layers { display:flex; align-items:center; width:100%; margin:8px 0; }
+ .mobile-map-layers .maritime-toggle { min-height:44px; padding:8px 12px; border:1px solid var(--border); border-radius:8px; background:var(--panel); color:var(--text); font-size:14px; gap:10px; }
+ .mobile-map-layers .maritime-toggle input { width:20px; height:20px; }
+ .map-heading > .maritime-toggle { flex-shrink:0; min-height:44px; }
+}

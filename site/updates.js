@@ -2,6 +2,12 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:49,label:'3.28',date:'2026-11-07',title:'Maritime zones within reach on phones',changes:[
+   'Phone players can toggle Maritime zones directly beside the game settings. The control stays available across modes, making small islands easier to find.',
+   'Self-check maps now have their own Maritime zones toggle. All controls share the same saved setting.'
+  ],developerNotes:[
+   'Registered a mobile-only control host and the previously omitted selfcheck-map with the shared maritime control builder. Existing synchronized layer visibility and device persistence are reused; no data or review definitions change.'
+  ]},
   {version:48,label:'3.27',date:'2026-10-30',title:'A single Saint Helena flag cue',changes:[
    'Saint Helena now uses its own single flag in gameplay, removing the three-flag giveaway. The reveal explains that this flag belongs to Saint Helena island within the combined ISO entry.',
    'The flag reference keeps Saint Helena, Ascension and Tristan da Cunha’s flags individually labelled.'
