@@ -3,7 +3,7 @@
  const el=id=>document.getElementById(id),core=GeominatorGames;let KEY=(window.GeominatorCountryCollections?.storageKey('geominator-games-v1')||'geominator-games-v1');
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
  saved={...saved,...(window.GeominatorCountryCollections?.navigation()||{})};
- let game=['map','borders','shapes','capitals','placement','capital-recall','country-recall','study','water','flags','flags-map','review'].includes(saved.game)?saved.game:'map',countryGame=['borders','shapes'].includes(saved.countryGame)?saved.countryGame:'map';
+ let game=['map','borders','shapes','capitals','placement','capital-recall','country-recall','study','water','flags','flags-map','province','province-capitals'].includes(saved.game)?saved.game:'map',countryGame=['borders','shapes'].includes(saved.countryGame)?saved.countryGame:'map';
  let flagGame=['flags','flags-map'].includes(saved.flagGame)?saved.flagGame:'flags';
  let difficulty=saved.difficulty==='hard'?'hard':'easy',catalog=[],features=[],background=[],metadata=null,ready=false;
  let waterFeatures=[],borderWaters=[];
@@ -28,7 +28,7 @@
   catch{el('shape-saved').textContent=el('border-saved').textContent=el('capital-saved').textContent='Progress is available for this visit';}
  }
  function syncFilters(){
-  if(game==='review'){window.GeominatorReviews?.syncFilters();return;}
+  if(game.startsWith('province')){persist();return;}
   if(game==='study'){window.GeominatorStudy?.sync();persist();return;}
   if(window.GeominatorSelfCheck?.active){window.GeominatorSelfCheck.sync();persist();return;}
   if(game==='placement'){window.GeominatorPlacement?.sync();persist();return;}
@@ -52,7 +52,6 @@
   persist();
  }
  function setFilter(type,value){
-  if(game==='review')return window.GeominatorReviews?.setFilter(type,value);
   if(game==='water')return;
   if(game==='study')return;
   if(window.GeominatorSelfCheck?.active){if(['capitals','placement','capital-recall','country-recall'].includes(game))capitalFilters[type]=value;else if(type==='continent')randomContinent=value;else randomCategory=value;persist();window.GeominatorSelfCheck.sync({filterChanged:true});return;}
@@ -64,9 +63,9 @@
   syncFilters();if(!ready)return;
   if(game==='borders')newBorderRound();else if(game==='shapes')newShapeRound();else {randomCapital();renderCapital();}
  }
- function toggleFilter(type,value){if(game==='review')return window.GeominatorReviews?.toggleFilter(type,value);setFilter(type,GeominatorFilters.toggle(scope()[type],value));}
+ function toggleFilter(type,value){setFilter(type,GeominatorFilters.toggle(scope()[type],value));}
  function handleKeydown(event){
-  if(game==='review')return window.GeominatorReviews?.handleKeydown(event)||true;
+  if(game.startsWith('province'))return window.GeominatorProvince?.handleKeydown(event)||true;
   if(game==='study')return window.GeominatorStudy?.handleKeydown(event)||true;
   if(window.GeominatorSelfCheck?.active)return window.GeominatorSelfCheck.handleKeydown(event);
   if(game==='placement')return window.GeominatorPlacement?.handleKeydown(event)||true;
@@ -96,13 +95,12 @@
  el('collection-capitals').onclick=()=>setCollection('capitals');el('collection-extended').onclick=()=>setCollection('extended');
  function pausePractice(){pauseCountryClocks();window.GeominatorWater.pauseClock();if(ready){for(const g of [borderGames.easy,borderGames.hard,capitalGame,shapeGame])g.timer.stop();persist();}}
  function setGame(next){
+  window.GeominatorProvince?.pause();
   window.GeominatorCountryCollections?.sync(next);
-  if(next!=='review'){el('review-workspace').hidden=true;window.GeominatorReviews?.close();}el('mode-review').setAttribute('aria-pressed',String(next==='review'));
-  if(next==='review')window.GeominatorSelfCheck?.setActive(false,{restore:false});
-  if(next==='study')window.GeominatorSelfCheck?.setActive(false,{restore:false});
+  if(next==='study'||next.startsWith('province'))window.GeominatorSelfCheck?.setActive(false,{restore:false});
   if(isRecall(game)&&next!==game)window.GeominatorCapitalRecall?.pause();
   if(game==='placement'&&next!=='placement')window.GeominatorPlacement?.pause();
-  game=next;if(!['study','placement','capital-recall','country-recall'].includes(next))setFlagMode(['flags','flags-map'].includes(next),next==='flags-map');if(['flags','flags-map'].includes(next))flagGame=next;if(['map','borders','shapes'].includes(next))countryGame=next;
+  game=next;if(!['province','province-capitals','study','placement','capital-recall','country-recall'].includes(next))setFlagMode(['flags','flags-map'].includes(next),next==='flags-map');if(['flags','flags-map'].includes(next))flagGame=next;if(['map','borders','shapes'].includes(next))countryGame=next;
   el('coverage').querySelector('span').textContent=next==='water'?(window.GeominatorWater.total||224)+' water features':(window.GeominatorCountryCollections?.active==='iso'?'249 ISO areas':'200 countries & states');
   for(const id of ['country','border','shape','capital','water','study','placement'])el(id+'-workspace').hidden=(id==='country'?!['map','flags','flags-map'].includes(next):!ready||id==='border'?next!=='borders':id==='shape'?next!=='shapes':id==='capital'?next!=='capitals':id!==next);
   el('capital-recall-workspace').hidden=!ready||!isRecall(next);
@@ -115,10 +113,14 @@
   for(const id of ['map','borders','shapes'])el('game-'+id).hidden=!countryMode;
   for(const id of ['capitals','placement','capital-recall','country-recall'])el('game-'+id).hidden=!capitalMode;
   el('game-flags').hidden=el('game-flags-map').hidden=!['flags','flags-map'].includes(next);el('game-water').hidden=next!=='water';
-  el('game-tabs').hidden=['study','review'].includes(next);el('practice-style').hidden=['study','review'].includes(next);el('style-type').textContent=next==='placement'?'Place on map':'Type answers';
+  el('game-tabs').hidden=['study'].includes(next);el('practice-style').hidden=['study'].includes(next);el('style-type').textContent=next==='placement'?'Place on map':'Type answers';
   el('mode-load-status').hidden=ready||['map','flags','flags-map'].includes(next);if(!ready)el('mode-load-status').textContent='Loading the games…';
+  el('mode-province').setAttribute('aria-pressed',String(next.startsWith('province')));
+  el('province-country-row').hidden=el('province-workspace').hidden=!next.startsWith('province');
+  for(const id of ['province','province-capitals']){el('game-'+id).hidden=!next.startsWith('province');el('game-'+id).setAttribute('aria-pressed',String(next===id));}
+  el('mobile-map-layers').hidden=next.startsWith('province');
+  if(next.startsWith('province')){pausePractice();el('practice-style').hidden=true;el('mode-load-status').hidden=true;el('coverage').querySelector('span').textContent='50 US states';window.GeominatorProvince?.open(next);persist();return;}
   syncFilters();
-  if(next==='review'){pausePractice();persist();window.GeominatorReviews?.open();return;}
   if(['study','placement','capital-recall','country-recall'].includes(next)){pausePractice();persist();return;}
   if(window.GeominatorSelfCheck?.active)return;
   if(ready&&next==='borders'){if(!border().current)newBorderRound();else renderBorder();}
@@ -126,9 +128,9 @@
   if(ready&&next==='capitals'){if(!capitalMap)capitalMap=createMap('capital-map',true);if(!capitalGame.selected)randomCapital(false);else renderCapital();}
   if(['map','flags','flags-map'].includes(next))updateRandomControls();persist();
  }
+ el('mode-province').onclick=()=>setGame('province');el('game-province').onclick=()=>setGame('province');el('game-province-capitals').onclick=()=>setGame('province-capitals');
  el('mode-flags').onclick=()=>setGame(flagGame);el('game-flags').onclick=()=>setGame('flags');el('game-flags-map').onclick=()=>setGame('flags-map');
  el('game-capital-recall').onclick=()=>setGame('capital-recall');el('game-country-recall').onclick=()=>setGame('country-recall');
- el('mode-review').onclick=()=>setGame('review');
  el('mode-study').onclick=()=>setGame('study');el('game-placement').onclick=()=>setGame('placement');
  el('mode-water').onclick=()=>setGame('water');el('game-water').onclick=()=>setGame('water');
  el('mode-countries').onclick=()=>setGame(countryGame);el('mode-capitals').onclick=()=>setGame('capitals');

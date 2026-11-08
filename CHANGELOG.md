@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.29 — 2026-11-08: US states arrive in Province
+
+- New Province mode starts with the United States: name all 50 states or their capitals on a selectable map, with Alaska and Hawaii insets.
+- Each game keeps its own progress and timer, with random picks, answer uncovering, unguess and reset.
+- Review today has been removed. The other practice games and their device-saved progress remain available.
+
+Developer notes:
+
+- Added audited 50-state/50-capital data, D3 Albers USA maps and independent local sessions. DC and territories are outside this state collection.
+- Removed review UI, scheduler, API routes, account integration, registry generators, review-only tests and dependencies; detached the D1 binding. Existing local practice keys are unchanged.
+
 ## 3.28 — 2026-11-07: Maritime zones within reach on phones
 
 - Phone players can toggle Maritime zones directly beside the game settings. The control stays available across modes, making small islands easier to find.

@@ -126,7 +126,7 @@
 .flag-content #world-map { height:auto; min-height:280px; aspect-ratio:5/3; }
 @media(max-width:600px) { #country-map-card { height:auto; min-height:360px; } #country-map-card .map-stage { min-height:220px; } #country-map-card #world-map { height:auto; min-height:220px; aspect-ratio:5/3; } }
 
-.country-collection{flex-wrap:wrap;margin-left:0;margin-right:auto}.country-collection small{flex-basis:100%;font-size:11px;line-height:1.5;color:var(--muted)}.country-collection small:empty{display:none}.country-collection button{white-space:nowrap}.review-options{min-width:0}
+.country-collection{flex-wrap:wrap;margin-left:0;margin-right:auto}.country-collection small{flex-basis:100%;font-size:11px;line-height:1.5;color:var(--muted)}.country-collection small:empty{display:none}.country-collection button{white-space:nowrap}
 .country-flag-image{height:1em;width:auto;max-width:100%;object-fit:contain;vertical-align:middle}.country.outside-scope,.mode-country.outside-scope{fill:#23343e;cursor:default;pointer-events:none}.marker.outside-scope,.mode-capital-marker.outside-scope{display:none}.marker-hit[aria-disabled=true]{pointer-events:none}#country-extras-only{border-style:dashed}#country-extras-only[aria-pressed=true]{border-style:solid}
 
 /* Quiet affiliation beneath country names. */

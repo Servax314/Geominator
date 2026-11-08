@@ -6,4 +6,5 @@ Run `node scripts/write-changelog.cjs` to regenerate `CHANGELOG.md` from that so
 
 Category definitions and membership live in `site/categories.js`. Keep the 200-entry country challenge and saved session IDs intact. Islands means no international land border, including boundaries with another country's sovereign overseas territory; landlocked means no open-sea coastline. Document classification corrections and sources.
 
-Authored frontend assets now live in `site/`; `public/` and `dist/` are generated. Preserve the Sites starter integration and use its build helper. Review APIs must derive identity on the server and scope every database operation to that user. Attempt history and schedule changes must remain atomic and idempotent. Keep review IDs stable and consult REVIEW-DESIGN.md before changing their meaning. Run server, DOM review and built Worker/D1 checks for review changes. Never fabricate old local scores into dated review history.
+Authored frontend assets now live in `site/`; `public/` and `dist/` are generated. Preserve the Sites starter integration and use its build helper.
+Province data currently covers US states only. Validate its data and UI when changing its games.

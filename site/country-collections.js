@@ -58,7 +58,6 @@
   focus=value==='iso'&&focus;
   if(switching||!['base','iso'].includes(value)||value===active&&focus===extrasOnly)return;
   const note=document.getElementById('country-collection-note');
-  if(root.GeominatorReviews?.unsavedCount){note.textContent='Finish saving reviews before changing country collection.';return;}
   switching=true;const previous=active,oldFocus=extrasOnly,currentGame=root.GeominatorModes?.activeGame||'map';
   for(const button of document.querySelectorAll('[data-country-collection],#country-extras-only'))button.disabled=true;
   note.textContent='Loading '+(value==='iso'?(focus?'50 ISO extras':'ISO 3166-1'):'Base')+'…';
@@ -66,19 +65,18 @@
   try{
    if(value==='iso')await loadISO();
    root.GeominatorModes?.pausePractice();root.GeominatorSelfCheck?.pause();root.GeominatorPlacement?.pause();root.GeominatorCapitalRecall?.pause();
-   if(root.GeominatorReviews?.unsavedCount)throw new Error('Finish saving reviews before changing collection.');const changed=value!==active;active=value;extrasOnly=focus;if(active==='iso'){migrateLocalFlags();migrateConstituentFlags();migrateSingleFlag();}flagQueues.clear();root.GeominatorReviews?.changeCountryCollection();
+   const changed=value!==active;active=value;extrasOnly=focus;if(active==='iso'){migrateLocalFlags();migrateConstituentFlags();migrateSingleFlag();}flagQueues.clear();
    localStorage.setItem(selectionKey,value);localStorage.setItem('geominator-country-extras-only',String(focus));
    if(changed){
     await initialize();root.GeominatorPlacement?.changeCountryCollection();root.GeominatorCapitalRecall?.changeCountryCollection();root.GeominatorSelfCheck?.changeCountryCollection();root.GeominatorStudy?.changeCountryCollection();
     await root.GeominatorMaritime?.changeCountryCollection();
     await root.GeominatorCountryRuntime.changeCollection();await root.GeominatorModes.changeCountryCollection();
    }else{root.GeominatorCountryRuntime.refreshFocus();root.GeominatorModes?.refreshCountryFocus();}
-   if(currentGame==='review')await root.GeominatorReviews?.open();
   }catch(error){console.error(error);note.textContent='Collection could not load. Try again.';active=previous;extrasOnly=oldFocus;}
   finally{switching=false;for(const workspace of document.querySelectorAll('[id$="-workspace"]'))workspace.inert=false;for(const button of document.querySelectorAll('[data-country-collection],#country-extras-only'))button.disabled=false;sync(currentGame);}
  }
  function sync(game){
-  const bar=document.getElementById('country-collection');if(!bar)return;bar.hidden=!['map','borders','shapes','flags','flags-map','capitals','placement','capital-recall','country-recall','review'].includes(game);
+  const bar=document.getElementById('country-collection');if(!bar)return;bar.hidden=!['map','borders','shapes','flags','flags-map','capitals','placement','capital-recall','country-recall'].includes(game);
   for(const button of document.querySelectorAll('[data-country-collection]')){button.setAttribute('aria-pressed',String(active===button.dataset.countryCollection));button.onclick=()=>pick(button.dataset.countryCollection);}
   const toggle=document.getElementById('country-extras-only');toggle.hidden=active!=='iso';toggle.setAttribute('aria-pressed',String(extrasOnly));toggle.onclick=()=>pick('iso',!extrasOnly);
   document.getElementById('country-collection-note').textContent=extrasOnly?'Only the 50 ISO entries outside Base. Progress is shared with the full ISO collection.':active==='iso'&&['capitals','placement','capital-recall','country-recall'].includes(game)?'Capital / centre questions are available for 239 of the 249 areas.':'';
