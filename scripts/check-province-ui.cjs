@@ -18,8 +18,8 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  assert.equal(el('mode-review'),null);assert.equal(el('account-bar'),null);
  click('mode-province');await new Promise(setImmediate);await new Promise(setImmediate);
  assert.equal(el('province-workspace').hidden,false);assert.equal(el('country-workspace').hidden,true);assert.equal(el('practice-style').hidden,true);
- assert.equal(el('province-map').querySelectorAll('path').length,50);
- const paths=()=>[...el('province-map').querySelectorAll('path')],select=id=>{const p=paths().find(p=>p.__data__.properties.id===id);p.dispatchEvent(new window.Event('click'));};
+ assert.equal(el('province-map').querySelectorAll('.province-state').length,50);
+ const paths=()=>[...el('province-map').querySelectorAll('.province-state')],select=id=>{const p=paths().find(p=>p.__data__.properties.id===id);p.dispatchEvent(new window.Event('click'));};
  select('US-CA');assert.equal(el('province-question').textContent,'What’s this state?');
  el('province-input').value='wrong';submit('province-form');assert.equal(el('province-wrong').textContent,'1');
  el('province-input').value='California';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);assert.match(el('province-score').textContent,/1 \/ 50/);
@@ -30,5 +30,19 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  click('game-province');assert.match(el('province-score').textContent,/1 \/ 50/);click('province-random');assert.equal(el('province-form').hidden,false);
  click('mode-countries');assert.equal(el('province-workspace').hidden,true);assert.equal(el('country-workspace').hidden,false);assert.equal(el('mode-province').getAttribute('aria-pressed'),'false');
  click('mode-capitals');assert.equal(el('capital-workspace').hidden,false);click('mode-province');assert.equal(el('capital-workspace').hidden,true);
+ const setCountry=async id=>{el('province-country').value=id;await el('province-country').onchange();};
+ const usa=JSON.parse(storage.get('geominator-province-USA-v1'));
+ assert.ok(el('province-map').querySelectorAll('.province-lakes path').length>0);
+ assert.equal(el('province-map').querySelector('.province-lakes').getAttribute('pointer-events'),'none');
+ await setCountry('FRA');assert.equal(paths().length,18);assert.match(el('province-score').textContent,/0 \/ 18/);assert.equal(el('province-map').querySelectorAll('.province-inset').length,5);
+ for(const p of paths()){assert.ok(p.getAttribute('d'));assert.doesNotMatch(p.getAttribute('d'),/NaN|Infinity/);}
+ const france=JSON.parse(fs.readFileSync(repo+'/site/provinces/FRA.json','utf8'));const target=france.features.find(f=>f.properties.name==='Île-de-France');
+ select(target.properties.id);el('province-input').value='ile de france';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);
+ click('game-province-capitals');select(target.properties.id);el('province-input').value='Paris';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);
+ click('province-reset');click('province-confirm-reset');assert.match(el('province-score').textContent,/0 \/ 18/);
+ click('game-province');assert.match(el('province-score').textContent,/1 \/ 18/);
+ await setCountry('USA');assert.equal(paths().length,50);assert.deepEqual(JSON.parse(storage.get('geominator-province-USA-v1')).province.solved,usa.province.solved);
+ await setCountry('FRA');assert.match(el('province-score').textContent,/1 \/ 18/);assert.equal(storage.get('geominator-province-country'),'FRA');
+ const before=storage.get('geominator-province-FRA-v1');const lake=el('province-map').querySelector('.province-lakes path');lake.dispatchEvent(new window.Event('click'));assert.equal(storage.get('geominator-province-FRA-v1'),before);
  assert.deepEqual(errors,[]);console.log('Province UI passed: 50 selectable states, independent games, answers/aliases, retry, reveal, unguess, reset isolation and existing mode switching; Review today absent.');
 })();

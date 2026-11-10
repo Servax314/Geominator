@@ -4,6 +4,6 @@ Geography practice games authored in `site/`, served through the Sites Vinext in
 
 `npm run build` audits flag artwork and copies authored assets into generated `public/` before building `dist/`. Use the Sites build and publication helpers to deploy. Preserve `.openai/hosting.json` and the Site identity.
 
-Province currently covers the 50 United States states and their capitals, excluding DC and territories. It has separate local scores for Name provinces and Name capitals. Source provenance is embedded in `site/provinces/USA.json`; rebuild with `scripts/build-province-data.py` and validate with `node scripts/check-province-data.cjs`.
+Province covers the 50 United States states and their capitals (excluding DC and territories), plus the 18 French regions and their chefs-lieux. Lakes are decorative context, never question targets. It has separate local scores per country for Name provinces and Name capitals. Source provenance is embedded in `site/provinces/USA.json`; rebuild with `scripts/build-province-data.py` and validate with `node scripts/check-province-data.cjs`.
 
 Run relevant `scripts/check-*.cjs` checks. DOM checks use linkedom supplied through NODE_PATH. Regenerate CHANGELOG.md with `node scripts/write-changelog.cjs` after adding a release to `site/updates.js`.

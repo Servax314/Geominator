@@ -2,6 +2,16 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.30 — 2026-11-10: French regions and lake outlines
+
+- Province now includes France: name its 18 regions or their regional capitals. Overseas regions appear in separate insets.
+- Lakes now appear as geographic context on Province maps. They are not questions or selectable game targets.
+- Switch between France and the United States with separate saved progress for each country and game.
+
+Developer notes:
+
+- Added official French region boundaries and chefs-lieux, a decorative Natural Earth lake layer, country-specific map projections and isolated sessions while retaining the existing USA storage key.
+
 ## 3.29 — 2026-11-08: US states arrive in Province
 
 - New Province mode starts with the United States: name all 50 states or their capitals on a selectable map, with Alaska and Hawaii insets.

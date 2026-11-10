@@ -85,6 +85,9 @@ features.sort(key=lambda f:f['properties']['name'])
 assert len(features)==50
 out=ROOT/'site/provinces';out.mkdir(exist_ok=True)
 country={'id':'USA','name':'United States','count':50,'capitalCount':50,'file':'provinces/USA.json','scope':'50 states'}
-for filename,data in [('USA.json',{'type':'FeatureCollection','country':country,'source':source,'features':features}),('index.json',{'schemaVersion':1,'source':source,'countries':[country]})]:
+index=json.loads((out/'index.json').read_bytes()) if (out/'index.json').exists() else {'schemaVersion':1,'source':source,'countries':[]}
+index['countries']=[country]+[c for c in index['countries'] if c['id']!='USA']
+index.setdefault('sources',{})['USA']=source
+for filename,data in [('USA.json',{'type':'FeatureCollection','country':country,'source':source,'features':features}),('index.json',index)]:
  (out/filename).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
 print('Built 50 states and 50 source-matched capitals;',sum(p.stat().st_size for p in out.glob('*.json')),'bytes')

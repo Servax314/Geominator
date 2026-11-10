@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:51,label:'3.30',date:'2026-11-10',title:'French regions and lake outlines',changes:[
+   'Province now includes France: name its 18 regions or their regional capitals. Overseas regions appear in separate insets.',
+   'Lakes now appear as geographic context on Province maps. They are not questions or selectable game targets.',
+   'Switch between France and the United States with separate saved progress for each country and game.'
+  ],developerNotes:[
+   'Added official French region boundaries and chefs-lieux, a decorative Natural Earth lake layer, country-specific map projections and isolated sessions while retaining the existing USA storage key.'
+  ]},
   {version:50,label:'3.29',date:'2026-11-08',title:'US states arrive in Province',changes:[
    'New Province mode starts with the United States: name all 50 states or their capitals on a selectable map, with Alaska and Hawaii insets.',
    'Each game keeps its own progress and timer, with random picks, answer uncovering, unguess and reset.',

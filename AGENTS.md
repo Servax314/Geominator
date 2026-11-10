@@ -7,4 +7,4 @@ Run `node scripts/write-changelog.cjs` to regenerate `CHANGELOG.md` from that so
 Category definitions and membership live in `site/categories.js`. Keep the 200-entry country challenge and saved session IDs intact. Islands means no international land border, including boundaries with another country's sovereign overseas territory; landlocked means no open-sea coastline. Document classification corrections and sources.
 
 Authored frontend assets now live in `site/`; `public/` and `dist/` are generated. Preserve the Sites starter integration and use its build helper.
-Province data currently covers US states only. Validate its data and UI when changing its games.
+Province data currently covers US states and French regions. Validate its data and UI when changing its games.

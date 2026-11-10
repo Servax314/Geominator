@@ -1,45 +1,67 @@
 (function(){
  'use strict';
- const el=id=>document.getElementById(id),key='geominator-province-USA-v1';
- let stored={};try{stored=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
- const sessions={province:new CountrySession(stored.province),'province-capitals':new CountrySession(stored['province-capitals'])};
- for(const session of Object.values(sessions))session.startedAt=null;
- let features=[],selected=null,game='province',loading=null,zoom,layer,projection;
+ const el=id=>document.getElementById(id);
+ let countryId='USA';try{if(localStorage.getItem('geominator-province-country')==='FRA')countryId='FRA';}catch{}
+ const config={USA:{name:'United States',unit:'state',plural:'states',count:50,note:'Alaska and Hawaii shown as insets',scope:'The 50 US states. Washington, DC and territories are not states.'},FRA:{name:'France',unit:'region',plural:'regions',count:18,note:'Metropolitan France · overseas regions in separate insets',scope:'18 regions: 13 metropolitan (including Corsica) and 5 overseas. Capitals are the regional chefs-lieux.'}};
+ const info=()=>config[countryId],key=()=>`geominator-province-${countryId}-v1`;
+ let sessions;
+ function restore(){let stored={};try{stored=JSON.parse(localStorage.getItem(key())||'{}')||{};}catch{}sessions={province:new CountrySession(stored.province),'province-capitals':new CountrySession(stored['province-capitals'])};for(const s of Object.values(sessions))s.startedAt=null;}
+ restore();
+ let features=[],selected=null,game='province',zoom,layer,loadedCountry=null,request=0;
+ const cache=new Map();
+ function json(file){if(!cache.has(file))cache.set(file,fetch('provinces/'+file+'.json').then(r=>{if(!r.ok)throw Error('Map could not load');return r.json();}).catch(e=>{cache.delete(file);throw e;}));return cache.get(file);}
  const active=()=>window.GeominatorModes?.activeGame?.startsWith('province'),session=()=>sessions[game],capital=()=>game==='province-capitals';
  const normalize=GeominatorGames.normalize;
- function persist(){try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(Object.entries(sessions).map(([k,v])=>[k,{...v.serialize(),elapsedMs:v.elapsed(),startedAt:null}]))));}catch{el('province-saved').textContent='Progress is available for this visit';}}
+ function persist(){try{localStorage.setItem(key(),JSON.stringify(Object.fromEntries(Object.entries(sessions).map(([k,v])=>[k,{...v.serialize(),elapsedMs:v.elapsed(),startedAt:null}]))));}catch{el('province-saved').textContent='Progress is available for this visit';}}
  function pause(){for(const s of Object.values(sessions))s.stop();persist();}
  function answer(f){return capital()?f.properties.capitals.map(c=>c.name).join(' / '):f.properties.name;}
  function render(){
+  el('province-attribution').innerHTML=countryId==='FRA'?'<a href="https://www.data.gouv.fr/datasets/contours-administratifs" target="_blank" rel="noopener">France boundaries: IGN / data.gouv.fr · ODbL</a><br>Capitals: INSEE COG 2026 · Lakes: Natural Earth':'Boundaries and lakes: Natural Earth · Public domain';
+  el('province-country').value=countryId;el('province-map-heading').textContent=info().name.toUpperCase()+' · '+info().count+' '+info().plural.toUpperCase();el('province-map-note').textContent=info().note;el('province-scope').textContent=info().scope;el('province-country-note').textContent=info().count+' '+info().plural;el('province-random').firstChild.textContent='Random '+info().unit+' ';el('province-shortcut').textContent='Tab: random '+info().unit;el('province-map').setAttribute('aria-label','Select a '+info().unit+' in '+info().name);el('game-province').querySelector('span').textContent=info().plural;el('game-province-capitals').querySelector('span').textContent=info().unit+' capitals';if(active())el('coverage').querySelector('span').textContent=info().count+' '+info().name+' '+info().plural;
   const s=session(),done=selected&&s.solved.has(selected.properties.id);
-  el('province-question').textContent=selected?(done?answer(selected):capital()?`What’s the capital of ${selected.properties.name}?`:'What’s this state?'):'Choose a state on the map.';
+  el('province-question').textContent=selected?(done?answer(selected):capital()?`What’s the capital of ${selected.properties.name}?`:`What’s this ${info().unit}?`):`Choose a ${info().unit} on the map.`;
   el('province-form').hidden=el('province-uncover').hidden=!selected||done;el('province-unguess').hidden=!done;
-  el('province-unguess').textContent=capital()?'Unguess this capital':'Unguess this state';
-  el('province-score').innerHTML=s.solved.size+' <span>/ 50</span>';el('province-score-label').textContent=capital()?'State capitals named':'States named';el('province-wrong').textContent=s.wrong.size;
+  el('province-unguess').textContent=capital()?'Unguess this capital':'Unguess this '+info().unit;
+  el('province-score').innerHTML=s.solved.size+' <span>/ '+info().count+'</span>';el('province-score-label').textContent=capital()?'Capitals named':info().plural[0].toUpperCase()+info().plural.slice(1)+' named';el('province-wrong').textContent=s.wrong.size;
   el('province-random').disabled=!features.length||s.solved.size===features.length;
-  if(layer){layer.selectAll('.province-state').classed('selected',f=>f===selected).classed('solved',f=>s.solved.has(f.properties.id)).classed('revealed',f=>s.revealed.has(f.properties.id)).attr('aria-label',f=>s.solved.has(f.properties.id)||capital()?f.properties.name:'Unanswered state');layer.selectAll('.province-capital').attr('display',capital()?null:'none');}
-  if(s.solved.size===50)s.stop();persist();tick();
+  if(layer){layer.selectAll('.province-state').classed('selected',f=>f===selected).classed('solved',f=>s.solved.has(f.properties.id)).classed('revealed',f=>s.revealed.has(f.properties.id)).attr('aria-label',f=>s.solved.has(f.properties.id)||capital()?f.properties.name:'Unanswered '+info().unit);layer.selectAll('.province-capital').attr('display',capital()?null:'none');}
+  if(s.solved.size===info().count)s.stop();persist();tick();
  }
  function select(f,focus=true){selected=f;el('province-feedback').textContent=session().solved.has(f.properties.id)?(session().revealed.has(f.properties.id)?'Answer uncovered.':'Already correct.') :'';el('province-input').value='';render();if(focus&&!session().solved.has(f.properties.id))el('province-input').focus({preventScroll:true});}
  function random(){const pool=features.filter(f=>!session().solved.has(f.properties.id)&&f!==selected);const choices=pool.length?pool:features.filter(f=>!session().solved.has(f.properties.id));if(choices.length)select(choices[randomIndex(choices.length)]);}
  function complete(reveal=false){session().complete(selected.properties.id,{reveal});render();el('province-feedback').textContent=reveal?'Answer uncovered: '+answer(selected):'Correct! '+answer(selected);}
  function tick(){const seconds=Math.floor(session().elapsed()/1000);el('province-time').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
- async function load(){
-  if(features.length)return;
-  if(!loading)loading=fetch('provinces/USA.json').then(r=>{if(!r.ok)throw Error('States could not load');return r.json();}).then(data=>{
-   features=data.features;projection=d3.geoAlbersUsa().fitExtent([[25,25],[975,575]],{type:'FeatureCollection',features});
-   const svg=d3.select('#province-map');layer=svg.append('g');const path=d3.geoPath(projection);
-   layer.selectAll('path').data(features).join('path').attr('class','province-state').attr('d',path).attr('tabindex',0).attr('role','button').on('click',(e,f)=>select(f)).on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();select(f);}});
-   layer.selectAll('circle').data(features).join('circle').attr('class','province-capital').attr('r',3).attr('cx',f=>projection(f.properties.capitals[0].point)?.[0]).attr('cy',f=>projection(f.properties.capitals[0].point)?.[1]);
-   zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([1,20]).on('zoom',e=>layer.attr('transform',e.transform));svg.call(zoom);el('province-feedback').textContent='Select a state, or choose Random state.';
-  }).catch(error=>{loading=null;el('province-feedback').textContent='States could not load. Reopen Province to retry.';throw error;});
-  return loading;
+ function draw(lakes){
+  const svg=d3.select('#province-map');svg.selectAll('*').remove();layer=svg.append('g');
+  const collection=items=>({type:'FeatureCollection',features:items});
+  let views;
+  if(countryId==='USA')views=[{items:features,projection:d3.geoAlbersUsa().fitExtent([[25,25],[975,575]],collection(features))}];
+  else{
+   const metro=features.filter(f=>{const p=f.properties.capitals[0].point;return p[0]>-6&&p[0]<11&&p[1]>40&&p[1]<52;});
+   views=[{items:metro,projection:d3.geoConicConformal().parallels([44,49]).rotate([-3,0]).fitExtent([[25,20],[755,580]],collection(metro)).clipExtent([[15,10],[775,590]])}];
+   features.filter(f=>!metro.includes(f)).forEach((f,i)=>{const box=[[805,15+i*116],[980,115+i*116]];views.push({items:[f],box,projection:d3.geoMercator().fitExtent([[box[0][0]+12,box[0][1]+10],[box[1][0]-12,box[1][1]-10]],f).clipExtent(box)});});
+  }
+  for(const [i,view] of views.entries()){
+   const group=layer.append('g').attr('class','province-view'),path=d3.geoPath(view.projection);
+   if(view.box)group.append('rect').attr('class','province-inset').attr('x',view.box[0][0]).attr('y',view.box[0][1]).attr('width',175).attr('height',100);
+   group.selectAll('.province-state').data(view.items).join('path').attr('class','province-state').attr('d',path).attr('tabindex',0).attr('role','button').on('click',(e,f)=>select(f)).on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();select(f);}});
+   // Cartographic context only: never participates in targets, scores or keyboard navigation.
+   if(i===0)group.append('g').attr('class','province-lakes').attr('aria-hidden','true').attr('pointer-events','none').selectAll('path').data(lakes.features.filter(f=>f.properties.countryIds.includes(countryId))).join('path').attr('d',path);
+   group.selectAll('.province-capital').data(view.items).join('circle').attr('class','province-capital').attr('r',3).attr('cx',f=>view.projection(f.properties.capitals[0].point)?.[0]).attr('cy',f=>view.projection(f.properties.capitals[0].point)?.[1]);
+  }
+  zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([1,20]).on('zoom',e=>layer.attr('transform',e.transform));svg.call(zoom).call(zoom.transform,d3.zoomIdentity);
  }
- async function open(next){game=next;selected=null;render();try{await load();if(active())render();}catch{}}
+ async function open(next){
+  game=next;selected=null;render();if(loadedCountry===countryId){el('province-feedback').textContent='Select a '+info().unit+', or choose Random '+info().unit+'.';return;}
+  const ticket=++request,id=countryId;el('province-feedback').textContent='Loading map…';
+  try{const [data,lakes]=await Promise.all([json(id),json('lakes')]);if(ticket!==request||id!==countryId)return;features=data.features;draw(lakes);loadedCountry=id;el('province-feedback').textContent='Select a '+info().unit+', or choose Random '+info().unit+'.';render();}
+  catch{if(ticket===request)el('province-feedback').textContent='Map could not load. Reopen Province to retry.';}
+ }
+ el('province-country').onchange=async()=>{const next=el('province-country').value;if(!config[next]||next===countryId)return;pause();countryId=next;restore();selected=null;features=[];loadedCountry=null;layer=null;zoom=null;d3.select('#province-map').selectAll('*').remove();try{localStorage.setItem('geominator-province-country',countryId);}catch{}await open(game);};
  el('province-form').onsubmit=e=>{e.preventDefault();if(!selected||session().solved.has(selected.properties.id))return;const value=normalize(el('province-input').value);if(!value)return;const p=selected.properties,aliases=capital()?p.capitals.flatMap(c=>[c.name,...(c.aliases||[])]):[p.name,...(p.aliases||[])];if(aliases.some(a=>normalize(a)===value))complete();else{session().miss(p.id);el('province-feedback').textContent='Not quite. Try again.';render();el('province-input').select();}};
  el('province-uncover').onclick=()=>{if(selected)complete(true);};el('province-unguess').onclick=()=>{if(selected){session().unguess(selected.properties.id);select(selected);}};
  el('province-random').onclick=random;
- el('province-reset').onclick=()=>{showDialog('Reset '+(capital()?'state capitals':'US states')+'?','<p>This clears only this Province game’s progress on this device.</p><div class="round-actions"><button id="province-confirm-reset" class="primary-button">Reset this game</button><button id="province-cancel-reset" class="text-button">Keep playing</button></div>');el('province-cancel-reset').onclick=()=>el('info-dialog').close();el('province-confirm-reset').onclick=()=>{session().reset();selected=null;el('province-feedback').textContent='Choose a state to begin again.';render();el('info-dialog').close();};};
+ el('province-reset').onclick=()=>{showDialog('Reset '+(capital()?info().name+' capitals':info().name+' '+info().plural)+'?','<p>This clears only this Province game’s progress for the selected country on this device.</p><div class="round-actions"><button id="province-confirm-reset" class="primary-button">Reset this game</button><button id="province-cancel-reset" class="text-button">Keep playing</button></div>');el('province-cancel-reset').onclick=()=>el('info-dialog').close();el('province-confirm-reset').onclick=()=>{session().reset();selected=null;el('province-feedback').textContent='Choose a '+info().unit+' to begin again.';render();el('info-dialog').close();};};
  el('province-zoom-in').onclick=()=>zoom&&d3.select('#province-map').call(zoom.scaleBy,1.7);el('province-zoom-out').onclick=()=>zoom&&d3.select('#province-map').call(zoom.scaleBy,1/1.7);el('province-fit').onclick=()=>zoom&&d3.select('#province-map').call(zoom.transform,d3.zoomIdentity);
  function handleKeydown(e){if(el('info-dialog').open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.target.closest?.('.game-navigation,.mode-switch,select'))return true;if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();if(!e.repeat)random();}return true;}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('pagehide',pause);setInterval(()=>{if(active())tick();},1000);
