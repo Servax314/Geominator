@@ -118,7 +118,7 @@
   el('mode-province').setAttribute('aria-pressed',String(next.startsWith('province')));
   el('province-country-row').hidden=el('province-workspace').hidden=!next.startsWith('province');
   for(const id of ['province','province-capitals']){el('game-'+id).hidden=!next.startsWith('province');el('game-'+id).setAttribute('aria-pressed',String(next===id));}
-  el('mobile-map-layers').hidden=next.startsWith('province');
+  el('mobile-map-layers').hidden=next.startsWith('province');el('province-style').hidden=!next.startsWith('province');
   if(next.startsWith('province')){pausePractice();el('practice-style').hidden=true;el('mode-load-status').hidden=true;el('coverage').querySelector('span').textContent='50 US states';window.GeominatorProvince?.open(next);persist();return;}
   syncFilters();
   if(['study','placement','capital-recall','country-recall'].includes(next)){pausePractice();persist();return;}

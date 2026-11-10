@@ -201,3 +201,5 @@
 .capital-pronunciation a { color:inherit; text-decoration:none; border-bottom:1px dotted #58717e; }
 .capital-pronunciation a:hover { color:var(--text); }
 .capital-pronunciation-line { margin:2px 0 12px; }
+
+.selfcheck-workspace.flag-only .maritime-toggle,.selfcheck-workspace.flag-only .maritime-info{display:none}

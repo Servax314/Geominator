@@ -34,15 +34,33 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  const usa=JSON.parse(storage.get('geominator-province-USA-v1'));
  assert.ok(el('province-map').querySelectorAll('.province-lakes path').length>0);
  assert.equal(el('province-map').querySelector('.province-lakes').getAttribute('pointer-events'),'none');
- await setCountry('FRA');assert.equal(paths().length,18);assert.match(el('province-score').textContent,/0 \/ 18/);assert.equal(el('province-map').querySelectorAll('.province-inset').length,5);
+ await setCountry('FRA');assert.equal(paths().length,101);assert.match(el('province-score').textContent,/0 \/ 101/);assert.equal(el('province-map').querySelectorAll('.province-inset').length,5);
  for(const p of paths()){assert.ok(p.getAttribute('d'));assert.doesNotMatch(p.getAttribute('d'),/NaN|Infinity/);}
- const france=JSON.parse(fs.readFileSync(repo+'/site/provinces/FRA.json','utf8'));const target=france.features.find(f=>f.properties.name==='Île-de-France');
- select(target.properties.id);el('province-input').value='ile de france';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);
- click('game-province-capitals');select(target.properties.id);el('province-input').value='Paris';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);
- click('province-reset');click('province-confirm-reset');assert.match(el('province-score').textContent,/0 \/ 18/);
- click('game-province');assert.match(el('province-score').textContent,/1 \/ 18/);
+ const france=JSON.parse(fs.readFileSync(repo+'/site/provinces/FRA.json','utf8'));const target=france.features.find(f=>f.properties.code==='33');
+ select(target.properties.id);el('province-input').value='Gironde (33)';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);
+ click('game-province-capitals');select(target.properties.id);el('province-input').value='Bordeaux';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);
+ click('province-reset');click('province-confirm-reset');assert.match(el('province-score').textContent,/0 \/ 101/);
+ click('game-province');assert.match(el('province-score').textContent,/1 \/ 101/);
  await setCountry('USA');assert.equal(paths().length,50);assert.deepEqual(JSON.parse(storage.get('geominator-province-USA-v1')).province.solved,usa.province.solved);
- await setCountry('FRA');assert.match(el('province-score').textContent,/1 \/ 18/);assert.equal(storage.get('geominator-province-country'),'FRA');
- const before=storage.get('geominator-province-FRA-v1');const lake=el('province-map').querySelector('.province-lakes path');lake.dispatchEvent(new window.Event('click'));assert.equal(storage.get('geominator-province-FRA-v1'),before);
+ await setCountry('FRA');assert.match(el('province-score').textContent,/1 \/ 101/);assert.equal(storage.get('geominator-province-country'),'FRA');
+ const before=storage.get('geominator-province-FRA-departments-v1');const lake=el('province-map').querySelector('.province-lakes path');lake.dispatchEvent(new window.Event('click'));assert.equal(storage.get('geominator-province-FRA-departments-v1'),before);
+ const typedFrance=JSON.parse(storage.get('geominator-province-FRA-departments-v1')).province;
+ click('province-style-selfcheck');assert.equal(el('province-form').hidden,true);assert.equal(el('province-reveal').hidden,false);assert.equal(el('province-rating').hidden,true);
+ const seen=new Set();
+ for(let n=0;n<101;n++){
+  const selected=paths().find(p=>p.classList.contains('selected'));assert.ok(selected);assert.ok(!seen.has(selected.__data__.properties.id));seen.add(selected.__data__.properties.id);
+  assert.equal(el('province-question').textContent,'What’s this department?');assert.equal(selected.getAttribute('aria-label'),'Unanswered department');
+  click('province-reveal');assert.equal(el('province-question').textContent,selected.__data__.properties.name+' ('+selected.__data__.properties.code+')');
+  click(n===0?'province-fail':'province-pass');if(n===0){assert.equal(el('province-wrong').textContent,'1');click('province-revise');assert.equal(el('province-wrong').textContent,'0');}
+  click('province-next');
+ }
+ assert.match(el('province-score').textContent,/101 \/ 101/);assert.match(el('province-feedback').textContent,/reviewed every/);assert.equal(el('province-random').disabled,true);
+ assert.deepEqual(JSON.parse(storage.get('geominator-province-FRA-departments-v1')).province,typedFrance,'Self-check does not modify typed session');
+ click('province-reset');click('province-confirm-reset');assert.match(el('province-score').textContent,/0 \/ 101/);
+ click('province-style-type');assert.match(el('province-score').textContent,/1 \/ 101/);
+ select(target.properties.id);assert.equal(el('province-question').textContent,'Gironde (33)');
+ await setCountry('USA');click('province-style-selfcheck');assert.match(el('province-score').textContent,/0 \/ 50/);click('province-reveal');click('province-pass');click('province-next');assert.match(el('province-score').textContent,/1 \/ 50/);
+ click('game-province-capitals');assert.match(el('province-score').textContent,/0 \/ 50/);click('province-reveal');click('province-pass');click('province-style-type');assert.match(el('province-score').textContent,/0 \/ 50/);
+ click('mode-countries');assert.equal(el('province-style').hidden,true);
  assert.deepEqual(errors,[]);console.log('Province UI passed: 50 selectable states, independent games, answers/aliases, retry, reveal, unguess, reset isolation and existing mode switching; Review today absent.');
 })();

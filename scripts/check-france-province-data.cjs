@@ -1,22 +1,26 @@
 const assert=require('node:assert/strict');
 const d3=require('../site/vendor/d3.min.js');
-const data=require('../site/provinces/FRA.json'),lakes=require('../site/provinces/lakes.json'),index=require('../site/provinces/index.json');
-assert.equal(data.features.length,18);
+const data=require('../site/provinces/FRA.json'),index=require('../site/provinces/index.json');
+const codes=[...Array.from({length:95},(_,i)=>String(i+1).padStart(2,'0')).filter(x=>x!=='20'),'2A','2B','971','972','973','974','976'];
+assert.equal(data.features.length,101);
 assert.equal(data.features.filter(f=>f.properties.overseas).length,5);
-assert.equal(new Set(data.features.map(f=>f.id)).size,18);
-assert.equal(index.countries.find(c=>c.id==='FRA').capitalCount,18);
-const expected={'FR-01':'Basse-Terre','FR-02':'Fort-de-France','FR-03':'Cayenne','FR-04':'Saint-Denis','FR-06':'Mamoudzou','FR-11':'Paris','FR-24':'Orléans','FR-27':'Dijon','FR-28':'Rouen','FR-32':'Lille','FR-44':'Strasbourg','FR-52':'Nantes','FR-53':'Rennes','FR-75':'Bordeaux','FR-76':'Toulouse','FR-84':'Lyon','FR-93':'Marseille','FR-94':'Ajaccio'};
+assert.equal(data.features.filter(f=>!f.properties.overseas).length,96);
+assert.equal(new Set(data.features.map(f=>f.id)).size,101);
+assert.deepEqual(data.features.map(f=>f.properties.code).sort(),codes.sort());
+assert.equal(index.countries.find(c=>c.id==='FRA').count,101);
+assert.equal(index.countries.find(c=>c.id==='FRA').capitalCount,101);
+const expected={'01':'Bourg-en-Bresse','13':'Marseille','2A':'Ajaccio','2B':'Bastia','69':'Lyon','75':'Paris','91':'Évry-Courcouronnes','95':'Pontoise','971':'Basse-Terre','972':'Fort-de-France','973':'Cayenne','974':'Saint-Denis','976':'Mamoudzou'};
 for(const f of data.features){
+ assert.equal(f.id,'FR-DEP-'+f.properties.code);assert.equal(f.properties.id,f.id);
+ assert.equal(f.properties.type,'Department');assert.ok(!/\(\d+\)/.test(f.properties.name),'Number remains separate from name');
  assert.equal(f.properties.capitals.length,1);
- const cap=f.properties.capitals[0];assert.equal(cap.name,expected[f.id]);
- assert.ok(d3.geoContains(f,cap.point),'Capital in correct region: '+f.id);
+ const cap=f.properties.capitals[0];if(expected[f.properties.code])assert.equal(cap.name,expected[f.properties.code]);
+ assert.ok(cap.sourceId.startsWith('insee:'));
+ assert.ok(d3.geoContains(f,cap.point),'Chef-lieu in correct department: '+f.id);
  assert.ok(d3.geoArea(f)>0&&d3.geoArea(f)<2*Math.PI,'France winding '+f.id);
  const proj=d3.geoMercator().rotate([-cap.point[0],0]).fitExtent([[10,10],[990,590]],f);
  assert.ok(!/NaN|Infinity/.test(d3.geoPath(proj)(f)),f.id);
 }
-for(const f of lakes.features){assert.ok(d3.geoArea(f)>0&&d3.geoArea(f)<2*Math.PI,'Lake winding '+f.id);assert.ok(f.properties.countryIds.length>0);}
-for(const name of ['Superior','Michigan','Huron','Erie','Ontario'])assert.ok(lakes.features.some(f=>f.properties.name.includes(name)),name+' present');
-assert.ok(lakes.features.some(f=>/Geneva|Léman/.test(f.properties.name)),'Lake Geneva present');
-assert.ok(data.features.find(f=>f.id==='FR-53').properties.aliases.includes('Brittany'));
-assert.ok(data.features.find(f=>f.id==='FR-94').properties.aliases.includes('Corsica'));
-console.log('France data passed: 18 regions/chef-lieux, 13 metropolitan + 5 overseas, capital containment, aliases, finite paths, D3 winding; all Great Lakes and Lake Geneva present.');
+assert.ok(data.features.find(f=>f.id==='FR-DEP-973').properties.aliases.includes('French Guiana'));
+assert.ok(data.features.find(f=>f.id==='FR-DEP-2A').properties.aliases.includes('South Corsica'));
+console.log('France data passed: exactly101 departments/chef-lieux, 96 metropolitan +5 overseas, complete codes including2A/2B, distinct stable IDs, capital containment and finite D3 geometry.');

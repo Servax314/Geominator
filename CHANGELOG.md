@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.32 — 2026-11-10: French departments and Province Self-check
+
+- France now uses its 101 departments. Revealed department answers include their number, for example Gironde (33). Name capitals asks for each department’s administrative capital.
+- Flag to country in Self-check now stays flag-only, with no map before or after revealing the answer.
+- Province now offers Self-check: reveal the selected state or department, choose Pass or Fail, and move through the collection without repeats. Ratings can be changed, with separate saved progress and time.
+
+Developer notes:
+
+- Replaced French region geometry and IDs with official 2026 department boundaries and chef-lieux. Department sessions use a new namespace; old region sessions and existing US progress are preserved.
+- Added a Province-specific answer style and per-country/per-game Self-check sessions, independent of typed scores. Names are accepted with or without the correct department code. Territorial lake selection is unchanged.
+
 ## 3.31 — 2026-11-10: Major lakes within the country
 
 - Province maps now show only major lakes within the selected country. Nearby foreign lakes are removed, and shared lakes are clipped to the national boundary.
