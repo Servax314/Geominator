@@ -7,3 +7,5 @@ Geography practice games authored in `site/`, served through the Sites Vinext in
 Province covers the 50 United States states and their capitals (excluding DC and territories), plus the 18 French regions and their chefs-lieux. Lakes are decorative context, never question targets. It has separate local scores per country for Name provinces and Name capitals. Source provenance is embedded in `site/provinces/USA.json`; rebuild with `scripts/build-province-data.py` and validate with `node scripts/check-province-data.cjs`.
 
 Run relevant `scripts/check-*.cjs` checks. DOM checks use linkedom supplied through NODE_PATH. Regenerate CHANGELOG.md with `node scripts/write-changelog.cjs` after adding a release to `site/updates.js`.
+
+Province lakes use national-boundary clipping. Minimum lake area within the selected territory is 100 km² in the US and 20 km² in France. Shared lakes show only the domestic portion. `scripts/restrict-province-lakes.py` applies the policy after a source rebuild; run `scripts/check-province-lakes.py` with Shapely 2.x available to validate it.

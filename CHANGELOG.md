@@ -2,6 +2,14 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.31 — 2026-11-10: Major lakes within the country
+
+- Province maps now show only major lakes within the selected country. Nearby foreign lakes are removed, and shared lakes are clipped to the national boundary.
+
+Developer notes:
+
+- Replaced vicinity-only lake selection with national polygon intersection. Minimum in-territory area is 100 km² for US lakes and 20 km² for France. Rebuilds apply the same policy; data cache URLs are refreshed. Decorative lakes remain outside game targets and scoring.
+
 ## 3.30 — 2026-11-10: French regions and lake outlines
 
 - Province now includes France: name its 18 regions or their regional capitals. Overseas regions appear in separate insets.

@@ -2,6 +2,11 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:52,label:'3.31',date:'2026-11-10',title:'Major lakes within the country',changes:[
+   'Province maps now show only major lakes within the selected country. Nearby foreign lakes are removed, and shared lakes are clipped to the national boundary.'
+  ],developerNotes:[
+   'Replaced vicinity-only lake selection with national polygon intersection. Minimum in-territory area is 100 km² for US lakes and 20 km² for France. Rebuilds apply the same policy; data cache URLs are refreshed. Decorative lakes remain outside game targets and scoring.'
+  ]},
   {version:51,label:'3.30',date:'2026-11-10',title:'French regions and lake outlines',changes:[
    'Province now includes France: name its 18 regions or their regional capitals. Overseas regions appear in separate insets.',
    'Lakes now appear as geographic context on Province maps. They are not questions or selectable game targets.',

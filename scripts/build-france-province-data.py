@@ -3,9 +3,9 @@ Usage: python scripts/build-france-province-data.py SOURCE_DIRECTORY [--download
 The directory contains regions.geojson, regions.csv, lakes.geojson and one
 {CHEFLIEU}.json Geo API response for each of the 18 INSEE region chef-lieux.
 --download obtains the documented public sources; outputs record input hashes.
-No third-party Python dependencies. Region derivative licensed ODbL 1.0.
+Requires Shapely 2.x for the final lake intersection. Region derivative licensed ODbL 1.0.
 """
-import csv,gzip,hashlib,json,pathlib,sys,urllib.request
+import csv,gzip,hashlib,json,pathlib,sys,urllib.request,subprocess
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SRC=pathlib.Path(sys.argv[1]);SRC.mkdir(exist_ok=True,parents=True)
 URLS={'regions.geojson':'https://contours-administratifs.s3.rbx.io.cloud.ovh.net/2026/geojson/regions-100m.geojson.gz','regions.csv':'https://www.insee.fr/fr/statistiques/fichier/8740222/v_region_2026.csv','lakes.geojson':'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson'}
@@ -62,3 +62,6 @@ for f in json.loads((SRC/'lakes.geojson').read_bytes())['features']:
  p=f['properties'];id='lake:'+str(p['ne_id']);lakes.append({'type':'Feature','id':id,'properties':{'id':id,'name':p.get('name_en') or p.get('name') or 'Lake','countryIds':countries},'geometry':geometry(f['geometry'])})
 write('lakes.json',{'type':'FeatureCollection','source':{'name':'Natural Earth 1:10m lakes','url':'https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/','license':'Public domain','retrieved':'2026-11-10',**source_file('lakes.geojson'),'policy':'Whole source lake geometries intersecting US or French map vicinity bounding boxes. Includes neighboring countries for cartographic context. Unsimplified, rounded to five decimal places, clockwise exterior winding. countryIds selects map vicinity, not sovereignty.'},'features':lakes})
 print('Built',len(features),'France regions/capitals and',len(lakes),'lake features')
+
+# Apply the final major-lake territorial policy to every rebuilt snapshot.
+subprocess.run([sys.executable,str(ROOT/'scripts/restrict-province-lakes.py')],check=True)

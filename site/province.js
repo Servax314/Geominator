@@ -9,7 +9,7 @@
  restore();
  let features=[],selected=null,game='province',zoom,layer,loadedCountry=null,request=0;
  const cache=new Map();
- function json(file){if(!cache.has(file))cache.set(file,fetch('provinces/'+file+'.json').then(r=>{if(!r.ok)throw Error('Map could not load');return r.json();}).catch(e=>{cache.delete(file);throw e;}));return cache.get(file);}
+ function json(file){if(!cache.has(file))cache.set(file,fetch('provinces/'+file+'.json?v=52').then(r=>{if(!r.ok)throw Error('Map could not load');return r.json();}).catch(e=>{cache.delete(file);throw e;}));return cache.get(file);}
  const active=()=>window.GeominatorModes?.activeGame?.startsWith('province'),session=()=>sessions[game],capital=()=>game==='province-capitals';
  const normalize=GeominatorGames.normalize;
  function persist(){try{localStorage.setItem(key(),JSON.stringify(Object.fromEntries(Object.entries(sessions).map(([k,v])=>[k,{...v.serialize(),elapsedMs:v.elapsed(),startedAt:null}]))));}catch{el('province-saved').textContent='Progress is available for this visit';}}
