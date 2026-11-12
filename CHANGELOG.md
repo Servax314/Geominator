@@ -2,6 +2,14 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.33 — 2026-11-12: Answer French departments by number
+
+- In France’s Name provinces game, either the department name or its number is accepted: Paris or 75, Ain or 01. Revealed answers still show both.
+
+Developer notes:
+
+- Added department-code aliases for French department naming only, including 2A/2B, overseas codes and optional leading zeroes. Capital answers and saved progress are unchanged.
+
 ## 3.32 — 2026-11-10: French departments and Province Self-check
 
 - France now uses its 101 departments. Revealed department answers include their number, for example Gironde (33). Name capitals asks for each department’s administrative capital.

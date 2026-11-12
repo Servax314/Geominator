@@ -62,5 +62,15 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  await setCountry('USA');click('province-style-selfcheck');assert.match(el('province-score').textContent,/0 \/ 50/);click('province-reveal');click('province-pass');click('province-next');assert.match(el('province-score').textContent,/1 \/ 50/);
  click('game-province-capitals');assert.match(el('province-score').textContent,/0 \/ 50/);click('province-reveal');click('province-pass');click('province-style-type');assert.match(el('province-score').textContent,/0 \/ 50/);
  click('mode-countries');assert.equal(el('province-style').hidden,true);
+ click('mode-province');await setCountry('FRA');click('province-style-type');click('game-province');
+ for(const code of ['75','01','2A','2B','971','976']){
+  const f=france.features.find(f=>f.properties.code===code);select(f.properties.id);
+  if(el('province-unguess').hidden===false)click('province-unguess');
+  el('province-input').value=code.toLowerCase();submit('province-form');assert.match(el('province-feedback').textContent,/Correct/,'Accept department '+code);
+  assert.equal(el('province-question').textContent,f.properties.name+' ('+code+')');click('province-unguess');
+  el('province-input').value=f.properties.name;submit('province-form');assert.match(el('province-feedback').textContent,/Correct/,'Still accept name '+f.properties.name);
+ }
+ const ain=france.features.find(f=>f.properties.code==='01');select(ain.properties.id);click('province-unguess');el('province-input').value='1';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);
+ click('game-province-capitals');const paris=france.features.find(f=>f.properties.code==='75');select(paris.properties.id);el('province-input').value='75';submit('province-form');assert.match(el('province-feedback').textContent,/Not quite/,'Number is not a capital answer');el('province-input').value='Paris';submit('province-form');assert.match(el('province-feedback').textContent,/Correct/);
  assert.deepEqual(errors,[]);console.log('Province UI passed: 50 selectable states, independent games, answers/aliases, retry, reveal, unguess, reset isolation and existing mode switching; Review today absent.');
 })();
