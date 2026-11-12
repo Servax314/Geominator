@@ -9,3 +9,5 @@ Province covers the 50 United States states and their capitals (excluding DC and
 Run relevant `scripts/check-*.cjs` checks. DOM checks use linkedom supplied through NODE_PATH. Regenerate CHANGELOG.md with `node scripts/write-changelog.cjs` after adding a release to `site/updates.js`.
 
 Province lakes use national-boundary clipping. Minimum lake area within the selected territory is 100 km² in the US and 20 km² in France. Shared lakes show only the domestic portion. `scripts/restrict-province-lakes.py` applies the policy after a source rebuild; run `scripts/check-province-lakes.py` with Shapely 2.x available to validate it.
+
+Water includes a French department-river collection, documented in `data/french-department-rivers.json`, with official BD TOPAGE courses in `site/french-department-rivers.json`. `scripts/merge-french-rivers.cjs` merges it idempotently while retaining existing global river IDs/geometries. The focused Water filter also scopes Self-check, while Study includes the expanded catalog.

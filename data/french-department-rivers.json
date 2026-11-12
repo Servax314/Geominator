@@ -1,0 +1,1414 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "French department namesake rivers — IGN / OFB BD Topage 2026 via Sandre",
+    "retrieved": "2026-11-12",
+    "url": "https://www.data.gouv.fr/datasets/cours-deau-metropole-2026-bd-topage-r",
+    "license": "Licence Ouverte / Open Licence 2.0 for BD Topage; public domain for four preserved Natural Earth routes",
+    "licenseUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "policy": "50 distinct rivers named in 65 current metropolitan department names. Includes both Sèvres, the Maine at Angers, the Nièvre at Nevers, the Normandy Orne, the Rhône-basin Drôme and the Gard (Gardon). Gironde is excluded because it names an estuary, not a separate river; Vaucluse is a spring/valley name. BD Topage geometry covers metropolitan France and can stop at national boundaries; no invented links or foreign extensions. Existing global Seine, Loire, Rhône and Rhine routes retained unchanged. Official complete selected river entities, including mapped side channels, simplified to 0.0006 degrees and rounded to five decimals; distinct components never joined. Department codes mean namesake relationship, not every department crossed (the Var no longer crosses département83)."
+  },
+  "exclusions": [
+    {
+      "departmentCode": "33",
+      "name": "Gironde",
+      "reason": "Estuary formed by the Garonne and Dordogne, not an additional river.",
+      "reference": "https://www.larousse.fr/encyclopedie/departement/Gironde/121513"
+    },
+    {
+      "departmentCode": "84",
+      "name": "Vaucluse",
+      "reason": "Name refers to Fontaine-de-Vaucluse / closed valley, not an eponymous river."
+    }
+  ],
+  "rivers": [
+    {
+      "id": "rivers-ain",
+      "name": "Ain",
+      "aliases": [
+        "Ain"
+      ],
+      "departmentCodes": [
+        "01"
+      ],
+      "sourceLengthKm": 208.04,
+      "sourceBounds": [
+        5.17711,
+        45.79309,
+        6.02338,
+        46.75895
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000802959",
+          "name": "l'Ain",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000802959%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "2dd7b2be6ecc7f3113de5703647631207c64dd38c71eec10625cb615434111b7",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000802959"
+        }
+      ]
+    },
+    {
+      "id": "rivers-aisne",
+      "name": "Aisne",
+      "aliases": [
+        "Aisne"
+      ],
+      "departmentCodes": [
+        "02"
+      ],
+      "sourceLengthKm": 412.22,
+      "sourceBounds": [
+        2.84516,
+        48.91,
+        5.18366,
+        49.52901
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "03C0000002000807320",
+          "name": "l'Aisne",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E03C0000002000807320%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "ff3ddd96c1b54c5bd28fb0b2ca5be745d066ebb1951d2bc902f4740bf0810528",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/03C0000002000807320"
+        }
+      ]
+    },
+    {
+      "id": "rivers-allier",
+      "name": "Allier",
+      "aliases": [
+        "Allier"
+      ],
+      "departmentCodes": [
+        "03"
+      ],
+      "sourceLengthKm": 424.87,
+      "sourceBounds": [
+        3.03188,
+        44.56323,
+        3.9081,
+        46.96091
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000820586",
+          "name": "l'Allier",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000820586%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "b24f669e5beefdca51eba0c3e0d94b06d89a343c8c07e5e5209ac12d155fb846",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000820586"
+        }
+      ]
+    },
+    {
+      "id": "rivers-ardeche",
+      "name": "Ardèche",
+      "aliases": [
+        "Ardèche"
+      ],
+      "departmentCodes": [
+        "07"
+      ],
+      "sourceLengthKm": 126.26,
+      "sourceBounds": [
+        4.02645,
+        44.26363,
+        4.64855,
+        44.69993
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000809358",
+          "name": "l'Ardèche",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000809358%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "10e212685f88b7eebd92cd2e68ebbf32e3fe7cf54b97a8f76d1fcdcb87ff297a",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000809358"
+        }
+      ]
+    },
+    {
+      "id": "rivers-ariege",
+      "name": "Ariège",
+      "aliases": [
+        "Ariège"
+      ],
+      "departmentCodes": [
+        "09"
+      ],
+      "sourceLengthKm": 187.78,
+      "sourceBounds": [
+        1.39558,
+        42.51999,
+        1.83751,
+        43.51833
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000885993",
+          "name": "l'Ariège",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000885993%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "dd88038154c6cc17e3dc23965ac5a2b5d81044bebfcfabd1e20032f10c35c5a1",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000885993"
+        }
+      ]
+    },
+    {
+      "id": "rivers-aube",
+      "name": "Aube",
+      "aliases": [
+        "Aube"
+      ],
+      "departmentCodes": [
+        "10"
+      ],
+      "sourceLengthKm": 326.28,
+      "sourceBounds": [
+        3.71479,
+        47.75243,
+        5.16255,
+        48.58411
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "03C0000002000813408",
+          "name": "l'Aube",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E03C0000002000813408%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "6b46f41a20fec6757474f4ec847ddec17e4803016d6c4eb96776037a6b10c36b",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/03C0000002000813408"
+        }
+      ]
+    },
+    {
+      "id": "rivers-aude",
+      "name": "Aude",
+      "aliases": [
+        "Aude"
+      ],
+      "departmentCodes": [
+        "11"
+      ],
+      "sourceLengthKm": 229.02,
+      "sourceBounds": [
+        2.01995,
+        42.54943,
+        3.24001,
+        43.26469
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000839758",
+          "name": "l'Aude",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000839758%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "adb9717f0d1390df853c0273e22bc7e30dea3be1550830c5da47d16f7b2f0096",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000839758"
+        }
+      ]
+    },
+    {
+      "id": "rivers-aveyron",
+      "name": "Aveyron",
+      "aliases": [
+        "Aveyron"
+      ],
+      "departmentCodes": [
+        "12"
+      ],
+      "sourceLengthKm": 296.59,
+      "sourceBounds": [
+        1.26573,
+        44.05661,
+        3.09376,
+        44.40958
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000828961",
+          "name": "l'Aveyron",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000828961%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "31bb376bef6ccf6ff21c2c59c93199060eb74664fa98ab0ca2a7427473c324b8",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000828961"
+        }
+      ]
+    },
+    {
+      "id": "rivers-charente",
+      "name": "Charente",
+      "aliases": [
+        "Charente"
+      ],
+      "departmentCodes": [
+        "16",
+        "17"
+      ],
+      "sourceLengthKm": 509.52,
+      "sourceBounds": [
+        -1.07715,
+        45.60032,
+        0.77077,
+        46.15895
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000863964",
+          "name": "la Charente",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000863964%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "65f4d1186fc2ce7b82075092b266d3c26a06671e29330698d5823afa7ccaef89",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000863964"
+        }
+      ]
+    },
+    {
+      "id": "rivers-cher",
+      "name": "Cher",
+      "aliases": [
+        "Cher"
+      ],
+      "departmentCodes": [
+        "18"
+      ],
+      "sourceLengthKm": 368.46,
+      "sourceBounds": [
+        0.47825,
+        45.9216,
+        2.62184,
+        47.37535
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000831254",
+          "name": "le Cher",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000831254%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "21db41f9fc52fe739fc31d854a5037d36092f02211ba0c8cd944950540cc66b1",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000831254"
+        }
+      ]
+    },
+    {
+      "id": "rivers-correze",
+      "name": "Corrèze",
+      "aliases": [
+        "Corrèze"
+      ],
+      "departmentCodes": [
+        "19"
+      ],
+      "sourceLengthKm": 99.6,
+      "sourceBounds": [
+        1.46008,
+        45.15822,
+        2.0187,
+        45.54773
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000841606",
+          "name": "la Corrèze",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000841606%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "431af86cf4a23944c88176a9b8e5d56368e6235fd1ce3b33752a45bb52f5a681",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000841606"
+        }
+      ]
+    },
+    {
+      "id": "rivers-creuse",
+      "name": "Creuse",
+      "aliases": [
+        "Creuse"
+      ],
+      "departmentCodes": [
+        "23"
+      ],
+      "sourceLengthKm": 276.12,
+      "sourceBounds": [
+        0.56758,
+        45.72875,
+        2.1816,
+        47.00826
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000857620",
+          "name": "la Creuse",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000857620%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "c4208981d14acd6ecea74cf213b9af353563b4937a3836cbc216d11bf04da83e",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000857620"
+        }
+      ]
+    },
+    {
+      "id": "rivers-dordogne",
+      "name": "Dordogne",
+      "aliases": [
+        "Dordogne"
+      ],
+      "departmentCodes": [
+        "24"
+      ],
+      "sourceLengthKm": 542.22,
+      "sourceBounds": [
+        -0.61463,
+        44.80552,
+        2.81936,
+        45.62039
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000831663",
+          "name": "la Dordogne",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000831663%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "a49ec937230633c80964a427c595eaec98d4c2836978a7a6da19440b7b7b40f1",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000831663"
+        }
+      ]
+    },
+    {
+      "id": "rivers-doubs",
+      "name": "Doubs",
+      "aliases": [
+        "Doubs"
+      ],
+      "departmentCodes": [
+        "25"
+      ],
+      "sourceLengthKm": 456.75,
+      "sourceBounds": [
+        5.02291,
+        46.70496,
+        7.17263,
+        47.48661
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000794423",
+          "name": "le Doubs",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000794423%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "5853d15c97527d5b1b4ba692f27bc92df2209f4754b4657d96221572c46fdd8b",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000794423"
+        }
+      ]
+    },
+    {
+      "id": "rivers-drome",
+      "name": "Drôme",
+      "aliases": [
+        "Drôme"
+      ],
+      "departmentCodes": [
+        "26"
+      ],
+      "sourceLengthKm": 112.56,
+      "sourceBounds": [
+        4.75931,
+        44.50109,
+        5.65286,
+        44.77333
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000803141",
+          "name": "la Drôme",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000803141%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "677f4bbd111221e56d9a804fb269101b1117e9cc55d24735c1acf3e65555f1db",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000803141"
+        }
+      ]
+    },
+    {
+      "id": "rivers-eure",
+      "name": "Eure",
+      "aliases": [
+        "Eure"
+      ],
+      "departmentCodes": [
+        "27",
+        "28"
+      ],
+      "sourceLengthKm": 330.24,
+      "sourceBounds": [
+        0.8071,
+        48.37797,
+        1.58955,
+        49.30728
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "03C0000002000844626",
+          "name": "l'Eure",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E03C0000002000844626%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "38aea648beaa1536ebb6122521d9cfc44a470f923f749b03117502706d797faf",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/03C0000002000844626"
+        }
+      ]
+    },
+    {
+      "id": "rivers-loir",
+      "name": "Loir",
+      "aliases": [
+        "Loir"
+      ],
+      "departmentCodes": [
+        "28",
+        "41"
+      ],
+      "sourceLengthKm": 395.79,
+      "sourceBounds": [
+        -0.52695,
+        47.54913,
+        1.42124,
+        48.39681
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000849052",
+          "name": "le Loir",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000849052%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "9d70afa25b6414b3d3a48b763f067a9614e2188e4b427aac642d89c5562adc26",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000849052"
+        }
+      ]
+    },
+    {
+      "id": "rivers-gard",
+      "name": "Gard",
+      "aliases": [
+        "Gard",
+        "Gardon"
+      ],
+      "departmentCodes": [
+        "30"
+      ],
+      "sourceLengthKm": 128.8,
+      "sourceBounds": [
+        3.72895,
+        43.84071,
+        4.6234,
+        44.24643
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000815160",
+          "name": "le Gard",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000815160%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "b3b3c7b837ee7dab86202a5a6de594d104c6a3e26bd3da0877ccc02ad4dd0877",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000815160"
+        }
+      ]
+    },
+    {
+      "id": "rivers-garonne",
+      "name": "Garonne",
+      "aliases": [
+        "Garonne"
+      ],
+      "departmentCodes": [
+        "31",
+        "47",
+        "82"
+      ],
+      "sourceLengthKm": 572.19,
+      "sourceBounds": [
+        -0.61463,
+        42.60984,
+        1.44156,
+        45.04735
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000894629",
+          "name": "la Garonne",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000894629%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "335aa771012935f4e30bf807dcafe412659ce48405614cef451bd5879ad71ba7",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000894629"
+        }
+      ]
+    },
+    {
+      "id": "rivers-gers",
+      "name": "Gers",
+      "aliases": [
+        "Gers"
+      ],
+      "departmentCodes": [
+        "32"
+      ],
+      "sourceLengthKm": 190.57,
+      "sourceBounds": [
+        0.39447,
+        43.1005,
+        0.67649,
+        44.1457
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000889096",
+          "name": "le Gers",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000889096%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "c3cdc93f84681c7b5fb49eca9b2a38cd62cc1c71a5b31b34bd0efdfcd067b7fc",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000889096"
+        }
+      ]
+    },
+    {
+      "id": "rivers-herault",
+      "name": "Hérault",
+      "aliases": [
+        "Hérault"
+      ],
+      "departmentCodes": [
+        "34"
+      ],
+      "sourceLengthKm": 148.23,
+      "sourceBounds": [
+        3.41999,
+        43.28255,
+        3.7375,
+        44.11515
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000818061",
+          "name": "l'Hérault",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000818061%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "4145eb6585a52f9f0d880b6812389876b532f9c32235bc89836cb153bb6a141d",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000818061"
+        }
+      ]
+    },
+    {
+      "id": "rivers-ille",
+      "name": "Ille",
+      "aliases": [
+        "Ille"
+      ],
+      "departmentCodes": [
+        "35"
+      ],
+      "sourceLengthKm": 49.68,
+      "sourceBounds": [
+        -1.69744,
+        48.1079,
+        -1.62882,
+        48.38088
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000871186",
+          "name": "l'Ille",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000871186%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "41d950919cc0336dc44726621d81b547d76d4a4f1ebb844a518dee5e61d55be6",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000871186"
+        }
+      ]
+    },
+    {
+      "id": "rivers-vilaine",
+      "name": "Vilaine",
+      "aliases": [
+        "Vilaine"
+      ],
+      "departmentCodes": [
+        "35"
+      ],
+      "sourceLengthKm": 243.77,
+      "sourceBounds": [
+        -2.3812,
+        47.49745,
+        -1.001,
+        48.24351
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000866869",
+          "name": "la Vilaine",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000866869%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "4754e44d0ff51ce43583918c421ea43d257ca464a19914887ac6ff4c75b01e8b",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000866869"
+        }
+      ]
+    },
+    {
+      "id": "rivers-indre",
+      "name": "Indre",
+      "aliases": [
+        "Indre"
+      ],
+      "departmentCodes": [
+        "36",
+        "37"
+      ],
+      "sourceLengthKm": 286.59,
+      "sourceBounds": [
+        0.19562,
+        46.42483,
+        2.18157,
+        47.29987
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000857273",
+          "name": "l'Indre",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000857273%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "8446fc33975df34bff904b66e550f4011328e20de9fc3544e4a45fba3a77d514",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000857273"
+        }
+      ]
+    },
+    {
+      "id": "rivers-isere",
+      "name": "Isère",
+      "aliases": [
+        "Isère"
+      ],
+      "departmentCodes": [
+        "38"
+      ],
+      "sourceLengthKm": 288.25,
+      "sourceBounds": [
+        4.85728,
+        44.98364,
+        7.09639,
+        45.66273
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000788975",
+          "name": "l'Isère",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000788975%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "246f227f3ef7440d9fb6e524f2bad292626da2fc670cd6bf981171f00463ea20",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000788975"
+        }
+      ]
+    },
+    {
+      "id": "rivers-loire",
+      "name": "Loire",
+      "aliases": [
+        "Loire"
+      ],
+      "departmentCodes": [
+        "37",
+        "41",
+        "42",
+        "43",
+        "44",
+        "49",
+        "71"
+      ],
+      "sourceLengthKm": 1018.93,
+      "sourceBounds": [
+        -2.1683,
+        44.76135,
+        4.27638,
+        47.90283
+      ],
+      "retainExistingGeometry": true,
+      "sources": [
+        {
+          "code": "04C0000002000808543",
+          "name": "la Loire",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000808543%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "35ead7d0c51a3ba0a16a2b507b9cf36ad822aa773625f9ec633a405035ed3038",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000808543"
+        }
+      ]
+    },
+    {
+      "id": "rivers-loiret",
+      "name": "Loiret",
+      "aliases": [
+        "Loiret"
+      ],
+      "departmentCodes": [
+        "45"
+      ],
+      "sourceLengthKm": 11.86,
+      "sourceBounds": [
+        1.79985,
+        47.85029,
+        1.93745,
+        47.8728
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000853683",
+          "name": "le Loiret",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000853683%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "1a0489f75c357c6d78ccb3e74aa4995168e9dcebad1ad34cc6889048ba04e094",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000853683"
+        }
+      ]
+    },
+    {
+      "id": "rivers-lot",
+      "name": "Lot",
+      "aliases": [
+        "Lot"
+      ],
+      "departmentCodes": [
+        "46",
+        "47"
+      ],
+      "sourceLengthKm": 500.0,
+      "sourceBounds": [
+        0.33426,
+        44.30572,
+        3.78449,
+        44.65147
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000835176",
+          "name": "le Lot",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000835176%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "7381a10dbe105225068bfae47754a1f9dc6509f1a1214102c2852a50433592f4",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000835176"
+        }
+      ]
+    },
+    {
+      "id": "rivers-maine",
+      "name": "Maine",
+      "aliases": [
+        "Maine"
+      ],
+      "departmentCodes": [
+        "49"
+      ],
+      "sourceLengthKm": 12.32,
+      "sourceBounds": [
+        -0.61487,
+        47.40986,
+        -0.54242,
+        47.49273
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000855547",
+          "name": "la Maine",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000855547%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "1c2148a7fc25636d32a4cd505a87999c4792056106e1cba91e110737dec985c8",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000855547"
+        }
+      ],
+      "note": "The short Maine at Angers, a Loire tributary, is selected for Maine-et-Loire. Do not confuse it with the longer Maine tributary of the Sèvre Nantaise or the former province of Maine."
+    },
+    {
+      "id": "rivers-marne",
+      "name": "Marne",
+      "aliases": [
+        "Marne"
+      ],
+      "departmentCodes": [
+        "51",
+        "52",
+        "77",
+        "94"
+      ],
+      "sourceLengthKm": 578.69,
+      "sourceBounds": [
+        2.41059,
+        47.81686,
+        5.37875,
+        49.09851
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "03C0000002000815787",
+          "name": "la Marne",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E03C0000002000815787%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "fc552463d6e33ec9bc58aa0f0b3a49977b5d722d85c9828a4bd69547c9ad7281",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/03C0000002000815787"
+        }
+      ]
+    },
+    {
+      "id": "rivers-mayenne",
+      "name": "Mayenne",
+      "aliases": [
+        "Mayenne"
+      ],
+      "departmentCodes": [
+        "53"
+      ],
+      "sourceLengthKm": 221.05,
+      "sourceBounds": [
+        -0.78732,
+        47.49273,
+        -0.13151,
+        48.51541
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000851861",
+          "name": "la Mayenne",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000851861%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "8f1de5700361a7d7e246e29cfecb2b5c67d976232d96ca5ecb68b2ce7a4b202a",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000851861"
+        }
+      ]
+    },
+    {
+      "id": "rivers-meurthe",
+      "name": "Meurthe",
+      "aliases": [
+        "Meurthe"
+      ],
+      "departmentCodes": [
+        "54"
+      ],
+      "sourceLengthKm": 162.46,
+      "sourceBounds": [
+        6.14116,
+        48.0569,
+        7.04174,
+        48.78043
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "02C0000002000793627",
+          "name": "la Meurthe",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E02C0000002000793627%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "c5aa4d34a3fabbeda63d8e33ab827125d4adcf1f086cb294c1b4726107375d36",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/02C0000002000793627"
+        }
+      ]
+    },
+    {
+      "id": "rivers-moselle",
+      "name": "Moselle",
+      "aliases": [
+        "Moselle"
+      ],
+      "departmentCodes": [
+        "54",
+        "57"
+      ],
+      "sourceLengthKm": 315.19,
+      "sourceBounds": [
+        5.89601,
+        47.85448,
+        6.89233,
+        49.47035
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "02C0000002000793398",
+          "name": "la Moselle",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E02C0000002000793398%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "e727633ed2038debcf259d56bb99d45be7c044fc46a17efe810a340a09fa1af4",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/02C0000002000793398"
+        }
+      ]
+    },
+    {
+      "id": "rivers-meuse",
+      "name": "Meuse",
+      "aliases": [
+        "Meuse"
+      ],
+      "departmentCodes": [
+        "55"
+      ],
+      "sourceLengthKm": 493.11,
+      "sourceBounds": [
+        4.62127,
+        47.97424,
+        5.73587,
+        50.16953
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "02C0000002000797618",
+          "name": "la Meuse",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E02C0000002000797618%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "5067fbde8552cb9c46491ecfff64ceff7c63f4bd76f3743eead54734c7e734ab",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/02C0000002000797618"
+        }
+      ]
+    },
+    {
+      "id": "rivers-nievre",
+      "name": "Nièvre",
+      "aliases": [
+        "Nièvre"
+      ],
+      "departmentCodes": [
+        "58"
+      ],
+      "sourceLengthKm": 51.76,
+      "sourceBounds": [
+        3.16078,
+        46.98449,
+        3.33436,
+        47.31354
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000819701",
+          "name": "la Nièvre",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000819701%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "0af90f2dbcec4b80956ba97ee6da3e21f545eca8b7a8c9c20b6ee3d0b4901ffe",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000819701"
+        }
+      ]
+    },
+    {
+      "id": "rivers-oise",
+      "name": "Oise",
+      "aliases": [
+        "Oise"
+      ],
+      "departmentCodes": [
+        "60",
+        "95"
+      ],
+      "sourceLengthKm": 410.3,
+      "sourceBounds": [
+        2.03646,
+        48.98632,
+        4.35566,
+        49.99771
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "03C0000002000807131",
+          "name": "l'Oise",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E03C0000002000807131%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "8f200234a9c457d7ce6e84be8e3aa7be2389e42794c88c9bdf4e2af0c35d46a4",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/03C0000002000807131"
+        }
+      ]
+    },
+    {
+      "id": "rivers-orne",
+      "name": "Orne",
+      "aliases": [
+        "Orne"
+      ],
+      "departmentCodes": [
+        "61"
+      ],
+      "sourceLengthKm": 204.25,
+      "sourceBounds": [
+        -0.51319,
+        48.60281,
+        0.22678,
+        49.26023
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "03C0000002000845629",
+          "name": "l'Orne",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E03C0000002000845629%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "4f0b5f1e20e755c077ba8883472c2ba8298d54ea5f421b34091b58f7d496b0f3",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/03C0000002000845629"
+        }
+      ]
+    },
+    {
+      "id": "rivers-rhine",
+      "name": "Rhine",
+      "aliases": [
+        "Rhine",
+        "Rhin"
+      ],
+      "departmentCodes": [
+        "67",
+        "68"
+      ],
+      "sourceLengthKm": 187.95,
+      "sourceBounds": [
+        7.5111,
+        47.57558,
+        8.26877,
+        48.98505
+      ],
+      "retainExistingGeometry": true,
+      "sources": [
+        {
+          "code": "02C0000002000786588",
+          "name": "le Rhin",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E02C0000002000786588%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "de7d218ee4919f93157bb4aec4bf6d9c702ba151ae730e540774f91c5133172d",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/02C0000002000786588"
+        }
+      ]
+    },
+    {
+      "id": "rivers-rhone",
+      "name": "Rhône",
+      "aliases": [
+        "Rhône"
+      ],
+      "departmentCodes": [
+        "13",
+        "69"
+      ],
+      "sourceLengthKm": 548.14,
+      "sourceBounds": [
+        4.59836,
+        43.33231,
+        6.12067,
+        46.21134
+      ],
+      "retainExistingGeometry": true,
+      "sources": [
+        {
+          "code": "06C0000002000804457",
+          "name": "le Rhône",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000804457%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "28c1115a55cb2195a78812b31c5455b00dada810fa9593e6aa8e73f5b50ba657",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000804457"
+        }
+      ]
+    },
+    {
+      "id": "rivers-saone",
+      "name": "Saône",
+      "aliases": [
+        "Saône"
+      ],
+      "departmentCodes": [
+        "70",
+        "71"
+      ],
+      "sourceLengthKm": 474.91,
+      "sourceBounds": [
+        4.72807,
+        45.72392,
+        6.17989,
+        48.10119
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000794279",
+          "name": "la Saône",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000794279%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "cc79fab4ad7bb520df910e2f86f1f0643d660cba6c02ef4aa3d8b782621be706",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000794279"
+        }
+      ]
+    },
+    {
+      "id": "rivers-sarthe",
+      "name": "Sarthe",
+      "aliases": [
+        "Sarthe"
+      ],
+      "departmentCodes": [
+        "72"
+      ],
+      "sourceLengthKm": 396.89,
+      "sourceBounds": [
+        -0.54889,
+        47.49273,
+        0.52895,
+        48.63892
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000848792",
+          "name": "la Sarthe",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000848792%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "436fbfd957b6f8f3949ce778beaa0c931a893c122ad484e35e01236d2ef544d8",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000848792"
+        }
+      ]
+    },
+    {
+      "id": "rivers-seine",
+      "name": "Seine",
+      "aliases": [
+        "Seine"
+      ],
+      "departmentCodes": [
+        "76",
+        "77",
+        "92",
+        "93"
+      ],
+      "sourceLengthKm": 932.03,
+      "sourceBounds": [
+        0.1198,
+        47.48599,
+        4.71696,
+        49.52295
+      ],
+      "retainExistingGeometry": true,
+      "sources": [
+        {
+          "code": "03C0000002000844903",
+          "name": "la Seine",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E03C0000002000844903%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "c22f93d3e7c32841d1d2e4287b64f480d652c4d491d41505a146bb36fee873c7",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/03C0000002000844903"
+        }
+      ]
+    },
+    {
+      "id": "rivers-sevre-niortaise",
+      "name": "Sèvre Niortaise",
+      "aliases": [
+        "Sèvre Niortaise"
+      ],
+      "departmentCodes": [
+        "79"
+      ],
+      "sourceLengthKm": 161.32,
+      "sourceBounds": [
+        -1.12981,
+        46.29058,
+        -0.04041,
+        46.40956
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000864592",
+          "name": "la Sèvre Niortaise",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000864592%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "7d505d946579cb151020a1acd50942ee94c8b021f9e1b1356bb501268f3cc287",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000864592"
+        }
+      ]
+    },
+    {
+      "id": "rivers-sevre-nantaise",
+      "name": "Sèvre Nantaise",
+      "aliases": [
+        "Sèvre Nantaise"
+      ],
+      "departmentCodes": [
+        "79"
+      ],
+      "sourceLengthKm": 143.76,
+      "sourceBounds": [
+        -1.54873,
+        46.60924,
+        -0.48778,
+        47.19821
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000873154",
+          "name": "la Sèvre Nantaise",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000873154%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "54f3c10b71e2df876c177dcc0efe2c614a9347205fd4ec03b08c6a0d022fd913",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000873154"
+        }
+      ]
+    },
+    {
+      "id": "rivers-somme",
+      "name": "Somme",
+      "aliases": [
+        "Somme"
+      ],
+      "departmentCodes": [
+        "80"
+      ],
+      "sourceLengthKm": 270.8,
+      "sourceBounds": [
+        1.49807,
+        49.74105,
+        3.40318,
+        50.22054
+      ],
+      "retainExistingGeometry": false,
+      "note": "Official Somme Rivière and Somme Canalisée entities together trace the Picardy river, including separately mapped natural and canalized channels. Excludes the homonymous Saône tributary.",
+      "sources": [
+        {
+          "code": "01C0000002000818638",
+          "name": "la Somme Rivière",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E01C0000002000818638%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "72052606bdb8061bf383d0aa19574d4d4aadd71d25e4bbd753bc8a2b255ef973",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/01C0000002000818638"
+        },
+        {
+          "code": "01C0000002000824194",
+          "name": "la Somme Canalisée",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E01C0000002000824194%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "8e64de995045f1b3d30f7291bcf4d45fefa75323df8244e52c26e76de2845d78",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/01C0000002000824194"
+        }
+      ]
+    },
+    {
+      "id": "rivers-tarn",
+      "name": "Tarn",
+      "aliases": [
+        "Tarn"
+      ],
+      "departmentCodes": [
+        "81",
+        "82"
+      ],
+      "sourceLengthKm": 388.85,
+      "sourceBounds": [
+        1.0397,
+        43.77556,
+        3.82579,
+        44.41527
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "05C0000002000815043",
+          "name": "le Tarn",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E05C0000002000815043%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "4231a98c169fc9612f5e37588c79fa2190bca5d81f4e8197a06f9003a5836ca5",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/05C0000002000815043"
+        }
+      ]
+    },
+    {
+      "id": "rivers-var",
+      "name": "Var",
+      "aliases": [
+        "Var"
+      ],
+      "departmentCodes": [
+        "83"
+      ],
+      "sourceLengthKm": 120.88,
+      "sourceBounds": [
+        6.74194,
+        43.6535,
+        7.21742,
+        44.23843
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "06C0000002000789272",
+          "name": "le Var",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E06C0000002000789272%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "ab7f4f05237df9c5d53e318a54f6f7c8c4114f0656a15f71a17a31e494ebe658",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/06C0000002000789272"
+        }
+      ],
+      "outlineNote": "The Var gave département83 its name; since the 1860 boundary changes, its present course lies outside that département."
+    },
+    {
+      "id": "rivers-vendee",
+      "name": "Vendée",
+      "aliases": [
+        "Vendée"
+      ],
+      "departmentCodes": [
+        "85"
+      ],
+      "sourceLengthKm": 97.99,
+      "sourceBounds": [
+        -0.95956,
+        46.32346,
+        -0.58286,
+        46.6383
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000878060",
+          "name": "la Vendée",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000878060%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "98d5be6f5a5c7705cdc6b23079ab6017481a106af731c13fa0760bf522026020",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000878060"
+        }
+      ]
+    },
+    {
+      "id": "rivers-vienne",
+      "name": "Vienne",
+      "aliases": [
+        "Vienne"
+      ],
+      "departmentCodes": [
+        "86",
+        "87"
+      ],
+      "sourceLengthKm": 366.88,
+      "sourceBounds": [
+        0.07004,
+        45.66234,
+        2.09257,
+        47.21525
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "04C0000002000863855",
+          "name": "la Vienne",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E04C0000002000863855%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "e2fb165ee2bbcf8518695613ee9acf4bc0fe4ab458e5c3bd7e5c5cf17ec60d71",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/04C0000002000863855"
+        }
+      ]
+    },
+    {
+      "id": "rivers-yonne",
+      "name": "Yonne",
+      "aliases": [
+        "Yonne"
+      ],
+      "departmentCodes": [
+        "89"
+      ],
+      "sourceLengthKm": 342.61,
+      "sourceBounds": [
+        2.95795,
+        46.95502,
+        4.0119,
+        48.38852
+      ],
+      "retainExistingGeometry": false,
+      "sources": [
+        {
+          "code": "03C0000002000827041",
+          "name": "l'Yonne",
+          "url": "https://services.sandre.eaufrance.fr/geo/sandre?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=CoursEau_FXX_Topage2026&OUTPUTFORMAT=geojson&SRSNAME=EPSG%3A4326&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3CPropertyIsEqualTo%3E%3CPropertyName%3ECdOH%3C%2FPropertyName%3E%3CLiteral%3E03C0000002000827041%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+          "featureSha256": "c774ec1d6081934f436f23259f25ed36f3b748ed0e4f9fe0763be57a4205c069",
+          "reference": "https://id.eaufrance.fr/CoursEau_Topage2026/03C0000002000827041"
+        }
+      ]
+    }
+  ]
+}

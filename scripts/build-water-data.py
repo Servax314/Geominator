@@ -58,3 +58,7 @@ items.sort(key=lambda f:(f['properties']['category'],f['properties']['name']))
 out={'source':{'name':'Natural Earth 1:10m (public domain), plus five referenced strait locator points','retrieved':'2026-10-11','marine':{'url':'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson','sha256':hashlib.sha256(Path(args.marine).read_bytes()).hexdigest()},'rivers':{'url':'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson','sha256':hashlib.sha256(Path(args.rivers).read_bytes()).hexdigest()},'policy':'Sea and strait areas are generalized label regions, not official maritime boundaries. Rivers are a curated selection of main rivers reaching seas or coastal estuaries (including the Caspian); centerlines are generalized and may omit headwaters/delta branches. Tributaries are excluded. Locator points aid selection.'},'features':items}
 Path('site/water-data.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(items),'features', {k:sum(f['properties']['category']==k for f in items) for k in ['seas','rivers','straits']})
+
+# Reapply the French namesake collection when rebuilding the base catalog.
+import subprocess
+subprocess.run(['node',str(Path(__file__).with_name('merge-french-rivers.cjs'))],check=True)

@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:55,label:'3.34',date:'2026-11-12',title:'The rivers behind French department names',changes:[
+   'Water now includes the rivers that gave French departments their names, including Orne, Loiret, Ille, Nièvre, Vendée, and both Sèvres.',
+   'Use French department rivers to practise this collection in typed play or Self-check. After revealing a river, see its associated departments and numbers. The new rivers are also available in Study.'
+  ],developerNotes:[
+   'Added an audited namesake manifest and sourced French river courses. Existing global river IDs and courses are retained; new targets use their own IDs without migrating or clearing progress.',
+   'The Rivers category now covers the original global fleuves plus French namesake tributaries. Counts are data-driven, and the focused subset reuses existing category/filter and scoring behavior.'
+  ]},
   {version:54,label:'3.33',date:'2026-11-12',title:'Answer French departments by number',changes:[
    'In France’s Name provinces game, either the department name or its number is accepted: Paris or 75, Ain or 01. Revealed answers still show both.'
   ],developerNotes:[
