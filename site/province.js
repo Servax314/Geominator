@@ -24,8 +24,9 @@
  function answer(f){return capital()?f.properties.capitals.map(c=>c.name).join(' / '):label(f);}
  function nextSelf(){
   if(!features.length)return;
-  const index=features.indexOf(selected);const ordered=[...features.slice(index+1),...features.slice(0,index+1)];
-  const f=ordered.find(f=>!self().ratings[f.properties.id]);selected=f||null;self().selected=f?.properties.id||null;self().shown=false;el('province-feedback').textContent=f?'Think of the answer, then reveal.':'You’ve reviewed every '+info().unit+'. Reset to start another pass.';render();
+  let remaining=features.filter(f=>!self().ratings[f.properties.id]);
+  if(remaining.length>1)remaining=remaining.filter(f=>f!==selected);
+  const f=remaining.length?remaining[randomIndex(remaining.length)]:null;selected=f||null;self().selected=f?.properties.id||null;self().shown=false;el('province-feedback').textContent=f?'Think of the answer, then reveal.':'You’ve reviewed every '+info().unit+'. Reset to start another pass.';render();
  }
  function restoreSelfSelection(){selected=features.find(f=>f.properties.id===self().selected&&!self().ratings[f.properties.id])||null;self().shown=false;if(!selected)nextSelf();else render();}
  function setStyle(value){if(selfcheck===value)return;pause();selfcheck=value;try{localStorage.setItem('geominator-province-style',value?'selfcheck':'type');}catch{}selected=null;if(selfcheck)restoreSelfSelection();else{el('province-feedback').textContent='Select a '+info().unit+', or choose Random '+info().unit+'.';render();}}

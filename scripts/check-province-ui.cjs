@@ -45,7 +45,11 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  await setCountry('FRA');assert.match(el('province-score').textContent,/1 \/ 101/);assert.equal(storage.get('geominator-province-country'),'FRA');
  const before=storage.get('geominator-province-FRA-departments-v1');const lake=el('province-map').querySelector('.province-lakes path');lake.dispatchEvent(new window.Event('click'));assert.equal(storage.get('geominator-province-FRA-departments-v1'),before);
  const typedFrance=JSON.parse(storage.get('geominator-province-FRA-departments-v1')).province;
- click('province-style-selfcheck');assert.equal(el('province-form').hidden,true);assert.equal(el('province-reveal').hidden,false);assert.equal(el('province-rating').hidden,true);
+ run('window.savedProvincePick=randomIndex;randomIndex=length=>length-1');
+ click('province-style-selfcheck');assert.equal(paths().find(p=>p.classList.contains('selected')).__data__.properties.id,france.features.at(-1).properties.id,'First Self-check pick uses randomness, not alphabetical order');
+ click('province-random');assert.equal(paths().find(p=>p.classList.contains('selected')).__data__.properties.id,france.features.at(-2).properties.id,'Skipping randomly picks another unrated feature');
+ run('randomIndex=window.savedProvincePick');
+ assert.equal(el('province-form').hidden,true);assert.equal(el('province-reveal').hidden,false);assert.equal(el('province-rating').hidden,true);
  const seen=new Set();
  for(let n=0;n<101;n++){
   const selected=paths().find(p=>p.classList.contains('selected'));assert.ok(selected);assert.ok(!seen.has(selected.__data__.properties.id));seen.add(selected.__data__.properties.id);
@@ -59,7 +63,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  click('province-reset');click('province-confirm-reset');assert.match(el('province-score').textContent,/0 \/ 101/);
  click('province-style-type');assert.match(el('province-score').textContent,/1 \/ 101/);
  select(target.properties.id);assert.equal(el('province-question').textContent,'Gironde (33)');
- await setCountry('USA');click('province-style-selfcheck');assert.match(el('province-score').textContent,/0 \/ 50/);click('province-reveal');click('province-pass');click('province-next');assert.match(el('province-score').textContent,/1 \/ 50/);
+ await setCountry('USA');run('window.savedProvincePick=randomIndex;randomIndex=length=>length-1');click('province-style-selfcheck');assert.equal(paths().find(p=>p.classList.contains('selected')).__data__.properties.id,JSON.parse(fs.readFileSync(repo+'/site/provinces/USA.json','utf8')).features.at(-1).properties.id,'US states use the same random picker');run('randomIndex=window.savedProvincePick');assert.match(el('province-score').textContent,/0 \/ 50/);click('province-reveal');click('province-pass');click('province-next');assert.match(el('province-score').textContent,/1 \/ 50/);
  click('game-province-capitals');assert.match(el('province-score').textContent,/0 \/ 50/);click('province-reveal');click('province-pass');click('province-style-type');assert.match(el('province-score').textContent,/0 \/ 50/);
  click('mode-countries');assert.equal(el('province-style').hidden,true);
  click('mode-province');await setCountry('FRA');click('province-style-type');click('game-province');

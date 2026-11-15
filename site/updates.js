@@ -2,6 +2,11 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:57,label:'3.36',date:'2026-11-15',title:'Random Province Self-check picks',changes:[
+   'Province Self-check now picks randomly from the remaining US states or French departments, in both naming and capital games. Rated items stay out of the current pass, and skipping picks another available feature.'
+  ],developerNotes:[
+   'Replaced the alphabetical next-item traversal with the shared randomIndex picker over unrated features. Existing ratings, timers and resumed current prompts are preserved.'
+  ]},
   {version:56,label:'3.35',date:'2026-11-15',title:'Open your failed-feature list',changes:[
    'Click a Journey Fail, Wrong, or Missed count to see the features you struggled with. The list shows feature names, without your submitted guesses.',
    'Typed capital and shape games now show a clickable Fail count too. Lists follow the current game, country collection and play style.',

@@ -2,6 +2,14 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.36 — 2026-11-15: Random Province Self-check picks
+
+- Province Self-check now picks randomly from the remaining US states or French departments, in both naming and capital games. Rated items stay out of the current pass, and skipping picks another available feature.
+
+Developer notes:
+
+- Replaced the alphabetical next-item traversal with the shared randomIndex picker over unrated features. Existing ratings, timers and resumed current prompts are preserved.
+
 ## 3.35 — 2026-11-15: Open your failed-feature list
 
 - Click a Journey Fail, Wrong, or Missed count to see the features you struggled with. The list shows feature names, without your submitted guesses.
