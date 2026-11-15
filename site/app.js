@@ -325,3 +325,5 @@ initialize();
 function pauseCountryClocks(){
  for(const [key,value] of [[STORAGE_KEY,countrySession],[(window.GeominatorCountryCollections?.storageKey('geominator-flags-v1')||'geominator-flags-v1'),flagSession],[(window.GeominatorCountryCollections?.storageKey('geominator-flags-map-v1')||'geominator-flags-map-v1'),flagMapSession]])if(value.startedAt!==null){value.stop();try{localStorage.setItem(key,JSON.stringify(value.serialize()));}catch{}}
 }
+
+window.GeominatorFailures?.register('wrong-count',()=>journeyCountries().filter(f=>wrong.has(f.properties.id)).map(f=>({id:f.properties.id,name:f.properties.name})));

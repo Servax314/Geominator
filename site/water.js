@@ -118,5 +118,6 @@
   if(event.key==='Tab'&&!event.shiftKey){event.preventDefault();if(!event.repeat)random();return true;}
   const input=el('water-input');if(event.key.length===1&&!(event.key===' '&&event.target.closest('button,a'))&&event.target!==input&&!event.target.closest('input,textarea,[contenteditable="true"]')){if(!game.selected)random();if(!game.selected||game.answers[game.selected])return true;event.preventDefault();input.focus({preventScroll:true});input.setRangeText(event.key,input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input',{bubbles:true}));}return true;
  }
+ window.GeominatorFailures?.register('water-wrong-count',()=>catalog.filter(c=>game?.wrong.has(c.id)).map(c=>({id:c.id,name:c.name})));
  window.GeominatorWater={pauseClock(){if(ready){game.timer.stop();persist();}},initialize,showInfo,handleKeydown,get features(){return features;},get candidates(){return pool();},get catalog(){return catalog;},get enabledCategories(){return [...enabled];},get total(){return catalog.length;},setActive(value){active=value;if(active&&ready){if(!map)map=createMap(worldContext);render();}}};
 })();

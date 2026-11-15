@@ -83,6 +83,11 @@
   }
   return true;
  }
+ const failureNames=items=>items.map(c=>({id:c.id,name:c.name}));
+ window.GeominatorFailures?.register('shape-failed-count',()=>failureNames(focused(catalog).filter(c=>shapeGame?.rounds.some(r=>r.id===c.id&&!r.correct))));
+ window.GeominatorFailures?.register('capital-failed-count',()=>focused(capitalCatalog()).filter(c=>capitalGame?.wrong.has(c.id)).map(c=>({id:c.id,name:c.capitals.map(cap=>cap.name).join(' / ')+' — '+(c.countryName||c.name)})));
+ window.GeominatorFailures?.register('border-missed-count',()=>failureNames(focused(catalog).filter(c=>borderGames&&border().rounds.some(r=>r.id===c.id&&border().results(r).filter(x=>x.correct).length<border().targets(r).length))));
+ window.GeominatorFailures?.register('border-incorrect-count',()=>failureNames(focused(catalog).filter(c=>borderGames&&border().rounds.some(r=>r.id===c.id&&border().results(r).some(x=>!x.correct&&!x.duplicate&&!x.retired)))));
  window.GeominatorModes={get activeGame(){return game;},syncFilters,setFilter,toggleFilter,handleKeydown,restoreLayout:()=>setGame(game),pausePractice,open:setGame,refreshCountryFocus(){for(const model of [borderGames?.easy,borderGames?.hard,shapeGame])if(model?.current&&!focused([country(model.current.id)]).length)model.current=null;for(const model of [capitalOnlyGame,cityGame])if(model?.selected&&!focused([country(model.selected)]).length)model.selected=null;setGame(game);},changeCountryCollection,get extended(){return extended;},setCollection,selectCapital:id=>selectCapital(id),selfCheckData:()=>({ready,game,extended,countryCollection:window.GeominatorCountryCollections?.active||'base',cityTargets,cityCatalog,catalog:['capitals','placement','capital-recall','country-recall'].includes(game)?cityCountries():catalog,features,background,pool:ready?pool():[],eligible:ready?(game==='capitals'?capitalCatalog():catalog).filter(c=>game!=='borders'||c.borders.length||c.coastalWaters?.length):[],filters:scope(),waterFeatures,borderWaters})};
  function setCollection(value){
   const next=value==='extended';if(next===extended)return;
@@ -224,6 +229,7 @@
   el('shape-form').hidden=!c||done;el('shape-revealed').hidden=!done;el('shape-outline-card').hidden=done;el('shape-map-card').hidden=!done;el('shape-next').hidden=!done;
   el('shape-next').disabled=el('shape-random').disabled=!remaining;
   el('shape-score').replaceChildren(document.createTextNode(score.correct+' '));const denominator=document.createElement('span');denominator.textContent='/ '+score.rounds;el('shape-score').append(denominator);
+  el('shape-failed-count').textContent=shapeGame.rounds.filter(r=>!r.correct&&focused([country(r.id)]).length).length;
   el('shape-scope').textContent=remaining?`${scopeLabel()}: ${remaining} left to discover.`:pool().length?'Selection complete. Change filters or reset to play again.':'No countries match these filters.';
   const svg=d3.select('#shape-outline');svg.selectAll('*').remove();
   if(c&&!done)outlineMap=createOutline(c);if(!c)el('shape-feedback').textContent='Choose another continent or category to start a round.';
@@ -263,7 +269,7 @@
  el('capital-unguess').onclick=()=>{capitalGame.unguess();el('capital-feedback').textContent='';el('capital-input').value='';renderCapital();persist();el('capital-input').focus();};
  el('capital-reset').onclick=()=>resetDialog(extended?'Reset the city game?':'Reset the capital game?',()=>{if(extended)cityGame=new core.CapitalGame(cityCatalog);else capitalOnlyGame=new core.CapitalGame(catalog.filter(c=>c.capitals.length));capitalGame=extended?cityGame:capitalOnlyGame;randomCapital(false);});
  function renderCapital(){
-  updateGameTimers();
+  updateGameTimers();el('capital-failed-count').textContent=focused(capitalCatalog()).filter(c=>capitalGame.wrong.has(c.id)).length;
   const selectedCountry=country(capitalGame.selected),answer=capitalGame.answers[capitalGame.selected],completed=focused(capitalCatalog()).filter(c=>capitalGame.answers[c.id]).length;
   el('capital-journey-label').textContent=extended?'YOUR CITY JOURNEY':'YOUR CAPITAL JOURNEY';el('capital-map-title').textContent=extended?'CITIES OF THE WORLD':'CAPITALS OF THE WORLD';el('capital-map').setAttribute('aria-label','World map with country borders and '+(extended?'city':'capital')+' markers. Select a country or marker.');el('capital-sidebar').querySelector('.answer-shortcut').textContent='Tab: random '+(extended?'city':'country')+' · English spellings · accents optional';
   el('capital-sidebar').querySelector('.eyebrow').textContent=extended?'CITIES / NAME THE CITY':'CITIES / NAME THE CAPITAL';

@@ -14,7 +14,7 @@ window.getComputedStyle=el=>({getPropertyValue:key=>el.style[key]||''});
 storage.set('geominator-capital-recall-v1',JSON.stringify({forward:{selected:'ZAF',guesses:{ZAF:['Pretoria']},elapsedMs:77},reverse:{selected:'FRA:0'}}));
 if(process.argv.includes('--resume-forward'))storage.set('geominator-games-v1',JSON.stringify({game:'capital-recall'}));
 if(process.argv.includes('--resume-reverse'))storage.set('geominator-games-v1',JSON.stringify({game:'country-recall'}));
-for(const name of ['vendor/d3.min.js','session.js','categories.js','filters.js','updates.js','map-settings.js','maritime.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(repo+'/site/'+name,'utf8'),context,{filename:name});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','filters.js','updates.js','map-settings.js','maritime.js','failures.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(repo+'/site/'+name,'utf8'),context,{filename:name});
 const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}}),run=code=>vm.runInContext(code,context);
 (async()=>{
  await new Promise(setImmediate);await new Promise(setImmediate);assert.deepEqual(errors,[]);

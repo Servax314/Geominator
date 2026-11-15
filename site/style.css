@@ -145,3 +145,5 @@
  .mobile-map-layers .maritime-toggle input { width:20px; height:20px; }
  .map-heading > .maritime-toggle { flex-shrink:0; min-height:44px; }
 }
+
+.failure-stat{cursor:pointer;border-radius:6px}.failure-stat:hover{background:#ffffff08}.failure-stat:focus-visible{outline:2px solid var(--green);outline-offset:4px}.failure-stat>span:first-child{text-decoration:underline;text-underline-offset:3px}.failure-list{columns:2;column-gap:28px;padding-left:20px}.failure-list li{break-inside:avoid;margin-bottom:8px}@media(max-width:600px){.failure-list{columns:1}}

@@ -88,5 +88,6 @@
  el('province-pass').onclick=()=>rate(true);el('province-fail').onclick=()=>rate(false);el('province-next').onclick=nextSelf;el('province-revise').onclick=()=>rate(self().ratings[selected.properties.id]!=='yes');
  function handleKeydown(e){if(el('info-dialog').open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.target.closest?.('.game-navigation,.mode-switch,select'))return true;if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();if(!e.repeat)random();}return true;}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('pagehide',pause);setInterval(()=>{if(active())tick();},1000);
+ window.GeominatorFailures?.register('province-wrong',()=>features.filter(f=>selfcheck?self().ratings[f.properties.id]==='no':session().wrong.has(f.properties.id)).map(f=>({id:f.properties.id,name:capital()?answer(f)+' — '+label(f):label(f)})));
  window.GeominatorProvince={open,pause,handleKeydown};if(active())open(window.GeominatorModes.activeGame);
 })();

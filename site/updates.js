@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:56,label:'3.35',date:'2026-11-15',title:'Open your failed-feature list',changes:[
+   'Click a Journey Fail, Wrong, or Missed count to see the features you struggled with. The list shows feature names, without your submitted guesses.',
+   'Typed capital and shape games now show a clickable Fail count too. Lists follow the current game, country collection and play style.',
+   'Flag → country reveals its map after completing the typed answer or submitting a Self-check rating. Revealing a Self-check answer alone keeps the map hidden.'
+  ],developerNotes:[
+   'Added accessible, read-only failure dialogs backed by canonical feature IDs/names. Existing ratings and wrong sets are reused; typed CapitalGame now persists wrong IDs and recovers known uncovered items from legacy sessions.',
+   'Distance placement retains distance scoring; its Self-check Fail list uses the same shared dialog. Study has no scored Journey. Border lists show the prompted countries whose rounds had misses or incorrect entries, never the entered text.'
+  ]},
   {version:55,label:'3.34',date:'2026-11-12',title:'The rivers behind French department names',changes:[
    'Water now includes the rivers that gave French departments their names, including Orne, Loiret, Ille, Nièvre, Vendée, and both Sèvres.',
    'Use French department rivers to practise this collection in typed play or Self-check. After revealing a river, see its associated departments and numbers. The new rivers are also available in Study.'

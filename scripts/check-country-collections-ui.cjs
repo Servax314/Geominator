@@ -12,7 +12,7 @@ function device(userId,initial={}){
   data=JSON.parse(fs.readFileSync(root+'/site/'+parsed.pathname.slice(1),'utf8'));
   return{ok:status<400,status,json:async()=>data};
  }});
- for(const name of ['vendor/d3.min.js','session.js','categories.js','filters.js','updates.js','map-settings.js','country-collections.js','maritime.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(root+'/site/'+name,'utf8'),context,{filename:name});
+ for(const name of ['vendor/d3.min.js','session.js','categories.js','filters.js','updates.js','map-settings.js','country-collections.js','maritime.js','failures.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js'])vm.runInContext(fs.readFileSync(root+'/site/'+name,'utf8'),context,{filename:name});
  window.location={reload(){dev.reloaded=true;}};return Object.assign(dev,{window,document,context,storage,errors,el:id=>document.getElementById(id),click:async id=>{await document.getElementById(id).onclick();await flush();},run:s=>vm.runInContext(s,context)});
 }
 

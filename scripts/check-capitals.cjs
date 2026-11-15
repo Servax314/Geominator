@@ -17,3 +17,9 @@ const zaf=catalog.find(c=>c.id==='ZAF');let now=10;const last=new CapitalGame([z
 const legacy=new CapitalGame(catalog,{answers:{ZAF:'correct',BOL:'revealed'},selected:'ZAF',elapsedMs:42});assert.equal(legacy.answers.ZAF,'correct');assert.equal(legacy.answers.BOL,'revealed');assert.equal(legacy.timer.elapsed(),42);legacy.unguess();legacy.check('Pretoria');assert.equal(legacy.answers.ZAF,undefined,'Retried legacy completion uses the full-set rule');
 const dirty=new CapitalGame(catalog,{guesses:{ZAF:['Pretoria','Pretoria','Unknown'],FRA:'Paris'}});assert.equal(dirty.found('ZAF').length,1);assert.equal(dirty.found('FRA').length,0);
 console.log('Capitals checks passed: all permutations of all five multi-capital countries, aliases, duplicates, wrong/blank retries, partial persistence, country switching, completion, reveal, retry, legacy progress and timer completion.');
+{
+ const g=new CapitalGame(catalog);g.select('FRA');g.check('zzwrong');g.check('Paris');assert.deepEqual([...g.wrong],['FRA']);
+ const saved=g.serialize();assert.doesNotMatch(JSON.stringify(saved),/zzwrong/);const restored=new CapitalGame(catalog,saved);assert.ok(restored.wrong.has('FRA'));restored.unguess();assert.ok(restored.wrong.has('FRA'));
+ const legacy=new CapitalGame(catalog,{answers:{FRA:'revealed'}});assert.ok(legacy.wrong.has('FRA'));
+ console.log('Capital failures passed: unique IDs persist after correction/reload/retry, uncovered legacy items recovered, submitted wrong text not stored.');
+}

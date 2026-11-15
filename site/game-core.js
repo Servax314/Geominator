@@ -114,13 +114,14 @@
  class CapitalGame{
   constructor(catalog,snapshot={},now=()=>Date.now()){
    this.timer=new GameTimer(snapshot,now);
-   this.catalog=catalog;this.answers={};this.guesses={};this.lastCheck=null;
+   this.catalog=catalog;this.answers={};this.guesses={};this.lastCheck=null;this.wrong=new Set((Array.isArray(snapshot.wrong)?snapshot.wrong:[]).filter(id=>catalog.some(c=>c.id===id)));
    // Keep existing completions; partial sets contain canonical capital names, not aliases.
    for(const [id,answer] of Object.entries(snapshot.answers||{}))if(catalog.some(c=>c.id===id)&&['correct','revealed'].includes(answer))this.answers[id]=answer;
    for(const country of catalog){
     const saved=snapshot.guesses?.[country.id];
     if(Array.isArray(saved)){const names=[...new Set(saved.filter(name=>country.capitals.some(cap=>cap.name===name)))];if(names.length)this.guesses[country.id]=names;if(names.length===country.capitals.length&&!this.answers[country.id])this.answers[country.id]='correct';}
    }
+   for(const [id,value] of Object.entries(this.answers))if(value==='revealed')this.wrong.add(id);
    this.selected=catalog.some(c=>c.id===snapshot.selected)?snapshot.selected:null;
   }
   select(id){if(!this.catalog.some(c=>c.id===id))throw new Error('Unknown country');this.selected=id;this.lastCheck=null;}
@@ -131,14 +132,14 @@
    const capital=country.capitals.find(cap=>[cap.name,...cap.aliases].some(a=>normalize(a)===normalize(text)));
    if(capital&&(this.guesses[country.id]||[]).includes(capital.name)){this.lastCheck={duplicate:true,name:capital.name};return null;}
    this.timer.start();
-   if(!capital)return false;
+   if(!capital){this.wrong.add(country.id);return false;}
    (this.guesses[country.id]||= []).push(capital.name);this.lastCheck={name:capital.name};
    if(this.found().length===country.capitals.length)this.answers[country.id]='correct';
    if(Object.keys(this.answers).length===this.catalog.length)this.timer.stop();return true;
   }
-  reveal(){if(this.selected&&!this.answers[this.selected]){this.timer.start();this.answers[this.selected]='revealed';if(Object.keys(this.answers).length===this.catalog.length)this.timer.stop();}}
+  reveal(){if(this.selected&&!this.answers[this.selected]){this.timer.start();this.answers[this.selected]='revealed';this.wrong.add(this.selected);if(Object.keys(this.answers).length===this.catalog.length)this.timer.stop();}}
   unguess(){if(!this.answers[this.selected])return false;delete this.answers[this.selected];delete this.guesses[this.selected];this.lastCheck=null;this.timer.start();return true;}
-  serialize(){return {answers:this.answers,guesses:this.guesses,selected:this.selected,...this.timer.serialize()};}
+  serialize(){return {answers:this.answers,guesses:this.guesses,wrong:[...this.wrong],selected:this.selected,...this.timer.serialize()};}
  }
  const validPoint=point=>Array.isArray(point)&&point.length===2&&point.every(Number.isFinite)&&Math.abs(point[0])<=180&&Math.abs(point[1])<=90;
  function distanceKm(a,b){const radians=Math.PI/180,lat=(b[1]-a[1])*radians,lon=(b[0]-a[0])*radians,h=Math.sin(lat/2)**2+Math.cos(a[1]*radians)*Math.cos(b[1]*radians)*Math.sin(lon/2)**2;return 6371.0088*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,h))));}

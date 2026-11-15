@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.35 — 2026-11-15: Open your failed-feature list
+
+- Click a Journey Fail, Wrong, or Missed count to see the features you struggled with. The list shows feature names, without your submitted guesses.
+- Typed capital and shape games now show a clickable Fail count too. Lists follow the current game, country collection and play style.
+- Flag → country reveals its map after completing the typed answer or submitting a Self-check rating. Revealing a Self-check answer alone keeps the map hidden.
+
+Developer notes:
+
+- Added accessible, read-only failure dialogs backed by canonical feature IDs/names. Existing ratings and wrong sets are reused; typed CapitalGame now persists wrong IDs and recovers known uncovered items from legacy sessions.
+- Distance placement retains distance scoring; its Self-check Fail list uses the same shared dialog. Study has no scored Journey. Border lists show the prompted countries whose rounds had misses or incorrect entries, never the entered text.
+
 ## 3.34 — 2026-11-12: The rivers behind French department names
 
 - Water now includes the rivers that gave French departments their names, including Orne, Loiret, Ille, Nièvre, Vendée, and both Sèvres.
