@@ -41,7 +41,7 @@
   if(answer)el('water-answer').textContent=selected.name;
   el('water-outline-note').hidden=!answer||!selected?.outlineNote;el('water-outline-note').textContent=answer?selected.outlineNote||'':'';
   el('water-score').replaceChildren(document.createTextNode(score.correct+' '));const total=document.createElement('span');total.textContent='/ '+score.total;el('water-score').append(total);
-  updateTimer();el('water-wrong-count').textContent=game.wrong.size;
+  updateTimer();el('water-wrong-count').textContent=game.wrong.size;el('water-uncovered-count').textContent=catalog.filter(c=>game.answers[c.id]==='revealed').length;
   el('water-progress-note').textContent=`${score.completed} features completed · ${score.completed-score.correct} uncovered`;
   el('water-random').disabled=el('water-next').disabled=!remaining;
   for(const button of document.querySelectorAll('[data-water-category]')){
@@ -119,5 +119,6 @@
   const input=el('water-input');if(event.key.length===1&&!(event.key===' '&&event.target.closest('button,a'))&&event.target!==input&&!event.target.closest('input,textarea,[contenteditable="true"]')){if(!game.selected)random();if(!game.selected||game.answers[game.selected])return true;event.preventDefault();input.focus({preventScroll:true});input.setRangeText(event.key,input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input',{bubbles:true}));}return true;
  }
  window.GeominatorFailures?.register('water-wrong-count',()=>catalog.filter(c=>game?.wrong.has(c.id)).map(c=>({id:c.id,name:c.name})));
+ window.GeominatorFailures?.registerUncovered('water-uncovered-count',()=>catalog.filter(c=>game?.answers[c.id]==='revealed').map(c=>({id:c.id,name:c.name})));
  window.GeominatorWater={pauseClock(){if(ready){game.timer.stop();persist();}},initialize,showInfo,handleKeydown,get features(){return features;},get candidates(){return pool();},get catalog(){return catalog;},get enabledCategories(){return [...enabled];},get total(){return catalog.length;},setActive(value){active=value;if(active&&ready){if(!map)map=createMap(worldContext);render();}}};
 })();

@@ -2,6 +2,16 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.37 — 2026-11-20: Review your uncovered items
+
+- Journey now has a clickable Uncovered count in games with an Uncover action. Open it to see the revealed countries, flags, water features, capitals, states or departments.
+- Lists show the feature names and follow the current game and collection, just like failed-feature lists.
+
+Developer notes:
+
+- Extended the shared feature-list dialog with an uncovered variant. Providers reuse existing revealed sets and answer statuses; no storage migration or new reveal history is introduced.
+- Self-check’s required Reveal action remains distinct from typed Uncover completions. Unguess/retry and reset update the Uncovered count and list from the same session state.
+
 ## 3.36 — 2026-11-15: Random Province Self-check picks
 
 - Province Self-check now picks randomly from the remaining US states or French departments, in both naming and capital games. Rated items stay out of the current pass, and skipping picks another available feature.

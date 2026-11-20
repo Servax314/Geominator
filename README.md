@@ -13,3 +13,5 @@ Province lakes use national-boundary clipping. Minimum lake area within the sele
 Water includes a French department-river collection, documented in `data/french-department-rivers.json`, with official BD TOPAGE courses in `site/french-department-rivers.json`. `scripts/merge-french-rivers.cjs` merges it idempotently while retaining existing global river IDs/geometries. The focused Water filter also scopes Self-check, while Study includes the expanded catalog.
 
 Journey Fail/Wrong/Missed counters open read-only lists of canonical failed features via `site/failures.js`. Lists never contain submitted guesses. Typed capital failures persist as feature IDs; Self-check uses existing Fail ratings. Flag-to-country maps appear after completion in typing or after a submitted Self-check rating.
+
+Games with an Uncover action also expose a clickable Journey Uncovered count. Its read-only dialog uses existing revealed sets/statuses and the same canonical-name rendering as failed-feature lists. Self-check Reveal is not treated as an Uncover completion.

@@ -38,7 +38,7 @@
   el('province-style').hidden=!active();el('province-style-type').setAttribute('aria-pressed',String(!selfcheck));el('province-style-selfcheck').setAttribute('aria-pressed',String(selfcheck));
   el('province-self-actions').hidden=!selfcheck;el('province-reveal').hidden=!selfcheck||!selected||shown;el('province-rating').hidden=!selfcheck||!selected||!shown||!!rated;el('province-next').hidden=!selfcheck||!rated;el('province-revise').hidden=!selfcheck||!rated;el('province-revise').textContent=rated==='yes'?'Change to Fail':'Change to Pass';
   el('province-random').firstChild.textContent=(selfcheck?'Next ':'Random ')+info().unit+' ';
-  el('province-wrong-label').textContent=selfcheck?'To learn':'Incorrect';
+  el('province-wrong-label').textContent=selfcheck?'To learn':'Incorrect';el('province-uncovered-count').parentElement.hidden=selfcheck;el('province-uncovered-count').textContent=s.revealed.size;
   el('province-question').textContent=selected?(done?answer(selected):capital()?`What’s the capital of ${label(selected)}?`:`What’s this ${info().unit}?`):`Choose a ${info().unit} on the map.`;
   el('province-form').hidden=el('province-uncover').hidden=selfcheck||!selected||done;el('province-unguess').hidden=selfcheck||!done;
   el('province-unguess').textContent=capital()?'Unguess this capital':'Unguess this '+info().unit;
@@ -90,5 +90,6 @@
  function handleKeydown(e){if(el('info-dialog').open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.target.closest?.('.game-navigation,.mode-switch,select'))return true;if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();if(!e.repeat)random();}return true;}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('pagehide',pause);setInterval(()=>{if(active())tick();},1000);
  window.GeominatorFailures?.register('province-wrong',()=>features.filter(f=>selfcheck?self().ratings[f.properties.id]==='no':session().wrong.has(f.properties.id)).map(f=>({id:f.properties.id,name:capital()?answer(f)+' — '+label(f):label(f)})));
+ window.GeominatorFailures?.registerUncovered('province-uncovered-count',()=>selfcheck?[]:features.filter(f=>session().revealed.has(f.properties.id)).map(f=>({id:f.properties.id,name:capital()?answer(f)+' — '+label(f):label(f)})));
  window.GeominatorProvince={open,pause,handleKeydown};if(active())open(window.GeominatorModes.activeGame);
 })();

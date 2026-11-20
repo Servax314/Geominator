@@ -50,7 +50,7 @@ setInterval(updateTimer,1000);
 function updateProgress(){
  const stats=journeyStats(),n=stats.completed,total=stats.total;
  if(total&&n===total&&session.startedAt!==null){session.stop();persist();}
- $('solved-count').textContent=n;$('wrong-count').textContent=stats.wrong;if($('journey-total'))$('journey-total').textContent=total;$('percent').textContent=total?Math.round(n/total*100)+'%':'0%';$('progress-fill').style.width=(total?n/total*100:0)+'%';
+ $('solved-count').textContent=n;$('wrong-count').textContent=stats.wrong;$('uncovered-count').textContent=stats.uncovered;if($('journey-total'))$('journey-total').textContent=total;$('percent').textContent=total?Math.round(n/total*100)+'%':'0%';$('progress-fill').style.width=(total?n/total*100:0)+'%';
  document.querySelector('.progress-track').setAttribute('aria-valuenow',n);document.querySelector('.progress-track').setAttribute('aria-valuemax',total);
  $('progress-message').textContent=n===total&&total?(window.GeominatorCountryCollections?.extrasOnly?'Extras completed. Turn off Extras only to continue.':'The whole world, completed. Beautifully done.'):n===0?'Every country starts with a little curiosity.':`${total-n} more discoveries waiting for you.`;
  if(!flagMode||flagMapMode||selected&&solved.has(selected.properties.id)){d3.selectAll('.country,.marker').classed('solved',d=>solved.has(d.properties.id)).classed('revealed',d=>revealed.has(d.properties.id)).classed('active',d=>d.properties.id===selected?.properties.id).classed('outside-scope',d=>!stats.ids.has(d.properties.id));
@@ -327,3 +327,5 @@ function pauseCountryClocks(){
 }
 
 window.GeominatorFailures?.register('wrong-count',()=>journeyCountries().filter(f=>wrong.has(f.properties.id)).map(f=>({id:f.properties.id,name:f.properties.name})));
+
+window.GeominatorFailures?.registerUncovered('uncovered-count',()=>journeyCountries().filter(f=>revealed.has(f.properties.id)).map(f=>({id:f.properties.id,name:f.properties.name})));

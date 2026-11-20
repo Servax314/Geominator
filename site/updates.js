@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:58,label:'3.37',date:'2026-11-20',title:'Review your uncovered items',changes:[
+   'Journey now has a clickable Uncovered count in games with an Uncover action. Open it to see the revealed countries, flags, water features, capitals, states or departments.',
+   'Lists show the feature names and follow the current game and collection, just like failed-feature lists.'
+  ],developerNotes:[
+   'Extended the shared feature-list dialog with an uncovered variant. Providers reuse existing revealed sets and answer statuses; no storage migration or new reveal history is introduced.',
+   'Self-check’s required Reveal action remains distinct from typed Uncover completions. Unguess/retry and reset update the Uncovered count and list from the same session state.'
+  ]},
   {version:57,label:'3.36',date:'2026-11-15',title:'Random Province Self-check picks',changes:[
    'Province Self-check now picks randomly from the remaining US states or French departments, in both naming and capital games. Rated items stay out of the current pass, and skipping picks another available feature.'
   ],developerNotes:[
