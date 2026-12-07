@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),core=require('../site/game-core.js');
+const data=require('../site/landmark-data.json'),audit=require('../data/landmark-image-provenance.json'),countries=require('../site/countries.json').countries,ids=new Set(),photos=new Set(),validCountries=new Set(countries.map(c=>c.properties.id));
+assert.equal(data.landmarks.length,40);assert.equal(data.landmarks.filter(c=>c.kind==='built').length,20);assert.equal(data.landmarks.filter(c=>c.kind==='natural').length,20);assert.equal(new Set(data.landmarks.map(c=>c.region)).size,6);
+let total=0,max=0;
+for(const c of data.landmarks){
+ assert.ok(!ids.has(c.id));ids.add(c.id);assert.match(c.id,/^lm:\d{4}$/);assert.ok(c.name&&c.aliases.length);assert.equal(c.point.length,2);assert.ok(c.point.every(Number.isFinite));assert.ok(Math.abs(c.point[0])<=180&&Math.abs(c.point[1])<=90);assert.ok(c.countryIds.length&&c.countryIds.every(id=>validCountries.has(id)));assert.ok(['built','natural'].includes(c.kind));assert.match(c.locationSource,/^https:\/\//);
+ assert.match(c.image.src,/^landmarks\/photos\/\d{4}\.webp$/);assert.ok(!photos.has(c.image.src));photos.add(c.image.src);assert.ok(c.image.author&&c.image.license);for(const field of ['sourceUrl','licenseUrl'])assert.match(c.image[field],/^https:\/\//);assert.ok(Math.max(c.image.width,c.image.height)<=900);
+ const bytes=fs.readFileSync(path.join(__dirname,'../site',c.image.src));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert.ok(bytes.length<=100000,c.name+' photo budget');total+=bytes.length;max=Math.max(max,bytes.length);
+ const provenance=audit.images.find(x=>x.id===c.id);assert.ok(provenance);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),provenance.webpSha256);assert.equal(c.image.version,provenance.webpSha256.slice(0,12));
+ for(const name of [c.name,...c.aliases]){const g=new core.WaterGame([c]);g.select(c.id);assert.equal(g.check(name),true,name+' accepted');}
+}
+assert.ok(total<3e6,'Entire photo collection stays under 3MB');assert.ok(fs.statSync(path.join(__dirname,'../site/landmark-data.json')).size<50000);
+const find=name=>data.landmarks.find(c=>c.name===name);assert.deepEqual(find('Niagara Falls').countryIds,['CAN','USA']);assert.deepEqual(new Set(find('Victoria Falls').countryIds),new Set(['ZMB','ZWE']));assert.deepEqual(new Set(find('Iguazu Falls').countryIds),new Set(['ARG','BRA']));assert.deepEqual(new Set(find('Mount Everest').countryIds),new Set(['NPL','CHN']));assert.equal(find('Moai of Easter Island').region,'Oceania');
+console.log(`Landmark data passed: 40 sourced landmarks, aliases, all local photos and hashes, transboundary locations; ${(total/1e6).toFixed(2)} MB total, max ${max} bytes/photo.`);

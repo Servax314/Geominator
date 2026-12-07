@@ -2,6 +2,16 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:60,label:'3.39',date:'2026-12-07',title:'Landmarks: places in pictures and on the map',changes:[
+   'A new Landmarks mode starts with 40 monuments, buildings and natural places, including Niagara Falls.',
+   'Use Map and Picture together or practise with either cue alone. Type the landmark name, or use Self-check with Reveal, Pass and Fail. Map-only answers reveal a photo and the landmark name.',
+   'Each cue combination and play style keeps its own progress, time, failed items and uncovered items. Filter by continent or by monuments and natural places.',
+   'Photos are compressed to less than 100 KB each and load only when needed. Picture practice prepares just two upcoming photos, and map-only questions wait until reveal.'
+  ],developerNotes:[
+   'Added client-side Landmarks sessions using the existing WaterGame and SelfCheckGame models, stable numeric feature IDs, common English/French aliases and a one-time map scene. Base/ISO country and city sessions remain separate.',
+   'The small collection manifest is fetched on first mode entry. All 40 photographs are bundled WebP assets (2.64 MB total; max 99,110 bytes, max 900px) with content-versioned local URLs, per-image credits and provenance hashes. Current-photo priority precedes at most two idle-time preloads; map-only prompts request no images.',
+   'Photos have generic alternative text before reveal. Credits are accessible from the collection info and Photo credits buttons; answer reveals also show direct photo attribution and licensing links. Source image descriptions are not used as question text.'
+  ]},
   {version:59,label:'3.38',date:'2026-12-07',title:'A curated major-city collection',changes:[
    'Capitals + major cities now uses a curated learning list chosen for recognition, geographic orientation and geopolitical usefulness, with no population minimum.',
    'The Base collection adds 248 cities: 11 in China including Hong Kong, 10 in India, 35 in the US including San Juan, 8 in Brazil and 7 in Russia. Capitals remain included separately.',

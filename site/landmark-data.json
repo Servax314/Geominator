@@ -1,0 +1,1289 @@
+{
+  "source": {
+    "selection": "landmarks-v1",
+    "retrieved": "2026-12-07",
+    "policy": "An initial handpicked world collection of 20 built landmarks and 20 natural places. It is a learning selection, not an exhaustive inventory or population ranking. Multi-country landmarks accept all listed countries as context. Map points identify a representative named site for extensive features.",
+    "coordinates": "Wikidata P625 structured coordinates (CC0), with Wikipedia primary article coordinates as fallback.",
+    "photos": "Bundled Wikimedia Commons photographs with per-image author, source, reuse license and conversion notice. No runtime image search or generated photos.",
+    "references": [
+      "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "https://whc.unesco.org/en/list/509/",
+      "https://whc.unesco.org/en/list/303/",
+      "https://whc.unesco.org/en/list/640/",
+      "https://whc.unesco.org/en/list/154/"
+    ]
+  },
+  "landmarks": [
+    {
+      "id": "lm:0001",
+      "name": "Eiffel Tower",
+      "aliases": [
+        "Eiffel Tower",
+        "Tour Eiffel",
+        "La tour Eiffel"
+      ],
+      "point": [
+        2.294479,
+        48.858296
+      ],
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0001.webp",
+        "author": "Benh LIEU SONG",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+        "width": 420,
+        "height": 700,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "1becb8919f74"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q243"
+    },
+    {
+      "id": "lm:0002",
+      "name": "Colosseum",
+      "aliases": [
+        "Colosseum",
+        "Coliseum",
+        "Colisée",
+        "Colosseo",
+        "Roman Colosseum"
+      ],
+      "point": [
+        12.492222222222,
+        41.890277777778
+      ],
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0002.webp",
+        "author": "FeaturedPics",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+        "width": 900,
+        "height": 631,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "d574b9081c42"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q10285"
+    },
+    {
+      "id": "lm:0003",
+      "name": "Taj Mahal",
+      "aliases": [
+        "Taj Mahal",
+        "Taj-Mahal",
+        "Le Taj Mahal"
+      ],
+      "point": [
+        78.04194444444444,
+        27.175
+      ],
+      "countryIds": [
+        "IND"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0003.webp",
+        "author": "Yann; edited by Jim Carter",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+        "width": 900,
+        "height": 592,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "e7ef1a7c01f8"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q9141"
+    },
+    {
+      "id": "lm:0004",
+      "name": "Great Wall of China",
+      "aliases": [
+        "Great Wall of China",
+        "Great Wall",
+        "Grande Muraille",
+        "Grande Muraille de Chine"
+      ],
+      "point": [
+        116.56444444444445,
+        40.43138888888889
+      ],
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0004.webp",
+        "author": "Severin.stalder",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+        "width": 900,
+        "height": 598,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "26b1a8c0ad91"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q12501",
+      "note": "The map marker identifies a representative section near Beijing."
+    },
+    {
+      "id": "lm:0005",
+      "name": "Pyramids of Giza",
+      "aliases": [
+        "Pyramids of Giza",
+        "Giza pyramids",
+        "Pyramides de Gizeh",
+        "Pyramides de Giza",
+        "Great Pyramids"
+      ],
+      "point": [
+        31.132778,
+        29.976111
+      ],
+      "countryIds": [
+        "EGY"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0005.webp",
+        "author": "KennyOMG",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg",
+        "width": 900,
+        "height": 375,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "b95fb79e31da"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q12508"
+    },
+    {
+      "id": "lm:0006",
+      "name": "Petra",
+      "aliases": [
+        "Petra",
+        "Pétra",
+        "Treasury of Petra",
+        "The Treasury",
+        "Al Khazneh"
+      ],
+      "point": [
+        35.45145,
+        30.32206
+      ],
+      "countryIds": [
+        "JOR"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0006.webp",
+        "author": "Susanahajer",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_khazneh.jpg",
+        "width": 900,
+        "height": 601,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "3c5b6c8df57c"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q1259626"
+    },
+    {
+      "id": "lm:0007",
+      "name": "Machu Picchu",
+      "aliases": [
+        "Machu Picchu",
+        "Machu-Picchu"
+      ],
+      "point": [
+        -72.54555555555555,
+        -13.163333333333334
+      ],
+      "countryIds": [
+        "PER"
+      ],
+      "region": "South America",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0007.webp",
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg",
+        "width": 900,
+        "height": 600,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "18cf918e74ab"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q676203"
+    },
+    {
+      "id": "lm:0008",
+      "name": "Christ the Redeemer",
+      "aliases": [
+        "Christ the Redeemer",
+        "Cristo Redentor",
+        "Christ Rédempteur",
+        "Le Christ Rédempteur",
+        "Christ of Rio"
+      ],
+      "point": [
+        -43.21046412278801,
+        -22.951915648887244
+      ],
+      "countryIds": [
+        "BRA"
+      ],
+      "region": "South America",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0008.webp",
+        "author": "Arne Müseler",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+        "width": 467,
+        "height": 700,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "26847d6d899e"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q79961"
+    },
+    {
+      "id": "lm:0009",
+      "name": "Statue of Liberty",
+      "aliases": [
+        "Statue of Liberty",
+        "Statue de la Liberté",
+        "Liberty Enlightening the World"
+      ],
+      "point": [
+        -74.044425277778,
+        40.689209166667
+      ],
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0009.webp",
+        "author": "AskALotl",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg",
+        "width": 457,
+        "height": 700,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "a26aa73edd1c"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q9202"
+    },
+    {
+      "id": "lm:0010",
+      "name": "Sydney Opera House",
+      "aliases": [
+        "Sydney Opera House",
+        "Sydney Opera",
+        "Opéra de Sydney",
+        "Opera de Sydney"
+      ],
+      "point": [
+        151.214897,
+        -33.857058
+      ],
+      "countryIds": [
+        "AUS"
+      ],
+      "region": "Oceania",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0010.webp",
+        "author": "BAVhah",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_2026.jpg",
+        "width": 900,
+        "height": 675,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "aadb30cadf6b"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q45178"
+    },
+    {
+      "id": "lm:0011",
+      "name": "Sagrada Família",
+      "aliases": [
+        "Sagrada Família",
+        "Sagrada Familia",
+        "La Sagrada Familia",
+        "Basilica of the Sagrada Familia"
+      ],
+      "point": [
+        2.17433,
+        41.40369
+      ],
+      "countryIds": [
+        "ESP"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0011.webp",
+        "author": "Canaan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg",
+        "width": 481,
+        "height": 700,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "dfb8493d11f6"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q48435"
+    },
+    {
+      "id": "lm:0012",
+      "name": "Big Ben",
+      "aliases": [
+        "Big Ben",
+        "Elizabeth Tower",
+        "Tour Elizabeth",
+        "Clock Tower of Westminster"
+      ],
+      "point": [
+        -0.12457,
+        51.50067
+      ],
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0012.webp",
+        "author": "Christian David",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg",
+        "width": 394,
+        "height": 700,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "83be9a510858"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q41225"
+    },
+    {
+      "id": "lm:0013",
+      "name": "Acropolis of Athens",
+      "aliases": [
+        "Acropolis of Athens",
+        "Acropolis",
+        "Acropole",
+        "Acropole d’Athènes",
+        "Athenian Acropolis",
+        "Parthenon",
+        "Parthénon"
+      ],
+      "point": [
+        23.726111111111113,
+        37.971666666666664
+      ],
+      "countryIds": [
+        "GRC"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0013.webp",
+        "author": "Giles Laurent",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg",
+        "width": 900,
+        "height": 600,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "b0a98ce1329d"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q131013"
+    },
+    {
+      "id": "lm:0014",
+      "name": "Angkor Wat",
+      "aliases": [
+        "Angkor Wat",
+        "Angkor Vat",
+        "Angkor-Wat",
+        "Angkor"
+      ],
+      "point": [
+        103.86666666667,
+        13.4125
+      ],
+      "countryIds": [
+        "KHM"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0014.webp",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg",
+        "width": 900,
+        "height": 611,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "51d47271b3be"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q43473"
+    },
+    {
+      "id": "lm:0015",
+      "name": "Burj Khalifa",
+      "aliases": [
+        "Burj Khalifa",
+        "Burj Dubai",
+        "Burj Khalifah"
+      ],
+      "point": [
+        55.274166666666666,
+        25.197222222222223
+      ],
+      "countryIds": [
+        "ARE"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0015.webp",
+        "author": "imran shahabuddin",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+        "width": 900,
+        "height": 601,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "db7f87590be2"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q12495"
+    },
+    {
+      "id": "lm:0016",
+      "name": "Golden Gate Bridge",
+      "aliases": [
+        "Golden Gate Bridge",
+        "Golden Gate",
+        "Pont du Golden Gate"
+      ],
+      "point": [
+        -122.47861111111,
+        37.819722222222
+      ],
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0016.webp",
+        "author": "Frank Schulenburg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+        "width": 900,
+        "height": 563,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "edc8b3d1cb97"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q44440"
+    },
+    {
+      "id": "lm:0017",
+      "name": "Mount Rushmore",
+      "aliases": [
+        "Mount Rushmore",
+        "Mont Rushmore",
+        "Mount Rushmore National Memorial"
+      ],
+      "point": [
+        -103.45916666666666,
+        43.87888888888889
+      ],
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0017.webp",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg",
+        "width": 809,
+        "height": 550,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "f98ec41b9ef0"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q83497"
+    },
+    {
+      "id": "lm:0018",
+      "name": "Chichén Itzá",
+      "aliases": [
+        "Chichén Itzá",
+        "Chichen Itza",
+        "Chichén Itza",
+        "Chichen-Itza",
+        "El Castillo",
+        "Temple of Kukulcan"
+      ],
+      "point": [
+        -88.568611111111,
+        20.683055555556
+      ],
+      "countryIds": [
+        "MEX"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0018.webp",
+        "author": "Daniel Schwen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg",
+        "width": 900,
+        "height": 479,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "f973fbd43859"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q5859"
+    },
+    {
+      "id": "lm:0019",
+      "name": "Moai of Easter Island",
+      "aliases": [
+        "Moai of Easter Island",
+        "Moai",
+        "Moaï",
+        "Moais",
+        "Moaïs",
+        "Easter Island statues",
+        "Statues de l’île de Pâques",
+        "Ahu Tongariki",
+        "Rapa Nui statues"
+      ],
+      "point": [
+        -109.27694444444,
+        -27.125833333333
+      ],
+      "countryIds": [
+        "CHL"
+      ],
+      "region": "Oceania",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0019.webp",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ahu-Tongariki-from-south-west-2013.jpg",
+        "width": 900,
+        "height": 675,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "c0d3e1f2909e"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q3448354",
+      "note": "The map marker and photo show Ahu Tongariki on Rapa Nui (Easter Island)."
+    },
+    {
+      "id": "lm:0020",
+      "name": "Stonehenge",
+      "aliases": [
+        "Stonehenge"
+      ],
+      "point": [
+        -1.826111111111111,
+        51.17888888888889
+      ],
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "image": {
+        "src": "landmarks/photos/0020.webp",
+        "author": "garethwiscombe",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
+        "width": 900,
+        "height": 675,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "de6c996a728b"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q39671"
+    },
+    {
+      "id": "lm:0021",
+      "name": "Niagara Falls",
+      "aliases": [
+        "Niagara Falls",
+        "Chutes du Niagara",
+        "Chutes de Niagara",
+        "Niagara"
+      ],
+      "point": [
+        -79.071,
+        43.08
+      ],
+      "countryIds": [
+        "CAN",
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0021.webp",
+        "author": "Saffron Blaze",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg",
+        "width": 900,
+        "height": 598,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "d906174f0275"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q34221"
+    },
+    {
+      "id": "lm:0022",
+      "name": "Grand Canyon",
+      "aliases": [
+        "Grand Canyon",
+        "Grand Canyon du Colorado",
+        "Grand Canyon of the Colorado"
+      ],
+      "point": [
+        -112.09527777777778,
+        36.0975
+      ],
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0022.webp",
+        "author": "Lennart Sikkema",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg",
+        "width": 729,
+        "height": 468,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "dfd0c3f4bf70"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q118841"
+    },
+    {
+      "id": "lm:0023",
+      "name": "Victoria Falls",
+      "aliases": [
+        "Victoria Falls",
+        "Chutes Victoria",
+        "Mosi-oa-Tunya",
+        "Mosi oa Tunya"
+      ],
+      "point": [
+        25.858055555556,
+        -17.924777777778
+      ],
+      "countryIds": [
+        "ZMB",
+        "ZWE"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0023.webp",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg",
+        "width": 450,
+        "height": 700,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "ae79111ab377"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q43278"
+    },
+    {
+      "id": "lm:0024",
+      "name": "Iguazu Falls",
+      "aliases": [
+        "Iguazu Falls",
+        "Iguazú Falls",
+        "Iguaçu Falls",
+        "Chutes d’Iguazú",
+        "Chutes d’Iguaçu",
+        "Chutes d’Iguazu",
+        "Iguazu",
+        "Iguacu",
+        "Cataratas del Iguazú"
+      ],
+      "point": [
+        -54.436666666667,
+        -25.695277777778
+      ],
+      "countryIds": [
+        "ARG",
+        "BRA"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0024.webp",
+        "author": "Mariordo (Mario Roberto Durán Ortiz)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_Foz_de_Igua%C3%A7u_26_Nov_2005.jpg",
+        "width": 809,
+        "height": 499,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "06966348c4b8"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q36332"
+    },
+    {
+      "id": "lm:0025",
+      "name": "Mount Everest",
+      "aliases": [
+        "Mount Everest",
+        "Everest",
+        "Mont Everest",
+        "Sagarmatha",
+        "Sagarmāthā",
+        "Chomolungma",
+        "Qomolangma"
+      ],
+      "point": [
+        86.925,
+        27.988055555555555
+      ],
+      "countryIds": [
+        "NPL",
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0025.webp",
+        "author": "Rdevany",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg",
+        "width": 900,
+        "height": 600,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "3cd32a8155f2"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q513"
+    },
+    {
+      "id": "lm:0026",
+      "name": "Mount Fuji",
+      "aliases": [
+        "Mount Fuji",
+        "Fuji",
+        "Mont Fuji",
+        "Fujiyama",
+        "Fuji-san",
+        "Fujisan"
+      ],
+      "point": [
+        138.7275,
+        35.36055555555556
+      ],
+      "countryIds": [
+        "JPN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0026.webp",
+        "author": "Suicasmo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg",
+        "width": 900,
+        "height": 440,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "d28b5292bd9e"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q39231"
+    },
+    {
+      "id": "lm:0027",
+      "name": "Uluru",
+      "aliases": [
+        "Uluru",
+        "Ayers Rock",
+        "Uluru Ayers Rock"
+      ],
+      "point": [
+        131.0361111111111,
+        -25.345
+      ],
+      "countryIds": [
+        "AUS"
+      ],
+      "region": "Oceania",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0027.webp",
+        "author": "Ek2030372672",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ULURU.jpg",
+        "width": 900,
+        "height": 675,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "9a26c618b9a3"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q33910"
+    },
+    {
+      "id": "lm:0028",
+      "name": "Great Barrier Reef",
+      "aliases": [
+        "Great Barrier Reef",
+        "Grande Barrière de corail",
+        "Grande Barrière",
+        "The Great Barrier Reef"
+      ],
+      "point": [
+        145.8,
+        -16.4
+      ],
+      "countryIds": [
+        "AUS"
+      ],
+      "region": "Oceania",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0028.webp",
+        "author": "Alphasauce",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heart_Reef_and_Lagoon_Great_Barrier_Reef.jpg",
+        "width": 534,
+        "height": 700,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "27a5601f46f9"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q7343",
+      "note": "The photo shows Heart Reef, part of the Great Barrier Reef. The map uses a representative point in the reef system."
+    },
+    {
+      "id": "lm:0029",
+      "name": "Table Mountain",
+      "aliases": [
+        "Table Mountain",
+        "Montagne de la Table",
+        "Tafelberg"
+      ],
+      "point": [
+        18.41352,
+        -33.96216
+      ],
+      "countryIds": [
+        "ZAF"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0029.webp",
+        "author": "Danie van der Merwe from Cape Town, South Africa",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg",
+        "width": 900,
+        "height": 589,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "138580c1b383"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q213360"
+    },
+    {
+      "id": "lm:0030",
+      "name": "Mount Kilimanjaro",
+      "aliases": [
+        "Mount Kilimanjaro",
+        "Kilimanjaro",
+        "Kilimandjaro",
+        "Mont Kilimandjaro"
+      ],
+      "point": [
+        37.359166666667,
+        -3.0666666666667
+      ],
+      "countryIds": [
+        "TZA"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0030.webp",
+        "author": "Sergey Pesterev",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg",
+        "width": 900,
+        "height": 602,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "00f10f3a979b"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q7296"
+    },
+    {
+      "id": "lm:0031",
+      "name": "Matterhorn",
+      "aliases": [
+        "Matterhorn",
+        "Mont Cervin",
+        "Cervin",
+        "Monte Cervino",
+        "Cervino"
+      ],
+      "point": [
+        7.658611111111111,
+        45.97638888888889
+      ],
+      "countryIds": [
+        "CHE",
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0031.webp",
+        "author": "Photo: chil, on Camptocamp.org\nDerivative work:Zacharie Grossen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+        "width": 900,
+        "height": 600,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "eae2bf132f48"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q1374"
+    },
+    {
+      "id": "lm:0032",
+      "name": "Mount Vesuvius",
+      "aliases": [
+        "Mount Vesuvius",
+        "Vesuvius",
+        "Vésuve",
+        "Mont Vésuve",
+        "Vesuvio"
+      ],
+      "point": [
+        14.42919,
+        40.82261
+      ],
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0032.webp",
+        "author": "pietro scerrato",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Il_cratere_del_Vulcano_-_panoramio.jpg",
+        "width": 900,
+        "height": 505,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "da1c833bcbf7"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q524"
+    },
+    {
+      "id": "lm:0033",
+      "name": "Ha Long Bay",
+      "aliases": [
+        "Ha Long Bay",
+        "Halong Bay",
+        "Hạ Long Bay",
+        "Baie d’Ha Long",
+        "Baie de Ha Long",
+        "Baie d’Halong",
+        "Halong"
+      ],
+      "point": [
+        107.2,
+        20.9
+      ],
+      "countryIds": [
+        "VNM"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0033.webp",
+        "author": "Taewangkorea",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg",
+        "width": 900,
+        "height": 631,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "b3bc4ee2f378"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q190128"
+    },
+    {
+      "id": "lm:0034",
+      "name": "Zhangjiajie",
+      "aliases": [
+        "Zhangjiajie",
+        "Tianzi Mountain",
+        "Tianzi Mountains",
+        "Monts Tianzi",
+        "Mont Tianzi",
+        "Zhangjiajie mountains",
+        "Wulingyuan"
+      ],
+      "point": [
+        110.49478,
+        29.39418
+      ],
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0034.webp",
+        "author": "chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+        "width": 900,
+        "height": 449,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "70b5bf98c2aa"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q7800262",
+      "note": "The map marker and photo show the Tianzi Mountain area of Wulingyuan."
+    },
+    {
+      "id": "lm:0035",
+      "name": "Giant’s Causeway",
+      "aliases": [
+        "Giant’s Causeway",
+        "Giant's Causeway",
+        "Chaussée des Géants",
+        "Giant Causeway"
+      ],
+      "point": [
+        -6.5116666666667,
+        55.240833333333
+      ],
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0035.webp",
+        "author": "code poet on flickr.",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg",
+        "width": 728,
+        "height": 546,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "a375ed0a502e"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q106187"
+    },
+    {
+      "id": "lm:0036",
+      "name": "Salar de Uyuni",
+      "aliases": [
+        "Salar de Uyuni",
+        "Uyuni Salt Flat",
+        "Uyuni Salt Flats",
+        "Salar d’Uyuni",
+        "Désert de sel d’Uyuni",
+        "Uyuni"
+      ],
+      "point": [
+        -67.7,
+        -20.33333
+      ],
+      "countryIds": [
+        "BOL"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0036.webp",
+        "author": "Anouchka Unel",
+        "license": "FAL",
+        "licenseUrl": "https://artlibre.org/licence/lal/en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salar_Uyuni_au01.jpg",
+        "width": 856,
+        "height": 642,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "efc40c29d14d"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q76122"
+    },
+    {
+      "id": "lm:0037",
+      "name": "Lake Baikal",
+      "aliases": [
+        "Lake Baikal",
+        "Baikal",
+        "Baïkal",
+        "Lac Baïkal",
+        "Lac Baikal"
+      ],
+      "point": [
+        108.00472222,
+        53.30277778
+      ],
+      "countryIds": [
+        "RUS"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0037.webp",
+        "author": "Sergey Pesterev",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_of_lake_Baikal.jpg",
+        "width": 900,
+        "height": 383,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "91379ccc350d"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q5513"
+    },
+    {
+      "id": "lm:0038",
+      "name": "Serengeti",
+      "aliases": [
+        "Serengeti",
+        "Serengeti National Park",
+        "Parc national du Serengeti",
+        "Sérengéti"
+      ],
+      "point": [
+        34.6,
+        -2.4
+      ],
+      "countryIds": [
+        "TZA"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0038.webp",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Serengeti-Landscape-2012.JPG",
+        "width": 900,
+        "height": 518,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "b13e5104b669"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q11812902"
+    },
+    {
+      "id": "lm:0039",
+      "name": "Perito Moreno Glacier",
+      "aliases": [
+        "Perito Moreno Glacier",
+        "Perito Moreno",
+        "Glacier Perito Moreno",
+        "Glaciar Perito Moreno"
+      ],
+      "point": [
+        -73.12798244937426,
+        -50.49321938689202
+      ],
+      "countryIds": [
+        "ARG"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0039.webp",
+        "author": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg",
+        "width": 900,
+        "height": 385,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "727baa2933d8"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q367943"
+    },
+    {
+      "id": "lm:0040",
+      "name": "Mount Bromo",
+      "aliases": [
+        "Mount Bromo",
+        "Bromo",
+        "Mont Bromo",
+        "Gunung Bromo"
+      ],
+      "point": [
+        112.95388888889,
+        -7.9430555555556
+      ],
+      "countryIds": [
+        "IDN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "image": {
+        "src": "landmarks/photos/0040.webp",
+        "author": "Riza Nugraha ? from Utrecht, The Netherlands",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bromo-Semeru-Batok-Widodaren.jpg",
+        "width": 900,
+        "height": 483,
+        "changes": "Resized and converted to WebP; no content alterations.",
+        "version": "1e095e4d9a22"
+      },
+      "locationSource": "https://www.wikidata.org/wiki/Q679590"
+    }
+  ]
+}
