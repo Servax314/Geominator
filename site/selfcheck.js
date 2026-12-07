@@ -16,8 +16,16 @@
   }
   return d.game==='water'?{...d,all:window.GeominatorWater.catalog||[],candidates:window.GeominatorWater.candidates||[],water:true}:{...d,all:d.eligible,candidates:d.pool,water:false};
  }
- function session(d){if(!games.has(sessionKey(d)))games.set(sessionKey(d),new GeominatorGames.SelfCheckGame(d.all,saved.games?.[sessionKey(d)]));return games.get(sessionKey(d));}
- function persist(){try{localStorage.setItem(KEY,JSON.stringify({active,games:{...(saved.games||{}),...Object.fromEntries([...games].map(([key,value])=>[key,value.serialize()]))}}));}catch{el('selfcheck-saved').textContent='Progress is available for this visit';}}
+ function session(d){
+  const key=sessionKey(d);
+  if(!games.has(key)){
+   let snapshot=saved.games?.[key];
+   if(key==='capital-recall-cities'&&snapshot?.citySelection!==d.citySelection){snapshot={...snapshot,answers:{...snapshot?.answers}};for(const id of d.changedCityCountries)delete snapshot.answers[id];}
+   games.set(key,new GeominatorGames.SelfCheckGame(d.all,snapshot));
+  }
+  return games.get(key);
+ }
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify({active,games:{...(saved.games||{}),...Object.fromEntries([...games].map(([key,value])=>[key,{...value.serialize(),...(key==='capital-recall-cities'?{citySelection:source().citySelection}:{})}]))}}));}catch{el('selfcheck-saved').textContent='Progress is available for this visit';}}
  function pause(){if(currentKey&&games.has(currentKey)){games.get(currentKey).timer.stop();persist();}}
  function chooseNext(g,d){if(['flags','flags-map'].includes(d.game)&&window.GeominatorCountryCollections){const item=window.GeominatorCountryCollections.nextFlag(g.remaining(d.candidates),g.selected,'selfcheck:'+d.game);g.selected=item?.id||null;}else g.next(d.candidates,randomIndex);}
  function filters(d,g){

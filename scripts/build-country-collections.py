@@ -77,21 +77,12 @@ for cid,m in outmeta['countries'].items():m['borders']=sorted(borders[cid])
 # Context must never overpaint a newly playable territory. Names come from matched map units.
 playable_names={f['properties']['NAME'] for cid in iso for f in groups[cid]}|{f['properties']['GEOUNIT'] for cid in iso for f in groups[cid]}
 background=[{'type':'Feature','properties':{'name':f['properties']['name']},'geometry':copy.deepcopy(f['geometry'])} for f in world['countries'] if f['properties']['id'] not in iso]+[copy.deepcopy(f) for f in world['background'] if f['properties']['name'] not in playable_names and f['properties']['name'] not in ['Aland','Indian Ocean Territories','United States Minor Outlying Islands']]
-# Preserve all existing cities/IDs, changing ownership only in this collection.
-iso_features={f['properties']['id']:f for f in features};cityrows=copy.deepcopy(basecities['cities']);placebyid={'ne:'+str(f['properties']['NE_ID']):f for f in places}
-for city in cityrows:
- p=placebyid.get(city['id'],{}).get('properties',{});cid=p.get('ADM0_A3')
- if cid in ['HKG','PRI']:city['countryId']=cid
-# Deduplicate newly available capitals against existing million-plus city targets.
+# Use only the explicit curated selection. ISO changes ownership and removes
+# capital duplicates; it never discovers extra cities through a size threshold.
+iso_features={f['properties']['id']:f for f in features}
+cityrows=[dict(city,countryId=city['isoCountryId']) for city in basecities['cities']]
 capitals=[(cid,c) for cid,m in outmeta['countries'].items() for c in m['capitals']]
 cityrows=[city for city in cityrows if not any(cid==city['countryId'] and km(city['point'],cap['point'])<25 for cid,cap in capitals)]
-# New ISO-only metropolitan entries follow the existing >=1M rule.
-known={city['id'] for city in cityrows}
-for f in places:
- p=f['properties'];cid=p['ADM0_A3'];id='ne:'+str(p['NE_ID'])
- if cid not in iso or cid in base or id in known or p['POP_MAX']<1000000 or cid in ['HKG','PRI']:continue
- if any(c==cid and km(f['geometry']['coordinates'],cap['point'])<25 for c,cap in capitals):continue
- cityrows.append({'id':id,'countryId':cid,'name':p.get('NAME_EN') or p['NAME'],'aliases':[p['NAME'],p.get('NAMEASCII') or p['NAME']],'point':f['geometry']['coordinates'],'populationEstimate':p['POP_MAX'],'adminRegion':p.get('ADM1NAME') or ''})
 coastal=load(root/'data/iso-coastal-waters.json')
 for cid,waters in coastal['countries'].items():outmeta['countries'][cid]['coastalWaters']=waters
 # Membership and explicit categories are separate from base snapshots.
@@ -119,6 +110,7 @@ for cid,entry in load(root/'data/territory-flags.json')['areas'].items():
 for cid,entry in load(root/'data/iso-flag-audit.json')['areas'].items():
  if entry.get('note'):iso_features[cid]['properties']['flagNote']=entry['note']
 source={'retrieved':'2026-10-29','membership':'mledoze/countries status=officially-assigned (249); Kosovo has a user-assigned code and remains Base-only. Wales is ISO 3166-2, not ISO 3166-1.','metadata':'https://github.com/mledoze/countries','geometry':'https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_map_units.geojson','places':'https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_populated_places.geojson','capitalCoordinates':'https://github.com/restcountries/restcountries/blob/master/src/main/resources/countriesV3.1.json','licenses':'Metadata ODbL; Natural Earth public domain; REST Countries coordinate snapshot MPL-2.0.','hashes':{pathlib.Path(p).name:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in [sys.argv[1],sys.argv[2],root/'data/country-metadata-source.json',root/'data/iso-capital-coordinates.json']},'capitalPolicy':'Verified capital/administrative-centre targets only. Excludes areas without a capital, rotating seats, uninhabited areas and unverified research/military bases.','corrections':['Join Jan Mayen to Svalbard under SJM; group all nine US minor outlying units under UMI.','Use Brades as Montserrat government seat (https://www.gov.ms/contact-us/).','Do not treat historical City of Victoria as a present-day capital of Hong Kong.','Keep reviewed Base details; split France, Netherlands and Norway for ISO geometry.','Boundary graph uses ISO-level neighbours: French Guiana–Brazil/Suriname, Greenland–Canada, Saint Martin–Sint Maarten, Gibraltar–Spain.']}
+source['citySelection']=basecities['source']['selection'];source['cityPolicy']=basecities['source']['policy']
 outmeta['source']['territoryOwners']={k:v for k,v in outmeta['source']['territoryOwners'].items() if k not in playable_names};outmeta['source']['borderPolicy']='ISO collection units, including their retained overseas parts; no maritime borders, bridges or causeways.'
 maritime_names={f['properties']['GEOUNIT']:cid for cid in iso for f in groups[cid]};maritime_names.update({f['properties']['name']:f['properties']['id'] for f in features})
 result={'source':source,'maritimeNames':maritime_names,'world':{'countries':features,'background':background},'metadata':outmeta,'cities':cityrows,'categories':categories,'geometryChanged':changed_geometry,'ids':sorted(iso),'extraIds':sorted(set(iso)-set(base))}

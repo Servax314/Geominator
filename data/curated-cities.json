@@ -1,0 +1,4207 @@
+{
+  "source": {
+    "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+    "download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson",
+    "sha256": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b",
+    "retrieved": "2026-12-07",
+    "license": "Public domain",
+    "selection": "curated-v1",
+    "policy": "All existing capitals plus an explicit editorial list of non-capital cities selected for recognition, geographic orientation and geopolitical usefulness. No population minimum. Country budgets are learning priorities, not objective importance rankings. China 11 in Base (10 mainland plus Hong Kong), India 10, USA 35 in Base (34 plus San Juan), Brazil 8, Russia 7. Capitals are counted separately. No automatic additions in ISO.",
+    "criteria": [
+      "Recognition through culture, history, travel or international affairs.",
+      "Geographic orientation across distinctive parts of a country.",
+      "Geopolitical usefulness: borders, ports, trade routes and regional centres."
+    ],
+    "budgets": {
+      "CHN": {
+        "minimum": 8,
+        "maximum": 12
+      },
+      "IND": {
+        "minimum": 8,
+        "maximum": 12
+      },
+      "USA": {
+        "minimum": 30
+      },
+      "BRA": {
+        "maximum": 8
+      },
+      "RUS": {
+        "maximum": 8
+      },
+      "DZA": {
+        "maximum": 0
+      }
+    },
+    "countryMappings": {
+      "HKG": "CHN",
+      "PRI": "USA"
+    },
+    "references": [
+      {
+        "url": "https://whc.unesco.org/en/list/",
+        "use": "Heritage context for culturally recognisable cities; heritage status alone does not trigger inclusion."
+      },
+      {
+        "url": "https://whc.unesco.org/en/list/707/",
+        "use": "Lhasa cultural heritage."
+      },
+      {
+        "url": "https://whc.unesco.org/en/list/119/",
+        "use": "Timbuktu cultural heritage."
+      },
+      {
+        "url": "https://whc.unesco.org/en/list/603/",
+        "use": "Samarkand cultural heritage."
+      },
+      {
+        "url": "https://srinagar.nic.in/about-district/",
+        "use": "Srinagar location and Kashmir regional context."
+      },
+      {
+        "url": "https://www.presidency.gov.krd/krp/english/ndisplay.aspx?sm=5yBwBg+oqQY%3D",
+        "use": "Erbil and Kurdistan regional context."
+      }
+    ],
+    "coordinatePolicy": "Coordinates, population estimates, admin labels and ne: IDs retained from the pinned Natural Earth source. Population and source admin labels are context only, not selection criteria or current census/administrative claims. Reuse existing row coordinates and aliases when present. National capital targets remain unchanged.",
+    "changedCountryIds": [
+      "AFG",
+      "AGO",
+      "ARE",
+      "ARG",
+      "AUS",
+      "AUT",
+      "BEL",
+      "BGD",
+      "BIH",
+      "BOL",
+      "BRA",
+      "CAN",
+      "CHE",
+      "CHL",
+      "CHN",
+      "COD",
+      "COL",
+      "CUB",
+      "CZE",
+      "DEU",
+      "DOM",
+      "EGY",
+      "ESP",
+      "FRA",
+      "GBR",
+      "GRC",
+      "HRV",
+      "IDN",
+      "IND",
+      "IRN",
+      "IRQ",
+      "ITA",
+      "JOR",
+      "JPN",
+      "KEN",
+      "KHM",
+      "KOR",
+      "LAO",
+      "LKA",
+      "MAR",
+      "MEX",
+      "MLI",
+      "MYS",
+      "NGA",
+      "NPL",
+      "NZL",
+      "PAK",
+      "PER",
+      "PHL",
+      "POL",
+      "PRK",
+      "PRT",
+      "PSE",
+      "RUS",
+      "SAU",
+      "THA",
+      "TUR",
+      "TWN",
+      "TZA",
+      "UKR",
+      "USA",
+      "UZB",
+      "VEN",
+      "VNM",
+      "ZAF"
+    ]
+  },
+  "cities": [
+    {
+      "id": "ne:1159150319",
+      "countryId": "AFG",
+      "name": "Herat",
+      "aliases": [
+        "Herat"
+      ],
+      "point": [
+        62.169993,
+        34.330009
+      ],
+      "populationEstimate": 481009,
+      "adminRegion": "Hirat",
+      "isoCountryId": "AFG",
+      "reason": "Western Afghanistan and connections with Iran and Central Asia."
+    },
+    {
+      "id": "ne:1159151125",
+      "countryId": "AFG",
+      "name": "Kandahar",
+      "aliases": [
+        "Kandahar"
+      ],
+      "point": [
+        65.694946,
+        31.61002
+      ],
+      "populationEstimate": 715542,
+      "adminRegion": "Kandahar",
+      "isoCountryId": "AFG",
+      "reason": "Southern Afghanistan and its geopolitical history."
+    },
+    {
+      "id": "ne:1159151497",
+      "countryId": "ARE",
+      "name": "Dubai",
+      "aliases": [
+        "Dubai"
+      ],
+      "point": [
+        55.286946,
+        25.214912
+      ],
+      "populationEstimate": 1379000,
+      "adminRegion": "Dubay",
+      "isoCountryId": "ARE",
+      "reason": "International business, aviation and Gulf geography."
+    },
+    {
+      "id": "ne:1159151105",
+      "countryId": "ARG",
+      "name": "Córdoba",
+      "aliases": [
+        "Córdoba",
+        "Cordoba"
+      ],
+      "point": [
+        -64.18424,
+        -31.398012
+      ],
+      "populationEstimate": 1452000,
+      "adminRegion": "Córdoba",
+      "isoCountryId": "ARG",
+      "reason": "Central Argentina and a major university and industrial centre."
+    },
+    {
+      "id": "ne:1159150303",
+      "countryId": "ARG",
+      "name": "Rosario",
+      "aliases": [
+        "Rosario"
+      ],
+      "point": [
+        -60.668253,
+        -32.949184
+      ],
+      "populationEstimate": 1203000,
+      "adminRegion": "Santa Fe",
+      "isoCountryId": "ARG",
+      "reason": "Paraná River geography and agricultural trade."
+    },
+    {
+      "id": "ne:1159148953",
+      "countryId": "ARG",
+      "name": "Ushuaia",
+      "aliases": [
+        "Ushuaia"
+      ],
+      "point": [
+        -68.310001,
+        -54.790003
+      ],
+      "populationEstimate": 58028,
+      "adminRegion": "Tierra del Fuego",
+      "isoCountryId": "ARG",
+      "reason": "Tierra del Fuego and the far south of South America."
+    },
+    {
+      "id": "ne:1159151165",
+      "countryId": "AUS",
+      "name": "Adelaide",
+      "aliases": [
+        "Adelaide"
+      ],
+      "point": [
+        138.598059,
+        -34.933042
+      ],
+      "populationEstimate": 1145000,
+      "adminRegion": "South Australia",
+      "isoCountryId": "AUS",
+      "reason": "South Australia and the southern coast."
+    },
+    {
+      "id": "ne:1159151169",
+      "countryId": "AUS",
+      "name": "Brisbane",
+      "aliases": [
+        "Brisbane"
+      ],
+      "point": [
+        153.033147,
+        -27.453085
+      ],
+      "populationEstimate": 1860000,
+      "adminRegion": "Queensland",
+      "isoCountryId": "AUS",
+      "reason": "Queensland and the subtropical east coast."
+    },
+    {
+      "id": "ne:1159150411",
+      "countryId": "AUS",
+      "name": "Cairns",
+      "aliases": [
+        "Cairns"
+      ],
+      "point": [
+        145.763331,
+        -16.88784
+      ],
+      "populationEstimate": 154225,
+      "adminRegion": "Queensland",
+      "isoCountryId": "AUS",
+      "reason": "Tropical northeastern Australia and access to the Great Barrier Reef."
+    },
+    {
+      "id": "ne:1159151155",
+      "countryId": "AUS",
+      "name": "Darwin",
+      "aliases": [
+        "Darwin"
+      ],
+      "point": [
+        130.850039,
+        -12.425354
+      ],
+      "populationEstimate": 93080,
+      "adminRegion": "Northern Territory",
+      "isoCountryId": "AUS",
+      "reason": "Northern Australia and connections to Southeast Asia."
+    },
+    {
+      "id": "ne:1159151565",
+      "countryId": "AUS",
+      "name": "Melbourne",
+      "aliases": [
+        "Melbourne"
+      ],
+      "point": [
+        144.97307,
+        -37.818086
+      ],
+      "populationEstimate": 4170000,
+      "adminRegion": "Victoria",
+      "isoCountryId": "AUS",
+      "reason": "Cultural and economic centre in southeastern Australia."
+    },
+    {
+      "id": "ne:1159151475",
+      "countryId": "AUS",
+      "name": "Perth",
+      "aliases": [
+        "Perth"
+      ],
+      "point": [
+        115.838053,
+        -31.953069
+      ],
+      "populationEstimate": 1532000,
+      "adminRegion": "Western Australia",
+      "isoCountryId": "AUS",
+      "reason": "Western Australia and Indian Ocean orientation."
+    },
+    {
+      "id": "ne:1159151623",
+      "countryId": "AUS",
+      "name": "Sydney",
+      "aliases": [
+        "Sydney"
+      ],
+      "point": [
+        151.212548,
+        -33.871373
+      ],
+      "populationEstimate": 4630000,
+      "adminRegion": "New South Wales",
+      "isoCountryId": "AUS",
+      "reason": "International recognition and Australia's east coast."
+    },
+    {
+      "id": "ne:1159145105",
+      "countryId": "AUT",
+      "name": "Innsbruck",
+      "aliases": [
+        "Innsbruck"
+      ],
+      "point": [
+        11.409991,
+        47.280407
+      ],
+      "populationEstimate": 155214,
+      "adminRegion": "Tirol",
+      "isoCountryId": "AUT",
+      "reason": "The Tyrol and routes through the Alps."
+    },
+    {
+      "id": "ne:1159145101",
+      "countryId": "AUT",
+      "name": "Salzburg",
+      "aliases": [
+        "Salzburg"
+      ],
+      "point": [
+        13.04002,
+        47.810478
+      ],
+      "populationEstimate": 206279,
+      "adminRegion": "Salzburg",
+      "isoCountryId": "AUT",
+      "reason": "International cultural recognition and Alpine geography."
+    },
+    {
+      "id": "ne:1159147705",
+      "countryId": "BEL",
+      "name": "Antwerp",
+      "aliases": [
+        "Antwerpen",
+        "Antwerp"
+      ],
+      "point": [
+        4.413071,
+        51.222319
+      ],
+      "populationEstimate": 920000,
+      "adminRegion": "Antwerp",
+      "isoCountryId": "BEL",
+      "reason": "A major European port and Flanders."
+    },
+    {
+      "id": "ne:1159144553",
+      "countryId": "BEL",
+      "name": "Bruges",
+      "aliases": [
+        "Brugge",
+        "Bruges"
+      ],
+      "point": [
+        3.230025,
+        51.220374
+      ],
+      "populationEstimate": 146469,
+      "adminRegion": "Brugge",
+      "isoCountryId": "BEL",
+      "reason": "Historic trading city and international cultural recognition."
+    },
+    {
+      "id": "ne:1159151473",
+      "countryId": "BGD",
+      "name": "Chattogram",
+      "aliases": [
+        "Chattogram",
+        "Chittagong"
+      ],
+      "point": [
+        91.798022,
+        22.331938
+      ],
+      "populationEstimate": 4529000,
+      "adminRegion": "Chittagong",
+      "isoCountryId": "BGD",
+      "reason": "Bangladesh's principal seaport and Bay of Bengal geography."
+    },
+    {
+      "id": "ne:1159145043",
+      "countryId": "BIH",
+      "name": "Mostar",
+      "aliases": [
+        "Mostar"
+      ],
+      "point": [
+        17.820039,
+        43.350492
+      ],
+      "populationEstimate": 163067,
+      "adminRegion": "Herzegovina-Neretva",
+      "isoCountryId": "BIH",
+      "reason": "Herzegovina and the city's recognisable bridge and modern history."
+    },
+    {
+      "id": "ne:1159151135",
+      "countryId": "BOL",
+      "name": "Santa Cruz de la Sierra",
+      "aliases": [
+        "Santa Cruz",
+        "Santa Cruz de La Sierra"
+      ],
+      "point": [
+        -63.227942,
+        -17.751972
+      ],
+      "populationEstimate": 2102998,
+      "adminRegion": "Santa Cruz",
+      "isoCountryId": "BOL",
+      "reason": "Eastern lowlands and Bolivia's commercial geography."
+    },
+    {
+      "id": "ne:1159151441",
+      "countryId": "BRA",
+      "name": "Belém",
+      "aliases": [
+        "Belém",
+        "Belem"
+      ],
+      "point": [
+        -48.481969,
+        -1.448057
+      ],
+      "populationEstimate": 2167000,
+      "adminRegion": "Pará",
+      "isoCountryId": "BRA",
+      "reason": "The Amazon estuary and Atlantic connections."
+    },
+    {
+      "id": "ne:1159151451",
+      "countryId": "BRA",
+      "name": "Fortaleza",
+      "aliases": [
+        "Fortaleza"
+      ],
+      "point": [
+        -38.581927,
+        -3.748072
+      ],
+      "populationEstimate": 3602319,
+      "adminRegion": "Ceará",
+      "isoCountryId": "BRA",
+      "reason": "Northern part of Brazil's northeastern coast."
+    },
+    {
+      "id": "ne:1159151005",
+      "countryId": "BRA",
+      "name": "Manaus",
+      "aliases": [
+        "Manaus"
+      ],
+      "point": [
+        -60.001963,
+        -3.098086
+      ],
+      "populationEstimate": 1753000,
+      "adminRegion": "Amazonas",
+      "isoCountryId": "BRA",
+      "reason": "An urban anchor in the central Amazon basin."
+    },
+    {
+      "id": "ne:1159151447",
+      "countryId": "BRA",
+      "name": "Porto Alegre",
+      "aliases": [
+        "Porto Alegre"
+      ],
+      "point": [
+        -51.201958,
+        -30.048069
+      ],
+      "populationEstimate": 3917000,
+      "adminRegion": "Rio Grande do Sul",
+      "isoCountryId": "BRA",
+      "reason": "Southern Brazil and the Rio Grande do Sul region."
+    },
+    {
+      "id": "ne:1159151461",
+      "countryId": "BRA",
+      "name": "Recife",
+      "aliases": [
+        "Recife"
+      ],
+      "point": [
+        -34.908766,
+        -8.060532
+      ],
+      "populationEstimate": 3651000,
+      "adminRegion": "Pernambuco",
+      "isoCountryId": "BRA",
+      "reason": "Northeastern coastal geography and historic Atlantic trade."
+    },
+    {
+      "id": "ne:1159151619",
+      "countryId": "BRA",
+      "name": "Rio de Janeiro",
+      "aliases": [
+        "Rio de Janeiro"
+      ],
+      "point": [
+        -43.212117,
+        -22.907308
+      ],
+      "populationEstimate": 11748000,
+      "adminRegion": "Rio de Janeiro",
+      "isoCountryId": "BRA",
+      "reason": "International recognition and former national capital."
+    },
+    {
+      "id": "ne:1159151453",
+      "countryId": "BRA",
+      "name": "Salvador",
+      "aliases": [
+        "Salvador"
+      ],
+      "point": [
+        -38.481933,
+        -12.968026
+      ],
+      "populationEstimate": 3484000,
+      "adminRegion": "Bahia",
+      "isoCountryId": "BRA",
+      "reason": "Afro-Brazilian history and the northeastern coast."
+    },
+    {
+      "id": "ne:1159151621",
+      "countryId": "BRA",
+      "name": "São Paulo",
+      "aliases": [
+        "São Paulo",
+        "Sao Paulo",
+        "Sao Paulo|Sio Paulo"
+      ],
+      "point": [
+        -46.626966,
+        -23.556734
+      ],
+      "populationEstimate": 18845000,
+      "adminRegion": "São Paulo",
+      "isoCountryId": "BRA",
+      "reason": "International business and southeastern Brazil."
+    },
+    {
+      "id": "ne:1159151035",
+      "countryId": "CAN",
+      "name": "Calgary",
+      "aliases": [
+        "Calgary"
+      ],
+      "point": [
+        -114.081944,
+        51.084938
+      ],
+      "populationEstimate": 1110000,
+      "adminRegion": "Alberta",
+      "isoCountryId": "CAN",
+      "reason": "The Canadian Prairies, energy and the Rocky Mountain foothills."
+    },
+    {
+      "id": "ne:1159151455",
+      "countryId": "CAN",
+      "name": "Edmonton",
+      "aliases": [
+        "Edmonton"
+      ],
+      "point": [
+        -113.501928,
+        53.551971
+      ],
+      "populationEstimate": 1058000,
+      "adminRegion": "Alberta",
+      "isoCountryId": "CAN",
+      "reason": "Northern Alberta and the Canadian interior."
+    },
+    {
+      "id": "ne:1159151069",
+      "countryId": "CAN",
+      "name": "Halifax",
+      "aliases": [
+        "Halifax"
+      ],
+      "point": [
+        -63.600004,
+        44.650025
+      ],
+      "populationEstimate": 359111,
+      "adminRegion": "Nova Scotia",
+      "isoCountryId": "CAN",
+      "reason": "Atlantic Canada and North Atlantic maritime geography."
+    },
+    {
+      "id": "ne:1159151457",
+      "countryId": "CAN",
+      "name": "Montreal",
+      "aliases": [
+        "Montréal",
+        "Montreal"
+      ],
+      "point": [
+        -73.585243,
+        45.501945
+      ],
+      "populationEstimate": 3678000,
+      "adminRegion": "Québec",
+      "isoCountryId": "CAN",
+      "reason": "Quebec's principal metropolis and French-speaking North America."
+    },
+    {
+      "id": "ne:1159151065",
+      "countryId": "CAN",
+      "name": "Quebec City",
+      "aliases": [
+        "Québec",
+        "Quebec",
+        "Québec City"
+      ],
+      "point": [
+        -71.24561,
+        46.839969
+      ],
+      "populationEstimate": 624177,
+      "adminRegion": "Québec",
+      "isoCountryId": "CAN",
+      "reason": "Quebec's provincial capital and French colonial history."
+    },
+    {
+      "id": "ne:1159151557",
+      "countryId": "CAN",
+      "name": "Toronto",
+      "aliases": [
+        "Toronto"
+      ],
+      "point": [
+        -79.389459,
+        43.664645
+      ],
+      "populationEstimate": 5213000,
+      "adminRegion": "Ontario",
+      "isoCountryId": "CAN",
+      "reason": "International recognition and the Great Lakes urban corridor."
+    },
+    {
+      "id": "ne:1159151555",
+      "countryId": "CAN",
+      "name": "Vancouver",
+      "aliases": [
+        "Vancouver"
+      ],
+      "point": [
+        -123.12359,
+        49.275362
+      ],
+      "populationEstimate": 2313328,
+      "adminRegion": "British Columbia",
+      "isoCountryId": "CAN",
+      "reason": "Pacific Canada and trans-Pacific connections."
+    },
+    {
+      "id": "ne:1159151025",
+      "countryId": "CAN",
+      "name": "Winnipeg",
+      "aliases": [
+        "Winnipeg"
+      ],
+      "point": [
+        -97.165992,
+        49.882987
+      ],
+      "populationEstimate": 632063,
+      "adminRegion": "Manitoba",
+      "isoCountryId": "CAN",
+      "reason": "Manitoba and the central Canadian Prairies."
+    },
+    {
+      "id": "ne:1159135709",
+      "countryId": "CHE",
+      "name": "Basel",
+      "aliases": [
+        "Basel"
+      ],
+      "point": [
+        7.590017,
+        47.580389
+      ],
+      "populationEstimate": 830000,
+      "adminRegion": "Basel-Stadt",
+      "isoCountryId": "CHE",
+      "reason": "The Rhine and the Swiss-French-German border region."
+    },
+    {
+      "id": "ne:1159151505",
+      "countryId": "CHE",
+      "name": "Geneva",
+      "aliases": [
+        "Geneva"
+      ],
+      "point": [
+        6.140028,
+        46.210008
+      ],
+      "populationEstimate": 1240000,
+      "adminRegion": "Genève",
+      "isoCountryId": "CHE",
+      "reason": "International diplomacy and the Lake Geneva region."
+    },
+    {
+      "id": "ne:1159151271",
+      "countryId": "CHE",
+      "name": "Zürich",
+      "aliases": [
+        "Zürich",
+        "Zurich"
+      ],
+      "point": [
+        8.548064,
+        47.381934
+      ],
+      "populationEstimate": 1108000,
+      "adminRegion": "Zürich",
+      "isoCountryId": "CHE",
+      "reason": "International finance and German-speaking Switzerland."
+    },
+    {
+      "id": "ne:1159150925",
+      "countryId": "CHL",
+      "name": "Punta Arenas",
+      "aliases": [
+        "Punta Arenas"
+      ],
+      "point": [
+        -70.939996,
+        -53.164986
+      ],
+      "populationEstimate": 117430,
+      "adminRegion": "Magallanes y Antártica Chilena",
+      "isoCountryId": "CHL",
+      "reason": "The Strait of Magellan and southern Patagonia."
+    },
+    {
+      "id": "ne:1159150931",
+      "countryId": "CHL",
+      "name": "Valparaíso",
+      "aliases": [
+        "Valparaíso",
+        "Valparaiso"
+      ],
+      "point": [
+        -71.617026,
+        -33.047739
+      ],
+      "populationEstimate": 854000,
+      "adminRegion": "Valparaíso",
+      "isoCountryId": "CHL",
+      "reason": "Pacific port geography and Chile's legislative seat."
+    },
+    {
+      "id": "ne:1159151533",
+      "countryId": "CHN",
+      "name": "Chengdu",
+      "aliases": [
+        "Chengdu"
+      ],
+      "point": [
+        104.068074,
+        30.671946
+      ],
+      "populationEstimate": 4123000,
+      "adminRegion": "Sichuan",
+      "isoCountryId": "CHN",
+      "reason": "The Sichuan basin and western China's economic geography."
+    },
+    {
+      "id": "ne:1159151327",
+      "countryId": "CHN",
+      "name": "Chongqing",
+      "aliases": [
+        "Chongqing"
+      ],
+      "point": [
+        106.593036,
+        29.566923
+      ],
+      "populationEstimate": 6461000,
+      "adminRegion": "Chongqing",
+      "isoCountryId": "CHN",
+      "reason": "The upper Yangtze and China's inland urban geography."
+    },
+    {
+      "id": "ne:1159151331",
+      "countryId": "CHN",
+      "name": "Guangzhou",
+      "aliases": [
+        "Guangzhou",
+        "Dongguan, Guangdong"
+      ],
+      "point": [
+        113.261785,
+        23.124723
+      ],
+      "populationEstimate": 8829000,
+      "adminRegion": "Guangdong",
+      "isoCountryId": "CHN",
+      "reason": "The Pearl River Delta and long-established international trade."
+    },
+    {
+      "id": "ne:1159151629",
+      "countryId": "CHN",
+      "name": "Hong Kong",
+      "aliases": [
+        "Hong Kong"
+      ],
+      "point": [
+        114.183064,
+        22.306927
+      ],
+      "populationEstimate": 7206000,
+      "adminRegion": "Hong Kong",
+      "isoCountryId": "HKG",
+      "reason": "International finance, maritime trade and a distinct administrative system."
+    },
+    {
+      "id": "ne:1159150879",
+      "countryId": "CHN",
+      "name": "Lhasa",
+      "aliases": [
+        "Lhasa"
+      ],
+      "point": [
+        91.10001,
+        29.645024
+      ],
+      "populationEstimate": 219599,
+      "adminRegion": "Xizang",
+      "isoCountryId": "CHN",
+      "reason": "Tibetan cultural recognition and the Tibetan Plateau."
+    },
+    {
+      "id": "ne:1159151385",
+      "countryId": "CHN",
+      "name": "Nanjing",
+      "aliases": [
+        "Nanjing",
+        "Nanjing, Jiangsu"
+      ],
+      "point": [
+        118.778029,
+        32.051965
+      ],
+      "populationEstimate": 3679000,
+      "adminRegion": "Jiangsu",
+      "isoCountryId": "CHN",
+      "reason": "Former national capital and the lower Yangtze."
+    },
+    {
+      "id": "ne:1159151605",
+      "countryId": "CHN",
+      "name": "Shanghai",
+      "aliases": [
+        "Shanghai"
+      ],
+      "point": [
+        121.434559,
+        31.218398
+      ],
+      "populationEstimate": 14987000,
+      "adminRegion": "Shanghai",
+      "isoCountryId": "CHN",
+      "reason": "Global commerce and the Yangtze estuary."
+    },
+    {
+      "id": "ne:1159151215",
+      "countryId": "CHN",
+      "name": "Shenzhen",
+      "aliases": [
+        "Shenzhen"
+      ],
+      "point": [
+        114.061154,
+        22.548097
+      ],
+      "populationEstimate": 7581000,
+      "adminRegion": "Guangdong",
+      "isoCountryId": "CHN",
+      "reason": "Technology, manufacturing and the Hong Kong border region."
+    },
+    {
+      "id": "ne:1159151367",
+      "countryId": "CHN",
+      "name": "Wuhan",
+      "aliases": [
+        "Wuhan"
+      ],
+      "point": [
+        114.268071,
+        30.581977
+      ],
+      "populationEstimate": 7243000,
+      "adminRegion": "Hubei",
+      "isoCountryId": "CHN",
+      "reason": "A central Yangtze crossroads and international name recognition."
+    },
+    {
+      "id": "ne:1159151363",
+      "countryId": "CHN",
+      "name": "Xi’an",
+      "aliases": [
+        "Xian",
+        "Xi'an, Shaanxi",
+        "Xi'an"
+      ],
+      "point": [
+        108.89305,
+        34.276971
+      ],
+      "populationEstimate": 4009000,
+      "adminRegion": "Shaanxi",
+      "isoCountryId": "CHN",
+      "reason": "Ancient imperial history and Silk Road recognition."
+    },
+    {
+      "id": "ne:1159151531",
+      "countryId": "CHN",
+      "name": "Ürümqi",
+      "aliases": [
+        "Ürümqi",
+        "Urumqi",
+        "rumqi|Wulumqi"
+      ],
+      "point": [
+        87.57306,
+        43.806958
+      ],
+      "populationEstimate": 3575000,
+      "adminRegion": "Xinjiang Uygur",
+      "isoCountryId": "CHN",
+      "reason": "Xinjiang and China's Central Asian geographic connections."
+    },
+    {
+      "id": "ne:1159151439",
+      "countryId": "CIV",
+      "name": "Abidjan",
+      "aliases": [
+        "Abidjan"
+      ],
+      "point": [
+        -4.020207,
+        5.323126
+      ],
+      "populationEstimate": 3802000,
+      "adminRegion": "Lagunes",
+      "isoCountryId": "CIV",
+      "reason": "International commerce and Côte d'Ivoire's coastal metropolis."
+    },
+    {
+      "id": "ne:1159149365",
+      "countryId": "CMR",
+      "name": "Douala",
+      "aliases": [
+        "Douala"
+      ],
+      "point": [
+        9.708045,
+        4.062356
+      ],
+      "populationEstimate": 1906000,
+      "adminRegion": "Littoral",
+      "isoCountryId": "CMR",
+      "reason": "Cameroon's principal port and Gulf of Guinea trade."
+    },
+    {
+      "id": "ne:1159149989",
+      "countryId": "COD",
+      "name": "Goma",
+      "aliases": [
+        "Goma",
+        "Gisenyi"
+      ],
+      "point": [
+        29.221787,
+        -1.678799
+      ],
+      "populationEstimate": 144124,
+      "adminRegion": "Nord-Kivu",
+      "isoCountryId": "COD",
+      "reason": "The Great Lakes region and eastern Congo's geopolitical geography."
+    },
+    {
+      "id": "ne:1159150903",
+      "countryId": "COD",
+      "name": "Lubumbashi",
+      "aliases": [
+        "Lubumbashi",
+        "Lumumbashi"
+      ],
+      "point": [
+        27.478072,
+        -11.678079
+      ],
+      "populationEstimate": 1352000,
+      "adminRegion": "Katanga",
+      "isoCountryId": "COD",
+      "reason": "The southern mineral belt and links with Zambia."
+    },
+    {
+      "id": "ne:1159151345",
+      "countryId": "COL",
+      "name": "Cali",
+      "aliases": [
+        "Cali"
+      ],
+      "point": [
+        -76.501912,
+        3.401905
+      ],
+      "populationEstimate": 2254000,
+      "adminRegion": "Valle del Cauca",
+      "isoCountryId": "COL",
+      "reason": "Southwestern Colombia and a major cultural centre."
+    },
+    {
+      "id": "ne:1159150857",
+      "countryId": "COL",
+      "name": "Cartagena",
+      "aliases": [
+        "Cartagena"
+      ],
+      "point": [
+        -75.516339,
+        10.401684
+      ],
+      "populationEstimate": 887000,
+      "adminRegion": "Bolívar",
+      "isoCountryId": "COL",
+      "reason": "Caribbean port geography and colonial history."
+    },
+    {
+      "id": "ne:1159151343",
+      "countryId": "COL",
+      "name": "Medellín",
+      "aliases": [
+        "Medellín",
+        "Medellin"
+      ],
+      "point": [
+        -75.576956,
+        6.276949
+      ],
+      "populationEstimate": 3297000,
+      "adminRegion": "Antioquia",
+      "isoCountryId": "COL",
+      "reason": "International recognition and Colombia's Andean urban geography."
+    },
+    {
+      "id": "ne:1159149835",
+      "countryId": "CUB",
+      "name": "Santiago de Cuba",
+      "aliases": [
+        "Santiago de Cuba",
+        "Santiago De Cuba"
+      ],
+      "point": [
+        -75.821326,
+        20.025017
+      ],
+      "populationEstimate": 555865,
+      "adminRegion": "Santiago de Cuba",
+      "isoCountryId": "CUB",
+      "reason": "Eastern Cuba and the island's political and cultural history."
+    },
+    {
+      "id": "ne:1159140661",
+      "countryId": "CZE",
+      "name": "Brno",
+      "aliases": [
+        "Brno"
+      ],
+      "point": [
+        16.609983,
+        49.200393
+      ],
+      "populationEstimate": 388277,
+      "adminRegion": "Kraj Vysocina",
+      "isoCountryId": "CZE",
+      "reason": "Moravia and the eastern part of Czechia."
+    },
+    {
+      "id": "ne:1159140541",
+      "countryId": "DEU",
+      "name": "Bonn",
+      "aliases": [
+        "Bonn"
+      ],
+      "point": [
+        7.080022,
+        50.720456
+      ],
+      "populationEstimate": 680543,
+      "adminRegion": "Nordrhein-Westfalen",
+      "isoCountryId": "DEU",
+      "reason": "The former West German capital and German reunification history."
+    },
+    {
+      "id": "ne:1159148451",
+      "countryId": "DEU",
+      "name": "Cologne",
+      "aliases": [
+        "Cologne",
+        "Koln"
+      ],
+      "point": [
+        6.948059,
+        50.93195
+      ],
+      "populationEstimate": 1004000,
+      "adminRegion": "Nordrhein-Westfalen",
+      "isoCountryId": "DEU",
+      "reason": "The Rhine and western Germany."
+    },
+    {
+      "id": "ne:1159149871",
+      "countryId": "DEU",
+      "name": "Dresden",
+      "aliases": [
+        "Dresden"
+      ],
+      "point": [
+        13.750003,
+        51.049971
+      ],
+      "populationEstimate": 617515,
+      "adminRegion": "Sachsen",
+      "isoCountryId": "DEU",
+      "reason": "Saxony, the Elbe and European cultural history."
+    },
+    {
+      "id": "ne:1159151351",
+      "countryId": "DEU",
+      "name": "Frankfurt",
+      "aliases": [
+        "Frankfurt",
+        "Frankfurt am Main"
+      ],
+      "point": [
+        8.675015,
+        50.099977
+      ],
+      "populationEstimate": 2895000,
+      "adminRegion": "Hessen",
+      "isoCountryId": "DEU",
+      "reason": "International finance and aviation in central-western Germany."
+    },
+    {
+      "id": "ne:1159151353",
+      "countryId": "DEU",
+      "name": "Hamburg",
+      "aliases": [
+        "Hamburg"
+      ],
+      "point": [
+        9.998053,
+        53.551971
+      ],
+      "populationEstimate": 1757000,
+      "adminRegion": "Hamburg",
+      "isoCountryId": "DEU",
+      "reason": "International port recognition and northern Germany."
+    },
+    {
+      "id": "ne:1159140685",
+      "countryId": "DEU",
+      "name": "Leipzig",
+      "aliases": [
+        "Leipzig"
+      ],
+      "point": [
+        12.409981,
+        51.335405
+      ],
+      "populationEstimate": 542529,
+      "adminRegion": "Sachsen",
+      "isoCountryId": "DEU",
+      "reason": "Eastern Germany, commerce and modern political history."
+    },
+    {
+      "id": "ne:1159151357",
+      "countryId": "DEU",
+      "name": "Munich",
+      "aliases": [
+        "Munich"
+      ],
+      "point": [
+        11.573048,
+        48.131888
+      ],
+      "populationEstimate": 1275000,
+      "adminRegion": "Bayern",
+      "isoCountryId": "DEU",
+      "reason": "Bavaria and southern Germany's cultural and economic geography."
+    },
+    {
+      "id": "ne:1159146953",
+      "countryId": "DEU",
+      "name": "Nuremberg",
+      "aliases": [
+        "Nürnberg",
+        "Nurnberg",
+        "Nuremberg"
+      ],
+      "point": [
+        11.079985,
+        49.449991
+      ],
+      "populationEstimate": 737304,
+      "adminRegion": "Bayern",
+      "isoCountryId": "DEU",
+      "reason": "Imperial history and international recognition through the Nuremberg trials."
+    },
+    {
+      "id": "ne:1159151341",
+      "countryId": "ECU",
+      "name": "Guayaquil",
+      "aliases": [
+        "Guayaquil"
+      ],
+      "point": [
+        -79.921988,
+        -2.218088
+      ],
+      "populationEstimate": 2514000,
+      "adminRegion": "Guayas",
+      "isoCountryId": "ECU",
+      "reason": "Ecuador's Pacific commercial and port geography."
+    },
+    {
+      "id": "ne:1159151349",
+      "countryId": "EGY",
+      "name": "Alexandria",
+      "aliases": [
+        "Alexandria",
+        "Al-Iskandariyah"
+      ],
+      "point": [
+        29.94805,
+        31.201965
+      ],
+      "populationEstimate": 4165000,
+      "adminRegion": "Al Iskandariyah",
+      "isoCountryId": "EGY",
+      "reason": "Mediterranean port geography and ancient history."
+    },
+    {
+      "id": "ne:1159149859",
+      "countryId": "EGY",
+      "name": "Aswan",
+      "aliases": [
+        "Aswan"
+      ],
+      "point": [
+        32.898911,
+        24.087508
+      ],
+      "populationEstimate": 313442,
+      "adminRegion": "Aswan",
+      "isoCountryId": "EGY",
+      "reason": "The upper Egyptian Nile and the Aswan dams."
+    },
+    {
+      "id": "ne:1159150871",
+      "countryId": "EGY",
+      "name": "Luxor",
+      "aliases": [
+        "Luxor"
+      ],
+      "point": [
+        32.650038,
+        25.700019
+      ],
+      "populationEstimate": 609248,
+      "adminRegion": "Qina",
+      "isoCountryId": "EGY",
+      "reason": "Ancient Egyptian history and the Nile valley."
+    },
+    {
+      "id": "ne:1159151261",
+      "countryId": "ESP",
+      "name": "Barcelona",
+      "aliases": [
+        "Barcelona"
+      ],
+      "point": [
+        2.181424,
+        41.385245
+      ],
+      "populationEstimate": 4920000,
+      "adminRegion": "Cataluña",
+      "isoCountryId": "ESP",
+      "reason": "International recognition and Catalonia."
+    },
+    {
+      "id": "ne:1159149435",
+      "countryId": "ESP",
+      "name": "Bilbao",
+      "aliases": [
+        "Bilbao"
+      ],
+      "point": [
+        -2.929987,
+        43.249981
+      ],
+      "populationEstimate": 875552,
+      "adminRegion": "País Vasco",
+      "isoCountryId": "ESP",
+      "reason": "The Basque Country and northern Spain."
+    },
+    {
+      "id": "ne:1159146299",
+      "countryId": "ESP",
+      "name": "Granada",
+      "aliases": [
+        "Granada‎",
+        "Granada"
+      ],
+      "point": [
+        -3.585011,
+        37.164978
+      ],
+      "populationEstimate": 388290,
+      "adminRegion": "Andalucía",
+      "isoCountryId": "ESP",
+      "reason": "The Alhambra and the history of Muslim Spain."
+    },
+    {
+      "id": "ne:1159133777",
+      "countryId": "ESP",
+      "name": "Málaga",
+      "aliases": [
+        "Málaga",
+        "Malaga"
+      ],
+      "point": [
+        -4.419999,
+        36.720406
+      ],
+      "populationEstimate": 550058,
+      "adminRegion": "Andalucía",
+      "isoCountryId": "ESP",
+      "reason": "The southern Mediterranean coast and international travel recognition."
+    },
+    {
+      "id": "ne:1159150601",
+      "countryId": "ESP",
+      "name": "Seville",
+      "aliases": [
+        "Seville"
+      ],
+      "point": [
+        -5.980007,
+        37.405015
+      ],
+      "populationEstimate": 1212045,
+      "adminRegion": "Andalucía",
+      "isoCountryId": "ESP",
+      "reason": "Andalusia and Spain's Atlantic imperial history."
+    },
+    {
+      "id": "ne:1159150791",
+      "countryId": "ESP",
+      "name": "Valencia",
+      "aliases": [
+        "Valencia"
+      ],
+      "point": [
+        -0.401958,
+        39.486963
+      ],
+      "populationEstimate": 808000,
+      "adminRegion": "Comunidad Valenciana",
+      "isoCountryId": "ESP",
+      "reason": "Spain's eastern Mediterranean coast."
+    },
+    {
+      "id": "ne:1159150035",
+      "countryId": "FRA",
+      "name": "Bordeaux",
+      "aliases": [
+        "Bordeaux"
+      ],
+      "point": [
+        -0.596959,
+        44.851959
+      ],
+      "populationEstimate": 803000,
+      "adminRegion": "Aquitaine",
+      "isoCountryId": "FRA",
+      "reason": "Atlantic southwestern France and international wine recognition."
+    },
+    {
+      "id": "ne:1159147227",
+      "countryId": "FRA",
+      "name": "Lille",
+      "aliases": [
+        "Lille"
+      ],
+      "point": [
+        3.078062,
+        50.651915
+      ],
+      "populationEstimate": 1044000,
+      "adminRegion": "Nord-Pas-de-Calais",
+      "isoCountryId": "FRA",
+      "reason": "Northern France and connections with Belgium."
+    },
+    {
+      "id": "ne:1159150845",
+      "countryId": "FRA",
+      "name": "Lyon",
+      "aliases": [
+        "Lyon"
+      ],
+      "point": [
+        4.828085,
+        45.771954
+      ],
+      "populationEstimate": 1423000,
+      "adminRegion": "Rhône-Alpes",
+      "isoCountryId": "FRA",
+      "reason": "The Rhône-Saône crossroads and southeastern France."
+    },
+    {
+      "id": "ne:1159150037",
+      "countryId": "FRA",
+      "name": "Marseille",
+      "aliases": [
+        "Marseille",
+        "Marseille-Aix-en-Provence"
+      ],
+      "point": [
+        5.373064,
+        43.291925
+      ],
+      "populationEstimate": 1400000,
+      "adminRegion": "Provence-Alpes-Côte-d'Azur",
+      "isoCountryId": "FRA",
+      "reason": "Mediterranean port recognition and southern France."
+    },
+    {
+      "id": "ne:1159141951",
+      "countryId": "FRA",
+      "name": "Nantes",
+      "aliases": [
+        "Nantes"
+      ],
+      "point": [
+        -1.590017,
+        47.210386
+      ],
+      "populationEstimate": 438537,
+      "adminRegion": "Pays de la Loire",
+      "isoCountryId": "FRA",
+      "reason": "The lower Loire and western France."
+    },
+    {
+      "id": "ne:1159147221",
+      "countryId": "FRA",
+      "name": "Nice",
+      "aliases": [
+        "Nice",
+        "Nice-Cannes"
+      ],
+      "point": [
+        7.263078,
+        43.716964
+      ],
+      "populationEstimate": 927000,
+      "adminRegion": "Provence-Alpes-Côte-d'Azur",
+      "isoCountryId": "FRA",
+      "reason": "The French Riviera and the Italian border region."
+    },
+    {
+      "id": "ne:1159147229",
+      "countryId": "FRA",
+      "name": "Strasbourg",
+      "aliases": [
+        "Strasbourg"
+      ],
+      "point": [
+        7.750007,
+        48.579966
+      ],
+      "populationEstimate": 439972,
+      "adminRegion": "Alsace",
+      "isoCountryId": "FRA",
+      "reason": "European institutions and the Franco-German border region."
+    },
+    {
+      "id": "ne:1159147223",
+      "countryId": "FRA",
+      "name": "Toulouse",
+      "aliases": [
+        "Toulouse"
+      ],
+      "point": [
+        1.447981,
+        43.621905
+      ],
+      "populationEstimate": 847000,
+      "adminRegion": "Midi-Pyrénées",
+      "isoCountryId": "FRA",
+      "reason": "Southwestern France and the aerospace industry."
+    },
+    {
+      "id": "ne:1159149369",
+      "countryId": "GBR",
+      "name": "Belfast",
+      "aliases": [
+        "Belfast"
+      ],
+      "point": [
+        -5.928178,
+        54.594245
+      ],
+      "populationEstimate": 450406,
+      "adminRegion": "Belfast",
+      "isoCountryId": "GBR",
+      "reason": "Northern Ireland and its political history."
+    },
+    {
+      "id": "ne:1159149367",
+      "countryId": "GBR",
+      "name": "Birmingham",
+      "aliases": [
+        "Birmingham"
+      ],
+      "point": [
+        -1.921943,
+        52.47692
+      ],
+      "populationEstimate": 2285000,
+      "adminRegion": "West Midlands",
+      "isoCountryId": "GBR",
+      "reason": "The English Midlands and industrial geography."
+    },
+    {
+      "id": "ne:1159146373",
+      "countryId": "GBR",
+      "name": "Cardiff",
+      "aliases": [
+        "Cardiff"
+      ],
+      "point": [
+        -3.167598,
+        51.482619
+      ],
+      "populationEstimate": 861400,
+      "adminRegion": "Cardiff",
+      "isoCountryId": "GBR",
+      "reason": "Wales's capital and geographic orientation within the UK."
+    },
+    {
+      "id": "ne:1159146365",
+      "countryId": "GBR",
+      "name": "Edinburgh",
+      "aliases": [
+        "Edinburgh"
+      ],
+      "point": [
+        -3.219091,
+        55.948328
+      ],
+      "populationEstimate": 504966,
+      "adminRegion": "Edinburgh",
+      "isoCountryId": "GBR",
+      "reason": "Scotland's capital and international cultural recognition."
+    },
+    {
+      "id": "ne:1159150591",
+      "countryId": "GBR",
+      "name": "Glasgow",
+      "aliases": [
+        "Glasgow"
+      ],
+      "point": [
+        -4.239101,
+        55.86227
+      ],
+      "populationEstimate": 1160000,
+      "adminRegion": "Glasgow",
+      "isoCountryId": "GBR",
+      "reason": "Western Scotland and industrial history."
+    },
+    {
+      "id": "ne:1159146371",
+      "countryId": "GBR",
+      "name": "Liverpool",
+      "aliases": [
+        "Liverpool"
+      ],
+      "point": [
+        -2.961934,
+        53.405068
+      ],
+      "populationEstimate": 811000,
+      "adminRegion": "Merseyside",
+      "isoCountryId": "GBR",
+      "reason": "Atlantic port history and international cultural recognition."
+    },
+    {
+      "id": "ne:1159149119",
+      "countryId": "GBR",
+      "name": "Manchester",
+      "aliases": [
+        "Manchester"
+      ],
+      "point": [
+        -2.248685,
+        53.47532
+      ],
+      "populationEstimate": 2230000,
+      "adminRegion": "Manchester",
+      "isoCountryId": "GBR",
+      "reason": "Northern England and international cultural and sporting recognition."
+    },
+    {
+      "id": "ne:1159148507",
+      "countryId": "GHA",
+      "name": "Kumasi",
+      "aliases": [
+        "Kumasi"
+      ],
+      "point": [
+        -1.63196,
+        6.691937
+      ],
+      "populationEstimate": 1646000,
+      "adminRegion": "Ashanti",
+      "isoCountryId": "GHA",
+      "reason": "The Ashanti region and Ghana's inland cultural geography."
+    },
+    {
+      "id": "ne:1159150955",
+      "countryId": "GRC",
+      "name": "Thessaloniki",
+      "aliases": [
+        "Thessaloniki"
+      ],
+      "point": [
+        22.883055,
+        40.698052
+      ],
+      "populationEstimate": 828000,
+      "adminRegion": "Kentriki Makedonia",
+      "isoCountryId": "GRC",
+      "reason": "Northern Greece, the Aegean and Balkan connections."
+    },
+    {
+      "id": "ne:1159140359",
+      "countryId": "HRV",
+      "name": "Dubrovnik",
+      "aliases": [
+        "Dubrovnik"
+      ],
+      "point": [
+        18.091392,
+        42.660948
+      ],
+      "populationEstimate": 36994,
+      "adminRegion": "Dubrovacko-Neretvanska",
+      "isoCountryId": "HRV",
+      "reason": "Adriatic history and international cultural recognition."
+    },
+    {
+      "id": "ne:1159140363",
+      "countryId": "HRV",
+      "name": "Split",
+      "aliases": [
+        "Split"
+      ],
+      "point": [
+        16.469992,
+        43.520404
+      ],
+      "populationEstimate": 214741,
+      "adminRegion": "Splitsko-Dalmatinska",
+      "isoCountryId": "HRV",
+      "reason": "Dalmatian coastal geography and Roman heritage."
+    },
+    {
+      "id": "ne:1159146905",
+      "countryId": "IDN",
+      "name": "Denpasar",
+      "aliases": [
+        "Denpasar"
+      ],
+      "point": [
+        115.219985,
+        -8.650029
+      ],
+      "populationEstimate": 732344,
+      "adminRegion": "Bali",
+      "isoCountryId": "IDN",
+      "reason": "Bali and international travel recognition."
+    },
+    {
+      "id": "ne:1159150843",
+      "countryId": "IDN",
+      "name": "Makassar",
+      "aliases": [
+        "Makassar",
+        "Kota Makassar|Ujung Pandang"
+      ],
+      "point": [
+        119.430082,
+        -5.138013
+      ],
+      "populationEstimate": 1262000,
+      "adminRegion": "Sulawesi Selatan",
+      "isoCountryId": "IDN",
+      "reason": "Sulawesi and the maritime geography of eastern Indonesia."
+    },
+    {
+      "id": "ne:1159151307",
+      "countryId": "IDN",
+      "name": "Medan",
+      "aliases": [
+        "Medan"
+      ],
+      "point": [
+        98.648094,
+        3.58192
+      ],
+      "populationEstimate": 2115000,
+      "adminRegion": "Sumatera Utara",
+      "isoCountryId": "IDN",
+      "reason": "Northern Sumatra and the Strait of Malacca region."
+    },
+    {
+      "id": "ne:1159151339",
+      "countryId": "IDN",
+      "name": "Surabaya",
+      "aliases": [
+        "Surabaya",
+        "Surabaja"
+      ],
+      "point": [
+        112.748887,
+        -7.24729
+      ],
+      "populationEstimate": 2845000,
+      "adminRegion": "Jawa Timur",
+      "isoCountryId": "IDN",
+      "reason": "Eastern Java and Indonesia's commercial geography."
+    },
+    {
+      "id": "ne:1159148273",
+      "countryId": "IDN",
+      "name": "Yogyakarta City",
+      "aliases": [
+        "Yogyakarta"
+      ],
+      "point": [
+        110.375009,
+        -7.779953
+      ],
+      "populationEstimate": 636660,
+      "adminRegion": "Yogyakarta",
+      "isoCountryId": "IDN",
+      "reason": "Javanese cultural recognition and central Java."
+    },
+    {
+      "id": "ne:1159149175",
+      "countryId": "IND",
+      "name": "Agra",
+      "aliases": [
+        "Agra"
+      ],
+      "point": [
+        78.013075,
+        27.172366
+      ],
+      "populationEstimate": 1592000,
+      "adminRegion": "Uttar Pradesh",
+      "isoCountryId": "IND",
+      "reason": "The Taj Mahal and Mughal imperial history."
+    },
+    {
+      "id": "ne:1159150975",
+      "countryId": "IND",
+      "name": "Amritsar",
+      "aliases": [
+        "Amritsar"
+      ],
+      "point": [
+        74.868047,
+        31.641938
+      ],
+      "populationEstimate": 1212000,
+      "adminRegion": "Punjab",
+      "isoCountryId": "IND",
+      "reason": "The Golden Temple, Sikh cultural geography and the Pakistan border region."
+    },
+    {
+      "id": "ne:1159151543",
+      "countryId": "IND",
+      "name": "Bengaluru",
+      "aliases": [
+        "Bengaluru",
+        "Bangalore"
+      ],
+      "point": [
+        77.558064,
+        12.971941
+      ],
+      "populationEstimate": 6787000,
+      "adminRegion": "Karnataka",
+      "isoCountryId": "IND",
+      "reason": "International technology recognition and the southern interior."
+    },
+    {
+      "id": "ne:1159151431",
+      "countryId": "IND",
+      "name": "Chennai",
+      "aliases": [
+        "Chennai",
+        "Madras"
+      ],
+      "point": [
+        80.278053,
+        13.091934
+      ],
+      "populationEstimate": 7163000,
+      "adminRegion": "Tamil Nadu",
+      "isoCountryId": "IND",
+      "reason": "Southeastern India and the Tamil cultural region."
+    },
+    {
+      "id": "ne:1159151407",
+      "countryId": "IND",
+      "name": "Hyderabad",
+      "aliases": [
+        "Hyderabad"
+      ],
+      "point": [
+        78.478008,
+        17.401929
+      ],
+      "populationEstimate": 6376000,
+      "adminRegion": "Telangana",
+      "isoCountryId": "IND",
+      "reason": "The Deccan and India's technology and historical geography."
+    },
+    {
+      "id": "ne:1159151423",
+      "countryId": "IND",
+      "name": "Jaipur",
+      "aliases": [
+        "Jaipur"
+      ],
+      "point": [
+        75.808042,
+        26.923079
+      ],
+      "populationEstimate": 2917000,
+      "adminRegion": "Rajasthan",
+      "isoCountryId": "IND",
+      "reason": "Rajasthan and international heritage recognition."
+    },
+    {
+      "id": "ne:1159151617",
+      "countryId": "IND",
+      "name": "Kolkata",
+      "aliases": [
+        "Kolkata",
+        "Calcutta"
+      ],
+      "point": [
+        88.369126,
+        22.569579
+      ],
+      "populationEstimate": 14787000,
+      "adminRegion": "West Bengal",
+      "isoCountryId": "IND",
+      "reason": "Eastern India, the Ganges delta and colonial history."
+    },
+    {
+      "id": "ne:1159151611",
+      "countryId": "IND",
+      "name": "Mumbai",
+      "aliases": [
+        "Mumbai",
+        "Bombay"
+      ],
+      "point": [
+        72.875839,
+        19.068408
+      ],
+      "populationEstimate": 18978000,
+      "adminRegion": "Maharashtra",
+      "isoCountryId": "IND",
+      "reason": "International business, cinema and India's western coast."
+    },
+    {
+      "id": "ne:1159150001",
+      "countryId": "IND",
+      "name": "Srinagar",
+      "aliases": [
+        "Srinagar"
+      ],
+      "point": [
+        74.828309,
+        34.069474
+      ],
+      "populationEstimate": 1140000,
+      "adminRegion": "Jammu and Kashmir",
+      "isoCountryId": "IND",
+      "reason": "The Kashmir Valley and its geopolitical importance."
+    },
+    {
+      "id": "ne:1159150979",
+      "countryId": "IND",
+      "name": "Varanasi",
+      "aliases": [
+        "Varanasi",
+        "Benares"
+      ],
+      "point": [
+        82.998094,
+        25.331936
+      ],
+      "populationEstimate": 1352000,
+      "adminRegion": "Uttar Pradesh",
+      "isoCountryId": "IND",
+      "reason": "The Ganges and major religious and cultural recognition."
+    },
+    {
+      "id": "ne:1159150971",
+      "countryId": "IRN",
+      "name": "Isfahan",
+      "aliases": [
+        "Isfahan",
+        "Esfahan"
+      ],
+      "point": [
+        51.698092,
+        32.701951
+      ],
+      "populationEstimate": 1628000,
+      "adminRegion": "Esfahan",
+      "isoCountryId": "IRN",
+      "reason": "Persian cultural history and the central Iranian plateau."
+    },
+    {
+      "id": "ne:1159151421",
+      "countryId": "IRN",
+      "name": "Mashhad",
+      "aliases": [
+        "Mashhad"
+      ],
+      "point": [
+        59.568051,
+        36.271966
+      ],
+      "populationEstimate": 2469000,
+      "adminRegion": "Razavi Khorasan",
+      "isoCountryId": "IRN",
+      "reason": "Religious recognition and northeastern Iran."
+    },
+    {
+      "id": "ne:1159150973",
+      "countryId": "IRN",
+      "name": "Shiraz",
+      "aliases": [
+        "Shiraz"
+      ],
+      "point": [
+        52.568065,
+        29.631906
+      ],
+      "populationEstimate": 1240000,
+      "adminRegion": "Fars",
+      "isoCountryId": "IRN",
+      "reason": "Persian cultural recognition and southern Iran."
+    },
+    {
+      "id": "ne:1159150135",
+      "countryId": "IRN",
+      "name": "Tabriz",
+      "aliases": [
+        "Tabriz"
+      ],
+      "point": [
+        46.2993,
+        38.088237
+      ],
+      "populationEstimate": 1413000,
+      "adminRegion": "East Azarbaijan",
+      "isoCountryId": "IRN",
+      "reason": "Northwestern Iran and connections with the Caucasus and Turkey."
+    },
+    {
+      "id": "ne:1159150127",
+      "countryId": "IRQ",
+      "name": "Basra",
+      "aliases": [
+        "Basra",
+        "Al-Basrah"
+      ],
+      "point": [
+        47.811611,
+        30.51547
+      ],
+      "populationEstimate": 870000,
+      "adminRegion": "Al-Basrah",
+      "isoCountryId": "IRQ",
+      "reason": "Southern Iraq, Gulf access and energy trade."
+    },
+    {
+      "id": "ne:1159147267",
+      "countryId": "IRQ",
+      "name": "Erbil",
+      "aliases": [
+        "Irbil",
+        "Arbil|Erbil",
+        "Arbil",
+        "Hewler",
+        "Hawler"
+      ],
+      "point": [
+        44.006675,
+        36.18099
+      ],
+      "populationEstimate": 926000,
+      "adminRegion": "Arbil",
+      "isoCountryId": "IRQ",
+      "reason": "The Kurdistan Region and northern Iraq's geopolitical geography."
+    },
+    {
+      "id": "ne:1159150087",
+      "countryId": "IRQ",
+      "name": "Mosul",
+      "aliases": [
+        "Mosul",
+        "Al-Mawsil"
+      ],
+      "point": [
+        43.143059,
+        36.346948
+      ],
+      "populationEstimate": 1316000,
+      "adminRegion": "Ninawa",
+      "isoCountryId": "IRQ",
+      "reason": "Northern Iraq, the Tigris and major international historical recognition."
+    },
+    {
+      "id": "ne:1159142281",
+      "countryId": "ISR",
+      "name": "Haifa",
+      "aliases": [
+        "Haifa",
+        "Hefa"
+      ],
+      "point": [
+        34.978079,
+        32.822357
+      ],
+      "populationEstimate": 1011000,
+      "adminRegion": "Haifa",
+      "isoCountryId": "ISR",
+      "reason": "Northern Mediterranean port geography."
+    },
+    {
+      "id": "ne:1159151417",
+      "countryId": "ISR",
+      "name": "Tel Aviv",
+      "aliases": [
+        "Tel Aviv",
+        "Tel Aviv-Yafo",
+        "Tel Aviv-Jaffa"
+      ],
+      "point": [
+        34.768066,
+        32.081937
+      ],
+      "populationEstimate": 3112000,
+      "adminRegion": "Tel Aviv",
+      "isoCountryId": "ISR",
+      "reason": "International recognition and Israel's Mediterranean urban geography."
+    },
+    {
+      "id": "ne:1159149751",
+      "countryId": "ITA",
+      "name": "Florence",
+      "aliases": [
+        "Florence"
+      ],
+      "point": [
+        11.25,
+        43.780001
+      ],
+      "populationEstimate": 1500000,
+      "adminRegion": "Toscana",
+      "isoCountryId": "ITA",
+      "reason": "Renaissance history and Tuscany."
+    },
+    {
+      "id": "ne:1159148297",
+      "countryId": "ITA",
+      "name": "Genoa",
+      "aliases": [
+        "Genoa"
+      ],
+      "point": [
+        8.930039,
+        44.409988
+      ],
+      "populationEstimate": 647497,
+      "adminRegion": "Liguria",
+      "isoCountryId": "ITA",
+      "reason": "Maritime history and the Ligurian coast."
+    },
+    {
+      "id": "ne:1159151315",
+      "countryId": "ITA",
+      "name": "Milan",
+      "aliases": [
+        "Milan"
+      ],
+      "point": [
+        9.203063,
+        45.471921
+      ],
+      "populationEstimate": 2945000,
+      "adminRegion": "Lombardia",
+      "isoCountryId": "ITA",
+      "reason": "International business, fashion and northern Italy."
+    },
+    {
+      "id": "ne:1159151313",
+      "countryId": "ITA",
+      "name": "Naples",
+      "aliases": [
+        "Naples"
+      ],
+      "point": [
+        14.243066,
+        40.841971
+      ],
+      "populationEstimate": 2250000,
+      "adminRegion": "Campania",
+      "isoCountryId": "ITA",
+      "reason": "Southern mainland Italy and international historical recognition."
+    },
+    {
+      "id": "ne:1159150805",
+      "countryId": "ITA",
+      "name": "Palermo",
+      "aliases": [
+        "Palermo"
+      ],
+      "point": [
+        13.348081,
+        38.126969
+      ],
+      "populationEstimate": 863000,
+      "adminRegion": "Sicily",
+      "isoCountryId": "ITA",
+      "reason": "Sicily and central Mediterranean geography."
+    },
+    {
+      "id": "ne:1159139473",
+      "countryId": "ITA",
+      "name": "Pisa",
+      "aliases": [
+        "Pisa"
+      ],
+      "point": [
+        10.400026,
+        43.72047
+      ],
+      "populationEstimate": 203336,
+      "adminRegion": "Toscana",
+      "isoCountryId": "ITA",
+      "reason": "International monument recognition and Tuscany."
+    },
+    {
+      "id": "ne:1159146875",
+      "countryId": "ITA",
+      "name": "Turin",
+      "aliases": [
+        "Turin",
+        "Torino"
+      ],
+      "point": [
+        7.668015,
+        45.072333
+      ],
+      "populationEstimate": 1652000,
+      "adminRegion": "Piemonte",
+      "isoCountryId": "ITA",
+      "reason": "Northwestern Italy and industrial history."
+    },
+    {
+      "id": "ne:1159150277",
+      "countryId": "ITA",
+      "name": "Venice",
+      "aliases": [
+        "Venice"
+      ],
+      "point": [
+        12.334999,
+        45.438659
+      ],
+      "populationEstimate": 270816,
+      "adminRegion": "Veneto",
+      "isoCountryId": "ITA",
+      "reason": "International cultural recognition and Adriatic history."
+    },
+    {
+      "id": "ne:1159139563",
+      "countryId": "JOR",
+      "name": "Aqaba",
+      "aliases": [
+        "Al Aqabah"
+      ],
+      "point": [
+        35.077693,
+        29.526995
+      ],
+      "populationEstimate": 95048,
+      "adminRegion": "Aqaba",
+      "isoCountryId": "JOR",
+      "reason": "Jordan's Red Sea outlet and regional border geography."
+    },
+    {
+      "id": "ne:1159151389",
+      "countryId": "JPN",
+      "name": "Hiroshima",
+      "aliases": [
+        "Hiroshima"
+      ],
+      "point": [
+        132.440967,
+        34.389781
+      ],
+      "populationEstimate": 2045000,
+      "adminRegion": "Hiroshima",
+      "isoCountryId": "JPN",
+      "reason": "International historical recognition and western Honshu."
+    },
+    {
+      "id": "ne:1159149967",
+      "countryId": "JPN",
+      "name": "Kyoto",
+      "aliases": [
+        "Kyoto"
+      ],
+      "point": [
+        135.748052,
+        35.031938
+      ],
+      "populationEstimate": 1805000,
+      "adminRegion": "Kyoto",
+      "isoCountryId": "JPN",
+      "reason": "Former imperial capital and international cultural recognition."
+    },
+    {
+      "id": "ne:1159150893",
+      "countryId": "JPN",
+      "name": "Nagasaki",
+      "aliases": [
+        "Nagasaki"
+      ],
+      "point": [
+        129.885033,
+        32.764988
+      ],
+      "populationEstimate": 435455,
+      "adminRegion": "Nagasaki",
+      "isoCountryId": "JPN",
+      "reason": "International historical recognition and Kyushu."
+    },
+    {
+      "id": "ne:1159151537",
+      "countryId": "JPN",
+      "name": "Osaka",
+      "aliases": [
+        "Ōsaka",
+        "Osaka",
+        "Osaka-Kobe"
+      ],
+      "point": [
+        135.503754,
+        34.691095
+      ],
+      "populationEstimate": 11294000,
+      "adminRegion": "Osaka",
+      "isoCountryId": "JPN",
+      "reason": "The Kansai region and Japan's commercial geography."
+    },
+    {
+      "id": "ne:1159151399",
+      "countryId": "JPN",
+      "name": "Sapporo",
+      "aliases": [
+        "Sapporo"
+      ],
+      "point": [
+        141.338099,
+        43.076925
+      ],
+      "populationEstimate": 2544000,
+      "adminRegion": "Hokkaido",
+      "isoCountryId": "JPN",
+      "reason": "Hokkaido and northern Japanese geography."
+    },
+    {
+      "id": "ne:1159147167",
+      "countryId": "JPN",
+      "name": "Yokohama",
+      "aliases": [
+        "Yokohama"
+      ],
+      "point": [
+        139.602021,
+        35.430656
+      ],
+      "populationEstimate": 3697894,
+      "adminRegion": "Kanagawa",
+      "isoCountryId": "JPN",
+      "reason": "International port recognition and the Tokyo Bay region."
+    },
+    {
+      "id": "ne:1159150969",
+      "countryId": "KAZ",
+      "name": "Almaty",
+      "aliases": [
+        "Almaty"
+      ],
+      "point": [
+        76.91309,
+        43.326936
+      ],
+      "populationEstimate": 1209000,
+      "adminRegion": "Almaty",
+      "isoCountryId": "KAZ",
+      "reason": "Former national capital and southeastern Kazakhstan."
+    },
+    {
+      "id": "ne:1159150829",
+      "countryId": "KEN",
+      "name": "Mombasa",
+      "aliases": [
+        "Mombasa"
+      ],
+      "point": [
+        39.687972,
+        -4.03808
+      ],
+      "populationEstimate": 882000,
+      "adminRegion": "Coast",
+      "isoCountryId": "KEN",
+      "reason": "Kenya's Indian Ocean port and Swahili coastal geography."
+    },
+    {
+      "id": "ne:1159150325",
+      "countryId": "KHM",
+      "name": "Siem Reap",
+      "aliases": [
+        "Siem Reap",
+        "Siemreab"
+      ],
+      "point": [
+        103.850033,
+        13.366638
+      ],
+      "populationEstimate": 109398,
+      "adminRegion": "Siemréab",
+      "isoCountryId": "KHM",
+      "reason": "Angkor and internationally recognised Khmer heritage."
+    },
+    {
+      "id": "ne:1159149599",
+      "countryId": "KOR",
+      "name": "Busan",
+      "aliases": [
+        "Busan",
+        "Pusan"
+      ],
+      "point": [
+        129.008102,
+        35.096999
+      ],
+      "populationEstimate": 3480000,
+      "adminRegion": "Busan",
+      "isoCountryId": "KOR",
+      "reason": "Southern Korea and international port geography."
+    },
+    {
+      "id": "ne:1159149125",
+      "countryId": "KOR",
+      "name": "Incheon",
+      "aliases": [
+        "Incheon",
+        "Inch`on"
+      ],
+      "point": [
+        126.640288,
+        37.478094
+      ],
+      "populationEstimate": 2550000,
+      "adminRegion": "Inch'on-gwangyoksi",
+      "isoCountryId": "KOR",
+      "reason": "Yellow Sea port geography and Korean War recognition."
+    },
+    {
+      "id": "ne:1159139147",
+      "countryId": "LAO",
+      "name": "Luang Prabang",
+      "aliases": [
+        "Louangphrabang"
+      ],
+      "point": [
+        102.14161,
+        19.884534
+      ],
+      "populationEstimate": 107142,
+      "adminRegion": "Louangphrabang",
+      "isoCountryId": "LAO",
+      "reason": "Former royal capital and Mekong cultural geography."
+    },
+    {
+      "id": "ne:1159150953",
+      "countryId": "LBY",
+      "name": "Benghazi",
+      "aliases": [
+        "Banghazi",
+        "Benghazi"
+      ],
+      "point": [
+        20.064777,
+        32.118679
+      ],
+      "populationEstimate": 1180000,
+      "adminRegion": "Benghazi",
+      "isoCountryId": "LBY",
+      "reason": "Eastern Libya and its geopolitical history."
+    },
+    {
+      "id": "ne:1159149589",
+      "countryId": "LKA",
+      "name": "Kandy",
+      "aliases": [
+        "Kandy"
+      ],
+      "point": [
+        80.670001,
+        7.279981
+      ],
+      "populationEstimate": 111701,
+      "adminRegion": "Kandy",
+      "isoCountryId": "LKA",
+      "reason": "Sri Lankan cultural and religious heritage in the central highlands."
+    },
+    {
+      "id": "ne:1159151521",
+      "countryId": "MAR",
+      "name": "Casablanca",
+      "aliases": [
+        "Casablanca",
+        "Dar-el-Beida"
+      ],
+      "point": [
+        -7.618313,
+        33.601922
+      ],
+      "populationEstimate": 3181000,
+      "adminRegion": "Grand Casablanca",
+      "isoCountryId": "MAR",
+      "reason": "International recognition and Morocco's Atlantic commercial geography."
+    },
+    {
+      "id": "ne:1159150669",
+      "countryId": "MAR",
+      "name": "Fes",
+      "aliases": [
+        "Fez",
+        "Fes|F-s",
+        "Fès"
+      ],
+      "point": [
+        -5.002323,
+        34.056545
+      ],
+      "populationEstimate": 1002000,
+      "adminRegion": "Fès - Boulemane",
+      "isoCountryId": "MAR",
+      "reason": "Morocco's imperial and scholarly history."
+    },
+    {
+      "id": "ne:1159150675",
+      "countryId": "MAR",
+      "name": "Marrakesh",
+      "aliases": [
+        "Marrakesh",
+        "Marrakech"
+      ],
+      "point": [
+        -8.001933,
+        31.631939
+      ],
+      "populationEstimate": 872000,
+      "adminRegion": "Marrakech - Tensift - Al Haouz",
+      "isoCountryId": "MAR",
+      "reason": "International cultural and travel recognition."
+    },
+    {
+      "id": "ne:1159150767",
+      "countryId": "MEX",
+      "name": "Cancun",
+      "aliases": [
+        "Cancún",
+        "Cancun"
+      ],
+      "point": [
+        -86.830008,
+        21.16996
+      ],
+      "populationEstimate": 542043,
+      "adminRegion": "Quintana Roo",
+      "isoCountryId": "MEX",
+      "reason": "International recognition and the Yucatán-Caribbean region."
+    },
+    {
+      "id": "ne:1159151293",
+      "countryId": "MEX",
+      "name": "Guadalajara",
+      "aliases": [
+        "Guadalajara"
+      ],
+      "point": [
+        -103.33198,
+        20.671962
+      ],
+      "populationEstimate": 4198000,
+      "adminRegion": "Jalisco",
+      "isoCountryId": "MEX",
+      "reason": "Western Mexico and major cultural recognition."
+    },
+    {
+      "id": "ne:1159151527",
+      "countryId": "MEX",
+      "name": "Monterrey",
+      "aliases": [
+        "Monterrey"
+      ],
+      "point": [
+        -100.331931,
+        25.671941
+      ],
+      "populationEstimate": 3712000,
+      "adminRegion": "Nuevo León",
+      "isoCountryId": "MEX",
+      "reason": "Northern Mexico's industrial geography and US economic connections."
+    },
+    {
+      "id": "ne:1159151295",
+      "countryId": "MEX",
+      "name": "Puebla City",
+      "aliases": [
+        "Puebla"
+      ],
+      "point": [
+        -98.203737,
+        19.032594
+      ],
+      "populationEstimate": 2195000,
+      "adminRegion": "Puebla",
+      "isoCountryId": "MEX",
+      "reason": "Central Mexican history and the highland urban corridor."
+    },
+    {
+      "id": "ne:1159150751",
+      "countryId": "MEX",
+      "name": "Tijuana",
+      "aliases": [
+        "Tijuana"
+      ],
+      "point": [
+        -117.081942,
+        32.501963
+      ],
+      "populationEstimate": 1553000,
+      "adminRegion": "Baja California",
+      "isoCountryId": "MEX",
+      "reason": "The US-Mexico border and Pacific coastal geography."
+    },
+    {
+      "id": "ne:1159150921",
+      "countryId": "MLI",
+      "name": "Timbuktu",
+      "aliases": [
+        "Timbuktu"
+      ],
+      "point": [
+        -3.016596,
+        16.766585
+      ],
+      "populationEstimate": 68872,
+      "adminRegion": "Timbuktu",
+      "isoCountryId": "MLI",
+      "reason": "Saharan trade and internationally recognised scholarly heritage."
+    },
+    {
+      "id": "ne:1159150423",
+      "countryId": "MMR",
+      "name": "Mandalay",
+      "aliases": [
+        "Mandalay"
+      ],
+      "point": [
+        96.083083,
+        21.971934
+      ],
+      "populationEstimate": 1300000,
+      "adminRegion": "Mandalay",
+      "isoCountryId": "MMR",
+      "reason": "Upper Myanmar and former royal-capital history."
+    },
+    {
+      "id": "ne:1159151477",
+      "countryId": "MMR",
+      "name": "Yangon",
+      "aliases": [
+        "Yangon",
+        "Rangoon"
+      ],
+      "point": [
+        96.164732,
+        16.7853
+      ],
+      "populationEstimate": 4088000,
+      "adminRegion": "Yangon",
+      "isoCountryId": "MMR",
+      "reason": "Former national capital and international recognition."
+    },
+    {
+      "id": "ne:1159149765",
+      "countryId": "MYS",
+      "name": "George Town",
+      "aliases": [
+        "George Town",
+        "Pinang|Penang"
+      ],
+      "point": [
+        100.329368,
+        5.413613
+      ],
+      "populationEstimate": 2500000,
+      "adminRegion": "Pulau Pinang",
+      "isoCountryId": "MYS",
+      "reason": "Penang, historic maritime trade and the Strait of Malacca."
+    },
+    {
+      "id": "ne:1159146479",
+      "countryId": "MYS",
+      "name": "Johor Bahru",
+      "aliases": [
+        "Johor Bahru",
+        "Johor Baharu|Johore Bharu"
+      ],
+      "point": [
+        103.728094,
+        1.481971
+      ],
+      "populationEstimate": 875000,
+      "adminRegion": "Johor",
+      "isoCountryId": "MYS",
+      "reason": "Southern Malaysia and the Singapore border region."
+    },
+    {
+      "id": "ne:1159151297",
+      "countryId": "NGA",
+      "name": "Kano",
+      "aliases": [
+        "Kano"
+      ],
+      "point": [
+        8.518092,
+        12.001923
+      ],
+      "populationEstimate": 3140000,
+      "adminRegion": "Kano",
+      "isoCountryId": "NGA",
+      "reason": "Northern Nigeria and historical trans-Saharan trade."
+    },
+    {
+      "id": "ne:1159151591",
+      "countryId": "NGA",
+      "name": "Lagos",
+      "aliases": [
+        "Lagos"
+      ],
+      "point": [
+        3.389585,
+        6.445208
+      ],
+      "populationEstimate": 9466000,
+      "adminRegion": "Lagos",
+      "isoCountryId": "NGA",
+      "reason": "International recognition and Nigeria's coastal commercial geography."
+    },
+    {
+      "id": "ne:1159146435",
+      "countryId": "NLD",
+      "name": "Rotterdam",
+      "aliases": [
+        "Rotterdam"
+      ],
+      "point": [
+        4.478028,
+        51.921915
+      ],
+      "populationEstimate": 1005000,
+      "adminRegion": "Zuid-Holland",
+      "isoCountryId": "NLD",
+      "reason": "International port recognition and the Rhine-Meuse delta."
+    },
+    {
+      "id": "ne:1159149457",
+      "countryId": "NLD",
+      "name": "The Hague",
+      "aliases": [
+        "The Hague"
+      ],
+      "point": [
+        4.269961,
+        52.080037
+      ],
+      "populationEstimate": 1406000,
+      "adminRegion": "Zuid-Holland",
+      "isoCountryId": "NLD",
+      "reason": "The Dutch seat of government and international courts."
+    },
+    {
+      "id": "ne:1159146011",
+      "countryId": "NPL",
+      "name": "Pokhara",
+      "aliases": [
+        "Pokhara"
+      ],
+      "point": [
+        84.00558,
+        28.204201
+      ],
+      "populationEstimate": 200000,
+      "adminRegion": "Gorkha",
+      "isoCountryId": "NPL",
+      "reason": "Nepal's Himalayan geography and international travel recognition."
+    },
+    {
+      "id": "ne:1159151703",
+      "countryId": "NZL",
+      "name": "Auckland",
+      "aliases": [
+        "Auckland"
+      ],
+      "point": [
+        174.763027,
+        -36.848055
+      ],
+      "populationEstimate": 1377200,
+      "adminRegion": "Auckland",
+      "isoCountryId": "NZL",
+      "reason": "New Zealand's principal metropolis and northern geography."
+    },
+    {
+      "id": "ne:1159151701",
+      "countryId": "NZL",
+      "name": "Christchurch",
+      "aliases": [
+        "Christchurch"
+      ],
+      "point": [
+        172.630023,
+        -43.535022
+      ],
+      "populationEstimate": 363200,
+      "adminRegion": "Canterbury",
+      "isoCountryId": "NZL",
+      "reason": "The South Island and Canterbury."
+    },
+    {
+      "id": "ne:1159151683",
+      "countryId": "NZL",
+      "name": "Queenstown",
+      "aliases": [
+        "Queenstown"
+      ],
+      "point": [
+        168.725081,
+        -45.022672
+      ],
+      "populationEstimate": 16600,
+      "adminRegion": "Otago",
+      "isoCountryId": "NZL",
+      "reason": "Southern Alpine geography and international travel recognition."
+    },
+    {
+      "id": "ne:1159151287",
+      "countryId": "PAK",
+      "name": "Karachi",
+      "aliases": [
+        "Karachi"
+      ],
+      "point": [
+        66.988063,
+        24.871938
+      ],
+      "populationEstimate": 12130000,
+      "adminRegion": "Sind",
+      "isoCountryId": "PAK",
+      "reason": "International recognition and Pakistan's Arabian Sea port geography."
+    },
+    {
+      "id": "ne:1159151285",
+      "countryId": "PAK",
+      "name": "Lahore",
+      "aliases": [
+        "Lahore"
+      ],
+      "point": [
+        74.348079,
+        31.561917
+      ],
+      "populationEstimate": 6577000,
+      "adminRegion": "Punjab",
+      "isoCountryId": "PAK",
+      "reason": "Punjabi cultural history and the Indian border region."
+    },
+    {
+      "id": "ne:1159150651",
+      "countryId": "PAK",
+      "name": "Peshawar",
+      "aliases": [
+        "Peshawar"
+      ],
+      "point": [
+        71.533057,
+        34.006962
+      ],
+      "populationEstimate": 1303000,
+      "adminRegion": "N.W.F.P.",
+      "isoCountryId": "PAK",
+      "reason": "The Khyber region and connections with Afghanistan."
+    },
+    {
+      "id": "ne:1159149417",
+      "countryId": "PER",
+      "name": "Arequipa",
+      "aliases": [
+        "Arequipa"
+      ],
+      "point": [
+        -71.531957,
+        -16.418048
+      ],
+      "populationEstimate": 815000,
+      "adminRegion": "Arequipa",
+      "isoCountryId": "PER",
+      "reason": "Southern Peru and Andean cultural geography."
+    },
+    {
+      "id": "ne:1159150611",
+      "countryId": "PER",
+      "name": "Cusco",
+      "aliases": [
+        "Cusco",
+        "Cuzco"
+      ],
+      "point": [
+        -71.972155,
+        -13.525028
+      ],
+      "populationEstimate": 361182,
+      "adminRegion": "Cusco",
+      "isoCountryId": "PER",
+      "reason": "Inca history and the Peruvian Andes."
+    },
+    {
+      "id": "ne:1159150721",
+      "countryId": "PHL",
+      "name": "Cebu City",
+      "aliases": [
+        "Cebu"
+      ],
+      "point": [
+        123.898129,
+        10.321922
+      ],
+      "populationEstimate": 815000,
+      "adminRegion": "Cebu",
+      "isoCountryId": "PHL",
+      "reason": "The central Philippines and Visayan maritime geography."
+    },
+    {
+      "id": "ne:1159150727",
+      "countryId": "PHL",
+      "name": "Davao City",
+      "aliases": [
+        "Davao"
+      ],
+      "point": [
+        125.62805,
+        7.111963
+      ],
+      "populationEstimate": 1402000,
+      "adminRegion": "Davao Del Sur",
+      "isoCountryId": "PHL",
+      "reason": "Mindanao and the southern Philippines."
+    },
+    {
+      "id": "ne:1159149707",
+      "countryId": "POL",
+      "name": "Gdańsk",
+      "aliases": [
+        "Gdańsk",
+        "Gdansk",
+        "Danzig"
+      ],
+      "point": [
+        18.64004,
+        54.359975
+      ],
+      "populationEstimate": 740000,
+      "adminRegion": "Pomeranian",
+      "isoCountryId": "POL",
+      "reason": "Baltic port geography and modern European political history."
+    },
+    {
+      "id": "ne:1159149709",
+      "countryId": "POL",
+      "name": "Kraków",
+      "aliases": [
+        "Kraków",
+        "Krakow",
+        "Cracow"
+      ],
+      "point": [
+        19.958066,
+        50.061925
+      ],
+      "populationEstimate": 756000,
+      "adminRegion": "Lesser Poland",
+      "isoCountryId": "POL",
+      "reason": "Former royal capital and internationally recognised cultural heritage."
+    },
+    {
+      "id": "ne:1159147945",
+      "countryId": "PRT",
+      "name": "Funchal",
+      "aliases": [
+        "Funchal"
+      ],
+      "point": [
+        -16.88004,
+        32.649983
+      ],
+      "populationEstimate": 204767,
+      "adminRegion": "Madeira",
+      "isoCountryId": "PRT",
+      "reason": "Madeira and Atlantic island geography."
+    },
+    {
+      "id": "ne:1159146429",
+      "countryId": "PRT",
+      "name": "Porto",
+      "aliases": [
+        "Porto"
+      ],
+      "point": [
+        -8.621947,
+        41.151952
+      ],
+      "populationEstimate": 1337000,
+      "adminRegion": "Porto",
+      "isoCountryId": "PRT",
+      "reason": "Northern Portugal and international wine and maritime recognition."
+    },
+    {
+      "id": "ne:1159150445",
+      "countryId": "PSE",
+      "name": "Gaza City",
+      "aliases": [
+        "Gaza City",
+        "Gaza"
+      ],
+      "point": [
+        34.445019,
+        31.529999
+      ],
+      "populationEstimate": 505700,
+      "adminRegion": "",
+      "isoCountryId": "PSE",
+      "reason": "The Gaza Strip and its international geopolitical importance."
+    },
+    {
+      "id": "ne:1159149527",
+      "countryId": "RUS",
+      "name": "Kaliningrad",
+      "aliases": [
+        "Kaliningrad"
+      ],
+      "point": [
+        20.497343,
+        54.700006
+      ],
+      "populationEstimate": 434954,
+      "adminRegion": "Kaliningrad",
+      "isoCountryId": "RUS",
+      "reason": "Russia's Baltic exclave and European geopolitical geography."
+    },
+    {
+      "id": "ne:1159150705",
+      "countryId": "RUS",
+      "name": "Kazan",
+      "aliases": [
+        "Kazan",
+        "Kazan'"
+      ],
+      "point": [
+        49.124399,
+        55.751888
+      ],
+      "populationEstimate": 1115000,
+      "adminRegion": "Tatarstan",
+      "isoCountryId": "RUS",
+      "reason": "The middle Volga and Tatar cultural geography."
+    },
+    {
+      "id": "ne:1159150713",
+      "countryId": "RUS",
+      "name": "Novosibirsk",
+      "aliases": [
+        "Novosibirsk"
+      ],
+      "point": [
+        82.958096,
+        55.031906
+      ],
+      "populationEstimate": 1389000,
+      "adminRegion": "Novosibirsk",
+      "isoCountryId": "RUS",
+      "reason": "A geographic anchor in Siberia."
+    },
+    {
+      "id": "ne:1159151291",
+      "countryId": "RUS",
+      "name": "Saint Petersburg",
+      "aliases": [
+        "St.  Petersburg",
+        "St. Petersburg",
+        "Sankt Peterburg|Saint Petersburg"
+      ],
+      "point": [
+        30.314074,
+        59.94096
+      ],
+      "populationEstimate": 4553000,
+      "adminRegion": "City of St. Petersburg",
+      "isoCountryId": "RUS",
+      "reason": "Former imperial capital and Baltic cultural recognition."
+    },
+    {
+      "id": "ne:1159150739",
+      "countryId": "RUS",
+      "name": "Vladivostok",
+      "aliases": [
+        "Vladivostok"
+      ],
+      "point": [
+        131.910026,
+        43.130015
+      ],
+      "populationEstimate": 587022,
+      "adminRegion": "Primor'ye",
+      "isoCountryId": "RUS",
+      "reason": "The Pacific coast and Russia's East Asian connections."
+    },
+    {
+      "id": "ne:1159150697",
+      "countryId": "RUS",
+      "name": "Volgograd",
+      "aliases": [
+        "Volgograd"
+      ],
+      "point": [
+        44.498015,
+        48.711956
+      ],
+      "populationEstimate": 984000,
+      "adminRegion": "Volgograd",
+      "isoCountryId": "RUS",
+      "reason": "Stalingrad's historical recognition and the lower Volga."
+    },
+    {
+      "id": "ne:1159150701",
+      "countryId": "RUS",
+      "name": "Yekaterinburg",
+      "aliases": [
+        "Yekaterinburg",
+        "Sverdlovsk"
+      ],
+      "point": [
+        60.598014,
+        56.851976
+      ],
+      "populationEstimate": 1313000,
+      "adminRegion": "Sverdlovsk",
+      "isoCountryId": "RUS",
+      "reason": "The Urals and orientation between European and Asian Russia."
+    },
+    {
+      "id": "ne:1159151277",
+      "countryId": "SAU",
+      "name": "Jeddah",
+      "aliases": [
+        "Jeddah",
+        "Jiddah"
+      ],
+      "point": [
+        39.217252,
+        21.518835
+      ],
+      "populationEstimate": 3012000,
+      "adminRegion": "Makkah",
+      "isoCountryId": "SAU",
+      "reason": "Red Sea port geography and international recognition."
+    },
+    {
+      "id": "ne:1159151279",
+      "countryId": "SAU",
+      "name": "Mecca",
+      "aliases": [
+        "Makkah"
+      ],
+      "point": [
+        39.818094,
+        21.431967
+      ],
+      "populationEstimate": 1385000,
+      "adminRegion": "Makkah",
+      "isoCountryId": "SAU",
+      "reason": "Global religious recognition and pilgrimage geography."
+    },
+    {
+      "id": "ne:1159149443",
+      "countryId": "SAU",
+      "name": "Medina",
+      "aliases": [
+        "Medina",
+        "Al-Madinah",
+        "Madinah"
+      ],
+      "point": [
+        39.578057,
+        24.501935
+      ],
+      "populationEstimate": 1010000,
+      "adminRegion": "Al Madinah",
+      "isoCountryId": "SAU",
+      "reason": "Global religious recognition and western Arabian geography."
+    },
+    {
+      "id": "ne:1159151267",
+      "countryId": "SYR",
+      "name": "Aleppo",
+      "aliases": [
+        "Aleppo",
+        "Halab"
+      ],
+      "point": [
+        37.168074,
+        36.231917
+      ],
+      "populationEstimate": 2738000,
+      "adminRegion": "Aleppo (Halab)",
+      "isoCountryId": "SYR",
+      "reason": "International historical recognition and northern Syrian geography."
+    },
+    {
+      "id": "ne:1159147871",
+      "countryId": "SYR",
+      "name": "Homs",
+      "aliases": [
+        "Homs",
+        "Hims"
+      ],
+      "point": [
+        36.718076,
+        34.731905
+      ],
+      "populationEstimate": 1005000,
+      "adminRegion": "Homs (Hims)",
+      "isoCountryId": "SYR",
+      "reason": "Central Syria and its geopolitical geography."
+    },
+    {
+      "id": "ne:1159149407",
+      "countryId": "THA",
+      "name": "Chiang Mai",
+      "aliases": [
+        "Chiang Mai"
+      ],
+      "point": [
+        98.980046,
+        18.799975
+      ],
+      "populationEstimate": 397211,
+      "adminRegion": "Chiang Mai",
+      "isoCountryId": "THA",
+      "reason": "Northern Thailand and cultural recognition."
+    },
+    {
+      "id": "ne:1159147537",
+      "countryId": "THA",
+      "name": "Phuket",
+      "aliases": [
+        "Phuket"
+      ],
+      "point": [
+        98.381529,
+        7.876533
+      ],
+      "populationEstimate": 141618,
+      "adminRegion": "Phuket",
+      "isoCountryId": "THA",
+      "reason": "Andaman coast geography and international travel recognition."
+    },
+    {
+      "id": "ne:1159147717",
+      "countryId": "TUR",
+      "name": "Antalya",
+      "aliases": [
+        "Antalya"
+      ],
+      "point": [
+        30.69803,
+        36.891928
+      ],
+      "populationEstimate": 783000,
+      "adminRegion": "Antalya",
+      "isoCountryId": "TUR",
+      "reason": "Mediterranean coastal geography and international travel recognition."
+    },
+    {
+      "id": "ne:1159151579",
+      "countryId": "TUR",
+      "name": "Istanbul",
+      "aliases": [
+        "Istanbul"
+      ],
+      "point": [
+        28.974277,
+        41.017602
+      ],
+      "populationEstimate": 10061000,
+      "adminRegion": "Istanbul",
+      "isoCountryId": "TUR",
+      "reason": "Global recognition and the Bosporus crossroads."
+    },
+    {
+      "id": "ne:1159149371",
+      "countryId": "TUR",
+      "name": "İzmir",
+      "aliases": [
+        "İzmir",
+        "Izmir"
+      ],
+      "point": [
+        27.149848,
+        38.438096
+      ],
+      "populationEstimate": 2587000,
+      "adminRegion": "Izmir",
+      "isoCountryId": "TUR",
+      "reason": "Aegean port geography and western Turkey."
+    },
+    {
+      "id": "ne:1159151213",
+      "countryId": "TWN",
+      "name": "Kaohsiung",
+      "aliases": [
+        "Kaohsiung"
+      ],
+      "point": [
+        120.266602,
+        22.633307
+      ],
+      "populationEstimate": 2769072,
+      "adminRegion": "Kaohsiung City",
+      "isoCountryId": "TWN",
+      "reason": "Southern Taiwan and international port geography."
+    },
+    {
+      "id": "ne:1159149733",
+      "countryId": "TZA",
+      "name": "Arusha",
+      "aliases": [
+        "Arusha"
+      ],
+      "point": [
+        36.669999,
+        -3.360016
+      ],
+      "populationEstimate": 341136,
+      "adminRegion": "Arusha",
+      "isoCountryId": "TZA",
+      "reason": "Northern Tanzania and East African diplomatic geography."
+    },
+    {
+      "id": "ne:1159151305",
+      "countryId": "TZA",
+      "name": "Dar es Salaam",
+      "aliases": [
+        "Dar es Salaam"
+      ],
+      "point": [
+        39.266396,
+        -6.798067
+      ],
+      "populationEstimate": 2930000,
+      "adminRegion": "Dar-Es-Salaam",
+      "isoCountryId": "TZA",
+      "reason": "Former national capital and Tanzania's Indian Ocean commercial geography."
+    },
+    {
+      "id": "ne:1159150789",
+      "countryId": "TZA",
+      "name": "Zanzibar City",
+      "aliases": [
+        "Zanzibar"
+      ],
+      "point": [
+        39.200026,
+        -6.16
+      ],
+      "populationEstimate": 403658,
+      "adminRegion": "Zanzibar West",
+      "isoCountryId": "TZA",
+      "reason": "Swahili maritime history and Zanzibar's island geography."
+    },
+    {
+      "id": "ne:1159149331",
+      "countryId": "UKR",
+      "name": "Donetsk",
+      "aliases": [
+        "Donetsk",
+        "Donets'k"
+      ],
+      "point": [
+        37.828034,
+        48.001947
+      ],
+      "populationEstimate": 988000,
+      "adminRegion": "Donets'k",
+      "isoCountryId": "UKR",
+      "reason": "The Donbas and its international geopolitical importance."
+    },
+    {
+      "id": "ne:1159149333",
+      "countryId": "UKR",
+      "name": "Kharkiv",
+      "aliases": [
+        "Kharkiv"
+      ],
+      "point": [
+        36.248079,
+        50.001929
+      ],
+      "populationEstimate": 1461000,
+      "adminRegion": "Kharkiv",
+      "isoCountryId": "UKR",
+      "reason": "Northeastern Ukraine and international recognition."
+    },
+    {
+      "id": "ne:1159149323",
+      "countryId": "UKR",
+      "name": "Lviv",
+      "aliases": [
+        "Lviv",
+        "Lvov",
+        "L'viv"
+      ],
+      "point": [
+        24.029995,
+        49.83498
+      ],
+      "populationEstimate": 803880,
+      "adminRegion": "L'viv",
+      "isoCountryId": "UKR",
+      "reason": "Western Ukraine and central European cultural connections."
+    },
+    {
+      "id": "ne:1159147527",
+      "countryId": "UKR",
+      "name": "Mariupol",
+      "aliases": [
+        "Mariupol"
+      ],
+      "point": [
+        37.556198,
+        47.096181
+      ],
+      "populationEstimate": 481626,
+      "adminRegion": "Donets'k",
+      "isoCountryId": "UKR",
+      "reason": "The Sea of Azov and its international geopolitical importance."
+    },
+    {
+      "id": "ne:1159149325",
+      "countryId": "UKR",
+      "name": "Odesa",
+      "aliases": [
+        "Odessa",
+        "Odesa"
+      ],
+      "point": [
+        30.708055,
+        46.491962
+      ],
+      "populationEstimate": 991000,
+      "adminRegion": "Odessa",
+      "isoCountryId": "UKR",
+      "reason": "Black Sea port geography and international recognition."
+    },
+    {
+      "id": "ne:1159151249",
+      "countryId": "USA",
+      "name": "Anchorage",
+      "aliases": [
+        "Anchorage"
+      ],
+      "point": [
+        -149.887446,
+        61.214004
+      ],
+      "populationEstimate": 260283,
+      "adminRegion": "Alaska",
+      "isoCountryId": "USA",
+      "reason": "Alaska and northern Pacific geography."
+    },
+    {
+      "id": "ne:1159151489",
+      "countryId": "USA",
+      "name": "Atlanta",
+      "aliases": [
+        "Atlanta"
+      ],
+      "point": [
+        -84.367642,
+        33.739457
+      ],
+      "populationEstimate": 4506000,
+      "adminRegion": "Georgia",
+      "isoCountryId": "USA",
+      "reason": "The southeastern US and a major transport and cultural centre."
+    },
+    {
+      "id": "ne:1159149261",
+      "countryId": "USA",
+      "name": "Austin",
+      "aliases": [
+        "Austin"
+      ],
+      "point": [
+        -97.744724,
+        30.268895
+      ],
+      "populationEstimate": 1161000,
+      "adminRegion": "Texas",
+      "isoCountryId": "USA",
+      "reason": "Texas's political and technology geography."
+    },
+    {
+      "id": "ne:1159149299",
+      "countryId": "USA",
+      "name": "Baltimore",
+      "aliases": [
+        "Baltimore"
+      ],
+      "point": [
+        -76.614582,
+        39.281516
+      ],
+      "populationEstimate": 2255000,
+      "adminRegion": "Maryland",
+      "isoCountryId": "USA",
+      "reason": "Chesapeake Bay and the Mid-Atlantic region."
+    },
+    {
+      "id": "ne:1159151239",
+      "countryId": "USA",
+      "name": "Boston",
+      "aliases": [
+        "Boston"
+      ],
+      "point": [
+        -71.07196,
+        42.331906
+      ],
+      "populationEstimate": 4467000,
+      "adminRegion": "Massachusetts",
+      "isoCountryId": "USA",
+      "reason": "New England and US historical recognition."
+    },
+    {
+      "id": "ne:1159150529",
+      "countryId": "USA",
+      "name": "Buffalo",
+      "aliases": [
+        "Buffalo"
+      ],
+      "point": [
+        -78.881948,
+        42.881924
+      ],
+      "populationEstimate": 1016000,
+      "adminRegion": "New York",
+      "isoCountryId": "USA",
+      "reason": "The eastern Great Lakes and the Canadian border region."
+    },
+    {
+      "id": "ne:1159151491",
+      "countryId": "USA",
+      "name": "Chicago",
+      "aliases": [
+        "Chicago"
+      ],
+      "point": [
+        -87.635237,
+        41.847961
+      ],
+      "populationEstimate": 8990000,
+      "adminRegion": "Illinois",
+      "isoCountryId": "USA",
+      "reason": "The Great Lakes and the US interior."
+    },
+    {
+      "id": "ne:1159150515",
+      "countryId": "USA",
+      "name": "Cleveland",
+      "aliases": [
+        "Cleveland"
+      ],
+      "point": [
+        -81.696944,
+        41.471933
+      ],
+      "populationEstimate": 1890000,
+      "adminRegion": "Ohio",
+      "isoCountryId": "USA",
+      "reason": "Lake Erie and the industrial Great Lakes region."
+    },
+    {
+      "id": "ne:1159151235",
+      "countryId": "USA",
+      "name": "Dallas",
+      "aliases": [
+        "Dallas",
+        "Dallas-Fort Worth"
+      ],
+      "point": [
+        -96.794687,
+        32.771958
+      ],
+      "populationEstimate": 4798000,
+      "adminRegion": "Texas",
+      "isoCountryId": "USA",
+      "reason": "North Texas and the south-central US."
+    },
+    {
+      "id": "ne:1159151483",
+      "countryId": "USA",
+      "name": "Denver",
+      "aliases": [
+        "Denver",
+        "Denver-Aurora"
+      ],
+      "point": [
+        -104.985962,
+        39.741134
+      ],
+      "populationEstimate": 2313000,
+      "adminRegion": "Colorado",
+      "isoCountryId": "USA",
+      "reason": "The Rocky Mountain region and the western interior."
+    },
+    {
+      "id": "ne:1159151245",
+      "countryId": "USA",
+      "name": "Detroit",
+      "aliases": [
+        "Detroit"
+      ],
+      "point": [
+        -83.051334,
+        42.333558
+      ],
+      "populationEstimate": 4101000,
+      "adminRegion": "Michigan",
+      "isoCountryId": "USA",
+      "reason": "The Great Lakes and industrial history."
+    },
+    {
+      "id": "ne:1159149265",
+      "countryId": "USA",
+      "name": "El Paso",
+      "aliases": [
+        "El Paso"
+      ],
+      "point": [
+        -106.511941,
+        31.78193
+      ],
+      "populationEstimate": 753000,
+      "adminRegion": "Texas",
+      "isoCountryId": "USA",
+      "reason": "The US-Mexico border and southwestern geography."
+    },
+    {
+      "id": "ne:1159151221",
+      "countryId": "USA",
+      "name": "Honolulu",
+      "aliases": [
+        "Honolulu"
+      ],
+      "point": [
+        -157.858301,
+        21.303429
+      ],
+      "populationEstimate": 786000,
+      "adminRegion": "Hawaii",
+      "isoCountryId": "USA",
+      "reason": "Hawaii and the central Pacific."
+    },
+    {
+      "id": "ne:1159151485",
+      "countryId": "USA",
+      "name": "Houston",
+      "aliases": [
+        "Houston"
+      ],
+      "point": [
+        -95.348436,
+        29.741273
+      ],
+      "populationEstimate": 4459000,
+      "adminRegion": "Texas",
+      "isoCountryId": "USA",
+      "reason": "Gulf Coast energy, space and international business recognition."
+    },
+    {
+      "id": "ne:1159149245",
+      "countryId": "USA",
+      "name": "Kansas City",
+      "aliases": [
+        "Kansas City"
+      ],
+      "point": [
+        -94.60604,
+        39.109034
+      ],
+      "populationEstimate": 1469000,
+      "adminRegion": "Missouri",
+      "isoCountryId": "USA",
+      "reason": "The Great Plains and the Missouri River corridor."
+    },
+    {
+      "id": "ne:1159150483",
+      "countryId": "USA",
+      "name": "Las Vegas",
+      "aliases": [
+        "Las Vegas"
+      ],
+      "point": [
+        -115.151362,
+        36.164763
+      ],
+      "populationEstimate": 1823000,
+      "adminRegion": "Nevada",
+      "isoCountryId": "USA",
+      "reason": "International recognition and the southwestern desert."
+    },
+    {
+      "id": "ne:1159151569",
+      "countryId": "USA",
+      "name": "Los Angeles",
+      "aliases": [
+        "Los Angeles",
+        "Los Angeles-Long Beach-Santa Ana",
+        "LA"
+      ],
+      "point": [
+        -118.231986,
+        34.049219
+      ],
+      "populationEstimate": 12500000,
+      "adminRegion": "California",
+      "isoCountryId": "USA",
+      "reason": "Global cultural recognition and southern California."
+    },
+    {
+      "id": "ne:1159150521",
+      "countryId": "USA",
+      "name": "Memphis",
+      "aliases": [
+        "Memphis"
+      ],
+      "point": [
+        -90.028777,
+        35.144701
+      ],
+      "populationEstimate": 1081000,
+      "adminRegion": "Tennessee",
+      "isoCountryId": "USA",
+      "reason": "The lower Mississippi and international musical recognition."
+    },
+    {
+      "id": "ne:1159151487",
+      "countryId": "USA",
+      "name": "Miami",
+      "aliases": [
+        "Miami"
+      ],
+      "point": [
+        -80.226052,
+        25.789557
+      ],
+      "populationEstimate": 5585000,
+      "adminRegion": "Florida",
+      "isoCountryId": "USA",
+      "reason": "Florida, the Caribbean and Latin American connections."
+    },
+    {
+      "id": "ne:1159151219",
+      "countryId": "USA",
+      "name": "Minneapolis",
+      "aliases": [
+        "Minneapolis",
+        "Minneapolis-St. Paul"
+      ],
+      "point": [
+        -93.253732,
+        44.981925
+      ],
+      "populationEstimate": 2616000,
+      "adminRegion": "Minnesota",
+      "isoCountryId": "USA",
+      "reason": "The upper Mississippi and northern US interior."
+    },
+    {
+      "id": "ne:1159150519",
+      "countryId": "USA",
+      "name": "Nashville",
+      "aliases": [
+        "Nashville",
+        "Nashville-Davidson"
+      ],
+      "point": [
+        -86.781931,
+        36.17192
+      ],
+      "populationEstimate": 877000,
+      "adminRegion": "Tennessee",
+      "isoCountryId": "USA",
+      "reason": "Tennessee and international musical recognition."
+    },
+    {
+      "id": "ne:1159151233",
+      "countryId": "USA",
+      "name": "New Orleans",
+      "aliases": [
+        "New Orleans"
+      ],
+      "point": [
+        -90.088368,
+        29.968908
+      ],
+      "populationEstimate": 785000,
+      "adminRegion": "Louisiana",
+      "isoCountryId": "USA",
+      "reason": "The Mississippi delta and international cultural recognition."
+    },
+    {
+      "id": "ne:1159151575",
+      "countryId": "USA",
+      "name": "New York City",
+      "aliases": [
+        "New York",
+        "New York-Newark",
+        "NY",
+        "NYC"
+      ],
+      "point": [
+        -73.995718,
+        40.721562
+      ],
+      "populationEstimate": 19040000,
+      "adminRegion": "New York",
+      "isoCountryId": "USA",
+      "reason": "Global recognition, finance and the northeastern seaboard."
+    },
+    {
+      "id": "ne:1159149279",
+      "countryId": "USA",
+      "name": "Orlando",
+      "aliases": [
+        "Orlando"
+      ],
+      "point": [
+        -81.381976,
+        28.511923
+      ],
+      "populationEstimate": 1350000,
+      "adminRegion": "Florida",
+      "isoCountryId": "USA",
+      "reason": "International travel recognition and central Florida."
+    },
+    {
+      "id": "ne:1159151243",
+      "countryId": "USA",
+      "name": "Philadelphia",
+      "aliases": [
+        "Philadelphia"
+      ],
+      "point": [
+        -75.179841,
+        39.945942
+      ],
+      "populationEstimate": 5492000,
+      "adminRegion": "Pennsylvania",
+      "isoCountryId": "USA",
+      "reason": "US founding history and the northeastern urban corridor."
+    },
+    {
+      "id": "ne:1159151225",
+      "countryId": "USA",
+      "name": "Phoenix",
+      "aliases": [
+        "Phoenix",
+        "Phoenix-Mesa"
+      ],
+      "point": [
+        -112.067365,
+        33.448322
+      ],
+      "populationEstimate": 3551000,
+      "adminRegion": "Arizona",
+      "isoCountryId": "USA",
+      "reason": "Arizona and the southwestern desert."
+    },
+    {
+      "id": "ne:1159150531",
+      "countryId": "USA",
+      "name": "Pittsburgh",
+      "aliases": [
+        "Pittsburgh"
+      ],
+      "point": [
+        -80.001931,
+        40.431945
+      ],
+      "populationEstimate": 1838000,
+      "adminRegion": "Pennsylvania",
+      "isoCountryId": "USA",
+      "reason": "Appalachian geography and industrial history."
+    },
+    {
+      "id": "ne:1159150487",
+      "countryId": "USA",
+      "name": "Portland",
+      "aliases": [
+        "Portland",
+        "Portland Oregon",
+        "Portland, Oregon"
+      ],
+      "point": [
+        -122.681936,
+        45.52197
+      ],
+      "populationEstimate": 1875000,
+      "adminRegion": "Oregon",
+      "isoCountryId": "USA",
+      "reason": "Oregon and the Pacific Northwest."
+    },
+    {
+      "id": "ne:1159150489",
+      "countryId": "USA",
+      "name": "Salt Lake City",
+      "aliases": [
+        "Salt Lake City"
+      ],
+      "point": [
+        -111.931998,
+        40.776962
+      ],
+      "populationEstimate": 966000,
+      "adminRegion": "Utah",
+      "isoCountryId": "USA",
+      "reason": "Utah and the Great Basin."
+    },
+    {
+      "id": "ne:1159150503",
+      "countryId": "USA",
+      "name": "San Antonio",
+      "aliases": [
+        "San Antonio"
+      ],
+      "point": [
+        -98.492693,
+        29.419848
+      ],
+      "populationEstimate": 1473000,
+      "adminRegion": "Texas",
+      "isoCountryId": "USA",
+      "reason": "Texas history and connections with Mexico."
+    },
+    {
+      "id": "ne:1159151227",
+      "countryId": "USA",
+      "name": "San Diego",
+      "aliases": [
+        "San Diego"
+      ],
+      "point": [
+        -117.150881,
+        32.718914
+      ],
+      "populationEstimate": 2916000,
+      "adminRegion": "California",
+      "isoCountryId": "USA",
+      "reason": "Southern California and the Mexican border region."
+    },
+    {
+      "id": "ne:1159151479",
+      "countryId": "USA",
+      "name": "San Francisco",
+      "aliases": [
+        "San Francisco",
+        "San Francisco-Oakland",
+        "SF"
+      ],
+      "point": [
+        -122.3996,
+        37.784263
+      ],
+      "populationEstimate": 3450000,
+      "adminRegion": "California",
+      "isoCountryId": "USA",
+      "reason": "International recognition and northern California."
+    },
+    {
+      "id": "ne:1159151181",
+      "countryId": "USA",
+      "name": "San Juan",
+      "aliases": [
+        "San Juan"
+      ],
+      "point": [
+        -66.129979,
+        18.440023
+      ],
+      "populationEstimate": 2478905,
+      "adminRegion": "Puerto Rico",
+      "isoCountryId": "PRI",
+      "reason": "Puerto Rico and Caribbean geography; its own ISO answer in the ISO collection."
+    },
+    {
+      "id": "ne:1159151223",
+      "countryId": "USA",
+      "name": "Seattle",
+      "aliases": [
+        "Seattle"
+      ],
+      "point": [
+        -122.315322,
+        47.600423
+      ],
+      "populationEstimate": 3074000,
+      "adminRegion": "Washington",
+      "isoCountryId": "USA",
+      "reason": "The Pacific Northwest and trans-Pacific economic connections."
+    },
+    {
+      "id": "ne:1159151231",
+      "countryId": "USA",
+      "name": "St. Louis",
+      "aliases": [
+        "St. Louis",
+        "Saint Louis"
+      ],
+      "point": [
+        -90.241926,
+        38.636964
+      ],
+      "populationEstimate": 2199000,
+      "adminRegion": "Missouri",
+      "isoCountryId": "USA",
+      "reason": "The Mississippi-Missouri crossroads and central US geography."
+    },
+    {
+      "id": "ne:1159149337",
+      "countryId": "UZB",
+      "name": "Bukhara",
+      "aliases": [
+        "Bukhara"
+      ],
+      "point": [
+        64.43001,
+        39.780012
+      ],
+      "populationEstimate": 319476,
+      "adminRegion": "Bukhoro",
+      "isoCountryId": "UZB",
+      "reason": "Silk Road heritage and Uzbekistan's desert-oasis geography."
+    },
+    {
+      "id": "ne:1159150569",
+      "countryId": "UZB",
+      "name": "Samarkand",
+      "aliases": [
+        "Samarkand",
+        "Samarqand"
+      ],
+      "point": [
+        66.944999,
+        39.670019
+      ],
+      "populationEstimate": 708000,
+      "adminRegion": "Samarkand",
+      "isoCountryId": "UZB",
+      "reason": "Silk Road recognition and Central Asian history."
+    },
+    {
+      "id": "ne:1159151237",
+      "countryId": "VEN",
+      "name": "Maracaibo",
+      "aliases": [
+        "Maracaibo"
+      ],
+      "point": [
+        -71.661924,
+        10.731923
+      ],
+      "populationEstimate": 2072000,
+      "adminRegion": "Zulia",
+      "isoCountryId": "VEN",
+      "reason": "Western Venezuela and the Lake Maracaibo energy region."
+    },
+    {
+      "id": "ne:1159149351",
+      "countryId": "VNM",
+      "name": "Da Nang",
+      "aliases": [
+        "Da Nang"
+      ],
+      "point": [
+        108.249971,
+        16.060039
+      ],
+      "populationEstimate": 1000000,
+      "adminRegion": "Ðà N?ng",
+      "isoCountryId": "VNM",
+      "reason": "Central Vietnam and coastal geographic orientation."
+    },
+    {
+      "id": "ne:1159151253",
+      "countryId": "VNM",
+      "name": "Ho Chi Minh City",
+      "aliases": [
+        "Ho Chi Minh City",
+        "Th nh Pho Ho Chy Minh"
+      ],
+      "point": [
+        106.702985,
+        10.762125
+      ],
+      "populationEstimate": 5314000,
+      "adminRegion": "H? Chí Minh city",
+      "isoCountryId": "VNM",
+      "reason": "International recognition and southern Vietnam."
+    },
+    {
+      "id": "ne:1159147549",
+      "countryId": "VNM",
+      "name": "Huế",
+      "aliases": [
+        "Hue"
+      ],
+      "point": [
+        107.580038,
+        16.469988
+      ],
+      "populationEstimate": 950000,
+      "adminRegion": "Th?a Thiên - Hu?",
+      "isoCountryId": "VNM",
+      "reason": "Former imperial capital and Vietnamese cultural history."
+    },
+    {
+      "id": "ne:1159150595",
+      "countryId": "YEM",
+      "name": "Aden",
+      "aliases": [
+        "Aden"
+      ],
+      "point": [
+        45.00949,
+        12.779723
+      ],
+      "populationEstimate": 1000000,
+      "adminRegion": "`Adan",
+      "isoCountryId": "YEM",
+      "reason": "Gulf of Aden port geography and Yemeni political history."
+    },
+    {
+      "id": "ne:1159151289",
+      "countryId": "ZAF",
+      "name": "Durban",
+      "aliases": [
+        "Durban"
+      ],
+      "point": [
+        31.010944,
+        -29.860662
+      ],
+      "populationEstimate": 2729000,
+      "adminRegion": "KwaZulu-Natal",
+      "isoCountryId": "ZAF",
+      "reason": "Indian Ocean port geography and the eastern coast."
+    },
+    {
+      "id": "ne:1159151515",
+      "countryId": "ZAF",
+      "name": "Johannesburg",
+      "aliases": [
+        "Johannesburg"
+      ],
+      "point": [
+        28.028064,
+        -26.168099
+      ],
+      "populationEstimate": 3435000,
+      "adminRegion": "Gauteng",
+      "isoCountryId": "ZAF",
+      "reason": "International recognition and South Africa's economic geography."
+    }
+  ]
+}

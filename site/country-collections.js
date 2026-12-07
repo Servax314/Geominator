@@ -27,7 +27,7 @@
  function storageKey(key){return active==='iso'?key+'-iso3166-1':key;}
  function navigation(){try{const value=JSON.parse(localStorage.getItem(navigationKey)||'null');localStorage.removeItem(navigationKey);navigationState=value||{};return navigationState;}catch{return {};}}
  async function loadISO(){
-  if(!promise)promise=Promise.all([json('country-collections.json?v=67'),json('country-affiliations.json?v=64')]).then(([d,a])=>{data=d;affiliations=a.areas;extraIds=new Set(data.extraIds);}).catch(e=>{promise=null;throw e;});return promise;
+  if(!promise)promise=Promise.all([json('country-collections.json?v=68'),json('country-affiliations.json?v=64')]).then(([d,a])=>{data=d;affiliations=a.areas;extraIds=new Set(data.extraIds);}).catch(e=>{promise=null;throw e;});return promise;
  }
  async function initialize(){
   if(active==='iso')await loadISO();

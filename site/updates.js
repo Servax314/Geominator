@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:59,label:'3.38',date:'2026-12-07',title:'A curated major-city collection',changes:[
+   'Capitals + major cities now uses a curated learning list chosen for recognition, geographic orientation and geopolitical usefulness, with no population minimum.',
+   'The Base collection adds 248 cities: 11 in China including Hong Kong, 10 in India, 35 in the US including San Juan, 8 in Brazil and 7 in Russia. Capitals remain included separately.',
+   'Open the city collection info button to browse the full selection by country and see why each city was included. Every Cities game and Self-check uses the revised list.'
+  ],developerNotes:[
+   'Explicit membership, stable Natural Earth identities, source coordinates, aliases and selection reasons live in data/curated-cities.json. The idempotent build updates both Base and ISO city targets; the ISO builder no longer auto-adds million-plus places.',
+   'Retained per-city progress and capital-only sessions remain compatible. Changed grouped Country → cities completions/ratings reopen once; typed answers still matching the revised set are retained. City counts are generated from active targets, with Hong Kong mapped to HKG in ISO and San Juan deduplicated against Puerto Rico’s capital.'
+  ]},
   {version:58,label:'3.37',date:'2026-11-20',title:'Review your uncovered items',changes:[
    'Journey now has a clickable Uncovered count in games with an Uncover action. Open it to see the revealed countries, flags, water features, capitals, states or departments.',
    'Lists show the feature names and follow the current game and collection, just like failed-feature lists.'
