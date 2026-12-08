@@ -2,6 +2,20 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.40 — 2026-12-08: 200 landmarks and more precise locations
+
+- Landmarks now includes 200 curated monuments, buildings and natural places around the world. Choose all 200, the 100 Essential landmarks or 100 Further discoveries.
+- Revealed answers now show the city as well as the country. Rural and natural places show a nearby town or locality with an explicit Near label.
+- Nearby map markers spread apart when selected, with lines marking their exact locations, so landmarks in the same city stay selectable.
+- Your existing landmark progress is preserved. Collection filters share progress within each cue combination and play style.
+- Photos stay below 100 KB each and load on demand, with at most two upcoming photos prepared in picture play.
+
+Developer notes:
+
+- Preserved the first 40 stable IDs and photo identities; appended 160 curated entries with source coordinates, English/French aliases, licensed local photos and image hashes. Essential/Discovery are shared-progress views, not new session namespaces.
+- Reviewed city/locality labels are merged into the same lazy-loaded manifest before builds, so the more precise answer locations require no additional network request. Location text remains hidden before reveal in both play styles.
+- The current photo keeps high priority and preloading is bounded independently of collection size. Map-only questions still fetch no photo before an answer reveal.
+
 ## 3.39 — 2026-12-07: Landmarks: places in pictures and on the map
 
 - A new Landmarks mode starts with 40 monuments, buildings and natural places, including Niagara Falls.

@@ -1,0 +1,3016 @@
+{
+  "selection": "landmarks-200-v1",
+  "landmarks": [
+    {
+      "id": "lm:0001",
+      "title": "Eiffel Tower",
+      "name": "Eiffel Tower",
+      "point": [
+        2.294479,
+        48.858296
+      ],
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0002",
+      "title": "Colosseum",
+      "name": "Colosseum",
+      "point": [
+        12.492222222222,
+        41.890277777778
+      ],
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0003",
+      "title": "Taj Mahal",
+      "name": "Taj Mahal",
+      "point": [
+        78.04194444444444,
+        27.175
+      ],
+      "countryIds": [
+        "IND"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0004",
+      "title": "Great Wall of China",
+      "name": "Great Wall of China",
+      "point": [
+        116.56444444444445,
+        40.43138888888889
+      ],
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0005",
+      "title": "Pyramids of Giza",
+      "name": "Pyramids of Giza",
+      "point": [
+        31.132778,
+        29.976111
+      ],
+      "countryIds": [
+        "EGY"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0006",
+      "title": "Petra",
+      "name": "Petra",
+      "point": [
+        35.45145,
+        30.32206
+      ],
+      "countryIds": [
+        "JOR"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0007",
+      "title": "Machu Picchu",
+      "name": "Machu Picchu",
+      "point": [
+        -72.54555555555555,
+        -13.163333333333334
+      ],
+      "countryIds": [
+        "PER"
+      ],
+      "region": "South America",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0008",
+      "title": "Christ the Redeemer",
+      "name": "Christ the Redeemer",
+      "point": [
+        -43.21046412278801,
+        -22.951915648887244
+      ],
+      "countryIds": [
+        "BRA"
+      ],
+      "region": "South America",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0009",
+      "title": "Statue of Liberty",
+      "name": "Statue of Liberty",
+      "point": [
+        -74.044425277778,
+        40.689209166667
+      ],
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0010",
+      "title": "Sydney Opera House",
+      "name": "Sydney Opera House",
+      "point": [
+        151.214897,
+        -33.857058
+      ],
+      "countryIds": [
+        "AUS"
+      ],
+      "region": "Oceania",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0011",
+      "title": "Sagrada Família",
+      "name": "Sagrada Família",
+      "point": [
+        2.17433,
+        41.40369
+      ],
+      "countryIds": [
+        "ESP"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0012",
+      "title": "Big Ben",
+      "name": "Big Ben",
+      "point": [
+        -0.12457,
+        51.50067
+      ],
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0013",
+      "title": "Acropolis of Athens",
+      "name": "Acropolis of Athens",
+      "point": [
+        23.726111111111113,
+        37.971666666666664
+      ],
+      "countryIds": [
+        "GRC"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0014",
+      "title": "Angkor Wat",
+      "name": "Angkor Wat",
+      "point": [
+        103.86666666667,
+        13.4125
+      ],
+      "countryIds": [
+        "KHM"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0015",
+      "title": "Burj Khalifa",
+      "name": "Burj Khalifa",
+      "point": [
+        55.274166666666666,
+        25.197222222222223
+      ],
+      "countryIds": [
+        "ARE"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0016",
+      "title": "Golden Gate Bridge",
+      "name": "Golden Gate Bridge",
+      "point": [
+        -122.47861111111,
+        37.819722222222
+      ],
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0017",
+      "title": "Mount Rushmore",
+      "name": "Mount Rushmore",
+      "point": [
+        -103.45916666666666,
+        43.87888888888889
+      ],
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0018",
+      "title": "Chichén Itzá",
+      "name": "Chichén Itzá",
+      "point": [
+        -88.568611111111,
+        20.683055555556
+      ],
+      "countryIds": [
+        "MEX"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0019",
+      "title": "Moai of Easter Island",
+      "name": "Moai of Easter Island",
+      "point": [
+        -109.27694444444,
+        -27.125833333333
+      ],
+      "countryIds": [
+        "CHL"
+      ],
+      "region": "Oceania",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0020",
+      "title": "Stonehenge",
+      "name": "Stonehenge",
+      "point": [
+        -1.826111111111111,
+        51.17888888888889
+      ],
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0021",
+      "title": "Niagara Falls",
+      "name": "Niagara Falls",
+      "point": [
+        -79.071,
+        43.08
+      ],
+      "countryIds": [
+        "CAN",
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0022",
+      "title": "Grand Canyon",
+      "name": "Grand Canyon",
+      "point": [
+        -112.09527777777778,
+        36.0975
+      ],
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0023",
+      "title": "Victoria Falls",
+      "name": "Victoria Falls",
+      "point": [
+        25.858055555556,
+        -17.924777777778
+      ],
+      "countryIds": [
+        "ZMB",
+        "ZWE"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0024",
+      "title": "Iguazu Falls",
+      "name": "Iguazu Falls",
+      "point": [
+        -54.436666666667,
+        -25.695277777778
+      ],
+      "countryIds": [
+        "ARG",
+        "BRA"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0025",
+      "title": "Mount Everest",
+      "name": "Mount Everest",
+      "point": [
+        86.925,
+        27.988055555555555
+      ],
+      "countryIds": [
+        "NPL",
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0026",
+      "title": "Mount Fuji",
+      "name": "Mount Fuji",
+      "point": [
+        138.7275,
+        35.36055555555556
+      ],
+      "countryIds": [
+        "JPN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0027",
+      "title": "Uluru",
+      "name": "Uluru",
+      "point": [
+        131.0361111111111,
+        -25.345
+      ],
+      "countryIds": [
+        "AUS"
+      ],
+      "region": "Oceania",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0028",
+      "title": "Great Barrier Reef",
+      "name": "Great Barrier Reef",
+      "point": [
+        145.8,
+        -16.4
+      ],
+      "countryIds": [
+        "AUS"
+      ],
+      "region": "Oceania",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0029",
+      "title": "Table Mountain",
+      "name": "Table Mountain",
+      "point": [
+        18.41352,
+        -33.96216
+      ],
+      "countryIds": [
+        "ZAF"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0030",
+      "title": "Mount Kilimanjaro",
+      "name": "Mount Kilimanjaro",
+      "point": [
+        37.359166666667,
+        -3.0666666666667
+      ],
+      "countryIds": [
+        "TZA"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0031",
+      "title": "Matterhorn",
+      "name": "Matterhorn",
+      "point": [
+        7.658611111111111,
+        45.97638888888889
+      ],
+      "countryIds": [
+        "CHE",
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0032",
+      "title": "Mount Vesuvius",
+      "name": "Mount Vesuvius",
+      "point": [
+        14.42919,
+        40.82261
+      ],
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0033",
+      "title": "Ha Long Bay",
+      "name": "Ha Long Bay",
+      "point": [
+        107.2,
+        20.9
+      ],
+      "countryIds": [
+        "VNM"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0034",
+      "title": "Zhangjiajie",
+      "name": "Zhangjiajie",
+      "point": [
+        110.49478,
+        29.39418
+      ],
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0035",
+      "title": "Giant’s Causeway",
+      "name": "Giant’s Causeway",
+      "point": [
+        -6.5116666666667,
+        55.240833333333
+      ],
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0036",
+      "title": "Salar de Uyuni",
+      "name": "Salar de Uyuni",
+      "point": [
+        -67.7,
+        -20.33333
+      ],
+      "countryIds": [
+        "BOL"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0037",
+      "title": "Lake Baikal",
+      "name": "Lake Baikal",
+      "point": [
+        108.00472222,
+        53.30277778
+      ],
+      "countryIds": [
+        "RUS"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0038",
+      "title": "Serengeti",
+      "name": "Serengeti",
+      "point": [
+        34.6,
+        -2.4
+      ],
+      "countryIds": [
+        "TZA"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0039",
+      "title": "Perito Moreno Glacier",
+      "name": "Perito Moreno Glacier",
+      "point": [
+        -73.12798244937426,
+        -50.49321938689202
+      ],
+      "countryIds": [
+        "ARG"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0040",
+      "title": "Mount Bromo",
+      "name": "Mount Bromo",
+      "point": [
+        112.95388888889,
+        -7.9430555555556
+      ],
+      "countryIds": [
+        "IDN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential"
+    },
+    {
+      "id": "lm:0041",
+      "title": "Mont-Saint-Michel",
+      "name": "Mont-Saint-Michel",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -1.5102777777778,
+        48.635833333333
+      ]
+    },
+    {
+      "id": "lm:0042",
+      "title": "Palace of Versailles",
+      "name": "Palace of Versailles",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        2.120277777777778,
+        48.804722222222225
+      ]
+    },
+    {
+      "id": "lm:0043",
+      "title": "Louvre",
+      "name": "Louvre",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        2.3358333333333334,
+        48.861111111111114
+      ]
+    },
+    {
+      "id": "lm:0044",
+      "title": "Notre-Dame de Paris",
+      "name": "Notre-Dame de Paris",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        2.3498,
+        48.853
+      ]
+    },
+    {
+      "id": "lm:0045",
+      "title": "Arc de Triomphe",
+      "name": "Arc de Triomphe",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        2.29504,
+        48.87378
+      ]
+    },
+    {
+      "id": "lm:0046",
+      "title": "Leaning Tower of Pisa",
+      "name": "Leaning Tower of Pisa",
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        10.396624,
+        43.72301
+      ]
+    },
+    {
+      "id": "lm:0047",
+      "title": "St. Peter's Basilica",
+      "name": "St Peter’s Basilica",
+      "countryIds": [
+        "VAT"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        12.453416666666667,
+        41.90222222222222
+      ]
+    },
+    {
+      "id": "lm:0048",
+      "title": "St Mark's Basilica",
+      "name": "St Mark’s Basilica",
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        12.339722222222,
+        45.434444444444
+      ]
+    },
+    {
+      "id": "lm:0049",
+      "title": "Milan Cathedral",
+      "name": "Milan Cathedral",
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        9.190578,
+        45.463968
+      ]
+    },
+    {
+      "id": "lm:0050",
+      "title": "Alhambra",
+      "name": "Alhambra",
+      "countryIds": [
+        "ESP"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -3.58821,
+        37.17634
+      ]
+    },
+    {
+      "id": "lm:0051",
+      "title": "Buckingham Palace",
+      "name": "Buckingham Palace",
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -0.142,
+        51.501
+      ]
+    },
+    {
+      "id": "lm:0052",
+      "title": "Tower Bridge",
+      "name": "Tower Bridge",
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -0.07527777777777778,
+        51.50555555555555
+      ]
+    },
+    {
+      "id": "lm:0053",
+      "title": "Edinburgh Castle",
+      "name": "Edinburgh Castle",
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -3.20073,
+        55.9487
+      ]
+    },
+    {
+      "id": "lm:0054",
+      "title": "Neuschwanstein Castle",
+      "name": "Neuschwanstein Castle",
+      "countryIds": [
+        "DEU"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        10.74944180794,
+        47.5574885428434
+      ]
+    },
+    {
+      "id": "lm:0055",
+      "title": "Brandenburg Gate",
+      "name": "Brandenburg Gate",
+      "countryIds": [
+        "DEU"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        13.377722222222,
+        52.516272222222
+      ]
+    },
+    {
+      "id": "lm:0056",
+      "title": "Cologne Cathedral",
+      "name": "Cologne Cathedral",
+      "countryIds": [
+        "DEU"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        6.958333333333333,
+        50.94138888888889
+      ]
+    },
+    {
+      "id": "lm:0057",
+      "title": "Atomium",
+      "name": "Atomium",
+      "countryIds": [
+        "BEL"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        4.3413888888889,
+        50.895
+      ]
+    },
+    {
+      "id": "lm:0058",
+      "title": "Prague Castle",
+      "name": "Prague Castle",
+      "countryIds": [
+        "CZE"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        14.4,
+        50.09
+      ]
+    },
+    {
+      "id": "lm:0059",
+      "title": "Saint Basil's Cathedral",
+      "name": "Saint Basil’s Cathedral",
+      "countryIds": [
+        "RUS"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        37.62305555555555,
+        55.7525
+      ]
+    },
+    {
+      "id": "lm:0060",
+      "title": "Hagia Sophia",
+      "name": "Hagia Sophia",
+      "countryIds": [
+        "TUR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        28.98,
+        41.00833333333333
+      ]
+    },
+    {
+      "id": "lm:0061",
+      "title": "Blue Mosque, Istanbul",
+      "name": "Blue Mosque",
+      "countryIds": [
+        "TUR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        28.9768247,
+        41.0053851
+      ]
+    },
+    {
+      "id": "lm:0062",
+      "title": "Abu Simbel temples",
+      "name": "Abu Simbel",
+      "countryIds": [
+        "EGY"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        31.625555555556,
+        22.336944444444
+      ]
+    },
+    {
+      "id": "lm:0063",
+      "title": "Karnak",
+      "name": "Karnak",
+      "countryIds": [
+        "EGY"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        32.65833333333333,
+        25.718333333333334
+      ]
+    },
+    {
+      "id": "lm:0064",
+      "title": "Hassan II Mosque",
+      "name": "Hassan II Mosque",
+      "countryIds": [
+        "MAR"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -7.632561111111111,
+        33.60734166666667
+      ]
+    },
+    {
+      "id": "lm:0065",
+      "title": "Great Mosque of Djenné",
+      "name": "Great Mosque of Djenné",
+      "countryIds": [
+        "MLI"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -4.5555555555556,
+        13.905277777778
+      ]
+    },
+    {
+      "id": "lm:0066",
+      "title": "Empire State Building",
+      "name": "Empire State Building",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -73.98555555555555,
+        40.748333333333335
+      ]
+    },
+    {
+      "id": "lm:0067",
+      "title": "Space Needle",
+      "name": "Space Needle",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -122.3491,
+        47.6204
+      ]
+    },
+    {
+      "id": "lm:0068",
+      "title": "Gateway Arch",
+      "name": "Gateway Arch",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -90.18497222222223,
+        38.62461111111111
+      ]
+    },
+    {
+      "id": "lm:0069",
+      "title": "White House",
+      "name": "White House",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -77.03666666666666,
+        38.897777777777776
+      ]
+    },
+    {
+      "id": "lm:0070",
+      "title": "United States Capitol",
+      "name": "United States Capitol",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -77.00916666666667,
+        38.889722222222225
+      ]
+    },
+    {
+      "id": "lm:0071",
+      "title": "Hollywood Sign",
+      "name": "Hollywood Sign",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -118.32169444444,
+        34.134102777778
+      ]
+    },
+    {
+      "id": "lm:0072",
+      "title": "CN Tower",
+      "name": "CN Tower",
+      "countryIds": [
+        "CAN"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -79.387147222222,
+        43.642752777778
+      ]
+    },
+    {
+      "id": "lm:0073",
+      "title": "Teotihuacan",
+      "name": "Teotihuacan",
+      "countryIds": [
+        "MEX"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        -98.843888888889,
+        19.6925
+      ]
+    },
+    {
+      "id": "lm:0074",
+      "title": "Borobudur",
+      "name": "Borobudur",
+      "countryIds": [
+        "IDN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        110.20384,
+        -7.60793
+      ]
+    },
+    {
+      "id": "lm:0075",
+      "title": "Marina Bay Sands",
+      "name": "Marina Bay Sands",
+      "countryIds": [
+        "SGP"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        103.86,
+        1.2825
+      ]
+    },
+    {
+      "id": "lm:0076",
+      "title": "Merlion",
+      "name": "Merlion",
+      "countryIds": [
+        "SGP"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        103.8545,
+        1.2868055555555555
+      ]
+    },
+    {
+      "id": "lm:0077",
+      "title": "Petronas Towers",
+      "name": "Petronas Towers",
+      "countryIds": [
+        "MYS"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        101.71166666666667,
+        3.1577777777777776
+      ]
+    },
+    {
+      "id": "lm:0078",
+      "title": "Forbidden City",
+      "name": "Forbidden City",
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        116.39083333333333,
+        39.91583333333333
+      ]
+    },
+    {
+      "id": "lm:0079",
+      "title": "Temple of Heaven",
+      "name": "Temple of Heaven",
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        116.4066,
+        39.8822
+      ]
+    },
+    {
+      "id": "lm:0080",
+      "title": "Terracotta Army",
+      "name": "Terracotta Army",
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "essential",
+      "point": [
+        109.27305555555556,
+        34.385
+      ]
+    },
+    {
+      "id": "lm:0081",
+      "title": "Cappadocia",
+      "name": "Cappadocia",
+      "countryIds": [
+        "TUR"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        34.828888888889,
+        38.643055555556
+      ]
+    },
+    {
+      "id": "lm:0082",
+      "title": "Grand Prismatic Spring",
+      "name": "Grand Prismatic Spring",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -110.83805555555556,
+        44.525
+      ]
+    },
+    {
+      "id": "lm:0083",
+      "title": "Half Dome",
+      "name": "Half Dome",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -119.53316666667,
+        37.746
+      ]
+    },
+    {
+      "id": "lm:0084",
+      "title": "Monument Valley",
+      "name": "Monument Valley",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -110.1,
+        36.983333333333
+      ]
+    },
+    {
+      "id": "lm:0085",
+      "title": "Antelope Canyon",
+      "name": "Antelope Canyon",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -111.372222,
+        36.857778
+      ]
+    },
+    {
+      "id": "lm:0086",
+      "title": "Delicate Arch",
+      "name": "Delicate Arch",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -109.49944444444,
+        38.743611111111
+      ]
+    },
+    {
+      "id": "lm:0087",
+      "title": "Cliffs of Moher",
+      "name": "Cliffs of Moher",
+      "countryIds": [
+        "IRL"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -9.4708333333333,
+        52.936111111111
+      ]
+    },
+    {
+      "id": "lm:0088",
+      "title": "White Cliffs of Dover",
+      "name": "White Cliffs of Dover",
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        1.3571111111111112,
+        51.13472222222222
+      ]
+    },
+    {
+      "id": "lm:0089",
+      "title": "Mont Blanc",
+      "name": "Mont Blanc",
+      "countryIds": [
+        "FRA",
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        6.865,
+        45.83277777777778
+      ]
+    },
+    {
+      "id": "lm:0090",
+      "title": "Angel Falls",
+      "name": "Angel Falls",
+      "countryIds": [
+        "VEN"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -62.53622222222222,
+        5.970055555555556
+      ]
+    },
+    {
+      "id": "lm:0091",
+      "title": "Torres del Paine",
+      "name": "Torres del Paine",
+      "countryIds": [
+        "CHL"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -73,
+        -51
+      ]
+    },
+    {
+      "id": "lm:0092",
+      "title": "Lençóis Maranhenses National Park",
+      "name": "Lençóis Maranhenses",
+      "countryIds": [
+        "BRA"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -43.13333333333333,
+        -2.4833333333333334
+      ]
+    },
+    {
+      "id": "lm:0093",
+      "title": "Dead Sea",
+      "name": "Dead Sea",
+      "countryIds": [
+        "ISR",
+        "JOR",
+        "PSE"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        35.4845,
+        31.5207
+      ]
+    },
+    {
+      "id": "lm:0094",
+      "title": "Pamukkale",
+      "name": "Pamukkale",
+      "countryIds": [
+        "TUR"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        29.1223,
+        37.9236
+      ]
+    },
+    {
+      "id": "lm:0095",
+      "title": "Meteora",
+      "name": "Meteora",
+      "countryIds": [
+        "GRC"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        21.626666666666665,
+        39.7125
+      ]
+    },
+    {
+      "id": "lm:0096",
+      "title": "Chocolate Hills",
+      "name": "Chocolate Hills",
+      "countryIds": [
+        "PHL"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        124.16666666667,
+        9.9166666666667
+      ]
+    },
+    {
+      "id": "lm:0097",
+      "title": "Sossusvlei",
+      "name": "Sossusvlei",
+      "countryIds": [
+        "NAM"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        15.28765,
+        -24.73983
+      ]
+    },
+    {
+      "id": "lm:0098",
+      "title": "Aconcagua",
+      "name": "Aconcagua",
+      "countryIds": [
+        "ARG"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -70.01166666666667,
+        -32.653055555555554
+      ]
+    },
+    {
+      "id": "lm:0099",
+      "title": "Mount Roraima",
+      "name": "Mount Roraima",
+      "countryIds": [
+        "VEN",
+        "BRA",
+        "GUY"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -60.76416666666667,
+        5.141944444444444
+      ]
+    },
+    {
+      "id": "lm:0100",
+      "title": "Denali",
+      "name": "Denali",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "essential",
+      "point": [
+        -151.00626111111112,
+        63.06910277777778
+      ]
+    },
+    {
+      "id": "lm:0101",
+      "title": "Potala Palace",
+      "name": "Potala Palace",
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        91.11694444444444,
+        29.657777777777778
+      ]
+    },
+    {
+      "id": "lm:0102",
+      "title": "Osaka Castle",
+      "name": "Osaka Castle",
+      "countryIds": [
+        "JPN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        135.52583333333,
+        34.687222222222
+      ]
+    },
+    {
+      "id": "lm:0103",
+      "title": "Himeji Castle",
+      "name": "Himeji Castle",
+      "countryIds": [
+        "JPN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        134.69361111111112,
+        34.839444444444446
+      ]
+    },
+    {
+      "id": "lm:0104",
+      "title": "Fushimi Inari-taisha",
+      "name": "Fushimi Inari Shrine",
+      "countryIds": [
+        "JPN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        135.773386,
+        34.967202
+      ]
+    },
+    {
+      "id": "lm:0105",
+      "title": "Itsukushima Shrine",
+      "name": "Itsukushima Shrine",
+      "countryIds": [
+        "JPN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        132.320105,
+        34.29577
+      ]
+    },
+    {
+      "id": "lm:0106",
+      "title": "Gyeongbokgung",
+      "name": "Gyeongbokgung Palace",
+      "countryIds": [
+        "KOR"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        126.9767996,
+        37.5798841
+      ]
+    },
+    {
+      "id": "lm:0107",
+      "title": "Dome of the Rock",
+      "name": "Dome of the Rock",
+      "countryIds": [
+        "PSE"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        35.235277777778,
+        31.778055555556
+      ]
+    },
+    {
+      "id": "lm:0108",
+      "title": "Sheikh Zayed Grand Mosque",
+      "name": "Sheikh Zayed Grand Mosque",
+      "countryIds": [
+        "ARE"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        54.474,
+        24.412
+      ]
+    },
+    {
+      "id": "lm:0109",
+      "title": "Sultan Qaboos Grand Mosque",
+      "name": "Sultan Qaboos Grand Mosque",
+      "countryIds": [
+        "OMN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        58.389166666667,
+        23.583888888889
+      ]
+    },
+    {
+      "id": "lm:0110",
+      "title": "Persepolis",
+      "name": "Persepolis",
+      "countryIds": [
+        "IRN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        52.89,
+        29.935
+      ]
+    },
+    {
+      "id": "lm:0111",
+      "title": "Naqsh-e Jahan Square",
+      "name": "Naqsh-e Jahan Square",
+      "countryIds": [
+        "IRN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        51.67733333333334,
+        32.65822222222222
+      ]
+    },
+    {
+      "id": "lm:0112",
+      "title": "Shrine of Hazrat Ali",
+      "name": "Shrine of Hazrat Ali",
+      "countryIds": [
+        "AFG"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        67.11083333333333,
+        36.708888888888886
+      ]
+    },
+    {
+      "id": "lm:0113",
+      "title": "Badshahi Mosque",
+      "name": "Badshahi Mosque",
+      "countryIds": [
+        "PAK"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        74.30944444444444,
+        31.588055555555556
+      ]
+    },
+    {
+      "id": "lm:0114",
+      "title": "Golden Temple",
+      "name": "Golden Temple",
+      "countryIds": [
+        "IND"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        74.876667,
+        31.62
+      ]
+    },
+    {
+      "id": "lm:0115",
+      "title": "Hawa Mahal",
+      "name": "Hawa Mahal",
+      "countryIds": [
+        "IND"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        75.82672,
+        26.924
+      ]
+    },
+    {
+      "id": "lm:0116",
+      "title": "Amer Fort",
+      "name": "Amber Fort",
+      "countryIds": [
+        "IND"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        75.8507,
+        26.9859
+      ]
+    },
+    {
+      "id": "lm:0117",
+      "title": "Red Fort",
+      "name": "Red Fort",
+      "countryIds": [
+        "IND"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        77.24027777777778,
+        28.655833333333334
+      ]
+    },
+    {
+      "id": "lm:0118",
+      "title": "Qutb Minar",
+      "name": "Qutb Minar",
+      "countryIds": [
+        "IND"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        77.185248,
+        28.524355
+      ]
+    },
+    {
+      "id": "lm:0119",
+      "title": "Lotus Temple",
+      "name": "Lotus Temple",
+      "countryIds": [
+        "IND"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        77.2586,
+        28.553325
+      ]
+    },
+    {
+      "id": "lm:0120",
+      "title": "Boudhanath",
+      "name": "Boudhanath",
+      "countryIds": [
+        "NPL"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        85.361944,
+        27.721389
+      ]
+    },
+    {
+      "id": "lm:0121",
+      "title": "Paro Taktsang",
+      "name": "Tiger’s Nest Monastery",
+      "countryIds": [
+        "BTN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        89.363333333333,
+        27.491666666667
+      ]
+    },
+    {
+      "id": "lm:0122",
+      "title": "Shwedagon Pagoda",
+      "name": "Shwedagon Pagoda",
+      "countryIds": [
+        "MMR"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        96.14944444,
+        16.79833333
+      ]
+    },
+    {
+      "id": "lm:0123",
+      "title": "Wat Arun",
+      "name": "Wat Arun",
+      "countryIds": [
+        "THA"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        100.48891944444445,
+        13.743688888888888
+      ]
+    },
+    {
+      "id": "lm:0124",
+      "title": "Wat Rong Khun",
+      "name": "White Temple",
+      "countryIds": [
+        "THA"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        99.76329,
+        19.82424
+      ]
+    },
+    {
+      "id": "lm:0125",
+      "title": "Pha That Luang",
+      "name": "Pha That Luang",
+      "countryIds": [
+        "LAO"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        102.63425,
+        17.976167
+      ]
+    },
+    {
+      "id": "lm:0126",
+      "title": "Batu Caves",
+      "name": "Batu Caves",
+      "countryIds": [
+        "MYS"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        101.68390555556,
+        3.2374
+      ]
+    },
+    {
+      "id": "lm:0127",
+      "title": "Prambanan",
+      "name": "Prambanan",
+      "countryIds": [
+        "IDN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        110.49122,
+        -7.752
+      ]
+    },
+    {
+      "id": "lm:0128",
+      "title": "Kōtoku-in",
+      "name": "Great Buddha of Kamakura",
+      "countryIds": [
+        "JPN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        139.53572222222223,
+        35.31686111111111
+      ]
+    },
+    {
+      "id": "lm:0129",
+      "title": "Taipei 101",
+      "name": "Taipei 101",
+      "countryIds": [
+        "TWN"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        121.56472222222222,
+        25.03361111111111
+      ]
+    },
+    {
+      "id": "lm:0130",
+      "title": "Registan",
+      "name": "Registan",
+      "countryIds": [
+        "UZB"
+      ],
+      "region": "Asia",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        66.975555555556,
+        39.654722222222
+      ]
+    },
+    {
+      "id": "lm:0131",
+      "title": "Carthage",
+      "name": "Carthage",
+      "countryIds": [
+        "TUN"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        10.323461,
+        36.852558
+      ]
+    },
+    {
+      "id": "lm:0132",
+      "title": "Aït Benhaddou",
+      "name": "Aït Benhaddou",
+      "countryIds": [
+        "MAR"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -7.1333333333333,
+        31.05
+      ]
+    },
+    {
+      "id": "lm:0133",
+      "title": "Rock-Hewn Churches, Lalibela",
+      "name": "Rock-Hewn Churches of Lalibela",
+      "countryIds": [
+        "ETH"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        39.04042,
+        12.02935
+      ]
+    },
+    {
+      "id": "lm:0134",
+      "title": "Great Zimbabwe",
+      "name": "Great Zimbabwe",
+      "countryIds": [
+        "ZWE"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        30.933,
+        -20.27
+      ]
+    },
+    {
+      "id": "lm:0135",
+      "title": "African Renaissance Monument",
+      "name": "African Renaissance Monument",
+      "countryIds": [
+        "SEN"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -17.495,
+        14.722222222222221
+      ]
+    },
+    {
+      "id": "lm:0136",
+      "title": "Basilica of Our Lady of Peace",
+      "name": "Basilica of Our Lady of Peace",
+      "countryIds": [
+        "CIV"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -5.296944444444445,
+        6.811111111111111
+      ]
+    },
+    {
+      "id": "lm:0137",
+      "title": "Robben Island",
+      "name": "Robben Island",
+      "countryIds": [
+        "ZAF"
+      ],
+      "region": "Africa",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        18.37,
+        -33.805
+      ]
+    },
+    {
+      "id": "lm:0138",
+      "title": "Pont du Gard",
+      "name": "Pont du Gard",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        4.5355,
+        43.9473
+      ]
+    },
+    {
+      "id": "lm:0139",
+      "title": "Carcassonne",
+      "name": "Carcassonne",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        2.363788,
+        43.206439
+      ]
+    },
+    {
+      "id": "lm:0140",
+      "title": "Château de Chambord",
+      "name": "Château de Chambord",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        1.5172222222222222,
+        47.61611111111111
+      ]
+    },
+    {
+      "id": "lm:0141",
+      "title": "Guggenheim Museum Bilbao",
+      "name": "Guggenheim Museum Bilbao",
+      "countryIds": [
+        "ESP"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -2.934099,
+        43.26883
+      ]
+    },
+    {
+      "id": "lm:0142",
+      "title": "Mosque–Cathedral of Córdoba",
+      "name": "Mosque–Cathedral of Córdoba",
+      "countryIds": [
+        "ESP"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -4.77934163461387,
+        37.8788654292767
+      ]
+    },
+    {
+      "id": "lm:0143",
+      "title": "Aqueduct of Segovia",
+      "name": "Aqueduct of Segovia",
+      "countryIds": [
+        "ESP"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -4.117805555555556,
+        40.94788888888889
+      ]
+    },
+    {
+      "id": "lm:0144",
+      "title": "Belém Tower",
+      "name": "Belém Tower",
+      "countryIds": [
+        "PRT"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -9.2158333333333,
+        38.691388888889
+      ]
+    },
+    {
+      "id": "lm:0145",
+      "title": "Pena Palace",
+      "name": "Pena Palace",
+      "countryIds": [
+        "PRT"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -9.3905555555556,
+        38.787777777778
+      ]
+    },
+    {
+      "id": "lm:0146",
+      "title": "Tower of London",
+      "name": "Tower of London",
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -0.076198055555556,
+        51.5082
+      ]
+    },
+    {
+      "id": "lm:0147",
+      "title": "Westminster Abbey",
+      "name": "Westminster Abbey",
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -0.127367,
+        51.4994
+      ]
+    },
+    {
+      "id": "lm:0148",
+      "title": "St Paul's Cathedral",
+      "name": "St Paul’s Cathedral",
+      "countryIds": [
+        "GBR"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -0.09830555555555556,
+        51.513777777777776
+      ]
+    },
+    {
+      "id": "lm:0149",
+      "title": "Schönbrunn Palace",
+      "name": "Schönbrunn Palace",
+      "countryIds": [
+        "AUT"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        16.31227,
+        48.18479
+      ]
+    },
+    {
+      "id": "lm:0150",
+      "title": "Hungarian Parliament Building",
+      "name": "Hungarian Parliament",
+      "countryIds": [
+        "HUN"
+      ],
+      "region": "Europe",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        19.045555555555556,
+        47.50694444444444
+      ]
+    },
+    {
+      "id": "lm:0151",
+      "title": "Hoover Dam",
+      "name": "Hoover Dam",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -114.73777777777778,
+        36.01583333333333
+      ]
+    },
+    {
+      "id": "lm:0152",
+      "title": "Lincoln Memorial",
+      "name": "Lincoln Memorial",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -77.050138888889,
+        38.889277777778
+      ]
+    },
+    {
+      "id": "lm:0153",
+      "title": "Brooklyn Bridge",
+      "name": "Brooklyn Bridge",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -73.99633333333334,
+        40.705666666666666
+      ]
+    },
+    {
+      "id": "lm:0154",
+      "title": "Château Frontenac",
+      "name": "Château Frontenac",
+      "countryIds": [
+        "CAN"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -71.20538,
+        46.81182
+      ]
+    },
+    {
+      "id": "lm:0155",
+      "title": "Panama Canal",
+      "name": "Panama Canal",
+      "countryIds": [
+        "PAN"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -79.59186944,
+        8.99707611
+      ]
+    },
+    {
+      "id": "lm:0156",
+      "title": "Tikal",
+      "name": "Tikal",
+      "countryIds": [
+        "GTM"
+      ],
+      "region": "North America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -89.623613888889,
+        17.222094444444
+      ]
+    },
+    {
+      "id": "lm:0157",
+      "title": "Las Lajas Shrine",
+      "name": "Las Lajas Sanctuary",
+      "countryIds": [
+        "COL"
+      ],
+      "region": "South America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -77.586,
+        0.8055
+      ]
+    },
+    {
+      "id": "lm:0158",
+      "title": "Casa Rosada",
+      "name": "Casa Rosada",
+      "countryIds": [
+        "ARG"
+      ],
+      "region": "South America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -58.370277777778,
+        -34.608055555556
+      ]
+    },
+    {
+      "id": "lm:0159",
+      "title": "Cathedral of Brasília",
+      "name": "Cathedral of Brasília",
+      "countryIds": [
+        "BRA"
+      ],
+      "region": "South America",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        -47.875555555556,
+        -15.798333333333
+      ]
+    },
+    {
+      "id": "lm:0160",
+      "title": "Sydney Harbour Bridge",
+      "name": "Sydney Harbour Bridge",
+      "countryIds": [
+        "AUS"
+      ],
+      "region": "Oceania",
+      "kind": "built",
+      "tier": "discovery",
+      "point": [
+        151.210684,
+        -33.852232
+      ]
+    },
+    {
+      "id": "lm:0161",
+      "title": "Preikestolen",
+      "name": "Preikestolen",
+      "countryIds": [
+        "NOR"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        6.18748,
+        58.98666
+      ]
+    },
+    {
+      "id": "lm:0162",
+      "title": "Geirangerfjord",
+      "name": "Geirangerfjord",
+      "countryIds": [
+        "NOR"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        7.0805555555556,
+        62.094444444444
+      ]
+    },
+    {
+      "id": "lm:0163",
+      "title": "Jökulsárlón",
+      "name": "Jökulsárlón",
+      "countryIds": [
+        "ISL"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -16.211666666667,
+        64.070277777778
+      ]
+    },
+    {
+      "id": "lm:0164",
+      "title": "Skógafoss",
+      "name": "Skógafoss",
+      "countryIds": [
+        "ISL"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -19.513888888889,
+        63.529722222222
+      ]
+    },
+    {
+      "id": "lm:0165",
+      "title": "Plitvice Lakes National Park",
+      "name": "Plitvice Lakes",
+      "countryIds": [
+        "HRV"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        15.616035,
+        44.880445
+      ]
+    },
+    {
+      "id": "lm:0166",
+      "title": "Verdon Gorge",
+      "name": "Verdon Gorge",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        6.3638888888889,
+        43.737777777778
+      ]
+    },
+    {
+      "id": "lm:0167",
+      "title": "Étretat",
+      "name": "Cliffs of Étretat",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        0.20666666666667,
+        49.706388888889
+      ]
+    },
+    {
+      "id": "lm:0168",
+      "title": "Dune of Pilat",
+      "name": "Dune of Pilat",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -1.21166667,
+        44.59
+      ]
+    },
+    {
+      "id": "lm:0169",
+      "title": "Lake Bled",
+      "name": "Lake Bled",
+      "countryIds": [
+        "SVN"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        14.094722222222,
+        46.364444444444
+      ]
+    },
+    {
+      "id": "lm:0170",
+      "title": "Tre Cime di Lavaredo",
+      "name": "Tre Cime di Lavaredo",
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        12.305556,
+        46.618611
+      ]
+    },
+    {
+      "id": "lm:0171",
+      "title": "Mount Etna",
+      "name": "Mount Etna",
+      "countryIds": [
+        "ITA"
+      ],
+      "region": "Europe",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        14.993220288812111,
+        37.7508345148182
+      ]
+    },
+    {
+      "id": "lm:0172",
+      "title": "Great Blue Hole",
+      "name": "Great Blue Hole",
+      "countryIds": [
+        "BLZ"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -87.53444,
+        17.31556
+      ]
+    },
+    {
+      "id": "lm:0173",
+      "title": "Arenal Volcano",
+      "name": "Arenal Volcano",
+      "countryIds": [
+        "CRI"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -84.70333333333333,
+        10.4625
+      ]
+    },
+    {
+      "id": "lm:0174",
+      "title": "Havasu Falls",
+      "name": "Havasu Falls",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -112.69777777778,
+        36.255
+      ]
+    },
+    {
+      "id": "lm:0175",
+      "title": "Bryce Canyon National Park",
+      "name": "Bryce Canyon",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -112.17,
+        37.64
+      ]
+    },
+    {
+      "id": "lm:0176",
+      "title": "Horseshoe Bend (Arizona)",
+      "name": "Horseshoe Bend",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -111.51388888889,
+        36.879444444444
+      ]
+    },
+    {
+      "id": "lm:0177",
+      "title": "Mount Rainier",
+      "name": "Mount Rainier",
+      "countryIds": [
+        "USA"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -121.76027777777777,
+        46.85166666666667
+      ]
+    },
+    {
+      "id": "lm:0178",
+      "title": "Moraine Lake",
+      "name": "Moraine Lake",
+      "countryIds": [
+        "CAN"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -116.18555555555555,
+        51.3225
+      ]
+    },
+    {
+      "id": "lm:0179",
+      "title": "Bay of Fundy",
+      "name": "Bay of Fundy",
+      "countryIds": [
+        "CAN"
+      ],
+      "region": "North America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -64.57333333,
+        45.82333333
+      ]
+    },
+    {
+      "id": "lm:0180",
+      "title": "Cotopaxi",
+      "name": "Cotopaxi",
+      "countryIds": [
+        "ECU"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -78.437777777778,
+        -0.68055555555556
+      ]
+    },
+    {
+      "id": "lm:0181",
+      "title": "Fitz Roy",
+      "name": "Mount Fitz Roy",
+      "countryIds": [
+        "ARG",
+        "CHL"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -73.043333333333,
+        -49.271388888889
+      ]
+    },
+    {
+      "id": "lm:0182",
+      "title": "Caño Cristales",
+      "name": "Caño Cristales",
+      "countryIds": [
+        "COL"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -73.79444444,
+        2.26416667
+      ]
+    },
+    {
+      "id": "lm:0183",
+      "title": "Marble Caves",
+      "name": "Marble Caves",
+      "countryIds": [
+        "CHL"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -72.60886444638226,
+        -46.64570365508007
+      ]
+    },
+    {
+      "id": "lm:0184",
+      "title": "Vinicunca",
+      "name": "Rainbow Mountain",
+      "countryIds": [
+        "PER"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -71.30296,
+        -13.869534
+      ]
+    },
+    {
+      "id": "lm:0185",
+      "title": "Kaieteur Falls",
+      "name": "Kaieteur Falls",
+      "countryIds": [
+        "GUY"
+      ],
+      "region": "South America",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -59.482277777778,
+        5.1781111111111
+      ]
+    },
+    {
+      "id": "lm:0186",
+      "title": "Fish River Canyon",
+      "name": "Fish River Canyon",
+      "countryIds": [
+        "NAM"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        17.578583,
+        -27.718694
+      ]
+    },
+    {
+      "id": "lm:0187",
+      "title": "Blyde River Canyon",
+      "name": "Blyde River Canyon",
+      "countryIds": [
+        "ZAF"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        30.8075,
+        -24.563889
+      ]
+    },
+    {
+      "id": "lm:0188",
+      "title": "Avenue of the Baobabs",
+      "name": "Avenue of the Baobabs",
+      "countryIds": [
+        "MDG"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        44.418333333333,
+        -20.250833333333
+      ]
+    },
+    {
+      "id": "lm:0189",
+      "title": "Tsingy de Bemaraha National Park",
+      "name": "Tsingy de Bemaraha",
+      "countryIds": [
+        "MDG"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        44.814,
+        -18.9006
+      ]
+    },
+    {
+      "id": "lm:0190",
+      "title": "Okavango Delta",
+      "name": "Okavango Delta",
+      "countryIds": [
+        "BWA"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        22.9,
+        -19.4
+      ]
+    },
+    {
+      "id": "lm:0191",
+      "title": "Ngorongoro Conservation Area",
+      "name": "Ngorongoro Crater",
+      "countryIds": [
+        "TZA"
+      ],
+      "region": "Africa",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        35.46,
+        -3.21
+      ]
+    },
+    {
+      "id": "lm:0192",
+      "title": "Jeita Grotto",
+      "name": "Jeita Grotto",
+      "countryIds": [
+        "LBN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        35.64061111111111,
+        33.94391666666667
+      ]
+    },
+    {
+      "id": "lm:0193",
+      "title": "Wadi Rum",
+      "name": "Wadi Rum",
+      "countryIds": [
+        "JOR"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        35.419927777778,
+        29.5765
+      ]
+    },
+    {
+      "id": "lm:0194",
+      "title": "Komodo (island)",
+      "name": "Komodo Island",
+      "countryIds": [
+        "IDN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        119.451111,
+        -8.576942
+      ]
+    },
+    {
+      "id": "lm:0195",
+      "title": "Jiuzhaigou",
+      "name": "Jiuzhaigou",
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        103.9,
+        33.2
+      ]
+    },
+    {
+      "id": "lm:0196",
+      "title": "Li River",
+      "name": "Li River",
+      "countryIds": [
+        "CHN"
+      ],
+      "region": "Asia",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        110.46461111111111,
+        25.560972222222222
+      ]
+    },
+    {
+      "id": "lm:0197",
+      "title": "Milford Sound",
+      "name": "Milford Sound",
+      "countryIds": [
+        "NZL"
+      ],
+      "region": "Oceania",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        167.86666666666667,
+        -44.61666666666667
+      ]
+    },
+    {
+      "id": "lm:0198",
+      "title": "Aoraki / Mount Cook",
+      "name": "Aoraki / Mount Cook",
+      "countryIds": [
+        "NZL"
+      ],
+      "region": "Oceania",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        170.14194444444445,
+        -43.595
+      ]
+    },
+    {
+      "id": "lm:0199",
+      "title": "The Twelve Apostles (Victoria)",
+      "name": "Twelve Apostles",
+      "countryIds": [
+        "AUS"
+      ],
+      "region": "Oceania",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        143.04944444,
+        -38.64055556
+      ]
+    },
+    {
+      "id": "lm:0200",
+      "title": "Bora Bora",
+      "name": "Bora Bora",
+      "countryIds": [
+        "FRA"
+      ],
+      "region": "Oceania",
+      "kind": "natural",
+      "tier": "discovery",
+      "point": [
+        -151.736,
+        -16.498
+      ]
+    }
+  ]
+}

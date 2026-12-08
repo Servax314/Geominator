@@ -1,0 +1,1012 @@
+{
+  "source": {
+    "retrieved": "2026-12-07",
+    "policy": "Revealed-answer city or locality context. In identifies an urban locality containing the site; Near identifies a nearby settlement or principal visitor gateway, not an assertion that the site lies inside the city or that this is the mathematically closest settlement. Extensive or offshore natural features use context for the representative map point or access area; gateway towns can be some distance away. Both cities are named where useful for cross-border landmarks. Sources combine official site/park/tourism information and Wikidata location records, with article identity resolved via Wikimedia APIs.",
+    "references": [
+      "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    ],
+    "coverage": 200
+  },
+  "localities": {
+    "lm:0001": {
+      "name": "Paris",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q243"
+    },
+    "lm:0002": {
+      "name": "Rome",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q10285"
+    },
+    "lm:0003": {
+      "name": "Agra",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q9141"
+    },
+    "lm:0004": {
+      "name": "Beijing",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q12501"
+    },
+    "lm:0005": {
+      "name": "Giza",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q12508"
+    },
+    "lm:0006": {
+      "name": "Wadi Musa",
+      "relation": "near",
+      "source": "https://visitpetra.jo/en/Trail/1"
+    },
+    "lm:0007": {
+      "name": "Aguas Calientes",
+      "relation": "near",
+      "source": "https://www.peru.travel/es/noticias/como-comprar-boletos-para-visitar-el-santuario-historico-de-machupicchu"
+    },
+    "lm:0008": {
+      "name": "Rio de Janeiro",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q79961"
+    },
+    "lm:0009": {
+      "name": "New York City",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q9202"
+    },
+    "lm:0010": {
+      "name": "Sydney",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q45178"
+    },
+    "lm:0011": {
+      "name": "Barcelona",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q48435"
+    },
+    "lm:0012": {
+      "name": "London",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q41225"
+    },
+    "lm:0013": {
+      "name": "Athens",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q131013"
+    },
+    "lm:0014": {
+      "name": "Siem Reap",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q43473"
+    },
+    "lm:0015": {
+      "name": "Dubai",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q12495"
+    },
+    "lm:0016": {
+      "name": "San Francisco",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q44440"
+    },
+    "lm:0017": {
+      "name": "Keystone",
+      "relation": "near",
+      "source": "https://www.nps.gov/moru/planyourvisit/basicinfo.htm"
+    },
+    "lm:0018": {
+      "name": "Pisté",
+      "relation": "near",
+      "source": "https://lugares.inah.gob.mx/es/node/5663"
+    },
+    "lm:0019": {
+      "name": "Hanga Roa",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q3448354"
+    },
+    "lm:0020": {
+      "name": "Amesbury",
+      "relation": "near",
+      "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/"
+    },
+    "lm:0021": {
+      "name": "Niagara Falls, Ontario / Niagara Falls, New York",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q34221"
+    },
+    "lm:0022": {
+      "name": "Grand Canyon Village",
+      "relation": "near",
+      "source": "https://www.nps.gov/grca/planyourvisit/hours.htm"
+    },
+    "lm:0023": {
+      "name": "Livingstone / Victoria Falls",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q43278"
+    },
+    "lm:0024": {
+      "name": "Puerto Iguazú / Foz do Iguaçu",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q36332"
+    },
+    "lm:0025": {
+      "name": "Gorak Shep",
+      "relation": "near",
+      "source": "https://ntb.gov.np/everest-base-camp"
+    },
+    "lm:0026": {
+      "name": "Fujiyoshida",
+      "relation": "near",
+      "source": "https://www.city.fujiyoshida.yamanashi.jp/site/english/14100.html"
+    },
+    "lm:0027": {
+      "name": "Yulara",
+      "relation": "near",
+      "source": "https://www.dcceew.gov.au/parks-heritage/heritage/places/world/uluru"
+    },
+    "lm:0028": {
+      "name": "Port Douglas",
+      "relation": "near",
+      "source": "https://www.australia.com/en/places/cairns-and-surrounds/guide-to-port-douglas.html"
+    },
+    "lm:0029": {
+      "name": "Cape Town",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q213360"
+    },
+    "lm:0030": {
+      "name": "Moshi",
+      "relation": "near",
+      "source": "https://www.tanzaniaparks.go.tz/uploads/publications/en-1730810409-QUICKREFERENCEGUIDEFINAL.pdf"
+    },
+    "lm:0031": {
+      "name": "Zermatt / Breuil-Cervinia",
+      "relation": "near",
+      "source": "https://zermatt.swiss/en/news/three-years-matterhorn-alpine-crossing"
+    },
+    "lm:0032": {
+      "name": "Ercolano",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q524"
+    },
+    "lm:0033": {
+      "name": "Ha Long",
+      "relation": "near",
+      "source": "https://vietnam.travel/place-to-go/red-river-delta/ha-long/"
+    },
+    "lm:0034": {
+      "name": "Zhangjiajie",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q7800262"
+    },
+    "lm:0035": {
+      "name": "Bushmills",
+      "relation": "near",
+      "source": "https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway"
+    },
+    "lm:0036": {
+      "name": "Uyuni",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q76122"
+    },
+    "lm:0037": {
+      "name": "Khuzhir",
+      "relation": "near",
+      "source": "https://discoverrussia.travel/routes/lake-baikal-in-summer"
+    },
+    "lm:0038": {
+      "name": "Seronera",
+      "relation": "near",
+      "source": "https://www.tanzaniaparks.go.tz/tourism/visitor-information/accommodation/serengeti"
+    },
+    "lm:0039": {
+      "name": "El Calafate",
+      "relation": "near",
+      "source": "https://www.argentina.travel/en/activities/perito-moreno-glacier"
+    },
+    "lm:0040": {
+      "name": "Cemoro Lawang",
+      "relation": "near",
+      "source": "https://www.indonesia.travel/id/en/travel-ideas/adventure/gunung-bromo"
+    },
+    "lm:0041": {
+      "name": "Mont-Saint-Michel",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q20892"
+    },
+    "lm:0042": {
+      "name": "Versailles",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q2946"
+    },
+    "lm:0043": {
+      "name": "Paris",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q19675"
+    },
+    "lm:0044": {
+      "name": "Paris",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q2981"
+    },
+    "lm:0045": {
+      "name": "Paris",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q64436"
+    },
+    "lm:0046": {
+      "name": "Pisa",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q39054"
+    },
+    "lm:0047": {
+      "name": "Vatican City",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q12512"
+    },
+    "lm:0048": {
+      "name": "Venice",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q172988"
+    },
+    "lm:0049": {
+      "name": "Milan",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q18068"
+    },
+    "lm:0050": {
+      "name": "Granada",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q47476"
+    },
+    "lm:0051": {
+      "name": "London",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q42182"
+    },
+    "lm:0052": {
+      "name": "London",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q83125"
+    },
+    "lm:0053": {
+      "name": "Edinburgh",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q212065"
+    },
+    "lm:0054": {
+      "name": "Schwangau",
+      "relation": "near",
+      "source": "https://www.neuschwanstein.de/englisch/service/contact.htm"
+    },
+    "lm:0055": {
+      "name": "Berlin",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q82425"
+    },
+    "lm:0056": {
+      "name": "Cologne",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q4176"
+    },
+    "lm:0057": {
+      "name": "Brussels",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q180901"
+    },
+    "lm:0058": {
+      "name": "Prague",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q193369"
+    },
+    "lm:0059": {
+      "name": "Moscow",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q129846"
+    },
+    "lm:0060": {
+      "name": "Istanbul",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q12506"
+    },
+    "lm:0061": {
+      "name": "Istanbul",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q80541"
+    },
+    "lm:0062": {
+      "name": "Abu Simbel",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q134140"
+    },
+    "lm:0063": {
+      "name": "Luxor",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q522862"
+    },
+    "lm:0064": {
+      "name": "Casablanca",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q41346"
+    },
+    "lm:0065": {
+      "name": "Djenné",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q683632"
+    },
+    "lm:0066": {
+      "name": "New York City",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q9188"
+    },
+    "lm:0067": {
+      "name": "Seattle",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q5317"
+    },
+    "lm:0068": {
+      "name": "St. Louis",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q2027162"
+    },
+    "lm:0069": {
+      "name": "Washington, D.C.",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q35525"
+    },
+    "lm:0070": {
+      "name": "Washington, D.C.",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q54109"
+    },
+    "lm:0071": {
+      "name": "Los Angeles",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q180376"
+    },
+    "lm:0072": {
+      "name": "Toronto",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q134883"
+    },
+    "lm:0073": {
+      "name": "San Juan Teotihuacán",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q172613"
+    },
+    "lm:0074": {
+      "name": "Magelang",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q42798"
+    },
+    "lm:0075": {
+      "name": "Singapore",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q548679"
+    },
+    "lm:0076": {
+      "name": "Singapore",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q208760"
+    },
+    "lm:0077": {
+      "name": "Kuala Lumpur",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q83063"
+    },
+    "lm:0078": {
+      "name": "Beijing",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q80290"
+    },
+    "lm:0079": {
+      "name": "Beijing",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q125445"
+    },
+    "lm:0080": {
+      "name": "Xi’an",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q47672"
+    },
+    "lm:0081": {
+      "name": "Göreme",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q217265"
+    },
+    "lm:0082": {
+      "name": "West Yellowstone",
+      "relation": "near",
+      "source": "https://www.nps.gov/thingstodo/yell-trail-grand-prismatic-overlook.htm"
+    },
+    "lm:0083": {
+      "name": "Yosemite Village",
+      "relation": "near",
+      "source": "https://www.nps.gov/yose/planyourvisit/halfdome.htm"
+    },
+    "lm:0084": {
+      "name": "Kayenta",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q192017"
+    },
+    "lm:0085": {
+      "name": "Page",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q308926"
+    },
+    "lm:0086": {
+      "name": "Moab",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q2300616"
+    },
+    "lm:0087": {
+      "name": "Liscannor",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q239477"
+    },
+    "lm:0088": {
+      "name": "Dover",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q754785"
+    },
+    "lm:0089": {
+      "name": "Chamonix / Courmayeur",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q583"
+    },
+    "lm:0090": {
+      "name": "Canaima",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q80299"
+    },
+    "lm:0091": {
+      "name": "Puerto Natales",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q930366"
+    },
+    "lm:0092": {
+      "name": "Barreirinhas",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q647777"
+    },
+    "lm:0093": {
+      "name": "Ein Bokek / Sweimeh / Jericho",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q23883"
+    },
+    "lm:0094": {
+      "name": "Denizli",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q105893254"
+    },
+    "lm:0095": {
+      "name": "Kalambaka",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q3125051"
+    },
+    "lm:0096": {
+      "name": "Carmen, Bohol",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q977422"
+    },
+    "lm:0097": {
+      "name": "Sesriem",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q1932730"
+    },
+    "lm:0098": {
+      "name": "Puente del Inca",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q39739"
+    },
+    "lm:0099": {
+      "name": "Paraitepui",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q4777"
+    },
+    "lm:0100": {
+      "name": "Talkeetna",
+      "relation": "near",
+      "source": "https://www.nps.gov/dena/planyourvisit/walter-haper-trs.htm"
+    },
+    "lm:0101": {
+      "name": "Lhasa",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q71229"
+    },
+    "lm:0102": {
+      "name": "Osaka",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q321242"
+    },
+    "lm:0103": {
+      "name": "Himeji",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q188754"
+    },
+    "lm:0104": {
+      "name": "Kyoto",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q714828"
+    },
+    "lm:0105": {
+      "name": "Miyajima, Hatsukaichi",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q191763"
+    },
+    "lm:0106": {
+      "name": "Seoul",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q482485"
+    },
+    "lm:0107": {
+      "name": "Jerusalem (Old City)",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q172077"
+    },
+    "lm:0108": {
+      "name": "Abu Dhabi",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q695604"
+    },
+    "lm:0109": {
+      "name": "Muscat",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q1548443"
+    },
+    "lm:0110": {
+      "name": "Marvdasht",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q129072"
+    },
+    "lm:0111": {
+      "name": "Isfahan",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q4519"
+    },
+    "lm:0112": {
+      "name": "Mazar-i-Sharif",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q138388"
+    },
+    "lm:0113": {
+      "name": "Lahore",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q330872"
+    },
+    "lm:0114": {
+      "name": "Amritsar",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q180422"
+    },
+    "lm:0115": {
+      "name": "Jaipur",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q836531"
+    },
+    "lm:0116": {
+      "name": "Jaipur",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q456817"
+    },
+    "lm:0117": {
+      "name": "Delhi",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q45957"
+    },
+    "lm:0118": {
+      "name": "Delhi",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q187635"
+    },
+    "lm:0119": {
+      "name": "Delhi",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q940843"
+    },
+    "lm:0120": {
+      "name": "Kathmandu",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q889902"
+    },
+    "lm:0121": {
+      "name": "Paro",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q2209873"
+    },
+    "lm:0122": {
+      "name": "Yangon",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q464535"
+    },
+    "lm:0123": {
+      "name": "Bangkok",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q724970"
+    },
+    "lm:0124": {
+      "name": "Chiang Rai",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q496543"
+    },
+    "lm:0125": {
+      "name": "Vientiane",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q1059720"
+    },
+    "lm:0126": {
+      "name": "Kuala Lumpur",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q687629"
+    },
+    "lm:0127": {
+      "name": "Yogyakarta",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q47721"
+    },
+    "lm:0128": {
+      "name": "Kamakura",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q672056"
+    },
+    "lm:0129": {
+      "name": "Taipei",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q83101"
+    },
+    "lm:0130": {
+      "name": "Samarkand",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q1373583"
+    },
+    "lm:0131": {
+      "name": "Carthage, Tunis",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q6343"
+    },
+    "lm:0132": {
+      "name": "Aït Benhaddou",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q309436"
+    },
+    "lm:0133": {
+      "name": "Lalibela",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q642979"
+    },
+    "lm:0134": {
+      "name": "Masvingo",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q209217"
+    },
+    "lm:0135": {
+      "name": "Dakar",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q470763"
+    },
+    "lm:0136": {
+      "name": "Yamoussoukro",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q815584"
+    },
+    "lm:0137": {
+      "name": "Cape Town",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q192493"
+    },
+    "lm:0138": {
+      "name": "Vers-Pont-du-Gard",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q189764"
+    },
+    "lm:0139": {
+      "name": "Carcassonne",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q6582"
+    },
+    "lm:0140": {
+      "name": "Chambord",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q205367"
+    },
+    "lm:0141": {
+      "name": "Bilbao",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q179199"
+    },
+    "lm:0142": {
+      "name": "Córdoba",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q33200"
+    },
+    "lm:0143": {
+      "name": "Segovia",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q244947"
+    },
+    "lm:0144": {
+      "name": "Lisbon",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q215003"
+    },
+    "lm:0145": {
+      "name": "Sintra",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q69513"
+    },
+    "lm:0146": {
+      "name": "London",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q62378"
+    },
+    "lm:0147": {
+      "name": "London",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q5933"
+    },
+    "lm:0148": {
+      "name": "London",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q173882"
+    },
+    "lm:0149": {
+      "name": "Vienna",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q131330"
+    },
+    "lm:0150": {
+      "name": "Budapest",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q11819"
+    },
+    "lm:0151": {
+      "name": "Boulder City",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q172822"
+    },
+    "lm:0152": {
+      "name": "Washington, D.C.",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q213559"
+    },
+    "lm:0153": {
+      "name": "New York City",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q125006"
+    },
+    "lm:0154": {
+      "name": "Quebec City",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q745964"
+    },
+    "lm:0155": {
+      "name": "Panama City",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q7350"
+    },
+    "lm:0156": {
+      "name": "El Remate",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q181172"
+    },
+    "lm:0157": {
+      "name": "Ipiales",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q2227269"
+    },
+    "lm:0158": {
+      "name": "Buenos Aires",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q478926"
+    },
+    "lm:0159": {
+      "name": "Brasília",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q201720"
+    },
+    "lm:0160": {
+      "name": "Sydney",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q54495"
+    },
+    "lm:0161": {
+      "name": "Jørpeland",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q746223"
+    },
+    "lm:0162": {
+      "name": "Geiranger",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q193989"
+    },
+    "lm:0163": {
+      "name": "Höfn",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q511933"
+    },
+    "lm:0164": {
+      "name": "Skógar",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q1130718"
+    },
+    "lm:0165": {
+      "name": "Mukinje",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q189849"
+    },
+    "lm:0166": {
+      "name": "La Palud-sur-Verdon",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q687057"
+    },
+    "lm:0167": {
+      "name": "Étretat",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q290936"
+    },
+    "lm:0168": {
+      "name": "La Teste-de-Buch",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q501726"
+    },
+    "lm:0169": {
+      "name": "Bled",
+      "relation": "in",
+      "source": "https://www.wikidata.org/wiki/Q648902"
+    },
+    "lm:0170": {
+      "name": "Misurina",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q1257207"
+    },
+    "lm:0171": {
+      "name": "Nicolosi",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q16990"
+    },
+    "lm:0172": {
+      "name": "Belize City",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q86486"
+    },
+    "lm:0173": {
+      "name": "La Fortuna",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q641588"
+    },
+    "lm:0174": {
+      "name": "Supai",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q5683183"
+    },
+    "lm:0175": {
+      "name": "Bryce Canyon City",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q219562"
+    },
+    "lm:0176": {
+      "name": "Page",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q1064449"
+    },
+    "lm:0177": {
+      "name": "Ashford",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q194057"
+    },
+    "lm:0178": {
+      "name": "Lake Louise",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q1072342"
+    },
+    "lm:0179": {
+      "name": "Hopewell Cape",
+      "relation": "near",
+      "source": "https://tourismnewbrunswick.ca/listing/hopewell-rocks-provincial-park"
+    },
+    "lm:0180": {
+      "name": "Latacunga",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q181476"
+    },
+    "lm:0181": {
+      "name": "El Chaltén",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q215138"
+    },
+    "lm:0182": {
+      "name": "La Macarena",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q2624957"
+    },
+    "lm:0183": {
+      "name": "Puerto Río Tranquilo",
+      "relation": "near",
+      "source": "https://chile.travel/en/attractions/general-carrera-lake-and-marble-caves/"
+    },
+    "lm:0184": {
+      "name": "Pitumarca",
+      "relation": "near",
+      "source": "https://www.peru.travel/stories/vinicunca-the-beautiful-mountain-of-seven-colors"
+    },
+    "lm:0185": {
+      "name": "Chenapou",
+      "relation": "near",
+      "source": "https://dpi.gov.gy/region-eight-residents-eye-commercial-opportunities-in-kaieteur-national-park/"
+    },
+    "lm:0186": {
+      "name": "Hobas (visitor area)",
+      "relation": "near",
+      "source": "https://www.nwr.com.na/resorts/hobas-lodge/"
+    },
+    "lm:0187": {
+      "name": "Graskop",
+      "relation": "near",
+      "source": "https://www.etenders.gov.za/home/Download?blobName=87d30de5-d821-40c7-ab85-93dde6e0c051.pdf&downloadedFileName=MTPA+PMU+8.pdf"
+    },
+    "lm:0188": {
+      "name": "Morondava",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q788084"
+    },
+    "lm:0189": {
+      "name": "Bekopaka",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q1969107"
+    },
+    "lm:0190": {
+      "name": "Maun",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q650872"
+    },
+    "lm:0191": {
+      "name": "Karatu",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q1217726"
+    },
+    "lm:0192": {
+      "name": "Jeita",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q1552568"
+    },
+    "lm:0193": {
+      "name": "Wadi Rum village",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q40729"
+    },
+    "lm:0194": {
+      "name": "Labuan Bajo",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q107640"
+    },
+    "lm:0195": {
+      "name": "Zhangzha",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q4111"
+    },
+    "lm:0196": {
+      "name": "Guilin / Yangshuo",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q334225"
+    },
+    "lm:0197": {
+      "name": "Milford Sound village",
+      "relation": "near",
+      "source": "https://www.doc.govt.nz/piopiotahi-marine-reserve"
+    },
+    "lm:0198": {
+      "name": "Mount Cook Village",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q5059"
+    },
+    "lm:0199": {
+      "name": "Port Campbell",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q475623"
+    },
+    "lm:0200": {
+      "name": "Vaitape, French Polynesia",
+      "relation": "near",
+      "source": "https://www.wikidata.org/wiki/Q183113"
+    }
+  }
+}

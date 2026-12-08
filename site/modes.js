@@ -135,7 +135,7 @@
   el('game-tabs').hidden=['study','landmarks'].includes(next);el('practice-style').hidden=['study','landmarks'].includes(next);el('style-type').textContent=next==='placement'?'Place on map':'Type answers';
   el('mode-load-status').hidden=ready||['map','flags','flags-map'].includes(next);if(!ready)el('mode-load-status').textContent='Loading the games…';
   el('mode-landmarks').setAttribute('aria-pressed',String(next==='landmarks'));
-  for(const id of ['landmark-workspace','landmark-cues','landmark-style'])el(id).hidden=next!=='landmarks';
+  for(const id of ['landmark-workspace','landmark-cues','landmark-style','landmark-collection'])el(id).hidden=next!=='landmarks';
   el('mode-province').setAttribute('aria-pressed',String(next.startsWith('province')));
   el('province-country-row').hidden=el('province-workspace').hidden=!next.startsWith('province');
   for(const id of ['province','province-capitals']){el('game-'+id).hidden=!next.startsWith('province');el('game-'+id).setAttribute('aria-pressed',String(next===id));}
