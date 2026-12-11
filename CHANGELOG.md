@@ -2,6 +2,16 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.41 — 2026-12-11: Steady Self-check controls
+
+- Reveal answer, Pass and Next now share the same button position in every Self-check game, with Fail always beside Pass.
+- Long names and revealed answers no longer push the controls around. On phones, the controls appear before the map or picture.
+
+Developer notes:
+
+- Shared fixed-height two-column action slots cover global Self-check, Province and all Landmarks cue combinations. Variable prompts, answer text and rating revisions follow the controls.
+- Removed the global rating scroll compensation and Next scroll reset. Keyboard focus stays on the next action without scrolling; typed games and saved session IDs are unchanged.
+
 ## 3.40 — 2026-12-08: 200 landmarks and more precise locations
 
 - Landmarks now includes 200 curated monuments, buildings and natural places around the world. Choose all 200, the 100 Essential landmarks or 100 Further discoveries.

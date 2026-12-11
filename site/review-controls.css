@@ -1,0 +1,85 @@
+html:has(.review-layout:not([hidden])) { overflow-anchor: none; }
+
+/* One action slot for every Self-check game. Variable text and pictures follow it. */
+.review-layout {
+  grid-template-columns: minmax(0, 1fr) var(--game-sidebar);
+  gap: var(--game-gap);
+  align-items: start;
+  overflow-anchor: none;
+}
+:is(#selfcheck-sidebar, #province-workspace, #landmark-sidebar) .answer-card {
+  min-width: 0;
+}
+.review-layout :is(#selfcheck-sidebar, .capital-side) > .answer-card {
+  padding: var(--game-card-padding);
+}
+:is(#selfcheck-actions, #province-self-actions, #landmark-self-actions) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 60px;
+  gap: 12px;
+  height: 60px;
+  min-height: 60px;
+  margin: 0 0 20px;
+}
+.review-action-slot > button {
+  grid-column: 1;
+  grid-row: 1;
+}
+.review-action-slot > .selfcheck-rating {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+:is(#selfcheck-actions, #province-self-actions, #landmark-self-actions) button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 60px;
+  min-height: 60px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 8px;
+  border: 1px solid #8cedbd;
+  border-radius: 8px;
+  background: #8cedbd;
+  color: #10251c;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+}
+:is(#selfcheck-actions, #province-self-actions, #landmark-self-actions) :is(#selfcheck-no, #province-fail, #landmark-fail) {
+  border-color: #ef9b9b;
+  background: #ef9b9b;
+  color: #351919;
+}
+@media (max-width: 780px) {
+  .review-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  #selfcheck-sidebar,
+  .review-layout > .capital-side,
+  .review-layout > .landmark-visual {
+    display: contents;
+  }
+  .review-layout .answer-card {
+    order: 0;
+    width: 100%;
+    padding: var(--game-card-padding);
+  }
+  .review-layout > .selfcheck-visual,
+  .review-layout > .mode-map-card,
+  .review-layout #landmark-picture-card {
+    order: 1;
+    width: 100%;
+  }
+  .review-layout #landmark-map-card { order: 2; }
+  .review-layout .progress-card { order: 3; }
+  .review-layout .continent-card { order: 4; }
+}

@@ -144,13 +144,10 @@
  }
  function setStyle(value,{restore=true}={}){if(active===value)return;pause();if(value){window.GeominatorModes.pausePractice();window.GeominatorCapitalRecall?.pause();window.GeominatorPlacement?.pause();}active=value;persist();if(!active){el('selfcheck-workspace').hidden=true;el('water-sidebar').append(waterCategoryCard);if(restore)window.GeominatorModes.restoreLayout();}else sync();el('style-type').setAttribute('aria-pressed',String(!active));el('style-selfcheck').setAttribute('aria-pressed',String(active));if(active)el('selfcheck-workspace').scrollIntoView({block:'start'});}
  function rate(known){
-  if(!active)return;const d=data();if(!d.ready)return;const g=session(d);if(revealKey!==sessionKey(d)+':'+g.selected)return;const before=el('selfcheck-actions').getBoundingClientRect?.().top;
+  if(!active)return;const d=data();if(!d.ready)return;const g=session(d);if(revealKey!==sessionKey(d)+':'+g.selected)return;
   if(!g.rate(known))return;sync();el('selfcheck-next').focus({preventScroll:true});
-  // Revealed maps can grow above the actions on mobile; keep the next tap anchored.
-  const after=el('selfcheck-actions').getBoundingClientRect?.().top;
-  if(Number.isFinite(before)&&Number.isFinite(after)&&Math.abs(after-before)>1)window.scrollBy?.(0,after-before);
  }
- function next(){if(!active)return;revealKey=null;const d=data();if(!d.ready)return;chooseNext(session(d),d);sync();el('selfcheck-workspace').scrollIntoView({block:'start'});}
+ function next(){if(!active)return;revealKey=null;const d=data();if(!d.ready)return;chooseNext(session(d),d);sync();el('selfcheck-show').focus({preventScroll:true});}
  function handleKeydown(event){
   if(!active)return false;
   if(el('info-dialog').open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.target.closest?.('.game-navigation,.mode-switch,select,input,textarea'))return true;
@@ -158,7 +155,7 @@
   else if(!event.repeat&&['y','n'].includes(event.key.toLowerCase())&&!event.target.closest?.('button,a')){event.preventDefault();rate(event.key.toLowerCase()==='y');}
   return true;
  }
- el('selfcheck-show').onclick=()=>{const d=data();if(!active||!d.ready)return;const g=session(d),before=el('selfcheck-actions').getBoundingClientRect?.().top;revealKey=sessionKey(d)+':'+g.selected;sync();el('selfcheck-yes').focus({preventScroll:true});const after=el('selfcheck-actions').getBoundingClientRect?.().top;if(Number.isFinite(before)&&Number.isFinite(after)&&Math.abs(after-before)>1)window.scrollBy?.(0,after-before);};
+ el('selfcheck-show').onclick=()=>{const d=data();if(!active||!d.ready)return;const g=session(d);revealKey=sessionKey(d)+':'+g.selected;sync();el('selfcheck-yes').focus({preventScroll:true});};
  el('style-type').onclick=()=>setStyle(false);el('style-selfcheck').onclick=()=>setStyle(true);el('selfcheck-yes').onclick=()=>rate(true);el('selfcheck-no').onclick=()=>rate(false);el('selfcheck-next').onclick=next;
  el('selfcheck-revise').onclick=()=>{const d=data();session(d).revise();sync();};
  el('selfcheck-zoom-in').onclick=()=>mapController?.zoomBy(GeominatorMap.zoomStep);el('selfcheck-zoom-out').onclick=()=>mapController?.zoomBy(1/GeominatorMap.zoomStep);el('selfcheck-fit').onclick=()=>mapController?.fit();

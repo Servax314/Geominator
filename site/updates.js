@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:62,label:'3.41',date:'2026-12-11',title:'Steady Self-check controls',changes:[
+   'Reveal answer, Pass and Next now share the same button position in every Self-check game, with Fail always beside Pass.',
+   'Long names and revealed answers no longer push the controls around. On phones, the controls appear before the map or picture.'
+  ],developerNotes:[
+   'Shared fixed-height two-column action slots cover global Self-check, Province and all Landmarks cue combinations. Variable prompts, answer text and rating revisions follow the controls.',
+   'Removed the global rating scroll compensation and Next scroll reset. Keyboard focus stays on the next action without scrolling; typed games and saved session IDs are unchanged.'
+  ]},
   {version:61,label:'3.40',date:'2026-12-08',title:'200 landmarks and more precise locations',changes:[
    'Landmarks now includes 200 curated monuments, buildings and natural places around the world. Choose all 200, the 100 Essential landmarks or 100 Further discoveries.',
    'Revealed answers now show the city as well as the country. Rural and natural places show a nearby town or locality with an explicit Near label.',

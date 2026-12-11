@@ -23,7 +23,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  for(const id of ['selfcheck-eyebrow','selfcheck-question','selfcheck-instruction'])assert.equal(el(id),null,'Removed answer-box copy');
  assert.equal(el('selfcheck-yes').textContent,'Pass');assert.equal(el('selfcheck-no').textContent,'Fail');
  const actions=el('selfcheck-actions'),scrolls=[];assert.equal(actions.firstElementChild,el('selfcheck-show'));assert.equal(el('selfcheck-next').parentNode,actions);assert.equal(actions.nextElementSibling,el('selfcheck-revise'));assert.equal(el('selfcheck-revise').nextElementSibling,el('selfcheck-reveal'));assert.ok(el('selfcheck-revise').classList.contains('selfcheck-revise'));
- actions.getBoundingClientRect=()=>({top:el('selfcheck-reveal').hidden?200:320});window.scrollBy=(x,y)=>scrolls.push(y);
+ window.scrollBy=(x,y)=>scrolls.push(y);window.HTMLElement.prototype.scrollIntoView=function(){scrolls.push('scrollIntoView');};
  const finished={};
  for(const [button,key] of [['game-map','map'],['mode-flags','flags'],['game-flags-map','flags-map'],['game-shapes','shapes'],['game-borders','borders'],['mode-capitals','capitals'],['mode-water','water']]){
   click(button);assert.equal(game(),key);assert.equal(el('selfcheck-show').hidden,false);assert.equal(el('selfcheck-rating').hidden,true);assert.equal(el('selfcheck-answer').textContent,'');assert.equal(el('selfcheck-reveal').hidden,true);assert.equal(el('selfcheck-revise').hidden,true);assert.equal(el('selfcheck-next').hidden,true);assert.equal(el('selfcheck-actions').parentNode.firstElementChild,actions);
@@ -35,6 +35,7 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
   if(key==='borders')assert.ok(el('selfcheck-answer-list').children.length);
   click('selfcheck-next');assert.notEqual(read().games[key].selected,id);assert.equal(el('selfcheck-answer').textContent,'');click('selfcheck-show');click('selfcheck-no');assert.equal(el('selfcheck-unknown').textContent,'2');finished[key]=JSON.stringify(read().games[key].answers);
  }
+ assert.deepEqual(scrolls,[],'Reveal, rating and Next must not scroll the page');
  // Shared country filters keep self-check within scope and do not touch typed rounds.
  click('game-map');modes.setFilter('continent','Europe');modes.setFilter('category','landlocked');
  let selected=read().games.map.selected;assert.equal(run(`byId.get(${JSON.stringify(selected)}).properties.region`),'Europe');assert.equal(run(`categoryIds.get('landlocked').has(${JSON.stringify(selected)})`),true);

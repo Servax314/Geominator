@@ -80,6 +80,10 @@
  }
  function render(){
   if(!active())return;
+  el('landmark-workspace').classList.toggle('review-layout',style==='selfcheck');
+  const next=el('landmark-next'),nextParent=el(style==='selfcheck'?'landmark-self-actions':'landmark-typed-actions');
+  if(next.parentNode!==nextParent){if(style==='selfcheck')nextParent.append(next);else nextParent.prepend(next);}
+  next.textContent=style==='selfcheck'?'Next':'Next landmark';
   for(const which of ['map','picture']){const button=el('landmark-cue-'+which);button.setAttribute('aria-pressed',String(cues[which]));button.disabled=cues[which]&&!cues[which==='map'?'picture':'map'];}
   for(const value of ['type','selfcheck'])el('landmark-style-'+value).setAttribute('aria-pressed',String(style===value));
   el('landmark-map-card').hidden=!cues.map;
