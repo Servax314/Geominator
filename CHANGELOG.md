@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.42 — 2026-12-15: Reveal and move straight to Next
+
+- In every Self-check game, Reveal now records a Pass and shows Next immediately.
+- Use Mark as Fail beneath Next if you missed the answer. You can switch it back with Mark as Pass.
+- Reveal and Next keep the same button position, including with long prompts.
+
+Developer notes:
+
+- Updated shared country, flag, Cities and Water Self-check, both Province games and every Landmarks cue combination. Reveal completes one review with a yes rating; revisions update that rating without adding another review.
+- Removed the separate Pass/Fail button stage. Saved session namespaces and prior ratings are preserved; typed games and uncovered lists are unaffected.
+
 ## 3.41 — 2026-12-11: Steady Self-check controls
 
 - Reveal answer, Pass and Next now share the same button position in every Self-check game, with Fail always beside Pass.

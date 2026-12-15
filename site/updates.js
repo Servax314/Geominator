@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:63,label:'3.42',date:'2026-12-15',title:'Reveal and move straight to Next',changes:[
+   'In every Self-check game, Reveal now records a Pass and shows Next immediately.',
+   'Use Mark as Fail beneath Next if you missed the answer. You can switch it back with Mark as Pass.',
+   'Reveal and Next keep the same button position, including with long prompts.'
+  ],developerNotes:[
+   'Updated shared country, flag, Cities and Water Self-check, both Province games and every Landmarks cue combination. Reveal completes one review with a yes rating; revisions update that rating without adding another review.',
+   'Removed the separate Pass/Fail button stage. Saved session namespaces and prior ratings are preserved; typed games and uncovered lists are unaffected.'
+  ]},
   {version:62,label:'3.41',date:'2026-12-11',title:'Steady Self-check controls',changes:[
    'Reveal answer, Pass and Next now share the same button position in every Self-check game, with Fail always beside Pass.',
    'Long names and revealed answers no longer push the controls around. On phones, the controls appear before the map or picture.'

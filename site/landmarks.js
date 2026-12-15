@@ -4,7 +4,7 @@
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
  let cues={map:saved.cues?.map!==false,picture:saved.cues?.picture!==false};if(!cues.map&&!cues.picture)cues.map=true;
  let style=saved.style==='selfcheck'?'selfcheck':'type',filters={regions:GeominatorFilters.clean(saved.filters?.regions,['Africa','Asia','Europe','North America','South America','Oceania']),kinds:GeominatorFilters.clean(saved.filters?.kinds,['built','natural']),tiers:GeominatorFilters.clean(saved.filters?.tiers,['essential','discovery'])};
- let items=[],source=null,loading=null,worldPromise=null,world=null,scene=null,ready=false,shown=false,queue=[],feedback='',imageToken=0;
+ let items=[],source=null,loading=null,worldPromise=null,world=null,scene=null,ready=false,queue=[],feedback='',imageToken=0;
  const photoURL=item=>item.image.src+'?v='+item.image.version;
  const models=new Map(),preloaded=new Map(),countryNames=new Map();
  const active=()=>window.GeominatorModes?.activeGame==='landmarks',cueKey=()=>cues.map?(cues.picture?'map-picture':'map'):'picture',sessionKey=()=>cueKey()+':'+style;
@@ -36,22 +36,22 @@
   while(preloaded.size>4)preloaded.delete(preloaded.keys().next().value);
  }
  function next(){
-  if(!ready)return;fillQueue();const g=model();g.selected=queue.shift()||null;shown=false;feedback='';el('landmark-input').value='';fillQueue();render();if(g.selected)scene?.focus(selected());
+  if(!ready)return;fillQueue();const g=model();g.selected=queue.shift()||null;feedback='';el('landmark-input').value='';fillQueue();render();if(g.selected)scene?.focus(selected());
  }
  function select(id,focus=true){
-  if(!ready||!pool().some(c=>c.id===id))return;model().selected=id;shown=false;feedback='';queue=queue.filter(x=>x!==id);el('landmark-input').value='';fillQueue();render();
+  if(!ready||!pool().some(c=>c.id===id))return;model().selected=id;feedback='';queue=queue.filter(x=>x!==id);el('landmark-input').value='';fillQueue();render();
   if(focus&&style==='type'&&!model().answers[id])el('landmark-input').focus({preventScroll:true});
  }
  function setCues(which){
   if(!['map','picture'].includes(which)||cues[which]&&!cues[which==='map'?'picture':'map'])return;
-  pause();cues[which]=!cues[which];shown=false;queue=[];feedback='';el('landmark-input').value='';
+  pause();cues[which]=!cues[which];queue=[];feedback='';el('landmark-input').value='';
   if(ready){const g=model();if(!pool().some(c=>c.id===g.selected))next();else render();}else render();persist();
  }
  function setStyle(value){
-  if(!['type','selfcheck'].includes(value)||style===value)return;pause();style=value;shown=false;queue=[];feedback='';el('landmark-input').value='';
+  if(!['type','selfcheck'].includes(value)||style===value)return;pause();style=value;queue=[];feedback='';el('landmark-input').value='';
   if(ready){const g=model();if(!pool().some(c=>c.id===g.selected))next();else render();}else render();persist();
  }
- function setFilter(type,value){if(!['regions','kinds','tiers'].includes(type))return;pause();filters[type]=value;shown=false;queue=[];feedback='';if(ready)next();else render();}
+ function setFilter(type,value){if(!['regions','kinds','tiers'].includes(type))return;pause();filters[type]=value;queue=[];feedback='';if(ready)next();else render();}
  function toggleFilter(type,value){setFilter(type,GeominatorFilters.toggle(filters[type],value));}
  function photo(item,revealed){
   const card=el('landmark-picture-card'),img=el('landmark-picture'),status=el('landmark-picture-status'),credit=el('landmark-photo-credit');
@@ -88,7 +88,7 @@
   for(const value of ['type','selfcheck'])el('landmark-style-'+value).setAttribute('aria-pressed',String(style===value));
   el('landmark-map-card').hidden=!cues.map;
   el('landmark-workspace').querySelector('.landmark-visual').classList.toggle('photo-only',!cues.map);
-  const g=ready?model():null,item=selected(),rated=!!(item&&g.answers[item.id]),revealed=!!item&&(rated||style==='selfcheck'&&shown),available=!!item&&(cues.picture||!!scene);
+  const g=ready?model():null,item=selected(),rated=!!(item&&g.answers[item.id]),revealed=!!item&&rated,available=!!item&&(cues.picture||!!scene);
   el('coverage').querySelector('span').textContent=ready?items.length+' landmarks':'Landmarks';
   el('landmark-question').textContent=!ready?'Loading landmarks…':item?(revealed?item.name:'What’s this landmark?'):pool().length?'Selection complete':'No matching landmarks';
   const place=el('landmark-place');place.hidden=!revealed;place.textContent=revealed?[...new Set([(item.locality?(item.locality.relation==='near'?'Near ':'')+item.locality.name:null),item.countryIds.map(id=>countryNames.get(id)||id).join(' / ')].filter(Boolean))].join(' · '):'';
@@ -97,15 +97,14 @@
   el('landmark-input').disabled=!available||rated||style!=='type';
   el('landmark-self-actions').hidden=style!=='selfcheck'||!available;
   el('landmark-reveal').hidden=style!=='selfcheck'||!available||revealed;
-  el('landmark-rating').hidden=style!=='selfcheck'||!revealed||rated;
-  el('landmark-revise').hidden=style!=='selfcheck'||!rated;el('landmark-revise').textContent=item&&g?.answers[item.id]==='yes'?'Change to Fail':'Change to Pass';
+  el('landmark-revise').hidden=style!=='selfcheck'||!rated;el('landmark-revise').textContent=item&&g?.answers[item.id]==='yes'?'Mark as Fail':'Mark as Pass';el('landmark-revise').dataset.rating=item&&g?.answers[item.id]||'';
   el('landmark-next').hidden=!rated;el('landmark-retry').hidden=style!=='type'||!rated;
   const left=g?g.remaining(pool()).length:0;
   for(const id of ['landmark-random','landmark-map-random','landmark-next'])el(id).disabled=!ready||!left;
   el('landmark-random').hidden=!!rated;
   el('landmark-workspace').querySelector('.landmark-visual').classList.toggle('both-cues',cues.map&&(cues.picture||revealed));
   photo(item,revealed);
-  el('landmark-feedback').textContent=feedback||(!ready?'Loading the collection…':!pool().length?'Change the continent or type filters.':!item?'Every landmark in this selection is complete. Change filters or reset.':style==='selfcheck'?(rated?(g.answers[item.id]==='yes'?'Pass.':'Fail.'):shown?'Compare your answer, then choose Pass or Fail.':'Think of the name, then reveal.'):rated?(g.answers[item.id]==='correct'?'Correct!':'Landmark uncovered. No point awarded.'):'');
+  el('landmark-feedback').textContent=feedback||(!ready?'Loading the collection…':!pool().length?'Change the continent or type filters.':!item?'Every landmark in this selection is complete. Change filters or reset.':style==='selfcheck'?(rated?(g.answers[item.id]==='yes'?'Pass.':'Fail.'):'Think of the name, then reveal.'):rated?(g.answers[item.id]==='correct'?'Correct!':'Landmark uncovered. No point awarded.'):'');
   el('landmark-uncovered-count').parentElement.hidden=style==='selfcheck';
   const entriesInCollection=collectionItems(),score=g?counts(g,entriesInCollection):{correct:0,total:0,completed:0,fail:0};
   el('landmark-score').innerHTML=score.correct+' <span>/ '+score.total+'</span>';
@@ -149,21 +148,20 @@
   }
   const zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([settings.minZoom,settings.maxZoom]).constrain(t=>settings.constrain(d3,t)).clickDistance(4).on('zoom',event=>{const t=settings.constrain(d3,event.transform);svg.property('__zoom',t);group.attr('transform',t);arrange(t.k);});
   svg.call(zoom).on('dblclick.zoom',null).call(zoom.transform,d3.zoomIdentity);
-  return {paint(){const g=model(),visible=new Set(pool().map(c=>c.id)),current=selected();pins.attr('display',item=>visible.has(item.id)?null:'none').attr('tabindex',item=>visible.has(item.id)?0:-1).attr('aria-label',item=>g.answers[item.id]||item.id===current?.id&&style==='selfcheck'&&shown?item.name:'Unanswered landmark').classed('selected',item=>item.id===g.selected).classed('correct',item=>['correct','yes'].includes(g.answers[item.id])).classed('incorrect',item=>['revealed','no'].includes(g.answers[item.id]));pins.select('text').text(item=>item.id===current?.id&&(g.answers[item.id]||style==='selfcheck'&&shown)?item.name:'');pins.filter(item=>item.id===g.selected).raise();arrange(d3.zoomTransform(svg.node()).k);el('landmark-map-status').textContent=pool().length?(spreadCount?'Nearby pins spread apart · Lines show exact locations':'Select a marker · Drag to pan · Scroll to zoom'):'No landmarks match these filters.';},focus(item){if(!item)return;const scale=Math.max(3,d3.zoomTransform(svg.node()).k),p=projection(item.point);svg.call(zoom.transform,d3.zoomIdentity.translate(500-scale*p[0],300-scale*p[1]).scale(scale));},zoomBy:factor=>svg.call(zoom.scaleBy,factor),reset:()=>svg.call(zoom.transform,d3.zoomIdentity)};
+  return {paint(){const g=model(),visible=new Set(pool().map(c=>c.id)),current=selected();pins.attr('display',item=>visible.has(item.id)?null:'none').attr('tabindex',item=>visible.has(item.id)?0:-1).attr('aria-label',item=>g.answers[item.id]?item.name:'Unanswered landmark').classed('selected',item=>item.id===g.selected).classed('correct',item=>['correct','yes'].includes(g.answers[item.id])).classed('incorrect',item=>['revealed','no'].includes(g.answers[item.id]));pins.select('text').text(item=>item.id===current?.id&&g.answers[item.id]?item.name:'');pins.filter(item=>item.id===g.selected).raise();arrange(d3.zoomTransform(svg.node()).k);el('landmark-map-status').textContent=pool().length?(spreadCount?'Nearby pins spread apart · Lines show exact locations':'Select a marker · Drag to pan · Scroll to zoom'):'No landmarks match these filters.';},focus(item){if(!item)return;const scale=Math.max(3,d3.zoomTransform(svg.node()).k),p=projection(item.point);svg.call(zoom.transform,d3.zoomIdentity.translate(500-scale*p[0],300-scale*p[1]).scale(scale));},zoomBy:factor=>svg.call(zoom.scaleBy,factor),reset:()=>svg.call(zoom.transform,d3.zoomIdentity)};
  }
  async function open(){
   feedback='';render();
   if(!loading)loading=fetch('landmark-data.json?v=61').then(r=>{if(!r.ok)throw Error('Landmarks unavailable');return r.json();}).then(data=>{source=data.source;items=data.landmarks;ready=true;buildFilters();const d=window.GeominatorModes?.selfCheckData();for(const c of d?.catalog||[])countryNames.set(c.id,c.name);}).catch(error=>{loading=null;throw error;});
-  try{await loading;if(!active())return;queue=[];shown=false;const g=model();if(!pool().some(c=>c.id===g.selected))next();else render();}
+  try{await loading;if(!active())return;queue=[];const g=model();if(!pool().some(c=>c.id===g.selected))next();else render();}
   catch{if(active()){feedback='Landmarks could not load. Reopen this mode to retry.';render();}}
  }
  function submit(event){
   event.preventDefault();if(!ready||style!=='type'||!selected())return;const result=model().check(el('landmark-input').value);if(result===null)return;feedback=result?'Correct!':'Not quite. Try again, or uncover the landmark.';render();if(result)el('landmark-next').focus({preventScroll:true});else el('landmark-input').select();
  }
- function rate(known){if(style!=='selfcheck'||!shown||!selected())return;if(model().rate(known)){feedback=known?'Pass.':'Fail.';render();el('landmark-next').focus({preventScroll:true});}}
  function tick(){if(!active())return;el('landmark-time').textContent=formatTime(currentModel()?.timer.elapsed()||0);}
  function showInfo(){
-  showDialog('Landmarks',`<p>Identify monuments, buildings and natural places. Turn <strong>Map</strong> and <strong>Picture</strong> on together, or keep either as your only question cue. At least one stays on.</p><p>On the map, select a marker or use Random landmark. Type the name; accents and common English and French names are accepted. Wrong guesses allow retries. A correct answer or Uncover shows the name, photo, city or nearby locality, country and photo credit. Uncover completes the item without a point.</p><p>Self-check uses Reveal, then Pass or Fail. You can change your rating. Reveal alone does not count as a review. Tab picks another unfinished landmark. Reviewed items stay out of random picks until reset.</p><p>Progress and elapsed time are separate for Map only, Picture only and Map + picture, and for each play style. Choose All landmarks, Essential or Further discoveries. Collection, continent and type filters combine; progress is shared between these collection views. Fail and Uncovered counts open their item lists. Reset clears only the current cue combination and play style.</p><p>${ready?items.length+' curated landmarks: '+items.filter(c=>c.tier==='essential').length+' Essential and '+items.filter(c=>c.tier==='discovery').length+' Further discoveries.':'The collection loads when you open this mode.'} Photos are compressed, bundled WebP files; map-only prompts load their picture after revealing the answer. Picture prompts preload at most two upcoming photos after the current one loads.</p><details><summary>Collection and photo credits (contains answers)</summary><div id="landmark-credit-list"></div></details>`);
+  showDialog('Landmarks',`<p>Identify monuments, buildings and natural places. Turn <strong>Map</strong> and <strong>Picture</strong> on together, or keep either as your only question cue. At least one stays on.</p><p>On the map, select a marker or use Random landmark. Type the name; accents and common English and French names are accepted. Wrong guesses allow retries. A correct answer or Uncover shows the name, photo, city or nearby locality, country and photo credit. Uncover completes the item without a point.</p><p>In Self-check, Reveal shows the answer and records a Pass, so you can tap Next immediately. Mark as Fail beneath Next changes that result; Mark as Pass changes it back. Tab picks another unfinished landmark. Reviewed items stay out of random picks until reset.</p><p>Progress and elapsed time are separate for Map only, Picture only and Map + picture, and for each play style. Choose All landmarks, Essential or Further discoveries. Collection, continent and type filters combine; progress is shared between these collection views. Fail and Uncovered counts open their item lists. Reset clears only the current cue combination and play style.</p><p>${ready?items.length+' curated landmarks: '+items.filter(c=>c.tier==='essential').length+' Essential and '+items.filter(c=>c.tier==='discovery').length+' Further discoveries.':'The collection loads when you open this mode.'} Photos are compressed, bundled WebP files; map-only prompts load their picture after revealing the answer. Picture prompts preload at most two upcoming photos after the current one loads.</p><details><summary>Collection and photo credits (contains answers)</summary><div id="landmark-credit-list"></div></details>`);
   const list=el('landmark-credit-list');
   for(const item of collectionItems()){const p=document.createElement('p'),name=document.createElement('strong'),original=document.createElement('a'),license=document.createElement('a');name.textContent=item.name;original.href=item.image.sourceUrl;original.textContent=item.image.author;license.href=item.image.licenseUrl||item.image.sourceUrl;license.textContent=item.image.license;for(const a of [original,license]){a.target='_blank';a.rel='noopener';}p.append(name,document.createTextNode(item.locality?' — '+(item.locality.relation==='near'?'Near ':'')+item.locality.name:''),document.createElement('br'),original,document.createTextNode(' · '),license,document.createTextNode(' · Resized to WebP.'));list.append(p);}
  }
@@ -176,12 +174,13 @@
  el('landmark-form').onsubmit=submit;
  el('landmark-cue-map').onclick=()=>setCues('map');el('landmark-cue-picture').onclick=()=>setCues('picture');
  el('landmark-style-type').onclick=()=>setStyle('type');el('landmark-style-selfcheck').onclick=()=>setStyle('selfcheck');
- for(const id of ['landmark-random','landmark-map-random','landmark-next'])el(id).onclick=next;
+ for(const id of ['landmark-random','landmark-map-random'])el(id).onclick=next;
+ el('landmark-next').onclick=()=>{next();if(style==='selfcheck'&&!el('landmark-reveal').hidden)el('landmark-reveal').focus({preventScroll:true});};
  el('landmark-uncover').onclick=()=>{if(!selected()||style!=='type')return;model().reveal();feedback='Landmark uncovered. No point awarded.';render();};
- el('landmark-retry').onclick=()=>{if(!selected()||style!=='type')return;model().unguess();shown=false;feedback='';el('landmark-input').value='';render();el('landmark-input').focus({preventScroll:true});};
- el('landmark-reveal').onclick=()=>{if(!selected()||style!=='selfcheck')return;shown=true;render();};
- el('landmark-pass').onclick=()=>rate(true);el('landmark-fail').onclick=()=>rate(false);el('landmark-revise').onclick=()=>{if(style==='selfcheck'&&model().revise()){feedback=model().answers[model().selected]==='yes'?'Pass.':'Fail.';render();}};
- el('landmark-reset').onclick=()=>{showDialog('Reset this landmark journey?','<p>This clears the full landmark journey for the current question cues and play style, including both Essential and Further discoveries.</p><div class="round-actions"><button id="landmark-confirm-reset" class="primary-button">Reset this journey</button><button id="landmark-cancel-reset" class="text-button">Keep playing</button></div>');el('landmark-cancel-reset').onclick=()=>el('info-dialog').close();el('landmark-confirm-reset').onclick=()=>{if(!ready)return;const Type=style==='selfcheck'?core.SelfCheckGame:core.WaterGame;models.set(sessionKey(),new Type(items));queue=[];shown=false;feedback='';next();el('info-dialog').close();};};
+ el('landmark-retry').onclick=()=>{if(!selected()||style!=='type')return;model().unguess();feedback='';el('landmark-input').value='';render();el('landmark-input').focus({preventScroll:true});};
+ el('landmark-reveal').onclick=()=>{if(!ready||style!=='selfcheck'||!selected()||!model().rate(true))return;feedback='Pass.';render();el('landmark-next').focus({preventScroll:true});};
+ el('landmark-revise').onclick=()=>{if(style==='selfcheck'&&model().revise()){feedback=model().answers[model().selected]==='yes'?'Pass.':'Fail.';render();}};
+ el('landmark-reset').onclick=()=>{showDialog('Reset this landmark journey?','<p>This clears the full landmark journey for the current question cues and play style, including both Essential and Further discoveries.</p><div class="round-actions"><button id="landmark-confirm-reset" class="primary-button">Reset this journey</button><button id="landmark-cancel-reset" class="text-button">Keep playing</button></div>');el('landmark-cancel-reset').onclick=()=>el('info-dialog').close();el('landmark-confirm-reset').onclick=()=>{if(!ready)return;const Type=style==='selfcheck'?core.SelfCheckGame:core.WaterGame;models.set(sessionKey(),new Type(items));queue=[];feedback='';next();el('info-dialog').close();};};
  for(const tier of ['all','essential','discovery'])el('landmark-collection-'+tier).onclick=()=>setFilter('tiers',tier==='all'?null:tier);
  el('landmark-all-regions').onclick=()=>setFilter('regions',null);el('landmark-all-kinds').onclick=()=>setFilter('kinds',null);
  for(const row of document.querySelectorAll('[data-landmark-kind]'))row.onclick=()=>toggleFilter('kinds',row.dataset.landmarkKind);
