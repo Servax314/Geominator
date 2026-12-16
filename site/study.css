@@ -1,0 +1,54 @@
+.study-controls { grid-column:1 / -1; padding:20px; border:1px solid var(--border); border-radius:12px; background:var(--panel); min-width:0; }
+.study-mode-switch { display:flex; flex-wrap:wrap; gap:8px; }
+.study-mode-switch button { padding:11px 16px; min-height:44px; border:1px solid var(--border); border-radius:8px; color:var(--text); background:#1b303a; font:inherit; }
+.study-mode-switch button[aria-pressed="true"] { background:#294b3c; border-color:#749c85; color:var(--green); }
+.study-mode-switch button:disabled { opacity:.42; cursor:not-allowed; }
+.study-filter-row { display:flex; flex-wrap:wrap; gap:16px; margin-top:18px; }
+.study-filter-row label { display:flex; flex:1 1 190px; flex-direction:column; gap:8px; min-width:0; font-size:14px; color:var(--muted); }
+.study-controls select, #study-picker { display:block; font:inherit; font-size:16px; width:100%; min-width:0; min-height:44px; padding:10px 32px 10px 12px; border:1px solid #3b535e; border-radius:8px; background-color:#101f29; color:var(--text); }
+#study-province-note { margin:16px 0 0; }
+.study-browse { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:16px 0; }
+.study-browse button { min-height:44px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:16px; }
+#study-count { color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
+#study-retry { min-height:44px; border:1px solid var(--border); border-radius:8px; padding:10px; }
+#study-map .study-context { cursor:default; }
+#study-map .study-outside { opacity:.3; }
+#study-map .study-country:not(.study-item):hover { fill:var(--land); }
+#study-map .study-pin { cursor:pointer; }
+#study-map .study-pin circle { fill:#e8c78a; stroke:#10212b; stroke-width:2px; }
+#study-map .study-pin .study-capital-pin { fill:#8cedbd; }
+#study-map .study-pin.selected circle { fill:#fff; stroke:#e8c78a; stroke-width:2px; }
+#study-map .study-pin:focus-visible circle { stroke:#fff; stroke-width:3px; }
+#study-map .study-pin-label { fill:var(--text); font-size:14px; paint-order:stroke; stroke:#10212b; stroke-width:3px; pointer-events:none; }
+#study-map .study-province-capital { fill:#e8c78a; stroke:#10212b; stroke-width:1px; vector-effect:non-scaling-stroke; }
+#study-map .study-province-capital.selected { fill:#fff; stroke:#8cedbd; }
+#study-map .study-province.selected { fill:#8cedbd; }
+#study-photo { margin:20px 0 0; }
+#study-picture { display:block; width:100%; max-height:350px; object-fit:contain; border-radius:8px; background:#101f29; }
+#study-photo figcaption { margin-top:10px; font-size:12px; line-height:1.5; color:var(--muted); }
+#study-photo a { color:var(--muted); }
+.study-workspace[data-study-kind="province"] :is(.maritime-toggle,.maritime-info) { display:none; }
+@media (max-width:780px) {
+ .study-workspace { display:flex; flex-direction:column; }
+ .study-controls { order:0; width:100%; padding:16px; }
+ .study-filter-row { gap:12px; }
+ .study-filter-row label { flex-basis:140px; }
+ .study-mode-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .study-mode-switch button { padding:10px 6px; }
+ .study-workspace > .selfcheck-visual { order:1; width:100%; }
+ #study-sidebar { display:contents; }
+ #study-sidebar > .answer-card { order:2; width:100%; }
+ #study-water-card { order:3; width:100%; }
+ #study-map { min-height:240px; }
+}
+#study-map .study-province { fill:var(--land); stroke:#10212b; stroke-width:.8px; vector-effect:non-scaling-stroke; }
+#study-map .study-province:hover { fill:#8fb8a5; }
+#study-map .study-province.selected { fill:#8cedbd; }
+#study-map .study-province:focus-visible { stroke:var(--gold); stroke-width:2px; }
+#study-map .province-lakes path { fill:#142b36; stroke:#60828d; stroke-width:.6px; vector-effect:non-scaling-stroke; }
+.study-controls select, #study-picker {
+ appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23a5b5bd' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;
+ background-position:right 10px center;
+}

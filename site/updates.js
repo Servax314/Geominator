@@ -2,6 +2,17 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:64,label:'3.43',date:'2026-12-16',title:'Study by collection and country',changes:[
+   'Study now offers Countries, Flags, Cities, Water, Province and Landmarks, with continent and country filters.',
+   'Choose a country and switch collections while keeping it selected. Cities offers capitals only or capitals plus the curated major cities.',
+   'Province shows the 50 US states or 101 French departments with their capitals. It is unavailable for countries without a Province collection.',
+   'Previous and Next browse the filtered collection. Select map features or use the item picker, and fit the map to the collection or one item.',
+   'Landmark details include a photo and city or nearby locality. Study settings stay separate from game scores and filters.'
+  ],developerNotes:[
+   'Reused the existing world, flags, curated city targets, Water geometry, Province boundaries/capitals/lake context and 200-landmark manifest. Province data, water-country associations and landmark metadata are lazy-loaded; only the selected landmark photo is requested.',
+   'Study water associations are derived offline from the bundled Base/ISO geometries and reviewed coastal lists. Shared waters belong to multiple countries, with a small tolerance for coastline resolution. Source fingerprints are checked before builds; regenerate with scripts/build-study-water-countries.py when those maps change.',
+   'Migrated the existing Study selection and water-layer preferences without changing quiz session keys. Province availability follows the chosen country/continent; unsupported country changes return to Countries. Lazy responses update only the current Study view.'
+  ]},
   {version:63,label:'3.42',date:'2026-12-15',title:'Reveal and move straight to Next',changes:[
    'In every Self-check game, Reveal now records a Pass and shows Next immediately.',
    'Use Mark as Fail beneath Next if you missed the answer. You can switch it back with Mark as Pass.',
