@@ -2,6 +2,17 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.44 — 2026-12-16: Choose Study countries on the map
+
+- Click a country outline in any Study collection to apply the same country filter as the dropdown. City pins, water features, provinces and landmarks still open their own details.
+- Countries stay clickable when a country filter is active. Choosing one outside the selected continent clears that continent filter.
+- Province now offers a world view for choosing another country, while Collection view returns to the detailed state or department map.
+
+Developer notes:
+
+- A shared Study country-selection handler powers the dropdown, country polygons, microstate markers and maritime country guides. Country input remains separate from feature selection and never changes quiz state.
+- Province retains its national projections and insets, adds selectable neighbouring-country context, and can render its boundaries on the world map for country navigation. Unsupported Province countries use the same fallback to Countries as the dropdown.
+
 ## 3.43 — 2026-12-16: Study by collection and country
 
 - Study now offers Countries, Flags, Cities, Water, Province and Landmarks, with continent and country filters.

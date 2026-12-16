@@ -11,9 +11,7 @@
 .study-browse button { min-height:44px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:16px; }
 #study-count { color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
 #study-retry { min-height:44px; border:1px solid var(--border); border-radius:8px; padding:10px; }
-#study-map .study-context { cursor:default; }
 #study-map .study-outside { opacity:.3; }
-#study-map .study-country:not(.study-item):hover { fill:var(--land); }
 #study-map .study-pin { cursor:pointer; }
 #study-map .study-pin circle { fill:#e8c78a; stroke:#10212b; stroke-width:2px; }
 #study-map .study-pin .study-capital-pin { fill:#8cedbd; }
@@ -52,3 +50,6 @@
  background-repeat:no-repeat;
  background-position:right 10px center;
 }
+
+#study-map .study-country:hover { opacity:1; }
+#study-map .study-country:focus-visible { stroke:var(--gold); stroke-width:2px; opacity:1; }

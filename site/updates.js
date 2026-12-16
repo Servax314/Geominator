@@ -2,6 +2,14 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:65,label:'3.44',date:'2026-12-16',title:'Choose Study countries on the map',changes:[
+   'Click a country outline in any Study collection to apply the same country filter as the dropdown. City pins, water features, provinces and landmarks still open their own details.',
+   'Countries stay clickable when a country filter is active. Choosing one outside the selected continent clears that continent filter.',
+   'Province now offers a world view for choosing another country, while Collection view returns to the detailed state or department map.'
+  ],developerNotes:[
+   'A shared Study country-selection handler powers the dropdown, country polygons, microstate markers and maritime country guides. Country input remains separate from feature selection and never changes quiz state.',
+   'Province retains its national projections and insets, adds selectable neighbouring-country context, and can render its boundaries on the world map for country navigation. Unsupported Province countries use the same fallback to Countries as the dropdown.'
+  ]},
   {version:64,label:'3.43',date:'2026-12-16',title:'Study by collection and country',changes:[
    'Study now offers Countries, Flags, Cities, Water, Province and Landmarks, with continent and country filters.',
    'Choose a country and switch collections while keeping it selected. Cities offers capitals only or capitals plus the curated major cities.',
