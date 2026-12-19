@@ -17,7 +17,7 @@ if(process.argv.includes('--resume')){
  storage.set('geominator-games-v1',JSON.stringify({game:'landmarks'}));
  storage.set('geominator-landmarks-v1',JSON.stringify({cues:{map:false,picture:true},style:'selfcheck',sessions:{'picture:selfcheck':{selected:'lm:0021',answers:{'lm:0001':'no'},elapsedMs:2345}}}));
 }
-for(const name of ['vendor/d3.min.js','session.js','categories.js','filters.js','updates.js','map-settings.js','maritime.js','country-collections.js','failures.js','app.js','game-core.js','water.js','pronunciations.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js','province.js','landmarks.js'])vm.runInContext(fs.readFileSync(repo+'/site/'+name,'utf8'),context,{filename:name});
+for(const name of ['vendor/d3.min.js','session.js','categories.js','filters.js','updates.js','map-settings.js','maritime.js','country-collections.js','failures.js','app.js','game-core.js','water.js','pronunciations.js','province-catalog.js','modes.js','selfcheck.js','study.js','placement.js','capital-recall.js','province.js','landmarks.js'])vm.runInContext(fs.readFileSync(repo+'/site/'+name,'utf8'),context,{filename:name});
 const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+' handler');el(id).onclick();},submit=id=>el(id).onsubmit({preventDefault(){}});
 const flush=async()=>{for(let n=0;n<5;n++)await new Promise(setImmediate);},state=()=>JSON.parse(storage.get('geominator-landmarks-v1')||'{}'),session=()=>state().sessions?.[(state().cues.map?(state().cues.picture?'map-picture':'map'):'picture')+':'+state().style];
 const data=require('../site/landmark-data.json').landmarks,niagara=data.find(c=>c.name==='Niagara Falls'),tower=data.find(c=>c.name==='Eiffel Tower');

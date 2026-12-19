@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Geominator",
-  description: "Geography practice and personal spaced repetition.",
+  description: "Practice geography with interactive maps and progress saved in your browser.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

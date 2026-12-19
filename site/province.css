@@ -1,4 +1,41 @@
-#province-country{font:inherit;color:var(--text,#eaf3f1);background:#172a34;border:1px solid #36505a;border-radius:8px;padding:7px 12px}#province-map{display:block;width:100%;height:auto;min-height:260px;touch-action:none;background:#10232e}#province-map .province-state{fill:#506570;stroke:#8aa3a9;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}#province-map .province-state:hover,#province-map .province-state:focus{fill:#416575;outline:none;stroke:#fff;stroke-width:2}#province-map .province-state.solved{fill:var(--green)}#province-map .province-state.revealed{fill:#d99c85}#province-map .province-state.selected{stroke:#fff2d6;stroke-width:3}#province-map .province-capital{fill:#eaf3f1;stroke:#10232e;stroke-width:1;pointer-events:none}#province-input{box-sizing:border-box;width:100%;font:inherit;color:#edf7f3;background:#101f29;border:1px solid #3b535e;border-radius:9px;padding:14px;margin:8px 0 12px}#province-workspace .map-footer button{background:transparent;color:inherit;border:1px solid #3b535e;border-radius:6px;padding:6px 10px;cursor:pointer}#province-country-row{flex-wrap:wrap}#province-workspace .map-footer{gap:12px;flex-wrap:wrap}
+#province-map{display:block;width:100%;height:auto;min-height:260px;touch-action:none;background:#10232e}#province-map .province-state{fill:#506570;stroke:#8aa3a9;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}#province-map .province-state:hover,#province-map .province-state:focus{fill:#416575;outline:none;stroke:#fff;stroke-width:2}#province-map .province-state.solved{fill:var(--green)}#province-map .province-state.revealed{fill:#d99c85}#province-map .province-state.selected{stroke:#fff2d6;stroke-width:3}#province-map .province-capital{fill:#eaf3f1;stroke:#10232e;stroke-width:1;pointer-events:none}#province-input{box-sizing:border-box;width:100%;font:inherit;color:#edf7f3;background:#101f29;border:1px solid #3b535e;border-radius:9px;padding:14px;margin:8px 0 12px}#province-workspace .map-footer button{background:transparent;color:inherit;border:1px solid #3b535e;border-radius:6px;padding:6px 10px;cursor:pointer}#province-workspace .map-footer{gap:12px;flex-wrap:wrap}
 
 .province-lakes{pointer-events:none}.province-lakes path{fill:#10232e;stroke:#77939d;stroke-width:.65;vector-effect:non-scaling-stroke;pointer-events:none}.province-inset{fill:none;stroke:#36505a;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
 #province-attribution a{color:var(--green)}
+
+.province-options {display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;margin-bottom:16px}
+.province-options label {display:grid;gap:7px;min-width:0;color:var(--muted);font-size:14px}
+.province-options select {
+ appearance:none;min-height:44px;width:100%;font-size:16px;color:var(--text);padding:10px 38px 10px 12px;
+ background:#101f29 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23a5b5bd' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+ border:1px solid #3b535e;border-radius:8px;
+}
+#province-country-note {line-height:44px;color:var(--muted);font-size:14px}
+#province-question {overflow-wrap:anywhere;margin:12px 0;font-size:clamp(1.45rem,2.1vw,2rem);line-height:1.2}
+#province-style, #province-saved {font-size:14px}
+#province-workspace .map-heading {flex-wrap:wrap;gap:12px}
+#province-workspace .map-footer button {min-width:36px;min-height:36px}
+#province-continue {margin:8px 0}
+#province-continue, #province-form button {width:100%}
+#province-workspace .map-footer div {display:flex;gap:6px;flex-shrink:0}
+#province-scope,#province-attribution {font-size:14px;line-height:1.5}
+#province-map .province-state.selected {fill:#a48853;stroke:#ffedc7}
+#province-map .province-state.solved.selected {fill:var(--green)}
+#province-map .province-state.revealed.selected {fill:#d99c85}
+@media(max-width:780px){
+ #province-workspace.locate-game>.capital-side {display:contents}
+ #province-workspace.locate-game .answer-card {order:-1;width:100%;min-height:0;padding:16px}
+ #province-workspace.locate-game .answer-card .eyebrow,
+ #province-workspace.locate-game #province-shortcut {display:none}
+ #province-workspace.locate-game #province-question {margin:0 0 8px;font-size:1.25rem}
+ #province-workspace.locate-game #province-uncover {margin:0}
+ #province-workspace.locate-game .progress-card {order:2;width:100%}
+ .province-options label {flex:1 1 140px}
+ #province-country-note {display:none}
+ .game-tabs:has([data-province-game]:not([hidden])) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .game-tabs button[data-province-game] {align-items:center;justify-content:center;padding:10px 4px;min-height:44px;font-size:14px}
+ #province-workspace .map-footer {align-items:flex-start}
+}
+@media(max-width:420px){
+ .game-tabs:has([data-province-game]:not([hidden])) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

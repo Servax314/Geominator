@@ -2,6 +2,23 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:67,label:'3.46',date:'2026-12-19',title:'Study provinces by country and division',changes:[
+   'Choose France to practise its 18 régions or 101 départements. Filter departments by region, or practise all 50 US states.',
+   'Locate places on the map, name them or give their capitals. For French departments, practise numbers in both directions and identify the parent region. For US states, practise postal abbreviations.',
+   'In Study, hide or show individual details as you browse. Hiding a department number also removes it from the list and map labels.',
+   'Each country, division, game and play style keeps its own progress in this browser. Practising departments within a region counts toward your national total.'
+  ],developerNotes:[
+   'Province and Study share division definitions, regional membership and map projections. The regions build joins 2026 IGN contours and INSEE geographic region and department tables to existing chef-lieu coordinates.',
+   'The original state and department session keys are unchanged. Filtered resets affect only the visible departments and keep the shared timer. The parent-region game always uses all departments.',
+   'Removed the leftover scheduler license and stale account-review descriptions. The Cities recall games and Self-check remain local practice features.'
+  ]},
+  {version:66,label:'3.45',date:'2026-12-19',title:'Recall cities before revealing them',changes:[
+   'In Study → Cities → Capitals + major cities, choosing a country leaves “Choose an item…” in the dropdown. No city is highlighted or named until you select one.',
+   'Return to “Choose an item…” to hide the city and try the same country again.'
+  ],developerNotes:[
+   'Keep an empty Study selection for a single country in the extended Cities collection. Map and dropdown country changes both clear the selection. Explicit city selections still persist across reloads.',
+   'From the empty selection, Next starts at the first city and Previous starts at the last, including countries with only one city.'
+  ]},
   {version:65,label:'3.44',date:'2026-12-16',title:'Choose Study countries on the map',changes:[
    'Click a country outline in any Study collection to apply the same country filter as the dropdown. City pins, water features, provinces and landmarks still open their own details.',
    'Countries stay clickable when a country filter is active. Choosing one outside the selected continent clears that continent filter.',

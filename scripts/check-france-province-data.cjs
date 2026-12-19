@@ -24,3 +24,28 @@ for(const f of data.features){
 assert.ok(data.features.find(f=>f.id==='FR-DEP-973').properties.aliases.includes('French Guiana'));
 assert.ok(data.features.find(f=>f.id==='FR-DEP-2A').properties.aliases.includes('South Corsica'));
 console.log('France data passed: exactly101 departments/chef-lieux, 96 metropolitan +5 overseas, complete codes including2A/2B, distinct stable IDs, capital containment and finite D3 geometry.');
+
+const regions=require('../site/provinces/FRA-regions.json').features;
+const members=new Set();
+assert.equal(regions.length,18);
+assert.equal(new Set(regions.map(f=>f.id)).size,18);
+assert.equal(regions.filter(f=>f.properties.overseas).length,5);
+for(const f of regions){
+ const p=f.properties;
+ assert.match(f.id,/^FR-REG-\d\d$/);
+ assert.equal(p.id,f.id);
+ assert.equal(p.type,'Region');
+ assert.ok(d3.geoContains(f,p.capitals[0].point),p.name+' capital');
+ assert.ok(d3.geoArea(f)>0&&d3.geoArea(f)<2*Math.PI);
+ assert.ok(p.departmentCodes.length);
+ for(const code of p.departmentCodes){
+  assert.ok(!members.has(code),'Multiple regions for '+code);members.add(code);
+  const dep=data.features.find(d=>d.properties.code===code);
+  assert.ok(dep&&d3.geoContains(f,dep.properties.capitals[0].point),p.name+' department '+code);
+  assert.equal(p.overseas,dep.properties.overseas);
+ }
+}
+assert.deepEqual([...members].sort(),codes.sort());
+assert.deepEqual(regions.find(f=>f.properties.name==='Bretagne').properties.departmentCodes,['22','29','35','56']);
+assert.equal(regions.find(f=>f.id==='FR-REG-94').properties.capitals[0].name,'Ajaccio');
+console.log('18 regions validated with their capitals, 5 overseas regions and unique coverage of all 101 departments.');

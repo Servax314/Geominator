@@ -6,9 +6,15 @@
  const regions=['Africa','Asia','Europe','North America','South America','Oceania','Antarctica'],supported=['USA','FRA'];
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{}
  let mode=modes[saved.mode]?saved.mode:'countries',countryId=saved.countryId||'',continent=regions.includes(saved.continent)?saved.continent:'',cityCollection=saved.cityCollection==='extended'?'extended':'capitals';
+ const provinces=window.GeominatorProvinces;
+ let division=saved.division==='regions'?'regions':'departments',region=saved.region||'';
+ const hiddenFields=new Set(Array.isArray(saved.hiddenFields)?saved.hiddenFields:[]);
+ const provinceInfo=()=>provinces.division(countryId,division);
+ const filterDepartments=()=>mode==='province'&&countryId==='FRA'&&division==='departments';
  let selection=saved.selection||saved.selected?.map||null,enabled=new Set(Array.isArray(saved.enabledCategories)?saved.enabledCategories.filter(t=>types.includes(t)):types);
  let scene=null,sceneKey='',pickerKey='',countryKey='',scopeKey='',provinceWorld=false;const assets=new Map();
  const active=()=>window.GeominatorModes.activeGame==='study';
+ const allowBlankCity=()=>mode==='cities'&&cityCollection==='extended'&&countryId!=='';
  const value=key=>assets.get(key)?.value;
  function load(key,url){
   if(assets.has(key))return;const record={state:'loading'};assets.set(key,record);
@@ -17,7 +23,11 @@
  function required(){
   if(mode==='water'){load('water','study-water-countries.json?v=64');return ['water'];}
   if(mode==='landmarks'){load('landmarks','landmark-data.json?v=61');return ['landmarks'];}
-  if(mode==='province'){load('province-'+countryId,'provinces/'+countryId+'.json?v=53');load('lakes','provinces/lakes.json?v=53');return ['province-'+countryId,'lakes'];}
+  if(mode==='province'){
+   const files=provinces.files(provinceInfo());
+   for(const file of files)load(file,'provinces/'+file+'.json?v=53');
+   return files;
+  }
   return [];
  }
  function countries(){return window.GeominatorModes.selfCheckData().catalog;}
@@ -29,11 +39,17 @@
   if(mode==='cities')all=d.cityTargets.filter(c=>cityCollection==='extended'||c.isCapital).map(c=>({...c,studyType:mode,countryIds:[c.countryId]}));
   if(mode==='water')all=window.GeominatorWater.catalog.map(c=>({...c,studyType:mode,countryIds:value('water')?.countriesByWater[c.id]||[]}));
   if(mode==='landmarks')all=(value('landmarks')?.landmarks||[]).map(c=>({...c,studyType:mode}));
-  if(mode==='province')all=(value('province-'+countryId)?.features||[]).map(f=>({...f.properties,name:f.properties.name+(countryId==='FRA'?' ('+f.properties.code+')':''),studyType:mode,countryId,countryIds:[countryId],feature:f}));
+  if(mode==='province'){
+   const features=provinces.collection(provinceInfo(),value);
+   all=features.filter(f=>!filterDepartments()||!region||f.properties.region?.id===region).map(f=>{
+    const p=f.properties,name=p.name+(p.code&&!hiddenFields.has('number')?' ('+p.code+')':'');
+    return {...p,name,studyType:mode,countryId,countryIds:[countryId],feature:f};
+   });
+  }
   const items=all.filter(c=>(!countryId||c.countryIds.includes(countryId))&&(!continent||(mode==='landmarks'?c.region===continent:c.countryIds.some(id=>countryMap.get(id)?.region===continent)))&&(mode!=='water'||(c.categories||[c.category]).some(t=>enabled.has(t)))).sort((a,b)=>a.name.localeCompare(b.name));
   return {...d,countryMap,allItems:all,items,waterFeatures:window.GeominatorWater.features};
  }
- function persist(){try{localStorage.setItem(KEY,JSON.stringify({mode,countryId,continent,cityCollection,selection,enabledCategories:[...enabled]}));}catch{}}
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify({mode,countryId,continent,cityCollection,division,region,hiddenFields:[...hiddenFields],selection,enabledCategories:[...enabled]}));}catch{}}
  function options(select,items,blank){select.replaceChildren();if(blank){const o=document.createElement('option');o.value='';o.textContent=blank;select.append(o);}for(const item of items){const o=document.createElement('option');o.value=item.id;o.textContent=item.name;select.append(o);}}
  function controls(){
   const list=countries();if(countryId&&!list.some(c=>c.id===countryId&&(!continent||c.region===continent)))countryId='';
@@ -41,9 +57,36 @@
   const key=list.map(c=>c.id).join(',')+':'+continent;if(countryKey!==key){options(el('study-country'),list.filter(c=>!continent||c.region===continent).slice().sort((a,b)=>a.name.localeCompare(b.name)),'All countries');countryKey=key;}
   el('study-country').value=countryId;el('study-continent').value=continent;el('study-city-collection').value=cityCollection;
   el('study-workspace').dataset.studyKind=mode;el('mobile-map-layers').hidden=true;el('study-city-options').hidden=mode!=='cities';el('study-water-card').hidden=mode!=='water';
+  el('study-division-field').hidden=mode!=='province'||countryId!=='FRA';
+  el('study-division').value=division;
+  el('study-region-field').hidden=!filterDepartments();
+  if(filterDepartments()){
+   const regions=value('FRA-regions');
+   if(regions&&region&&!regions.features.some(f=>f.id===region))region='';
+   provinces.regionOptions(el('study-region'),regions,region);
+  }
   const available=provinceAvailable();for(const b of document.querySelectorAll('[data-study-mode]')){b.setAttribute('aria-pressed',String(b.dataset.studyMode===mode));b.disabled=b.dataset.studyMode==='province'&&!available;}
   el('study-province-note').hidden=available;el('study-province-note').textContent='Province is available for France and the United States.';
   for(const b of document.querySelectorAll('[data-study-category]')){const t=b.dataset.studyCategory;b.setAttribute('aria-pressed',String(enabled.has(t)));b.querySelector('.continent-count').textContent=window.GeominatorWater.catalog.filter(c=>(c.categories||[c.category]).includes(t)).length;}
+ }
+ function provinceDetails(c){
+  const fields=[];
+  if(c.code)fields.push(['number','Number',c.code],['region','Région',c.region.name]);
+  if(c.abbreviation)fields.push(['abbreviation','Abbreviation',c.abbreviation]);
+  fields.push(['capital',c.code?'Préfecture':'Capital',c.capitals[0].name]);
+  for(const [id,title,text] of fields){
+   const hidden=hiddenFields.has(id),row=document.createElement('div'),label=document.createElement('span');
+   const button=document.createElement('button'),value=document.createElement('strong');
+   row.className='study-attribute';label.textContent=title;
+   button.type='button';button.textContent=hidden?'Show':'Hide';button.dataset.attribute=id;
+   button.setAttribute('aria-label',button.textContent+' '+title);
+   button.onclick=()=>{
+    if(hidden)hiddenFields.delete(id);else hiddenFields.add(id);
+    sync();el('study-information').querySelector('[data-attribute="'+id+'"]').focus({preventScroll:true});
+   };
+   if(!hidden)value.textContent=text;
+   row.append(label,button,value);el('study-information').append(row);
+  }
  }
  function information(c,d){
   el('study-information').replaceChildren();el('study-details').hidden=!c;el('study-empty').hidden=!!c;el('study-name').textContent=c?.name||'';el('study-note').textContent='';el('study-kind').textContent='';
@@ -58,7 +101,7 @@
   }else if(mode==='cities'){
    GeominatorPronunciation.render(el('study-name'),[c.name]);el('study-kind').textContent=(c.isCapital?'Capital / centre':'Major city')+' · '+country.name;el('study-note').textContent=c.isCapital?country.note||'':'';
   }else if(mode==='province'){
-   el('study-kind').textContent=(countryId==='FRA'?'Department':'State')+' · '+country.name;capitals(c.capitals,countryId==='FRA'?'DEPARTMENT CAPITAL / PREFECTURE':'STATE CAPITAL');
+   el('study-kind').textContent=c.type+' · '+country.name;provinceDetails(c);
   }else if(mode==='water'){
    el('study-kind').textContent=(c.categories||[c.category]).map(t=>kinds[t]).join(' · ');el('study-note').textContent=c.outlineNote||'';
   }else{
@@ -75,7 +118,7 @@
  function createWorld(d){
   const settings=GeominatorMap,svg=d3.select('#study-map');svg.selectAll('*').remove();svg.on('.zoom',null);
   const projection=d3.geoEquirectangular().scale(1000/(2*Math.PI)).translate([500,300]),path=settings.cachedPath(d3,projection),group=svg.append('g'),maritime=[],countryMode=['countries','flags'].includes(mode);
-  const all=d.allItems,points=['cities','landmarks'].includes(mode)?all:mode==='province'?all.map(c=>({...c,point:c.capitals[0].point})):[],waters=mode==='water'?d.waterFeatures:[],areas=waters.filter(f=>!['LineString','MultiLineString'].includes(f.geometry.type)).slice().sort((a,b)=>d3.geoArea(b)-d3.geoArea(a)),rivers=waters.filter(f=>['LineString','MultiLineString'].includes(f.geometry.type));
+  const all=d.allItems,points=['cities','landmarks'].includes(mode)?all:mode==='province'&&!hiddenFields.has('capital')?all.map(c=>({...c,point:c.capitals[0].point})):[],waters=mode==='water'?d.waterFeatures:[],areas=waters.filter(f=>!['LineString','MultiLineString'].includes(f.geometry.type)).slice().sort((a,b)=>d3.geoArea(b)-d3.geoArea(a)),rivers=waters.filter(f=>['LineString','MultiLineString'].includes(f.geometry.type));
   const riverPath=(f,lake)=>path({type:'MultiLineString',coordinates:(f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates).filter((line,i)=>(f.properties.lakeConnectorIndexes||[]).includes(i)===lake)});
   for(const copy of settings.copies){
    const world=group.append('g').attr('transform',`translate(${copy*1000},0)`);world.append('path').datum(d3.geoGraticule().step([20,20])()).attr('class','graticule').attr('d',path);
@@ -119,18 +162,13 @@
   };
  }
  function createProvince(d){
-  const svg=d3.select('#study-map');svg.selectAll('*').remove();svg.on('.zoom',null);const layer=svg.append('g'),features=d.allItems.map(c=>c.feature),collection=items=>({type:'FeatureCollection',features:items}),views=[];
-  if(countryId==='USA')views.push({items:features,projection:d3.geoAlbersUsa().fitExtent([[25,25],[975,575]],collection(features))});
-  else{
-   const metro=features.filter(f=>!f.properties.overseas);views.push({items:metro,projection:d3.geoConicConformal().parallels([44,49]).rotate([-3,0]).fitExtent([[25,20],[755,580]],collection(metro)).clipExtent([[15,10],[775,590]])});
-   features.filter(f=>f.properties.overseas).forEach((f,i)=>{const box=[[805,15+i*116],[980,115+i*116]];views.push({items:[f],box,projection:d3.geoMercator().fitExtent([[box[0][0]+12,box[0][1]+10],[box[1][0]-12,box[1][1]-10]],f).clipExtent(box)});});
-  }
+  const svg=d3.select('#study-map');svg.selectAll('*').remove();svg.on('.zoom',null);const layer=svg.append('g'),features=d.allItems.map(c=>c.feature),views=provinces.views(countryId,features);
   const paths=new Map();for(const [i,view] of views.entries()){
    const g=layer.append('g'),path=d3.geoPath(view.projection);if(view.box)g.append('rect').attr('class','province-inset').attr('x',view.box[0][0]).attr('y',view.box[0][1]).attr('width',175).attr('height',100);
    if(i===0)countryInteractive(g.append('g').selectAll('path').data(d.features).join('path').attr('class','mode-country study-country study-item study-country-context').attr('d',path));
    interactive(g.selectAll('.study-province').data(view.items).join('path').attr('class','province-state study-province study-item').attr('d',path),f=>f.properties.id,f=>d.allItems.find(c=>c.id===f.properties.id).name);
    if(i===0)g.append('g').attr('class','province-lakes').attr('aria-hidden','true').attr('pointer-events','none').selectAll('path').data(value('lakes').features.filter(f=>f.properties.countryIds.includes(countryId))).join('path').attr('d',path);
-   interactive(g.selectAll('.study-province-capital').data(view.items).join('circle').attr('class','study-province-capital study-item').attr('r',3.5).attr('cx',f=>view.projection(f.properties.capitals[0].point)?.[0]).attr('cy',f=>view.projection(f.properties.capitals[0].point)?.[1]),f=>f.properties.id,f=>f.properties.capitals[0].name+' — '+d.allItems.find(c=>c.id===f.properties.id).name);
+   if(!hiddenFields.has('capital'))interactive(g.selectAll('.study-province-capital').data(view.items).join('circle').attr('class','study-province-capital study-item').attr('r',3.5).attr('cx',f=>view.projection(f.properties.capitals[0].point)?.[0]).attr('cy',f=>view.projection(f.properties.capitals[0].point)?.[1]),f=>f.properties.id,f=>f.properties.capitals[0].name+' — '+d.allItems.find(c=>c.id===f.properties.id).name);
    for(const f of view.items)paths.set(f.properties.id,{path,feature:f});
   }
   const zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([1,20]).on('zoom',e=>layer.attr('transform',e.transform));svg.call(zoom).on('dblclick.zoom',null).call(zoom.transform,d3.zoomIdentity);
@@ -140,15 +178,21 @@
   el('study-workspace').hidden=!active();if(!active())return;
   if(!window.GeominatorModes.selfCheckData().ready){el('study-empty').textContent='Loading the map…';return;}
   controls();const keys=required(),failed=keys.some(k=>assets.get(k)?.state==='failed'),loading=keys.some(k=>assets.get(k)?.state==='loading'),d=data();
-  el('mode-load-status').hidden=true;el('study-retry').hidden=!failed;el('study-eyebrow').textContent='STUDY / '+modes[mode].toUpperCase();el('study-map-title').textContent=(d.countryMap.get(countryId)?.name||continent||'World').toUpperCase()+' · '+modes[mode].toUpperCase();
-  if(!d.items.some(c=>c.id===selection))selection=d.items[0]?.id||null;const c=d.items.find(c=>c.id===selection);
-  const itemsKey=mode+':'+d.items.map(c=>c.id).join(',');if(pickerKey!==itemsKey){options(el('study-picker'),d.items,'Choose an item…');pickerKey=itemsKey;}el('study-picker').value=selection||'';
-  el('study-empty').textContent=failed?'This Study collection could not load. Try again.':loading?'Loading this collection…':'No items match these filters. Try another country, continent or collection.';
-  el('study-count').textContent=d.items.length?(d.items.findIndex(c=>c.id===selection)+1)+' / '+d.items.length:'0 items';for(const id of ['study-previous','study-next','study-random'])el(id).disabled=loading||d.items.length<2;
-  el('study-fit').disabled=!c;el('study-map-status').textContent=loading?'Loading this collection…':failed?'Collection unavailable':d.items.length+' '+(mode==='province'?(countryId==='FRA'?'departments':'states'):modes[mode].toLowerCase())+' in this selection'+(c?' · '+c.name:'');
+  el('mode-load-status').hidden=true;el('study-retry').hidden=!failed;el('study-eyebrow').textContent='STUDY / '+modes[mode].toUpperCase();el('study-map-title').textContent=(filterDepartments()&&region&&d.items[0]?.region.name||d.countryMap.get(countryId)?.name||continent||'World').toUpperCase()+' · '+(mode==='province'?provinceInfo().plural:modes[mode]).toUpperCase();
+  const c=d.items.find(item=>item.id===selection)??(allowBlankCity()?null:d.items[0]);
+  if(!loading&&!failed)selection=c?.id??null;
+  const itemsKey=mode+':'+d.items.map(c=>c.name+'|'+c.id).join(',');if(pickerKey!==itemsKey){options(el('study-picker'),d.items,'Choose an item…');pickerKey=itemsKey;}el('study-picker').value=selection||'';
+  el('study-empty').textContent=failed?'This Study collection could not load. Try again.':loading?'Loading this collection…':d.items.length?'Choose a city from the list or select a pin to reveal its name.':'No items match these filters. Try another country, continent or collection.';
+  const count=d.items.length;
+  const unit=mode==='province'?(count===1?provinceInfo().unit:provinceInfo().plural):mode==='cities'&&count===1?'city':modes[mode].toLowerCase();
+  // Department codes often match their alphabetical position.
+  const showPosition=c&&!(filterDepartments()&&hiddenFields.has('number'));
+  el('study-count').textContent=showPosition?(d.items.indexOf(c)+1)+' / '+count:count?count+' '+unit:'0 items';
+  for(const id of ['study-previous','study-next','study-random'])el(id).disabled=loading||count===0||(count===1&&!!c);
+  el('study-fit').disabled=!c;el('study-map-status').textContent=loading?'Loading this collection…':failed?'Collection unavailable':count+' '+unit+' in this selection'+(c?' · '+c.name:'');
   el('study-water-note').hidden=mode!=='water'||!countryId;
   el('coverage').querySelector('span').textContent='Study · '+modes[mode];
-  const signature=mode+':'+d.countryCollection+(mode==='province'?':'+countryId+':'+provinceWorld:mode==='cities'?':'+cityCollection:'')+':'+(loading||failed?'pending':'ready');
+  const signature=mode+':'+d.countryCollection+(mode==='province'?':'+[countryId,division,region,provinceWorld,hiddenFields.has('capital'),hiddenFields.has('number')].join(':'):mode==='cities'?':'+cityCollection:'')+':'+(loading||failed?'pending':'ready');
   if(signature!==sceneKey){scene=null;sceneKey=signature;scopeKey='';d3.select('#study-map').selectAll('*').remove();if(!loading&&!failed)scene=mode==='province'&&!provinceWorld?createProvince(d):createWorld(d);}
   if(scene){scene.paint(d,c);const scope=mode+':'+countryId+':'+continent;if(scopeKey!==scope){scene.scope(d);scopeKey=scope;}}
   information(loading||failed?null:c,d);persist();
@@ -158,16 +202,24 @@
   if(c&&continent&&c.region!==continent)continent='';countryId=id;selection=null;provinceWorld=false;sync();
  }
  function select(id,{focus=true}={}){if(!active())return;const c=data().items.find(c=>c.id===id);if(!c)return;selection=id;sync();if(focus)scene?.focus(c);}
- function browse(step){const items=data().items;if(!items.length)return;const index=items.findIndex(c=>c.id===selection);const item=items[(index+step+items.length)%items.length];select(item.id,{focus:false});scene?.ensureVisible(item);}
+ function browse(step){
+  const items=data().items;if(!items.length)return;
+  const index=items.findIndex(c=>c.id===selection);
+  const next=index<0?(step>0?0:items.length-1):(index+step+items.length)%items.length;
+  const item=items[next];select(item.id,{focus:false});scene?.ensureVisible(item);
+ }
  function random(){const items=data().items.filter(c=>c.id!==selection);if(items.length)select(items[randomIndex(items.length)].id);}
  function handleKeydown(e){if(!active())return false;if(el('info-dialog').open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.target.closest?.('.game-navigation,.mode-switch,select,input,textarea'))return true;if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();if(!e.repeat)random();}else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!e.repeat)browse(e.key==='ArrowRight'?1:-1);}return true;}
  for(const b of document.querySelectorAll('[data-study-mode]'))b.onclick=()=>{const next=b.dataset.studyMode;if(next==='province'&&!provinceAvailable())return;mode=next;provinceWorld=false;if(mode==='province'&&!countryId)countryId=countries().find(c=>supported.includes(c.id)&&allowed(c)).id;selection=null;sync();};
+ el('study-division').onchange=()=>{division=el('study-division').value;selection=null;provinceWorld=false;sync();};
+ el('study-region').onchange=()=>{region=el('study-region').value;selection=null;provinceWorld=false;sync();};
  el('study-country').onchange=()=>selectCountry(el('study-country').value);el('study-continent').onchange=()=>{continent=el('study-continent').value;selection=null;sync();};el('study-city-collection').onchange=()=>{cityCollection=el('study-city-collection').value;selection=null;sync();};
  for(const b of document.querySelectorAll('[data-study-category]'))b.onclick=()=>{const t=b.dataset.studyCategory;if(enabled.has(t))enabled.delete(t);else enabled.add(t);sync();};
  el('study-water-all').onclick=()=>{enabled=new Set(types);sync();};el('study-water-none').onclick=()=>{enabled.clear();sync();};
- el('study-picker').onchange=()=>select(el('study-picker').value);el('study-random').onclick=random;el('study-previous').onclick=()=>browse(-1);el('study-next').onclick=()=>browse(1);
+ el('study-picker').onchange=()=>{const id=el('study-picker').value;if(id)select(id);else if(allowBlankCity()){selection=null;sync();}};
+ el('study-random').onclick=random;el('study-previous').onclick=()=>browse(-1);el('study-next').onclick=()=>browse(1);
  el('study-zoom-in').onclick=()=>scene?.zoomBy(GeominatorMap.zoomStep);el('study-zoom-out').onclick=()=>scene?.zoomBy(1/GeominatorMap.zoomStep);el('study-world').onclick=()=>{if(mode==='province'&&!provinceWorld){provinceWorld=true;sync();}scene?.reset();};el('study-scope-view').onclick=()=>{if(mode==='province'&&provinceWorld){provinceWorld=false;sync();}scene?.scope(data());};el('study-fit').onclick=()=>scene?.focus(data().items.find(c=>c.id===selection));
  el('study-retry').onclick=()=>{for(const [key,record] of assets)if(record.state==='failed')assets.delete(key);sync();};
- window.GeominatorStudy={changeCountryCollection(){scene=null;sceneKey=countryKey=pickerKey=scopeKey='';provinceWorld=false;d3.select('#study-map').selectAll('*').remove();},get active(){return active();},sync,select,handleKeydown,showInfo:()=>showDialog('Study by collection','<p>Choose Countries, Flags, Cities, Water, Province or Landmarks. Filter by continent or choose one country. Cities offers capitals alone or capitals plus the curated major cities. Province is available for the United States and France; French entries are departments and their prefectures.</p><p>Click a country outline to apply the Country filter in any collection. City pins, water features, provinces and landmarks still open their own details. A country outside the current continent clears that continent filter. In Province, World view lets you choose another country, and Collection view returns to the detailed country map. You can also select an item by name. Previous and Next browse every item in the filtered collection; Tab chooses a random item. Collection view fits the selected country or continent. Selected item zooms to one feature, and World view resets the world map. Water categories are independent from quiz filters. Shared waters can appear for more than one country.</p><p>Study remembers its own mode, filters and current item. Quiz clocks pause here and studying does not change any game scores. Landmark photos load only for the selected place, with source and license links.</p>')};
+ window.GeominatorStudy={changeCountryCollection(){scene=null;sceneKey=countryKey=pickerKey=scopeKey='';provinceWorld=false;d3.select('#study-map').selectAll('*').remove();},get active(){return active();},sync,select,handleKeydown,showInfo:()=>showDialog('Study by collection','<p>Choose Countries, Flags, Cities, Water, Province or Landmarks. Filter by continent or choose one country. Cities offers capitals alone or capitals plus the curated major cities. Province covers US states and French régions and départements. Filter departments by region. Use Hide or Show beside a detail to control which facts appear as you browse.</p><p>Click a country outline to apply the Country filter in any collection. City pins, water features, provinces and landmarks still open their own details. A country outside the current continent clears that continent filter. In Province, World view lets you choose another country, and Collection view returns to the detailed division map. You can also select an item by name. Previous and Next browse every item in the filtered collection; Tab chooses a random item. Collection view fits the selected country or continent. Selected item zooms to one feature, and World view resets the world map. Water categories are independent from quiz filters. Shared waters can appear for more than one country.</p><p>Study remembers its own mode, filters and current item. Quiz clocks pause here and studying does not change any game scores. Landmark photos load only for the selected place, with source and license links.</p>')};
  if(active())sync();
 })();

@@ -53,3 +53,8 @@
 
 #study-map .study-country:hover { opacity:1; }
 #study-map .study-country:focus-visible { stroke:var(--gold); stroke-width:2px; opacity:1; }
+.study-attribute {display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:12px 0;border-top:1px solid var(--border)}
+.study-attribute span {font-size:14px;color:var(--muted)}
+.study-attribute strong {grid-column:1/-1;font-size:18px;overflow-wrap:anywhere}
+.study-attribute strong:empty {display:none}
+.study-attribute button {min-height:36px;min-width:64px;border:1px solid var(--border);border-radius:8px;background:#1b303a;color:var(--green);font:inherit;font-size:14px}

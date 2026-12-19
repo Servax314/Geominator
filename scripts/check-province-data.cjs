@@ -26,3 +26,4 @@ assert.equal(data.features.find(f=>f.id==='US-HI').geometry.type,'MultiPolygon')
 assert.ok(data.features.find(f=>f.id==='US-AK').geometry.coordinates.length>10,'Alaskan islands retained');
 assert.ok(data.features.find(f=>f.id==='US-HI').geometry.coordinates.length>=8,'Hawaiian islands retained');
 console.log('Province data passed: exactly 50 states and 50 capitals, unique stable IDs, capital containment, finite map paths, correct D3 winding and island preservation.');
+for(const f of data.features)assert.ok(f.properties.aliases.includes(f.id.slice(3)),f.id+' postal abbreviation');
