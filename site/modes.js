@@ -236,8 +236,11 @@
  function createOutline(c){
   const settings=GeominatorMap,s=d3.select('#shape-outline'),previous=outlineMap?.scale()||1;
   const projection=d3.geoMercator().rotate([-c.point[0],0]).fitExtent([[85,55],[915,545]],feature(c.id));
-  const path=s.append('path').attr('class','country-silhouette').attr('d',GeominatorMap.cachedPath(d3,projection)(feature(c.id)));
-  const zoom=d3.zoom().extent([[0,0],[settings.width,settings.height]]).scaleExtent([settings.minZoom,settings.maxZoom]).constrain(t=>settings.constrain(d3,t)).on('zoom',event=>{const t=settings.constrain(d3,event.transform);s.property('__zoom',t);path.attr('transform',t);});
+  const path=settings.cachedPath(d3,projection),outline=s.append('g');
+  outline.append('path').attr('class','country-silhouette').attr('d',path(feature(c.id)));
+  settings.borderLayer(outline);
+  const zoom=d3.zoom().extent([[0,0],[settings.width,settings.height]]).scaleExtent([settings.minZoom,settings.maxZoom]).constrain(t=>settings.constrain(d3,t)).on('zoom',event=>{const t=settings.constrain(d3,event.transform);s.property('__zoom',t);outline.attr('transform',t);});
+  settings.zoomBorders(zoom,outline,path,c.id);
   s.call(zoom).on('dblclick.zoom',null);s.call(zoom.transform,d3.zoomIdentity.translate(500*(1-previous),300*(1-previous)).scale(previous));
   return {scale:()=>d3.zoomTransform(s.node()).k,reset:()=>s.call(zoom.transform,d3.zoomIdentity),zoomBy:factor=>s.call(zoom.scaleBy,factor)};
  }
@@ -325,6 +328,7 @@
    if(!interactive&&!shape)world.append('g').selectAll('path').data(waterFeatures.filter(f=>waterIds.has(f.properties.id)).slice().sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))).join('path').attr('class','border-water').attr('data-water-id',f=>f.properties.id).attr('d',renderInitial);
    world.append('g').selectAll('path').data(background).join('path').attr('d',renderInitial).attr('class','territory');
    const shapes=world.append('g').selectAll('path').data(features.filter(f=>f.geometry)).join('path').attr('d',renderInitial).attr('class','mode-country').classed('island-land',f=>settings.isIsland(f));
+   settings.borderLayer(world);
    if(interactive){
     shapes.classed('interactive',f=>focused([f]).length>0).classed('outside-scope',f=>!focused([f]).length).on('click',(event,f)=>{event.stopPropagation();selectCapital(f.properties.id,{bringIntoView:false});});
     const dots=world.append('g').selectAll('g').data(capitalPins).join('g').attr('class',p=>'mode-capital-marker'+(focused([country(p.id)]).length?'':' outside-scope')).on('click',(event,p)=>{event.stopPropagation();selectCapital(p.id,{bringIntoView:false});});
@@ -341,6 +345,7 @@
    pins.attr('transform',p=>`translate(${projection(p.point)}) scale(${1/k})`);
    labelGroups.selectAll('text').style('font-size',12/k+'px').style('stroke-width',3/k+'px');labelGroups.selectAll('circle').attr('r',4/k);
   });
+  settings.zoomBorders(zoom,group,geo);
   s.call(zoom).on('dblclick.zoom',null);
   function paint(){
    const selectedId=interactive?(country(capitalGame.selected)?.countryId||capitalGame.selected):current()?.id,neighbours=interactive?[]:country(selectedId)?.borders||[];

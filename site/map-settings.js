@@ -1,6 +1,52 @@
 (function(root){
  'use strict';
  const settings={width:1000,height:600,minZoom:1,maxZoom:20,zoomStep:1.7,copies:[-1,0,1]};
+ // Insert after land and before targets, once for each wrapped copy of the map.
+ settings.borderLayer=world=>world.append('g').attr('class','province-context')
+  .attr('pointer-events','none').attr('aria-hidden','true').attr('fill','none').attr('stroke-linejoin','round');
+ const divisions=[
+  {key:'states',country:'USA',zoom:2.8,width:1.1},
+  {key:'regions',country:'FRA',zoom:4.8,width:1.35},
+  {key:'departments',country:'FRA',zoom:9.5,width:0.75}
+ ];
+ let borders,loading;
+ settings.zoomBorders=(zoom,group,path,outlineId)=>{
+  const layers=group.selectAll('.province-context');
+  const levels=divisions.filter(d=>!outlineId||d.country===outlineId).map(d=>({
+   ...d,zoom:outlineId?(d.key==='departments'?2.8:1.6):d.zoom
+  }));
+  if(!levels.length||layers.empty())return;
+  let scale=1,waiting=false;
+  function paint(){
+   for(const level of levels){
+    const visible=scale>=level.zoom;
+    if(level.visible===visible)continue;
+    level.visible=visible;
+    if(!level.lines&&!visible)continue;
+    if(!level.lines){
+     const geometry=borders[level.key];
+     level.lines=layers.append('g').attr('class','province-'+level.key);
+     // Contrasting casing keeps borders readable on both dark land and highlighted countries.
+     for(const [color,width] of [['#c6dedb',level.width+1],['#182f39',level.width]]){
+      level.lines.append('path').datum(geometry).attr('d',path).attr('vector-effect','non-scaling-stroke')
+       .attr('stroke',color).attr('stroke-width',width).attr('stroke-opacity',color==='#182f39'?0.78:0.32);
+     }
+    }
+    level.lines.attr('display',visible?null:'none');
+   }
+  }
+  zoom.on(outlineId?'zoom.outlineBorders':'zoom.provinceBorders',event=>{
+   scale=event.transform.k;
+   if(borders){paint();return;}
+   if(waiting||scale<levels[0].zoom)return;
+   waiting=true;
+   loading??=fetch('province-borders.json?v=1').then(response=>{
+    if(!response.ok)throw Error('Province borders unavailable');
+    return response.json();
+   }).then(data=>{borders=data;});
+   loading.then(paint,()=>{loading=null;waiting=false;});
+  });
+ };
  // Island geography also includes countries sharing an island; quiz categories stay unchanged.
  const sharedIslandIds=new Set(['GBR','IRL','HTI','DOM','IDN','PNG','TLS','BRN','CYP']);
  settings.isIsland=(feature,categories=root.CountryCategories||[])=>feature.properties.isIsland===true||sharedIslandIds.has(feature.properties.id)||categories.some(category=>category.id==='islands'&&category.countryIds.includes(feature.properties.id));

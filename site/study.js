@@ -127,6 +127,7 @@
    world.append('g').selectAll('path').data(d.background).join('path').attr('class','territory').attr('d',path);
    const land=world.append('g').selectAll('path').data(d.features).join('path').attr('class',f=>'mode-country study-country study-item'+(settings.isIsland(f)?' island-land':'')).attr('d',path);
    countryInteractive(land);
+   if(mode!=='province')settings.borderLayer(world);
    countryInteractive(world.append('g').selectAll('circle').data(d.features.filter(f=>f.properties.small&&!settings.isIsland(f))).join('circle').attr('class','selfcheck-microstate study-country study-item study-dot').attr('cx',f=>projection(f.properties.point)[0]).attr('cy',f=>projection(f.properties.point)[1]).attr('r',4));
    if(mode==='province'){
     interactive(world.append('g').selectAll('path').data(all.map(c=>c.feature)).join('path').attr('class','province-state study-province study-item').attr('d',path),f=>f.properties.id,f=>all.find(c=>c.id===f.properties.id).name);
@@ -143,7 +144,9 @@
    const t=settings.constrain(d3,e.transform);svg.property('__zoom',t);group.attr('transform',t);group.selectAll('.island-land').attr('d',f=>settings.landPath(d3,f,projection,t.k));group.selectAll('.study-dot').attr('r',(countryMode?4:9)/t.k);
    group.selectAll('.study-water-marker').attr('transform',f=>`translate(${projection(f.point||f.properties.point)}) scale(${1/t.k})`);group.selectAll('.study-pin').attr('transform',c=>`translate(${projection(c.point)}) scale(${1/t.k})`);
    group.selectAll('.study-selected-label').attr('dy',-12/t.k).style('font-size',12/t.k+'px').style('stroke-width',3/t.k+'px');
-  });svg.call(zoom).on('dblclick.zoom',null).call(zoom.transform,d3.zoomIdentity);
+  });
+  if(mode!=='province')settings.zoomBorders(zoom,group,path);
+  svg.call(zoom).on('dblclick.zoom',null).call(zoom.transform,d3.zoomIdentity);
   return {
    paint(current,c){
     const ids=new Set(current.items.map(x=>x.id)),countryIds=new Set(current.catalog.filter(allowed).map(x=>x.id));

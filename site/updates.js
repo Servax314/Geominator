@@ -2,6 +2,13 @@
 (function(root){
  'use strict';
  const releases=[
+  {version:68,label:'3.47',date:'2026-12-21',title:'Province borders as you zoom',changes:[
+   'Zoom in to see US state borders and French regional borders. Zoom closer in France to see department boundaries.',
+   'These lines leave city pins, country selections and map guesses available without revealing any names.'
+  ],developerNotes:[
+   'Map views share a non-interactive border layer below markers. Province games and Province Study keep their own selectable divisions.',
+   'Rebuild site/province-borders.json with scripts/build-province-borders.py after changing Province geometry. Shared edges come from the Natural Earth states and IGN 2026 regions and departments. The simplified lines load once on demand.'
+  ]},
   {version:67,label:'3.46',date:'2026-12-19',title:'Study provinces by country and division',changes:[
    'Choose France to practise its 18 régions or 101 départements. Filter departments by region, or practise all 50 US states.',
    'Locate places on the map, name them or give their capitals. For French departments, practise numbers in both directions and identify the parent region. For US states, practise postal abbreviations.',

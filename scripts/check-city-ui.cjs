@@ -48,6 +48,20 @@ const el=id=>document.getElementById(id),click=id=>{assert.ok(el(id).onclick,id+
  click('mode-capitals');assert.equal(el('capital-picker'),null,'Removed country dropdown');window.GeominatorModes.selectCapital('ZAF');el('capital-input').value='Pretoria';submit('capital-form');const capitalsBefore={answers:games().capitals.answers,guesses:games().capitals.guesses,selected:games().capitals.selected};
  click('collection-extended');click('collection-info');assert.match(el('dialog-content').textContent,/248 curated major cities/);assert.equal(el('curated-city-list').querySelectorAll('li').length,248);assert.match(el('curated-city-list').querySelector('[data-city-country=IND]').textContent,/Agra/);el('info-dialog').close();assert.equal(window.GeominatorModes.extended,true);assert.equal(el('collection-extended').getAttribute('aria-pressed'),'true');assert.match(el('game-capitals').textContent,/Name city/);
  assert.equal(el('capital-map').querySelectorAll('.mode-capital-marker').length,total*3);window.GeominatorModes.selectCapital(sf.id);assert.equal(el('capital-country').textContent,'United States');assert.equal(el('capital-revealed').hidden,true);assert.equal(el('capital-map').querySelectorAll('.mode-capital-marker.selected').length,3);
+ const borders=()=>[...el('capital-map').querySelectorAll('.province-context')];
+ const visibleBorders=()=>borders().map(layer=>[...layer.children].filter(g=>g.getAttribute('display')!=='none').map(g=>g.getAttribute('class')));
+ const expectBorders=names=>assert.deepEqual(visibleBorders(),[names,names,names]);
+ click('capital-map-reset');expectBorders([]);
+ click('capital-zoom-in');click('capital-zoom-in');await new Promise(setImmediate);expectBorders(['province-states']);
+ click('capital-zoom-in');expectBorders(['province-states','province-regions']);
+ click('capital-zoom-in');click('capital-zoom-in');expectBorders(['province-states','province-regions','province-departments']);
+ for(const layer of borders()){
+  assert.equal(layer.getAttribute('pointer-events'),'none');assert.equal(layer.getAttribute('aria-hidden'),'true');
+  for(const path of layer.querySelectorAll('path'))assert.match(path.getAttribute('d'),/^M(?!.*NaN)/);
+ }
+ click('capital-zoom-out');expectBorders(['province-states','province-regions']);
+ click('capital-map-reset');expectBorders([]);
+ assert.equal(el('capital-map').querySelectorAll('.mode-capital-marker.selected').length,3);
  el('capital-input').value='SF';submit('capital-form');assert.equal(games().cities.answers[sf.id],'correct');assert.equal(el('capital-answer').textContent,'San Francisco');assert.deepEqual({answers:games().capitals.answers,guesses:games().capitals.guesses,selected:games().capitals.selected},capitalsBefore);
  window.GeominatorModes.selectCapital(ny.id);el('capital-input').value='wrong';submit('capital-form');assert.equal(games().cities.answers[ny.id],undefined);assert.equal(el('capital-revealed').hidden,true);el('capital-input').value='NY';submit('capital-form');assert.equal(games().cities.answers[ny.id],'correct');
  click('collection-capitals');assert.equal(el('capital-map').querySelectorAll('.mode-capital-marker').length,618);assert.deepEqual({answers:games().capitals.answers,guesses:games().capitals.guesses,selected:games().capitals.selected},capitalsBefore);click('collection-extended');assert.equal(games().cities.answers[sf.id],'correct');

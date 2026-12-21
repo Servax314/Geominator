@@ -79,6 +79,7 @@
    window.GeominatorMaritime?.mount(layer,path);
    layer.append('g').selectAll('path').data(areas).join('path').attr('class','water-feature water-area').attr('data-water-type',f=>f.properties.category).attr('data-water-id',f=>f.properties.id).attr('d',path).on('click',activate);
    layer.append('g').selectAll('path').data([...world.background,...world.countries]).join('path').attr('class','water-land').classed('island-land',f=>settings.isIsland(f)).attr('d',path);
+   settings.borderLayer(layer);
    layer.append('g').selectAll('path').data(features.filter(f=>f.properties.category==='lakes')).join('path').attr('class','water-feature water-area water-lake').attr('data-water-id',f=>f.properties.id).attr('d',path).on('click',activate);
    const rivers=features.filter(f=>f.properties.category==='rivers');
    layer.append('g').selectAll('path').data(rivers).join('path').attr('class','water-feature water-course').attr('data-water-id',f=>f.properties.id).attr('d',f=>riverPath(f,false));
@@ -90,7 +91,7 @@
   const shapes=group.selectAll('.water-feature'),markers=group.selectAll('.water-marker');
   const zoom=d3.zoom().extent([[0,0],[width,height]]).scaleExtent([settings.minZoom,settings.maxZoom]).constrain(t=>settings.constrain(d3,t)).clickDistance(4).on('zoom',event=>{
    const t=settings.constrain(d3,event.transform);s.property('__zoom',t);group.attr('transform',t);group.selectAll('.water-land.island-land').attr('d',f=>settings.landPath(d3,f,projection,t.k));markers.attr('transform',f=>`translate(${projection(f.properties.point)}) scale(${1/t.k})`);
-  });s.call(zoom).on('dblclick.zoom',null);s.call(zoom.transform,d3.zoomIdentity);
+  });settings.zoomBorders(zoom,group,path);s.call(zoom).on('dblclick.zoom',null);s.call(zoom.transform,d3.zoomIdentity);
   function paint(){
    shapes.style('display',f=>visible(f.properties)?null:'none').classed('selected',f=>f.properties.id===game.selected).classed('completed',f=>game.answers[f.properties.id]==='correct').classed('uncovered',f=>game.answers[f.properties.id]==='revealed');
    markers.attr('aria-label',f=>game.answers[f.properties.id]?f.properties.name:'Select a '+singular[currentCategory(f.properties)]);markers.select('text').text(f=>game.answers[f.properties.id]?f.properties.name:'');markers.filter(f=>f.properties.id===game.selected).raise();

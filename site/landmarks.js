@@ -129,6 +129,7 @@
    const layer=group.append('g').attr('transform','translate('+(copy*1000)+',0)');
    layer.append('path').datum(d3.geoGraticule().step([20,20])()).attr('class','graticule').attr('d',path);
    layer.append('g').selectAll('path').data([...world.background,...world.countries]).join('path').attr('class','landmark-map-land').attr('d',path);
+   settings.borderLayer(layer);
    const pins=layer.append('g').selectAll('g').data(items).join('g').attr('class','landmark-pin').attr('data-landmark-id',d=>d.id).attr('role','button').on('click',(event,item)=>{if(!event.defaultPrevented)select(item.id);}).on('keydown',(event,item)=>{if(['Enter',' '].includes(event.key)){event.preventDefault();event.stopPropagation();select(item.id);}});
    pins.append('line').attr('class','landmark-spoke').attr('pointer-events','none');
    pins.append('circle').attr('class','landmark-hit').attr('r',18);pins.append('circle').attr('class','landmark-ring').attr('r',9);pins.append('circle').attr('class','landmark-dot').attr('r',4);pins.append('text').attr('text-anchor','middle').attr('dy','-1.1em');
@@ -147,6 +148,7 @@
    pins.select('.landmark-spoke').attr('display',item=>offsets.has(item.id)?null:'none').attr('x2',item=>-(offsets.get(item.id)?.[0]||0)).attr('y2',item=>-(offsets.get(item.id)?.[1]||0));
   }
   const zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([settings.minZoom,settings.maxZoom]).constrain(t=>settings.constrain(d3,t)).clickDistance(4).on('zoom',event=>{const t=settings.constrain(d3,event.transform);svg.property('__zoom',t);group.attr('transform',t);arrange(t.k);});
+  settings.zoomBorders(zoom,group,path);
   svg.call(zoom).on('dblclick.zoom',null).call(zoom.transform,d3.zoomIdentity);
   return {paint(){const g=model(),visible=new Set(pool().map(c=>c.id)),current=selected();pins.attr('display',item=>visible.has(item.id)?null:'none').attr('tabindex',item=>visible.has(item.id)?0:-1).attr('aria-label',item=>g.answers[item.id]?item.name:'Unanswered landmark').classed('selected',item=>item.id===g.selected).classed('correct',item=>['correct','yes'].includes(g.answers[item.id])).classed('incorrect',item=>['revealed','no'].includes(g.answers[item.id]));pins.select('text').text(item=>item.id===current?.id&&g.answers[item.id]?item.name:'');pins.filter(item=>item.id===g.selected).raise();arrange(d3.zoomTransform(svg.node()).k);el('landmark-map-status').textContent=pool().length?(spreadCount?'Nearby pins spread apart · Lines show exact locations':'Select a marker · Drag to pan · Scroll to zoom'):'No landmarks match these filters.';},focus(item){if(!item)return;const scale=Math.max(3,d3.zoomTransform(svg.node()).k),p=projection(item.point);svg.call(zoom.transform,d3.zoomIdentity.translate(500-scale*p[0],300-scale*p[1]).scale(scale));},zoomBy:factor=>svg.call(zoom.scaleBy,factor),reset:()=>svg.call(zoom.transform,d3.zoomIdentity)};
  }

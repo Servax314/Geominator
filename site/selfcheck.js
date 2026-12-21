@@ -71,14 +71,15 @@
   const selectedFeature=d.water?window.GeominatorWater.features.find(f=>f.properties.id===(c.countryId||c.id)):d.features.find(f=>f.properties.id===(c.countryId||c.id));
   const settings=GeominatorMap,projection=d3.geoEquirectangular().rotate([-c.point[0],0]).scale(1000/(2*Math.PI)).translate([500,300]),path=settings.cachedPath(d3,projection),group=svg.append('g'),layers=[];
   const answerIds=new Set(d.game==='borders'?[...c.borders,...(c.coastalWaters||[])]:[]);
-  const silhouette=svg.append('g');
-  if(d.game==='shapes'){const outline=d3.geoMercator().rotate([-c.point[0],0]).fitExtent([[85,55],[915,545]],selectedFeature);silhouette.append('path').datum(selectedFeature).attr('class','country-silhouette').attr('d',d3.geoPath(outline));}
+  const silhouette=svg.append('g');let outlinePath;
+  if(d.game==='shapes'){const outline=d3.geoMercator().rotate([-c.point[0],0]).fitExtent([[85,55],[915,545]],selectedFeature);outlinePath=settings.cachedPath(d3,outline);silhouette.append('path').datum(selectedFeature).attr('class','country-silhouette').attr('d',outlinePath);settings.borderLayer(silhouette);}
   for(const copy of settings.copies){
    const world=group.append('g').attr('transform',`translate(${copy*1000},0)`);
    world.append('path').datum(d3.geoGraticule().step([20,20])()).attr('class','graticule').attr('d',path);
    if(window.GeominatorMaritime){const layer=window.GeominatorMaritime.mount(world,path);layers.push(layer);}
    world.append('g').selectAll('path').data(d.background).join('path').attr('class','territory').attr('d',path);
    world.append('g').selectAll('path').data(d.features).join('path').attr('class',f=>'mode-country'+(settings.isIsland(f)?' island-land':'')+(!d.water&&f.properties.id===(c.countryId||c.id)?' selected':'')+(answerIds.has(f.properties.id)?' neighbour':'')).attr('d',path);
+   settings.borderLayer(world);
    world.append('g').selectAll('circle').data(d.features.filter(f=>!settings.isIsland(f)&&f.properties.small)).join('circle').attr('cx',f=>projection(f.properties.point)[0]).attr('cy',f=>projection(f.properties.point)[1]).attr('r',3).attr('class',f=>'selfcheck-microstate'+(f.properties.id===(c.countryId||c.id)?' selected':''));
    if(d.water){
     if(selectedFeature.geometry.type==='MultiLineString'){
@@ -93,6 +94,8 @@
    const t=settings.constrain(d3,event.transform);svg.property('__zoom',t);group.attr('transform',t);
    group.selectAll('.mode-country.island-land').attr('d',f=>settings.landPath(d3,f,projection,t.k));group.selectAll('circle').attr('r',3.5/t.k);
   });
+  settings.zoomBorders(zoom,group,path);
+  if(outlinePath)settings.zoomBorders(zoom,silhouette,outlinePath,c.id);
   svg.call(zoom).on('dblclick.zoom',null);
   const initial=settings.focus(d3,selectedFeature,projection,path,d3.zoomIdentity,{point:c.point});
   let outlineVisible=null;

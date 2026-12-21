@@ -270,6 +270,7 @@ function renderWorld(group,copy,background,small){
  const key=(event,d)=>{if(flagMode&&!flagMapMode)return;if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseCountry(d);}};
  // Tab draws a random unexplored country; map shapes are activated only by an explicit click or Enter.
  group.append('g').selectAll('path').data(countries.filter(c=>c.geometry)).join('path').attr('d',path).attr('class','country').classed('island-land',d=>GeominatorMap.isIsland(d)).attr('tabindex',-1).attr('role','button').attr('data-id',d=>d.properties.id).on('click',activate).on('keydown',key);
+ GeominatorMap.borderLayer(group);
  const labels=[['NORTH ATLANTIC',-35,35],['PACIFIC OCEAN',-132,0],['INDIAN OCEAN',75,-28],['SOUTH ATLANTIC',-20,-38]];
  group.append('g').selectAll('text').data(labels).join('text').attr('class','ocean-label').attr('text-anchor','middle').attr('x',d=>projection([d[1],d[2]])[0]).attr('y',d=>projection([d[1],d[2]])[1]).text(d=>d[0]);
  const dots=group.append('g').selectAll('g').data(small).join('g').attr('transform',d=>`translate(${projection(d.properties.point)})`);
@@ -292,6 +293,7 @@ async function initialize(){
   zoom=d3.zoom().extent([[0,0],[1000,600]]).scaleExtent([GeominatorMap.minZoom,GeominatorMap.maxZoom]).constrain(constrainMap).clickDistance(4).on('zoom',event=>{
    const t=constrainMap(event.transform);svg.property('__zoom',t);mapGroup.attr('transform',t);mapGroup.selectAll('.country.island-land').attr('d',f=>GeominatorMap.landPath(d3,f,projection,t.k));markers.attr('r',4/t.k);mapGroup.selectAll('.marker-hit').attr('r',9/t.k);
   });
+  GeominatorMap.zoomBorders(zoom,mapGroup,path);
   svg.call(zoom).on('dblclick.zoom',null);svg.call(zoom.transform,d3.zoomIdentity);
   d3.select('#map-stage').on('click.clear-selection',()=>{if(!flagMode||flagMapMode)clearSelection();});
   $('zoom-in').onclick=()=>svg.transition().duration(220).call(zoom.scaleBy,GeominatorMap.zoomStep);$('zoom-out').onclick=()=>svg.transition().duration(220).call(zoom.scaleBy,1/GeominatorMap.zoomStep);$('zoom-reset').onclick=()=>svg.transition().duration(220).call(zoom.transform,d3.zoomIdentity);

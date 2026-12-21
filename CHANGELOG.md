@@ -2,6 +2,16 @@
 
 Newest changes first. This history begins with the workspace publication. The website’s “What’s new” dialog uses the same release entries and tracks read updates separately on each device.
 
+## 3.47 — 2026-12-21: Province borders as you zoom
+
+- Zoom in to see US state borders and French regional borders. Zoom closer in France to see department boundaries.
+- These lines leave city pins, country selections and map guesses available without revealing any names.
+
+Developer notes:
+
+- Map views share a non-interactive border layer below markers. Province games and Province Study keep their own selectable divisions.
+- Rebuild site/province-borders.json with scripts/build-province-borders.py after changing Province geometry. Shared edges come from the Natural Earth states and IGN 2026 regions and departments. The simplified lines load once on demand.
+
 ## 3.46 — 2026-12-19: Study provinces by country and division
 
 - Choose France to practise its 18 régions or 101 départements. Filter departments by region, or practise all 50 US states.
